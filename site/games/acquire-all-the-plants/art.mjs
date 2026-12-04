@@ -255,3 +255,25 @@ export function awardShelf(canvas,names){
  });
  canvas.setAttribute('role','img');canvas.setAttribute('aria-label','Trophy shelf: '+(names.join(', ')||'empty'));
 }
+
+// Landmarks are drawn and hit-tested from the same coordinates.
+export function trailMap(canvas,route,season){
+ const a=studio(canvas,320,150),{g,rect,poly,ellipse}=a,rand=random(517+route);
+ const points=[[54,48],[230,42],[104,106],[261,107]];
+ const places=Object.fromEntries(['Bridge','Gate','Bench','Pond'].map((m,i)=>[m,points[(i+route)%4]]));
+ rect(0,0,320,150,['#b2c18b','#99b283','#c1bd91','#d8dfd0'][season]);
+ for(let i=0;i<440;i++)rect(rand()*320,rand()*150,2,1,['#96a473','#c3ca99','#adc09a'][i%3]);
+ for(const [x,y] of [[0,28],[57,29],[103,25],[160,25],[269,24],[302,30]]){
+  if(route===1)for(let i=0;i<4;i++)pine(a,x+i*5,y+i%3*4,.8);
+  else if(route===2&&x===160)glass(a,x,2,62,28);
+  else if(route===3&&x===103)cottage(a,x,16,.65);
+  else for(let i=0;i<9;i++){rect(x+rand()*20,y-rand()*9,2,3,'#768a5e');rect(x+rand()*20,y-rand()*9,3,2,route===0?'#eab475':'#b2a66a')}
+ }
+ g.beginPath();for(const [i,[x,y]] of [points[0],points[1],points[3],points[2],points[0]].entries()){if(i)g.lineTo(x,y);else g.moveTo(x,y)}g.lineWidth=7;g.strokeStyle='#dec798';g.stroke();
+ let [x,y]=places.Bridge;poly([[x-39,y-19],[x-27,y-24],[x+37,y+13],[x+28,y+21]],'#72aaa8');
+ for(let i=0;i<8;i++)rect(x-14+i*4,y-5,3,10,'#986d4a');rect(x-16,y-8,34,3,'#6f513b');rect(x-16,y+5,34,2,'#78573e');
+ [x,y]=places.Gate;for(const offset of [-16,15])rect(x+offset,y-15,4,22,'#795b46');rect(x-13,y-10,28,3,'#b28e60');rect(x-13,y-2,28,3,'#b28e60');
+ [x,y]=places.Bench;rect(x-16,y-9,32,5,'#945e44');rect(x-18,y-2,36,4,'#bc8558');rect(x-13,y+2,3,7,'#695540');rect(x+11,y+2,3,7,'#695540');
+ [x,y]=places.Pond;ellipse(x,y,25,10,'#779d80');ellipse(x,y-1,22,8,'#78b6b1');rect(x-11,y-3,12,1,'#c8dfc8');for(let n=0;n<4;n++)rect(x+14+n*2,y-3-n,1,8,'#647e55');
+ return places;
+}

@@ -1,8 +1,10 @@
 import {events,eventSkills,eventRound} from './competitions.mjs';
 import {bowlRound, mixed, stations} from './bowl.mjs';
+import * as F from './expeditions.mjs';
+import {backupText,readBackup} from './backup.mjs';
 import * as R from './rules.mjs';
 import * as H from './husbandry.mjs';
-import {icon,landscape,estate,mapLocations,awardShelf,workbench,exhibit} from './art.mjs';
+import {icon,landscape,estate,mapLocations,trailMap,awardShelf,workbench,exhibit} from './art.mjs';
 
 const $=id=>document.getElementById(id);
 const board=$('board'), dialog=$('dialog');
@@ -31,7 +33,7 @@ let state=R.fresh();try{const data=JSON.parse(localStorage.getItem(key));if(data
 state.custom??=[];state.active??='all';
 H.initialize(state);
 let mapOpen=true,plotPage=0,marketTab='Stall';
-let tab=state.session?'Shows':'Garden',zone=Math.min(state.area,state.zones-1),top=false,page=0,term='',filter='All';
+let tab=state.expeditions?.trip?'Expeditions':state.session?'Shows':'Garden',zone=Math.min(state.area,state.zones-1),top=false,page=0,term='',filter='All';
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{message('Your browser could not save this garden. Keep this tab open.')}}
 const setName=a=>[a.name,a.division,a.years].filter(Boolean).join(' · ');
 const sets=()=>[...archives,...state.custom];
@@ -49,10 +51,77 @@ function render(){
  $('season').textContent=season+' · Y'+(1+Math.floor((state.day-1)/24))+' · Day '+state.day;
  $('wallet').textContent='◈ '+state.coins.toLocaleString()+' coins';
  $('rank').textContent='Lv '+H.level(state)+' · '+state.points+' pts';$('rank').onclick=profileBook;
- $('nav').replaceChildren(...['Garden','Market','Field guide','Shows'].map(t=>button(t==='Market'?'Farmers’ market':t,()=>{tab=t;if(t==='Market')marketTab='Stall';render();window.scrollTo(0,0)},t===tab?'active':'')));
+ $('nav').replaceChildren(...['Garden','Market','Field guide','Shows','Expeditions','Settings'].map(t=>button(t==='Market'?'Farmers’ market':t,()=>{tab=t;if(t==='Market')marketTab='Stall';render();window.scrollTo(0,0)},t===tab?'active':'')));
  $('scope').replaceChildren(button('Study set  ·  '+(current()?setName(current()):'All plants')+'  ▾',settings,'scope-btn'));
- board.replaceChildren();({Garden:garden,Market:market,'Field guide':guide,Shows:shows})[tab]();
+ board.replaceChildren();({Garden:garden,Market:market,'Field guide':guide,Shows:shows,Expeditions:forage,Settings:preferences})[tab]();
 }
+function preferences(){
+ board.append(el('h1','Settings'),group('panel',el('h3','Study and play'),button('Choose competition plant set',settings),el('p','Field notebook and expedition specimens follow your selected set.'),
+ select('Expedition trail aid',[['memory','Remember landmarks'],['guide','Keep directions visible']],state.trailAid||'memory',v=>{state.trailAid=v;refresh('Trail preference saved.')})));
+ const panel=group('panel',el('h3','Garden backup'),el('p','Back up your collection, coins, quizzes, custom study sets and expeditions. Import a backup to move your garden to another browser or device.'));
+ function preview(raw){
+  let next;
+  try{next=readBackup(raw,byId)}catch(e){message(e instanceof SyntaxError?'This file is not valid JSON.':e.message);return}
+  modal('Restore this garden?',el('p','Replace the garden on this device with the imported progress.'),el('strong','Day '+next.day+' · '+R.count(next)+' species · '+next.coins+' coins'),el('p','Current garden: day '+state.day+' · '+R.count(state)+' species · '+state.coins+' coins.'),button('Restore backup',()=>{
+   try{localStorage.setItem(key,JSON.stringify(next))}catch{message('Restore failed. Your existing garden is still saved.');return}
+   state=next;knownLevel=H.level(state);zone=state.area;plotPage=0;page=0;term='';filter='All';mapOpen=true;top=false;marketTab='Stall';tab=state.expeditions?.trip?'Expeditions':state.session?'Shows':'Garden';dialog.close();render();message('Garden restored.');
+  },'primary'));
+ }
+ const file=el('input');file.type='file';file.accept='.json,application/json';file.setAttribute('aria-label','Garden backup file');
+ file.onchange=async()=>{const f=file.files[0];if(!f)return;try{if(f.size>6000000)throw Error('This backup exceeds the size limit.');preview(await f.text())}catch(e){message(e.message)}finally{file.value=''}};
+ const transfer=el('details');transfer.append(el('summary','Transfer as text'));const box=el('textarea');box.setAttribute('aria-label','Backup JSON');box.placeholder='Paste a garden backup here';transfer.append(box,group('actions',button('Show backup text',()=>{box.value=backupText(state);box.select()}),button('Preview pasted backup',()=>preview(box.value))));
+ panel.append(button('Export progress',()=>{const url=URL.createObjectURL(new Blob([backupText(state)],{type:'application/json'}));const a=el('a');a.href=url;a.download='plant-garden-day-'+state.day+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)},'primary'),el('h3','Import progress'),file,transfer);board.append(panel);
+}
+function forage(){
+ const j=F.journal(state),t=j.trip;
+ board.append(el('h1','Foraging expeditions'));
+ if(t){
+  const p=byId.get(t.id),route=F.routes[t.route],panel=group('panel',el('h3',route.name));
+  if(t.stage==='map'||t.stage==='walk'){
+   const scene=el('canvas','','scene'),frame=group('trailAtlas',scene),places=trailMap(scene,t.route,R.daySeason(state.day));
+   for(const m of F.markers){
+    const shown=t.stage==='map'||state.trailAid==='guide',n=t.path.indexOf(m);
+    const label=(shown&&n>=0?(n+1)+' · ':'')+m;
+    const pin=t.stage==='walk'?button(label,()=>{const ok=F.walk(state,m);refresh(ok?'On track.':'That path loops back. Check your map and try again.')}):el('span',label);
+    pin.className='trailLabel';pin.setAttribute('aria-label',m);pin.style.left=(100*places[m][0]/320)+'%';pin.style.top=(100*(places[m][1]+10)/150)+'%';frame.append(pin);
+   }
+   panel.append(frame);
+   if(t.stage==='map'||state.trailAid==='guide')panel.append(el('p','Trail map · '+t.path.join(' → '),'summary'));
+   if(t.stage==='map')panel.append(el('p',t.step?'Resume from landmark '+(t.step+1)+'.':'Follow these three landmarks in order. You can reopen the map at any time.'),button('Follow trail',()=>{t.stage='walk';refresh()},'primary'));
+   else panel.append(el('p','Tap landmark '+(t.step+1)+' of 3 on the map.'),button('Read map again',()=>{t.stage='map';refresh()}));
+  }else if(t.stage==='identify'){
+   const pic=icon(p,false,94);pic.setAttribute('aria-label','Unidentified specimen');panel.append(pic,el('h3','Identify your find'),el('p',p.clue));
+   const answer=id=>{const ok=F.identify(state,id);refresh(ok?'Identification confirmed.':'Look again at the field mark and compare the remaining labels.')};
+   if(t.choices.length===1){const input=el('input');input.placeholder='Common or botanical name';input.setAttribute('aria-label','Specimen identification');panel.append(input,button('Identify specimen',()=>{if([p.n,p.s].some(n=>n.toLowerCase()===input.value.trim().toLowerCase()))answer(p.id);else message('Check the field guide and try again.')}))}
+   else panel.append(group('choices',...t.choices.map(id=>button(byId.get(id).n+' · '+byId.get(id).s,()=>answer(id),'',t.wrong.includes(id)))));
+  }else{
+   panel.append(icon(p),el('h3',p.n),el('p',p.s+' · '+R.supplyNames[R.nurseryTier(p)]),el('p','Record this sighting, or take one teaching specimen to the recovery bench. A rescue needs two days of care before planting.'),group('actions',button('Bring to recovery bench',()=>{if(F.finish(state,true))refresh('Specimen admitted to recovery.')},'primary',j.ward.length>=F.capacity(state)),button('Record sighting only',()=>{F.finish(state,false);refresh('Sighting recorded.')})));
+  }
+  if(t.stage!=='collect')panel.append(button('Leave expedition',()=>modal('Return to the trailhead?',el('p','This trip uses one outing. You can also switch tabs and resume later.'),button('Return without specimen',()=>{j.trip=null;dialog.close();refresh()}))));
+  board.append(panel);
+ }else{
+  const pool=eligible();board.append(el('p','Survey the teaching collection for marked rescue stock. Seasonal bloomers appear more often. Successful rescues improve your odds of a rare-stock encounter.'),el('strong',F.tickets(state)+' of 2 outings available today'));
+  const cards=group('trailCards');F.routes.forEach((route,i)=>{
+   const candidates=pool.filter(route.match),scene=el('canvas','','scene');landscape(scene,[],route.zone,R.daySeason(state.day),false,state,H.stage);
+   cards.append(group('panel',scene,el('h3',route.name),el('p',route.note),el('small',candidates.length+' eligible · '+candidates.filter(p=>R.nurseryTier(p)===2).length+' rare-stock species'),button('Explore '+route.name,()=>{if(F.depart(state,i,eligible()))refresh()},'primary',!F.tickets(state)||!candidates.length)));
+  });board.append(cards);
+ }
+ const ward=group('panel',el('h3','Recovery bench · '+j.ward.length+'/'+F.capacity(state)),el('p',j.releases+' established · Earn another space every three established rescues, up to five spaces.'));
+ if(!j.ward.length)ward.append(el('small','Identified rescues arrive here for care.'));
+ j.ward.forEach((x,i)=>{
+  const p=byId.get(x.id),row=group('panel',icon(p,false,56,x.health===100?'Young':x.health===20?'Dying':'Wilting'),el('strong',p.n+' · '+x.health+'% health'));
+  if(x.health===100){
+   const plots=R.zones.slice(0,state.zones).map((z,i)=>[i,z[0]]).filter(([z])=>R.space(state,z));
+   if(plots.length){let z=plots[0][0];row.append(select('Destination for '+p.n,plots,z,v=>z=Number(v)),button('Establish '+p.n,()=>{if(F.plantRescue(state,i,z))refresh('Rescue planted. +10 points.')}))}
+   else row.append(el('small','Free a garden space to establish this rescue.'));
+  }else if(x.last===state.day)row.append(el('p','Resting. Recheck tomorrow.'));
+  else row.append(el('p',F.treatments[x.care][2]),group('actions',...F.treatments.map((tr,n)=>button(tr[1],()=>{if(F.tend(state,i,n))refresh('Treatment helped.');else message('That treatment does not address these symptoms.')}))));
+  ward.append(row);
+ });
+ board.append(ward,button('Next day →',day));
+ if(j.log.length){const book=el('details');book.append(el('summary','Expedition journal ('+j.log.length+')'));for(const l of j.log)book.append(el('p','Day '+l.day+' · '+F.routes[l.route].name+' · '+byId.get(l.id).n+' · '+(l.rescue?'rescued':'observed')+' · +'+l.points+' pts'));board.append(book)}
+}
+
 function settings(){
  let choice=state.active,div='All divisions';
  const list=el('div','');const description=el('div','','panel');
