@@ -53,15 +53,15 @@ export function judge(type,plants){
 }
 export const grade=score=>score>=90?'Gold':score>=70?'Silver':score>=50?'Bronze':'Exhibitor';
 export function fresh(){return {v:1,coins:85,day:1,zones:1,glass:0,owned:Object.fromEntries(starter.map(id=>[id,{zone:0,ready:1}])),studied:{},mistakes:[],wins:[],best:{},orders:[],awards:[],session:null}}
-export const count=s=>Object.keys(s.owned).length;
+export const count=s=>Object.keys(s.discovered??s.owned).length;
 export function unlockZone(s){const next=zones[s.zones];if(!next||s.coins<next[2]||count(s)<next[3])return false;s.coins-=next[2];s.zones++;return true}
 export function space(s,z){return Number.isInteger(z)&&z>=0&&z<s.zones&&Object.values(s.owned).filter(x=>x.zone===z).length<zones[z][1]}
 export function market(data,s){
  const season=daySeason(s.day),available=data.filter(p=>offerSeason(p)===season),sorted=available.slice().sort((a,b)=>seedOf(a.id+'week'+s.day)-seedOf(b.id+'week'+s.day));
  return [...sorted.filter(p=>!s.owned[p.id]),...sorted.filter(p=>s.owned[p.id])].slice(0,9);
 }
-export function acquire(s,p,z,cost){if(s.owned[p.id]||!space(s,z)||s.coins<cost)return false;s.coins-=cost;s.owned[p.id]={zone:z,ready:s.day+2};return true}
-export function harvest(s,p){const x=s.owned[p.id];if(!x||x.ready>s.day)return 0;const fee=5+Math.floor(price(p)/4)+(x.zone===3?s.glass*2:0);s.coins+=fee;x.ready=s.day+Math.max(1,3-(x.zone===3?s.glass:0));return fee}
+export function acquire(s,p,z,cost){if(s.owned[p.id]||!space(s,z)||s.coins<cost)return false;s.coins-=cost;s.owned[p.id]={zone:z,ready:s.day+2};if(s.discovered)s.discovered[p.id]=true;return true}
+export function harvest(s,p){const x=s.owned[p.slot||p.id];if(!x||x.ready>s.day)return 0;const fee=5+Math.floor(price(p)/4)+(x.zone===3?s.glass*2:0);s.coins+=fee;x.ready=s.day+Math.max(1,3-(x.zone===3?s.glass:0));return fee}
 export function milestones(s,total){
  const list=[[10,45],[25,90],[50,180],[100,350],[200,700],[total,1500]];const earned=[];
  for(const [goal,reward] of list)if(count(s)>=goal&&!s.awards.includes(goal)){s.awards.push(goal);s.coins+=reward;earned.push(goal+' specimens · +'+reward+' coins')}return earned;
