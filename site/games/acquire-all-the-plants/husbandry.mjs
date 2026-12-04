@@ -1,4 +1,4 @@
-import {daySeason,price,seedOf,formNames,storageOrgans,space} from './rules.mjs';
+import {daySeason,price,nurseryTier,seedOf,formNames,storageOrgans,space} from './rules.mjs';
 
 // A six-day season represents a temperate teaching garden. Unlisted taxa use
 // neutral site conditions. Market traits are assigned only to supported groups.
@@ -40,6 +40,7 @@ export function profile(p){
  // Autumn-flowering saffron crocus is an exception to spring crocuses.
  let bloom=/Crocus sativus/.test(p.s)?2:has('spring')?0:has('summer')?1:has('autumn')?2:null;
  if(bloom!==null)tags.push(['Spring bloom','Summer bloom','Autumn bloom'][bloom]);
+ if(has('deciduous')||genus==='Hosta')tags.push('Spring leaf-out');
  if(storageOrgans[p.id])tags.push('Storage organ');
  if(['tree','conifer'].includes(p.form))tags.push('Canopy layer');
  if(['vine','trail','runner'].includes(p.form))tags.push(p.form==='vine'?'Climbing habit':'Spreading habit');
@@ -53,7 +54,7 @@ export function profile(p){
  profiles.set(p.id,obj);return obj;
 }
 export function initialize(s){
- s.points??=0;s.earned??=0;s.honors??=[];s.title??='Home gardener';s.lots??={};s.turn??=0;s.hut??={benches:2,trays:[]};s.area??=0;s.discovered??={};for(const id of Object.keys(s.owned))s.discovered[id.split('~')[0]]=true;
+ s.receipts??=[];s.sales??=0;s.points??=0;s.earned??=0;s.honors??=[];s.title??='Home gardener';s.lots??={};s.turn??=0;s.hut??={benches:2,trays:[]};s.area??=0;s.discovered??={};for(const id of Object.keys(s.owned))s.discovered[id.split('~')[0]]=true;
  for(const x of Object.values(s.owned)){x.age??=8;x.health??=100;x.watered??=s.day-1;x.seedDay??=s.day+2}
 }
 export function earn(s,n){s.points+=n;s.earned+=n}
@@ -108,7 +109,8 @@ function addLot(s,id,kind,num){const lot=s.lots[id]??={};lot[kind]=(lot[kind]||0
 export function propagate(s,p,kind){
  if(!canPack(s,p,kind))return false;
  const x=s.owned[p.slot||p.id];
- addLot(s,p.id,kind,kind==='Seed packet'?3:kind==='Cutting'?2:1);
+ const established=x.age>=18&&x.health>=85;
+ addLot(s,p.id,kind,(kind==='Seed packet'?3:kind==='Cutting'?2:1)+(established?1:0));
  if(kind==='Seed packet')x.seedDay=s.day+(seedAge(p)>7?8:5);
  else x.ready=s.day+2;
  earn(s,2);return true;
@@ -122,12 +124,12 @@ export function liftTray(s,index){
  const tray=s.hut.trays[index];if(!tray||s.day<tray.finish)return false;
  addLot(s,tray.id,'Potted plant',1);s.hut.trays.splice(index,1);earn(s,5);return true;
 }
-export function transplant(s,p,z){
- if(!space(s,z)||!s.lots[p.id]?.['Potted plant'])return false;
+export function transplant(s,p,z,kind='Potted plant'){
+ if(!['Seed packet','Potted plant'].includes(kind)||!space(s,z)||!s.lots[p.id]?.[kind])return false;
  s.plantSerial=(s.plantSerial||0)+1;
  const slot=s.owned[p.id]?p.id+'~'+s.plantSerial:p.id;
- s.owned[slot]={zone:z,age:2,health:100,watered:s.day,ready:s.day+2,seedDay:s.day+5};
- s.discovered[p.id]=true;s.lots[p.id]['Potted plant']--;return true;
+ s.owned[slot]={zone:z,age:kind==='Seed packet'?0:2,health:100,watered:s.day,ready:s.day+2,seedDay:s.day+5};
+ s.discovered[p.id]=true;s.lots[p.id][kind]--;return true;
 }
 export function benchCost(s){return 45*(s.hut.benches/2)**2}
 export function expandHut(s){
@@ -145,10 +147,13 @@ export function stockStarter(s,pool){
  if(s.stallOpened)return;s.stallOpened=true;
  for(const p of pool.filter(p=>s.owned[p.id]))for(const kind of profile(p).kinds.filter(k=>k!=='Seed packet')){const lot=s.lots[p.id]??={};lot[kind]=(lot[kind]||0)+1}
 }
-const visitors=[['Rae','I’m planting the courtyard at the library.'],['Ellis','I have a spot picked out at home.'],['Tess','I’m putting together a gift for a neighbor.'],['Jo','I’m stocking a small community garden.'],['Wren','I brought a wish list to the market.'],['Milo','I’d love your help choosing something today.']];
+export const dailyVisitors=s=>Math.min(10,5+Math.floor((level(s)-1)/2));
+const shoppingNotes={'Spring leaf-out':'I want to see fresh leaves emerge in spring.','Part shade':'It will sit under a tree with afternoon shade.','Full sun':'The bed gets direct sun most of the day.','Low water':'I want something that can go between waterings.','Indoors':'I need something for inside my home.','Outdoors':'I’m planting outside.','Indirect light':'The room is bright, but the sun doesn’t reach the leaves.','Even moisture':'I can keep the soil evenly moist.','Spring bloom':'I want flowers in spring.','Summer bloom':'I want flowers in summer.','Autumn bloom':'I want flowers in autumn.','Foliage texture':'The leaves should be part of the display.'};
+export function requestText(order){return order.needs.map(t=>shoppingNotes[t]||'I’m looking for '+t.toLowerCase()+'.').join(' ')}
+const visitors=[['Rae','I’m choosing a plant for the library.'],['Ellis','I have a spot picked out at home.'],['Tess','I’m putting together a gift for a neighbor.'],['Jo','The garden club asked me to shop for them.'],['Wren','I brought a wish list to the market.'],['Milo','I’d love your help choosing something today.']];
 export function customer(s,pool,all){
  const key=[s.day,s.turn,s.active].join('/');if(s.customer?.key===key)return s.customer;
- const items=inventory(s,pool);if(!items.length||s.turn>=5)return null;
+ const items=inventory(s,pool);if(!items.length||s.turn>=dailyVisitors(s))return null;
  const rng=seedOf(key+' stall'),item=items[rng%items.length],traits=[...profile(item.p).tags].sort((a,b)=>seedOf(a+key)-seedOf(b+key));
  const needs=traits.slice(0,1+rng%Math.min(4,traits.length));
  const freq=all.filter(p=>needs.every(t=>profile(p).tags.includes(t))).length/all.length;
@@ -159,8 +164,8 @@ export function customer(s,pool,all){
 export function quote(order,p,kind){
  const fits=order.needs.filter(x=>profile(p).tags.includes(x)).length,valid=fits===order.needs.length&&kind===order.kind;
  const base=Math.round(price(p)*({'Cutting':.7,'Seed packet':.45,'Potted plant':1.25}[kind]));
- const bonus=5*order.needs.length**2+8*(order.rare-1);
- return {fits,valid,base,bonus,coins:base+bonus,points:3+2*order.needs.length+3*(order.rare-1)};
+ const requestBonus=5*order.needs.length**2+8*(order.rare-1),supplyBonus=[0,9,24][nurseryTier(p)],bonus=requestBonus+supplyBonus;
+ return {fits,valid,base,bonus,requestBonus,supplyBonus,coins:base+bonus,points:3+2*order.needs.length+3*(order.rare-1)+2*nurseryTier(p)};
 }
 export function sell(s,order,p,kind,source='packed',slot=p.id){
  const q=quote(order,p,kind),lot=s.lots[p.id];if(order!==s.customer||!q.valid)return false;
@@ -168,5 +173,7 @@ export function sell(s,order,p,kind,source='packed',slot=p.id){
   if(slot.split('~')[0]!==p.id||kind!=='Potted plant'||!s.owned[slot]||s.forcing?.id===slot||!['Mature','In bloom'].includes(stage(p,s.owned[slot],s)))return false;
   delete s.owned[slot];
  }else{if(!lot?.[kind])return false;lot[kind]--}
- s.coins+=q.coins;earn(s,q.points);s.turn++;s.customer=null;return q;
+ s.coins+=q.coins;earn(s,q.points);s.turn++;s.sales++;
+ s.receipts.unshift({day:s.day,name:order.name,plant:p.n,kind,needs:order.needs,base:q.base,requestBonus:q.requestBonus,supplyBonus:q.supplyBonus,points:q.points});
+ s.receipts.length=Math.min(s.receipts.length,25);s.customer=null;return q;
 }

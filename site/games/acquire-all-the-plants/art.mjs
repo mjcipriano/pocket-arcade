@@ -47,6 +47,12 @@ export function sprite(p,top=false){
  if(!top&&f==='herb'){for(const x of [13,23,32]){line(x,38,x,14,ink);for(let j=0;j<3;j++){blade(x,23+j*4,x-5,19+j*4,2,leaf);blade(x,21+j*4,x+4,16+j*4,2,light)}}}
  // Field marks that remain legible at icon scale.
  if(!top){
+  if(/^Hydrangea/.test(p.s))for(const [x,y] of [[14,18],[24,13],[34,19]]){oval(x,y,5,4,petal);rect(x-2,y-2,3,2,'#ecd9d3')}
+  if(/^Narcissus|^Hippeastrum/.test(p.s)){flower(24,14,5);oval(24,15,3,3,'#dfa84e');rect(23,14,2,2,'#aa7142')}
+  if(/^Ginkgo/.test(p.s))for(const [x,y] of [[14,17],[24,10],[32,19]]){for(let i=-3;i<=3;i++)line(x,y+4,x+i*2,y-2-Math.abs(i%2),light)}
+  if(/^Monstera/.test(p.s))for(let k=0;k<5;k++){const x=10+k*6;oval(x,22+k%2*5,4,6,leaf);g.clearRect(x+1,20+k%2*5,1,3)}
+  if(/^Pinus/.test(p.s))for(let k=0;k<5;k++){let x=15+k*4,y=24-k%3*4;for(let j=-2;j<=2;j++)line(x,y,x+j*2,y-5+Math.abs(j),light)}
+  if(/^Tradescantia|^Maranta|^Fittonia/.test(p.s))for(let k=0;k<4;k++){const x=12+k*7,y=20+k%2*5;oval(x,y,4,3,leaf);line(x-3,y+1,x+3,y-1,p.color==='green'?light:petal)}
   if(/^Betula|^Platanus/.test(p.s)){rect(22,29,4,13,'#d9ccaa');for(let y=31;y<42;y+=4)rect(22,y,2,1,ink)}
   if(/^Salix/.test(p.s))for(let i=0;i<8;i++)line(10+i*4,21,9+i*4,30+rand()*7,leaf);
   if(/^Opuntia/.test(p.s)){oval(14,23,5,8,leaf);oval(34,17,5,9,light);oval(12,15,3,4,petal)}
@@ -55,7 +61,15 @@ export function sprite(p,top=false){
   if(/^Sansevieria|^Dracaena trifasciata/.test(p.s))for(let i=0;i<6;i++){let x=13+i*4;blade(x,40,x-3,10+i%3*4,2,leaf);for(let k=0;k<4;k++)rect(x-2,19+k*4,3,1,light)}
   if(/^Picea|^Abies|^Pinus/.test(p.s))for(let i=0;i<13;i++)rect(19+rand()*12,13+rand()*18,2,1,/^Picea/.test(p.s)?'#a8c2b6':light);
  }
- cache.set(key,canvas);return canvas;
+ // Give each specimen a stable silhouette and highlights in both field views.
+ const habit=random(seedOf('habit/'+p.id)),copy=document.createElement('canvas');copy.width=copy.height=48;
+ const cg=copy.getContext('2d');cg.imageSmoothingEnabled=false;
+ const w=39+Math.floor(habit()*9),h=39+Math.floor(habit()*9);
+ cg.drawImage(canvas,Math.floor((48-w)/2),top?Math.floor((48-h)/2):45-h,w,h);
+ const pixels=cg.getImageData(0,0,48,48),d=pixels.data;
+ for(let i=0;i<d.length;i+=4){if(!d[i+3]||d[i+1]<=d[i])continue;const light=habit();if(light>.87){d[i]+=14;d[i+1]+=11;d[i+2]+=5}else if(light<.10){d[i]-=9;d[i+1]-=7}}
+ cg.putImageData(pixels,0,0);
+ cache.set(key,copy);return copy;
 }
 export function icon(p,top=false,size=64,phase='Mature',season=0){const c=document.createElement('canvas');if(top)c.className='overheadSprite';c.width=c.height=48;c.style.width=size+'px';c.setAttribute('aria-label',p.n+(top?' overhead illustration':' side illustration'));c.setAttribute('role','img');c.getContext('2d').drawImage(lifeSprite(p,top,phase,season),0,0);return c}
 import {profile} from './husbandry.mjs';
@@ -63,6 +77,11 @@ export function lifeSprite(p,top,phase='Mature',season=0){
  const c=document.createElement('canvas');c.width=c.height=48;
  const g=c.getContext('2d');g.imageSmoothingEnabled=false;
  const dot=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};
+ if(phase==='Sprout'&&top){
+  const seed=seedOf(p.id),angle=(seed%16)*Math.PI/8;
+  for(let side of [-1,1])for(let j=1;j<8;j++)dot(23+side*Math.cos(angle)*j,23+side*Math.sin(angle)*j,j<6?3:2,3,side===1?'#719c5d':'#91b96e');
+  dot(23,23,3,2,'#556e43');return c;
+ }
  if(phase==='Sprout'){if(['tree','conifer','shrub'].includes(p.form)){dot(22,31,3,10,'#80613e');dot(18,28,7,4,'#719760');dot(25,25,5,5,'#92b571');return c}dot(23,32,2,9,'#466c42');dot(17,30,6,4,'#7ea758');dot(25,28,6,4,'#a2c567');dot(20,40,9,2,'#84623e');return c}
  const woody=['tree','shrub','conifer'].includes(p.form);
  if(phase==='Spent'||phase==='Dormant'){
@@ -73,6 +92,7 @@ export function lifeSprite(p,top,phase='Mature',season=0){
   }}else{for(let i=0;i<6;i++){dot(12+i*4,base-4+i%2,4,2,bark);dot(14+i*4,base-7+i%3,2,4,bark)}}
   return c;
  }
+ if(phase==='Young'&&top){g.drawImage(sprite(p,true),10,10,28,28);return c}
  if(phase==='Young'&&!woody){
   const rng=random(seedOf(p.id));for(let i=0;i<5;i++){let x=16+i*4,y=24+Math.floor(rng()*8);dot(x,y,3,38-y,'#698d58');dot(x-2,y-1,4,4,i%2?'#8fb469':'#73a15e')}return c;
  }
@@ -88,6 +108,10 @@ export function lifeSprite(p,top,phase='Mature',season=0){
   const pix=g.getImageData(0,0,48,48),d=pix.data;
   for(let i=0;i<d.length;i+=4)if(d[i+3]&&d[i+1]>d[i]&&!(season===2&&profile(p).deciduous)){d[i]+=season===2?8:0;d[i+1]-=season===1?5:2;d[i+2]+=season===3?17:0}
   g.putImageData(pix,0,0);
+ }
+ if(phase==='Dying'||phase==='Wilting'){
+  const rng=random(seedOf(p.id));for(let i=0;i<(phase==='Dying'?15:6);i++){const x=13+rng()*21,y=top?13+rng()*21:22+rng()*16;g.clearRect(x,y,2,2)}
+  if(!top){for(let i=0;i<3;i++)dot(11+rng()*27,40+rng()*3,3,1,'#a18557')}
  }
  if(phase==='In bloom')for(let i=0;i<5;i++){let x=13+(i*13)%23,y=top?15+(i*7)%15:14+(i*9)%12;dot(x,y,3,2,pigments[p.color]||'#eac9a1');dot(x+1,y,1,1,'#ffebae')}
  return c;
@@ -151,12 +175,23 @@ export function landscape(canvas,plants,zone,season,top,state,phase){
  }
  if(zone===7){glass(a,0,-20,320,80);for(let i=0;i<14;i++){const x=i*25,y=53;rect(x,y-25,3,25,'#756849');for(let j=0;j<5;j++)poly([[x,y-24],[x-16+j*7,y-37-Math.sin(j)*7],[x-10+j*6,y-26]],'#608e6d')}ellipse(237,59,43,7,'#83b5ad')}
  for(let i=0;i<110;i++)rect(rand()*320,55+rand()*90,2,1,indoor?'#a39677':'#8b9d70');
- const boxes=[];if(top)g.clearRect(0,0,320,145);for(let row=0;!top&&row<2;row++){
- const y=56+row*42;rect(6,y+11,308,27,'#75654e');rect(6,y+9,308,25,soil);rect(6,y+9,308,2,'#c5ac79');
- if(zone===1||zone===3||zone===7)for(let x=13;x<320;x+=47)rect(x,y+37,3,4,'#796b50');
+ const boxes=[];if(top)g.clearRect(0,0,320,145);
+ // The planting surfaces follow the architecture of each destination.
+ for(let row=0;!top&&row<2;row++){
+  const y=68+row*42;
+  if(zone===0||zone===2){for(let j=0;j<3;j++){const x=6+j*104;ellipse(x+49,y+13,48,12,zone===0?'#bab799':'#856751');ellipse(x+49,y+11,46,10,soil);for(let k=0;k<8;k++)rect(x+8+k*11,y+16+k%2,4,2,zone===0?'#a59978':'#b78761')}}
+  else if(zone===1||zone===3){rect(5,y+14,310,4,zone===1?'#845e42':'#537e75');for(let i=0;i<6;i++){const x=19+i*51;poly([[x,y+5],[x+23,y+5],[x+20,y+16],[x+3,y+16]],zone===1?'#b37a53':'#879d7b');rect(x-1,y+4,25,3,'#bd9770');rect(x+3,y+18,3,6,'#736758')}}
+  else if(zone===4){for(let i=0;i<3;i++){rect(5,y+i*6,310,4,soil);rect(5,y+i*6+3,310,1,'#665c4c')}rect(4,y-1,3,22,'#657c78')}
+  else if(zone===5){for(let i=0;i<9;i++){const x=8+i*36;ellipse(x,y+14+i%2*4,10,4,'#83916b');rect(x+2,y+10,6,2,'#9c9f84')}poly([[0,y+18],[49,y+8],[80,y+15],[110,y+11],[105,y+16],[79,y+19],[51,y+13],[0,y+24]],'#97b4a5')}
+  else if(zone===6){for(let x=6;x<320;x+=51){ellipse(x+23,y+11,20,6,'#b0a580');ellipse(x+23,y+10,17,4,'#948761');rect(x+38,y+8,2,7,'#735e43');rect(x+35,y+6,8,4,'#e2d4a0')}}
+  else{for(let j=0;j<3;j++){const x=4+j*105;poly([[x,y+10],[x+12,y],[x+85,y],[x+98,y+10],[x+87,y+19],[x+11,y+19]],'#91ac9d');ellipse(x+49,y+8,41,7,'#858365');rect(x+12,y+15,72,2,'#bdd2b1')}}
  }
- plants.forEach((p,i)=>{const x=9+i%6*51,y=44+Math.floor(i/6)*42;if(!top)ellipse(x+22,y+37,14,3,'#70654e');
- g.drawImage(lifeSprite(p,top,phase(p,state.owned[p.slot||p.id],state),season),x,y-2,43,43);boxes.push({p,x:x-1,y:y-3,w:47,h:43})});
+ plants.forEach((p,i)=>{
+ const x=9+i%6*51,y=44+Math.floor(i/6)*42,bed=state.owned[p.slot||p.id],life=phase(p,bed,state);
+ const size=life==='Mature'||life==='In bloom'?Math.min(47,33+Math.floor(bed.age/2)):40;
+ if(!top)ellipse(x+22,y+37,Math.floor(size/3),3,'#727958');
+ g.drawImage(lifeSprite(p,top,life,season),x+Math.floor((43-size)/2),y+41-size,size,size);
+ boxes.push({p,x:x-1,y:y-3,w:47,h:43})});
  return boxes;
 }
 export function exhibit(canvas,picks,type,style=0,shifts=[[0,0],[0,0],[0,0]]){
@@ -194,9 +229,29 @@ export function workbench(canvas,hut,plants,person=0){
  }else{
   for(let x=12;x<274;x+=21)poly([[x,0],[x+20,0],[x+29,16],[x+6,16]],x%2?'#b66c55':'#f4deb1');
   rect(16,15,4,37,'#775e43');rect(260,15,4,37,'#775e43');
+  const shopper=person%6;
+  rect(210,32,16,17,['#779083','#b26e5d','#7b84a0','#ad8956','#6c9a96','#9a798d'][shopper]);rect(207,34,4,10,'#a78065');
   rect(212,31,12,17,['#668787','#9c7568','#70799a'][person%3]);ellipse(218,24,5,6,['#b97f59','#cc966b','#9a654d'][person%3]);rect(211,18,13,3,'#69583d');rect(213,16,9,3,'#b6a163');
+  if(shopper%2){rect(210,17,15,2,'#665647');rect(215,13,7,5,'#816b55')}else{rect(213,18,10,3,['#4f4640','#a6744d','#72574a'][shopper%3]);rect(212,19,2,8,'#655248')}
+  rect(216,24,1,1,'#473c39');rect(220,24,1,1,'#473c39');rect(217,28,3,1,'#8c574b');
+  if(shopper%3===1)rect(214,23,9,1,'#655d59');
+  rect(220,37,6,3,'#be9070');rect(225,36,6,5,'#e6c18c');
  }
  for(let i=0;i<Math.min(7,plants.length);i++){const x=25+i*26;g.drawImage(sprite(plants[i]),x,22,24,24);poly([[x+6,40],[x+18,40],[x+16,49],[x+8,49]],hut?'#a67654':'#ba785a');rect(x+5,39,14,3,'#d79667')}
  rect(8,49,262,4,'#76573f');rect(16,53,7,10,'#805e45');rect(254,53,7,10,'#805e45');
  canvas.setAttribute('role','img');canvas.setAttribute('aria-label',hut?'Rooting benches inside a timber propagation hut':'Striped farmers’ market stall with potted plants');
+}
+
+export function awardShelf(canvas,names){
+ const a=studio(canvas,250,45),{rect,ellipse,poly}=a;
+ rect(0,0,250,45,'#e2d4b5');for(let x=9;x<250;x+=15)rect(x,0,1,45,'#d7c7a4');
+ rect(5,33,240,4,'#82664b');rect(12,37,7,5,'#98785a');rect(231,37,7,5,'#98785a');
+ const colors=['#b67c57','#6d94ac','#d4aa4c','#c49a63'];
+ names.forEach((name,i)=>{const x=24+i*54,color=colors[i%4];
+ if(name.includes('can')){rect(x,17,18,13,color);poly([[x,23],[x-10,18],[x-8,14],[x+1,19]],color);rect(x+16,14,5,3,color);rect(x+20,15,2,10,color)}
+ else if(name.includes('rosette')){poly([[x+3,20],[x+9,21],[x+5,32],[x+2,29],[x,30]],color);poly([[x+10,20],[x+14,20],[x+18,30],[x+14,29],[x+12,32]],color);ellipse(x+9,15,9,8,color);ellipse(x+9,15,4,4,'#e4cc80')}
+ else if(name.includes('trowel')){poly([[x+3,22],[x+11,16],[x+15,21],[x+6,29],[x,31]],color);rect(x+13,14,4,5,'#856c43');rect(x+16,10,5,6,'#805a3f')}
+ else{poly([[x,10],[x+22,10],[x+18,22],[x+12,24],[x+6,21]],color);rect(x+9,22,4,7,color);rect(x+4,29,15,3,color);rect(x-3,12,4,7,color);rect(x+21,12,4,7,color)}
+ });
+ canvas.setAttribute('role','img');canvas.setAttribute('aria-label','Trophy shelf: '+(names.join(', ')||'empty'));
 }

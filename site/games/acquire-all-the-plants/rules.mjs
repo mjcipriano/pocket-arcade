@@ -51,13 +51,32 @@ export function judge(type,plants){
  scores.push(['Three distinct plants',new Set(plants.map(p=>p.id)).size===3?15:0]);
  scores.push([d.forest?'Two forestry specimens':'Palette variety',d.forest?(plants.filter(p=>p.ref.some(x=>x[0]==='T')).length>=2?10:0):new Set(plants.map(d.variety)).size>=3?10:0]);return scores;
 }
+export function exhibitPositions(type,style,shifts){
+ const centers=type===0?[[[100,54],[140,31],[180,58]],[[108,38],[142,47],[182,63]],[[98,59],[140,41],[182,59]]]:
+ [[[109,45],[165,68],[212,93]],[[200,42],[115,70],[160,96]],[[151,40],[212,68],[96,92]]];
+ return centers[style].map(([x,y],i)=>[x+shifts[i][0],y+shifts[i][1]]);
+}
+export function judgeStaging(type,plants,style,shifts){
+ const rows=judge(type,plants).map(([label,points],i)=>[label,i<3?points*.8:points]);
+ const pts=exhibitPositions(type,style,shifts);
+ const spacing=Math.min(...pts.flatMap(([x,y],i)=>pts.slice(i+1).map(([u,v])=>Math.hypot(x-u,y-v))));
+ const form=type===0?pts[0][1]+6<pts[1][1]:pts[0][1]+10<pts[1][1]&&pts[1][1]+10<pts[2][1];
+ rows.push(['Space around specimens',spacing>=33?7:spacing>=22?4:0],[type===0?'Line rises above focal flower':'Back-to-front depth',form?8:0]);
+ return rows;
+}
 export const grade=score=>score>=90?'Gold':score>=70?'Silver':score>=50?'Bronze':'Exhibitor';
 export function fresh(){return {v:1,coins:85,day:1,zones:1,glass:0,owned:Object.fromEntries(starter.map(id=>[id,{zone:0,ready:1}])),studied:{},mistakes:[],wins:[],best:{},orders:[],awards:[],session:null}}
 export const count=s=>Object.keys(s.discovered??s.owned).length;
 export function unlockZone(s){const next=zones[s.zones];if(!next||s.coins<next[2]||count(s)<next[3])return false;s.coins-=next[2];s.zones++;return true}
 export function space(s,z){return Number.isInteger(z)&&z>=0&&z<s.zones&&Object.values(s.owned).filter(x=>x.zone===z).length<zones[z][1]}
+// Stock rarity is an arcade supply rule, independent of conservation status.
+export function nurseryTier(p){
+ const rank=seedOf('nursery/'+p.id)%100;
+ return rank<8?2:rank<32?1:0;
+}
+export const supplyNames=['Standard stock','Limited stock','Rare stock'];
 export function market(data,s){
- const season=daySeason(s.day),available=data.filter(p=>offerSeason(p)===season),sorted=available.slice().sort((a,b)=>seedOf(a.id+'week'+s.day)-seedOf(b.id+'week'+s.day));
+ const season=daySeason(s.day),available=data.filter(p=>offerSeason(p)===season&&(s.day+seedOf(p.id))%[1,2,3][nurseryTier(p)]===0),sorted=available.slice().sort((a,b)=>seedOf(a.id+'week'+s.day)-seedOf(b.id+'week'+s.day));
  return [...sorted.filter(p=>!s.owned[p.id]),...sorted.filter(p=>s.owned[p.id])].slice(0,9);
 }
 export function acquire(s,p,z,cost){if(s.owned[p.id]||!space(s,z)||s.coins<cost)return false;s.coins-=cost;s.owned[p.id]={zone:z,ready:s.day+2};if(s.discovered)s.discovered[p.id]=true;return true}

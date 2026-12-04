@@ -1,6 +1,6 @@
 import * as R from './rules.mjs';
 import * as H from './husbandry.mjs';
-import {icon,landscape,estate,mapLocations,workbench,exhibit} from './art.mjs';
+import {icon,landscape,estate,mapLocations,awardShelf,workbench,exhibit} from './art.mjs';
 
 const $=id=>document.getElementById(id);
 const board=$('board'), dialog=$('dialog');
@@ -39,14 +39,15 @@ const owned=()=>plants.filter(p=>state.owned[p.id]);
 const occupants=()=>Object.keys(state.owned).map(slot=>({...byId.get(slot.split('~')[0]),slot}));
 const bed=p=>state.owned[p.slot||p.id];
 const matches=(p,q)=>[p.n,p.s,p.id,...p.ref].join(' ').toLowerCase().includes(q.trim().toLowerCase());
-function refresh(msg){save();render();if(msg)message(msg)}
+let knownLevel=H.level(state);
+function refresh(msg){const current=H.level(state);if(current>knownLevel){msg=(msg?msg+' · ':'')+'Garden society level '+current+'!';knownLevel=current}save();render();if(msg)message(msg)}
 function day(){H.advance(state,byId);refresh('A new market day begins.')}
 function render(){
  const season=R.seasons[R.daySeason(state.day)];
- $('season').textContent=season+' · Day '+state.day;
+ $('season').textContent=season+' · Y'+(1+Math.floor((state.day-1)/24))+' · Day '+state.day;
  $('wallet').textContent='◈ '+state.coins.toLocaleString()+' coins';
  $('rank').textContent='Lv '+H.level(state)+' · '+state.points+' pts';$('rank').onclick=profileBook;
- $('nav').replaceChildren(...['Garden','Market','Field guide','Shows'].map(t=>button(t,()=>{tab=t;render();window.scrollTo(0,0)},t===tab?'active':'')));
+ $('nav').replaceChildren(...['Garden','Market','Field guide','Shows'].map(t=>button(t==='Market'?'Farmers’ market':t,()=>{tab=t;if(t==='Market')marketTab='Stall';render();window.scrollTo(0,0)},t===tab?'active':'')));
  $('scope').replaceChildren(button('Study set  ·  '+(current()?setName(current()):'All plants')+'  ▾',settings,'scope-btn'));
  board.replaceChildren();({Garden:garden,Market:market,'Field guide':guide,Shows:shows})[tab]();
 }
@@ -85,9 +86,14 @@ function editSet(old){
  const a={id:old?.id||'class-'+Date.now(),name:name.value.trim(),years:year.value.trim(),division,ids:[...selected]};state.custom=state.custom.filter(s=>s.id!==a.id).concat(a);state.active=a.id;state.session=null;page=0;filter='All';term='';dialog.close();refresh('Class set saved.')},'primary'));
 }
 function plantCard(p,detail){const b=button('',()=>specimen(p),'card plant');b.append(icon(p,false,55,bed(p)?H.stage(p,bed(p),state):'Mature',R.daySeason(state.day)),el('strong',p.n),el('small',detail));return b}
+function trophies(){
+ const prizes=H.honors.filter(([n,,,kind])=>kind==='Award'&&state.honors.includes(n)).map(([n])=>n);
+ const c=el('canvas','','scene shelf');awardShelf(c,prizes);return c;
+}
 function profileBook(){
  const lv=H.level(state),next=35*lv*lv;
- modal('Garden society',el('h3',state.title+' · Level '+lv),el('p',state.earned+' lifetime points · '+(next-state.earned)+' to level '+(lv+1)),el('strong',state.points+' spendable points'),el('p','Earn points for plant care, new specimens, nursery sales, quizzes and shows. Spending points keeps your lifetime level.'),
+ const meter=el('progress','','progress');meter.max=next-35*(lv-1)**2;meter.value=state.earned-35*(lv-1)**2;
+ modal('Garden society',trophies(),meter,el('h3',state.title+' · Level '+lv),el('p',state.earned+' lifetime points · '+(next-state.earned)+' to level '+(lv+1)),el('strong',state.points+' spendable points'),el('p',H.dailyVisitors(state)+' market visitors per day at your level.'),el('p','Earn points for plant care, new specimens, nursery sales, quizzes and shows. Spending points keeps your lifetime level.'),
  ...H.honors.map(([name,cost,level,kind])=>{
  const has=state.honors.includes(name),equipped=state.title===name;
  return group('panel entry',el('strong',name),el('small',kind+' · Level '+level),button(has?(kind==='Title'&&!equipped?'Wear title':equipped?'Wearing':'Awarded'):cost+' pts',()=>{
@@ -114,19 +120,32 @@ function hut(){
  if(pots.length&&ground.length){let id=pots[0].id,z=ground[0][0];parts.push(el('h3','Plant a nursery pot'),select('Nursery pot',pots.map(p=>[p.id,p.n]),id,v=>id=v),select('Plant nursery pot in',ground,z,v=>z=Number(v)),button('Transplant',()=>{
  if(H.transplant(state,byId.get(id),z)){refresh();hut()}
  }))}
+ const packets=eligible().filter(p=>state.lots[p.id]?.['Seed packet']>0);
+ if(packets.length&&ground.length){let id=packets[0].id,z=ground[0][0];parts.push(el('h3','Sow saved seed'),select('Seed packet to sow',packets.map(p=>[p.id,p.n]),id,v=>id=v),select('Sow in',ground,z,v=>z=Number(v)),button('Sow one packet',()=>{if(H.transplant(state,byId.get(id),z,'Seed packet')){refresh('Seeds sown.');hut()}}))}
  modal('Propagation hut',...parts);
+}
+
+function travel(i){
+ if(i<state.zones){zone=state.area=i;plotPage=0;mapOpen=false;if(dialog.open)dialog.close();refresh();window.scrollTo(0,0);return}
+ const [name,cap,cost,need]=R.zones[i],c=el('canvas','','scene');
+ landscape(c,[],i,R.daySeason(state.day),false,state,H.stage);
+ const next=i===state.zones,can=next&&state.coins>=cost&&R.count(state)>=need;
+ modal(name,c,el('p',H.sites[i].detail),el('p',cap+' spaces · '+(H.sites[i].warm?'Winter shelter':'Open air')),el('p',next?'Requires '+need+' discoveries and '+cost+' coins.':'Open '+R.zones[i-1][0]+' first.'),button('Open and visit · '+cost+' coins',()=>{if(next&&R.unlockZone(state)){H.earn(state,12);travel(i)}},'primary',!can));
+}
+function receiptBook(){
+ modal('Market ledger',el('h3',state.sales+(state.sales===1?' customer served':' customers served')),...(state.receipts.length?state.receipts.map(r=>group('panel',el('strong','Day '+r.day+' · '+r.name+' bought '+r.plant),el('p',r.kind+' · '+r.needs.join(' + ')),el('p',r.base+' base + '+r.requestBonus+' request + '+r.supplyBonus+' stock premium = '+(r.base+r.requestBonus+r.supplyBonus)+' coins · '+r.points+' points'))):[el('p','Your first completed sale will appear here.')]));
 }
 
 function mapPanel(){
  const holder=el('div','','mapFrame'),c=el('canvas','','scene');estate(c,R.daySeason(state.day));c.setAttribute('aria-hidden','true');holder.append(c);
  R.zones.forEach(([name,cap,cost,need],i)=>{
   const [x,y]=mapLocations[i],open=i<state.zones;
-  const mark=button(''+(i+1),()=>{if(open){zone=state.area=i;plotPage=0;save();render()}else modal(name,el('p',H.sites[i].detail),el('p','Opens in property order for '+cost+' coins after collecting '+need+' plants.'),el('small',cap+' growing spaces'))},'pin '+(open?'':'locked')+(zone===i?' selected':''));
+  const mark=button(''+(i+1),()=>travel(i),'pin '+(open?'':'locked')+(zone===i?' selected':''));
   mark.title=name;mark.setAttribute('aria-label',(open?'Visit ':'Preview ')+name);mark.style.left=x+'%';mark.style.top=y+'%';holder.append(mark)
  });
  const hutPin=button('9',hut,'pin');hutPin.setAttribute('aria-label','Visit Propagation hut');hutPin.style.left='55%';hutPin.style.top='43%';holder.append(hutPin);
- const legend=el('div','','mapLegend');R.zones.forEach(([n],i)=>legend.append(el('small',(i+1)+' '+n)));
- legend.append(el('small','9 Propagation hut'));return group('mapBlock',holder,legend);
+ const legend=el('div','','mapLegend');R.zones.forEach(([n],i)=>legend.append(button((i+1)+' '+n,()=>travel(i),i===zone?'chosen':'')));
+ legend.append(button('9 Propagation hut',hut));return group('mapBlock',holder,legend);
 }
 function visitScene(here){
  const area=H.sites[zone],pages=Math.max(1,Math.ceil(here.length/12));plotPage=Math.min(plotPage,pages-1);
@@ -141,25 +160,27 @@ function visitScene(here){
 }
 function salesFloor(pool){
  H.stockStarter(state,owned());const order=H.customer(state,pool,plants);save();
- const desk=group('panel stall',el('span','FARMERS’ MARKET','pill'),el('h1','Farmers’ market'));
- const scene=el('canvas','','scene');workbench(scene,false,pool.filter(p=>state.lots[p.id]&&Object.values(state.lots[p.id]).some(n=>n>0)).slice(0,7),state.turn);desk.append(scene);board.append(desk);
- if(!order){desk.append(el('p',state.turn>=5?'Your five visitors have finished shopping today.':'Pack nursery goods from an established plant in this set to open the stall.'),button('Next day →',day));return}
- desk.append(el('h3',order.name+' · Visitor '+(state.turn+1)+' of 5'),el('p',order.greeting+' I’m looking for a '+order.kind.toLowerCase()+' with these qualities.'),group('chips',...order.needs.map(t=>el('span',t,'tag'))),el('small',['','Common request','Unusual request','Rare request'][order.rare]+' · '+order.needs.length+' requirements · fulfillment bonus '+(5*order.needs.length**2+8*(order.rare-1))+' coins'));
- const search=el('input');search.type='search';search.placeholder='Search stock by name, form or growing condition';search.setAttribute('aria-label','Search stall stock');let only=false,limit=24;const out=el('div'),toggle=button('Show exact matches',()=>{only=!only;toggle.textContent=only?'Show all stock':'Show exact matches';draw()});
+ const desk=group('panel stall',group('hero',el('h1','Farmers’ market'),button('Sales ledger',receiptBook)));
+ const scene=el('canvas','','scene');workbench(scene,false,pool.filter(p=>state.lots[p.id]&&Object.values(state.lots[p.id]).some(n=>n>0)).slice(0,7),(state.day+state.turn)%6);desk.append(scene);board.append(desk);
+ const last=state.receipts[0];if(last&&last.day===state.day)desk.append(el('p','Last sale · '+last.plant+' · '+(last.base+last.requestBonus+last.supplyBonus)+' coins + '+last.points+' points','summary'));
+ if(!order){desk.append(el('p',state.turn>=H.dailyVisitors(state)?'Your visitors have finished shopping today.':'Pack nursery goods from an established plant in this set to open the stall.'),button('Next day →',day));return}
+ desk.append(el('h3',order.name+' · Visitor '+(state.turn+1)+' of '+H.dailyVisitors(state)),el('blockquote',order.greeting+' Could I buy a '+order.kind.toLowerCase()+'? '+H.requestText(order)),group('chips',...order.needs.map(t=>el('span',t,'tag'))),el('small',['','Common request','Unusual request','Rare request'][order.rare]+' · '+order.needs.length+' requirements · fulfillment bonus '+(5*order.needs.length**2+8*(order.rare-1))+' coins'));
+ const search=el('input');search.type='search';search.placeholder='Search stock by name, form or growing condition';search.setAttribute('aria-label','Search stall stock');let only=false,limit=24,form='All forms',trait='All traits';const out=el('div'),toggle=button('Show exact matches',()=>{only=!only;toggle.textContent=only?'Show all stock':'Show exact matches';draw()});
  const skip=button('Pass customer',()=>{state.turn++;state.customer=null;refresh('The queue has moved on.')});
  function draw(){
  const query=search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
- const list=H.inventory(state,pool).map(item=>({...item,q:H.quote(order,item.p,item.kind)})).filter(({p,kind,q})=>(!only||q.valid)&&query.every(word=>[p.n,p.s,kind,...H.profile(p).tags].join(' ').toLowerCase().includes(word))).sort((a,b)=>Number(b.q.valid)-Number(a.q.valid)||b.q.fits-a.q.fits||a.p.n.localeCompare(b.p.n));
- out.replaceChildren(el('small',list.length+' stock lines'));for(const {p,kind,n,q,source,slot} of list.slice(0,limit)){out.append(group('panel',group('entry',icon(p,false,38),button(p.n,()=>specimen(p)),el('small',source==='garden'?'Planted in '+R.zones[state.owned[slot].zone][0]:kind+' × '+n)),el('small',q.fits+'/'+order.needs.length+' traits · '+(kind===order.kind?'Requested form':'Customer needs '+order.kind.toLowerCase())),q.valid?button((source==='garden'?'Sell planted specimen · ':'Sell · ')+q.coins+' coins + '+q.points+' pts',()=>{const finish=()=>{const sale=H.sell(state,order,p,kind,source,slot);if(sale){if(dialog.open)dialog.close();refresh(order.name+' bought '+p.n+' · '+sale.base+' + '+sale.bonus+' bonus coins · +'+sale.points+' pts')}};
+ const list=H.inventory(state,pool).map(item=>({...item,q:H.quote(order,item.p,item.kind)})).filter(({p,kind,q})=>(form==='All forms'||kind===form)&&(trait==='All traits'||H.profile(p).tags.includes(trait))&&(!only||q.valid)&&query.every(word=>[p.n,p.s,kind,...H.profile(p).tags].join(' ').toLowerCase().includes(word))).sort((a,b)=>Number(b.q.valid)-Number(a.q.valid)||b.q.fits-a.q.fits||a.p.n.localeCompare(b.p.n));
+ out.replaceChildren(el('small',list.length+' stock lines'));for(const {p,kind,n,q,source,slot} of list.slice(0,limit)){out.append(group('panel',group('entry',icon(p,false,38),button(p.n,()=>specimen(slot?{...p,slot}:p)),el('small',source==='garden'?'Planted in '+R.zones[state.owned[slot].zone][0]:kind+' × '+n)),el('small',R.supplyNames[R.nurseryTier(p)]+' · '+q.fits+'/'+order.needs.length+' traits · '+(kind===order.kind?'Requested form':'Customer needs '+order.kind.toLowerCase())),q.valid?button((source==='garden'?'Sell planted specimen · ':'Sell · ')+q.coins+' coins + '+q.points+' pts',()=>{const finish=()=>{const sale=H.sell(state,order,p,kind,source,slot);if(sale){if(dialog.open)dialog.close();refresh(order.name+' bought '+p.n+' · '+sale.base+' base + '+sale.requestBonus+' request + '+sale.supplyBonus+' stock premium · +'+sale.points+' pts')}};
  if(source==='garden')modal('Sell this display plant?',el('p',p.n+' will leave your property. Its field guide discovery and your packed stock are saved.'),button('Sell for '+q.coins+' coins',finish,'primary'));else finish()},'primary'):el('small',H.profile(p).tags.join(' · '))))}
  if(list.length>limit)out.append(button('More stock',()=>{limit+=24;draw()}));
  }
- search.oninput=()=>{limit=24;draw()};draw();desk.append(group('actions',toggle,skip),search,out);
+ search.oninput=()=>{limit=24;draw()};draw();desk.append(group('actions',toggle,skip),search,group('actions',select('Sale form',['All forms','Seed packet','Cutting','Potted plant'].map(k=>[k,k]),form,v=>{form=v;limit=24;draw()}),select('Requested condition',['All traits',...order.needs].map(k=>[k,k]),trait,v=>{trait=v;limit=24;draw()})),out);
 }
 function packing(p){
  const x=bed(p),phase=H.stage(p,x,state),info=H.profile(p),c=H.conditions(p,x,state);
  const advice=[c.cold?'Move indoors before the next frost.':'',c.dim?'A different light exposure would help.':'',c.dry&&!c.sleep?'Water before advancing the day.':''].filter(Boolean);
  const part=group('panel',el('h3',phase+' · '+Math.round(x.health)+'% health'),el('p',advice.join(' ')||(phase==='Dormant'?'Winter rest. Growth resumes in spring.':'Growing at '+R.zones[x.zone][0]+'.')));
+ part.append(el('small',Math.floor(x.age)+' growth days · '+(x.age>=18&&x.health>=85?'Established stock yields an extra unit per harvest.':'Healthy stock earns a larger harvest at 18 growth days.')));
  if(info.tender&&!H.sites[x.zone].warm&&R.daySeason(state.day)>=2)part.append(el('small','Frost tender. Move under cover before winter or this specimen can die.'));
  if(!x.health){part.append(button('Replant from nursery reserve',()=>{x.age=0;x.seedDay=state.day+5;x.health=85;x.watered=state.day;x.ready=state.day+2;refresh();specimen(p)}));return part}
  const water=button(x.watered===state.day?'Tended today':'Tend and water',()=>{H.water(state,x,p);refresh();specimen(p)},'',x.watered===state.day);
@@ -178,7 +199,7 @@ function packing(p){
 }
 
 function garden(){
- const here=occupants().filter(p=>bed(p).zone===zone);
+ const here=occupants().filter(p=>bed(p).zone===zone).sort((a,b)=>(bed(a).display||0)-(bed(b).display||0));
  visitScene(here);
  if([2,3].includes(R.daySeason(state.day))){
  const exposed=here.filter(p=>bed(p).health&&H.profile(p).tender&&!H.sites[zone].warm);
@@ -196,7 +217,7 @@ function garden(){
   board.append(forcing);
  }
  const next=R.zones[state.zones], total=R.count(state);const progress=el('progress','','progress');progress.max=plants.length;progress.value=total;
- board.append(group('panel',el('h3','Property ledger'),el('small',state.title+' · Level '+H.level(state)),el('p',total+' / '+plants.length+' discovered · '+occupants().length+' planted'),progress));
+ board.append(group('panel',el('h3','Property ledger'),button('Titles and awards',profileBook),trophies(),el('p',state.honors.filter(n=>H.honors.some(h=>h[0]===n&&h[3]==='Award')).join(' · ')),el('small',state.title+' · Level '+H.level(state)),el('p',total+' / '+plants.length+' discovered · '+occupants().length+' planted'),progress));
  if(next)board.append(group('panel',el('h3','Expand to the '+next[0].toLowerCase()),el('p',next[1]+' more spaces · requires '+next[3]+' collected plants.'),button('Open for '+next[2]+' coins',()=>{if(R.unlockZone(state)){zone=state.area=state.zones-1;plotPage=0;H.earn(state,12);refresh('New grounds opened.')}},'',state.coins<next[2]||total<next[3])));
  if(state.zones>3&&state.glass<3){const cost=160*(state.glass+1);board.append(group('panel',el('h3','Glasshouse improvements'),el('p','Each level improves glasshouse cuttings. Level one also opens year-round catalog orders.'),button('Upgrade to level '+(state.glass+1)+' · '+cost+' coins',()=>{if(state.coins>=cost){state.coins-=cost;state.glass++;refresh('Glasshouse upgraded.')}},'',state.coins<cost)))}
  board.append(el('h2','Planted here'),group('grid',...here.map(p=>plantCard(p,H.stage(p,bed(p),state)+' · '+Math.round(bed(p).health)+'%'))));
@@ -217,13 +238,19 @@ function specimen(p){
  const thumbs=group('thumbs',...['Side','Overhead'].map((v,i)=>{const f=el('figure');f.append(icon(p,!!i,86,x?H.stage(p,x,state):'Mature',R.daySeason(state.day)),el('figcaption',v));return f}));
  const parts=[el('i',p.s),thumbs,el('p',p.clue),el('p',R.formNames[p.form]+' · '+R.layer(p)+' layer · '+R.role(p)+' studio role.','hint')];
  parts.push(group('chips',...H.profile(p).tags.map(t=>el('span',t,'tag'))));if(x)parts.push(packing(p));
+ const stages=el('details');stages.append(el('summary','Growth and decline'));
+ const strip=group('lifeStrip');for(const phase of ['Sprout','Young','Mature','Wilting','Dying','Spent']){const fig=el('figure');fig.append(icon(p,false,42,phase,R.daySeason(state.day)),el('figcaption',phase));strip.append(fig)}stages.append(strip);parts.push(stages);
  if(R.storageOrgans[p.id])parts.push(el('p','Storage organ · '+R.storageOrgans[p.id]+'. '+R.organTip[R.storageOrgans[p.id]],'hint'));
- parts.push(el('small','Catalog '+p.id+' · Market season: '+R.seasons[R.offerSeason(p)]));
+ parts.push(el('small',R.supplyNames[R.nurseryTier(p)]+' · Catalog '+p.id+' · Market season: '+R.seasons[R.offerSeason(p)]));
  const members=archives.filter(s=>s.ids.includes(p.id));const src=document.createElement('details');src.append(el('summary','Competition references ('+members.length+')'));
  for(const a of members){const line=el('p');line.append(anchor(setName(a),a.url));src.append(line)}parts.push(src);const care=el('details');care.append(el('summary','Growing conditions in the game'),el('p','The property uses a six-day temperate season. Frost, seed ripening and rooting times run on the game calendar.'),anchor('Extension guide to indoor light ↗','https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/lighting-for-indoor-plants'));parts.push(care,anchor('Compare specimen photographs ↗','https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search='+encodeURIComponent(p.s)));
  const spaces=R.zones.slice(0,state.zones).flatMap(([name],i)=>R.space(state,i)?[[i,name]]:[]);let target=Number((spaces.find(([i])=>i===zone)||spaces[0]||[-1])[0]);
- if(x){parts.push(el('p','Growing in '+R.zones[x.zone][0]+'.'));const dest=spaces.filter(([i])=>i!==x.zone);
- if(dest.length){target=dest[0][0];parts.push(group('actions',select('Move to another area',dest,target,v=>target=Number(v)),button('Move plant',()=>{if(R.space(state,target)){x.zone=target;dialog.close();refresh('Moved to '+R.zones[target][0]+'.')}})))}}
+ if(x){parts.push(el('p','Growing in '+R.zones[x.zone][0]+'.'));
+ const slot=p.slot||p.id,neighbors=occupants().filter(q=>bed(q).zone===x.zone).sort((a,b)=>(bed(a).display||0)-(bed(b).display||0));
+ if(neighbors.length>1){const at=neighbors.findIndex(q=>q.slot===slot);let position=at;
+ parts.push(group('actions',select('Display position',neighbors.map((q,i)=>[i,'Place '+(i+1)+' · '+q.n]),at,v=>position=Number(v)),button('Place here',()=>{neighbors.splice(position,0,...neighbors.splice(at,1));neighbors.forEach((q,i)=>bed(q).display=i+1);zone=state.area=x.zone;plotPage=Math.floor(position/12);dialog.close();refresh(p.n+' moved to place '+(position+1)+'.')})));}
+ const dest=spaces.filter(([i])=>i!==x.zone);
+ if(dest.length){target=dest[0][0];parts.push(group('actions',select('Move to another area',dest,target,v=>target=Number(v)),button('Move plant',()=>{if(R.space(state,target)){x.zone=target;delete x.display;dialog.close();refresh('Moved to '+R.zones[target][0]+'.')}})))}}
  else if(inSet){
  const stocked=R.market(eligible(),state).some(v=>v.id===p.id),sale=R.offerSeason(p)===R.daySeason(state.day)||state.glass>0;
  const fee=R.price(p)+(stocked?0:12);
@@ -284,16 +311,24 @@ function design(type){
  const exhibitors=new Set(occupants().filter(p=>['Mature','In bloom'].includes(H.stage(p,bed(p),state))).map(p=>p.id));
  const d=R.designs[type],pool=eligible().filter(p=>exhibitors.has(p.id)).sort((a,b)=>a.n.localeCompare(b.n));
  if(!pool.length){modal(d.name,el('p','Grow a healthy mature plant from this set to enter an exhibit.'));return}
- let style=0,adjust=0;const shifts=[[0,0],[0,0],[0,0]];const picks=d.slots.map((_,i)=>pool[i%pool.length]),preview=el('canvas','','scene'),redraw=()=>exhibit(preview,picks,type,style,shifts);redraw();
+ let style=0,adjust=0,drag=null;
+ const shifts=[[0,0],[0,0],[0,0]],picks=d.slots.map((_,i)=>pool[i%pool.length]),preview=el('canvas','','scene studioCanvas'),tip=el('p','','hint');
+ const redraw=()=>{exhibit(preview,picks,type,style,shifts);const rows=R.judgeStaging(type,picks,style,shifts);tip.textContent='Design preview · '+rows.reduce((n,r)=>n+r[1],0)+'/100 · '+rows.slice(-2).map(r=>r[0]+' '+r[1]).join(' · ')};
+ function move(i,x,y){shifts[i]=[Math.max(-50,Math.min(50,x)),Math.max(-25,Math.min(25,y))];redraw()}
+ function pointer(e){const b=preview.getBoundingClientRect();return [(e.clientX-b.left)*280/b.width,(e.clientY-b.top)*133/b.height]}
+ const position=select('Position this specimen',d.slots.map((n,i)=>[i,n]),adjust,v=>adjust=Number(v));
+ preview.onpointerdown=e=>{const [x,y]=pointer(e),pts=R.exhibitPositions(type,style,shifts),dist=pts.map(([u,v])=>Math.hypot(x-u,y-v));const i=dist.indexOf(Math.min(...dist));if(dist[i]>32)return;adjust=i;position.value=i;drag={x,y,start:[...shifts[i]]};preview.setPointerCapture(e.pointerId)};
+ preview.onpointermove=e=>{if(!drag)return;const [x,y]=pointer(e);move(adjust,Math.round(drag.start[0]+x-drag.x),Math.round(drag.start[1]+y-drag.y))};
+ preview.onpointerup=preview.onpointercancel=()=>{drag=null};redraw();
  const controls=d.slots.map((slot,i)=>{const label=el('label',slot);label.append(select(slot,pool.map(p=>[p.id,p.n]),picks[i].id,id=>{picks[i]=byId.get(id);redraw()}));return label});
- const adjuster=group('row',select('Position this specimen',d.slots.map((n,i)=>[i,n]),adjust,v=>adjust=Number(v)));
+ const adjuster=group('row',position);
  for(const [text,dx,dy] of [['←',-5,0],['→',5,0],['↑',0,-4],['↓',0,4]]){
-  const b=button(text,()=>{const pos=shifts[adjust];pos[0]=Math.max(-25,Math.min(25,pos[0]+dx));pos[1]=Math.max(-12,Math.min(12,pos[1]+dy));redraw()});b.setAttribute('aria-label','Move specimen '+({'←':'left','→':'right','↑':'up','↓':'down'}[text]));adjuster.append(b);
+  const b=button(text,()=>{const pos=shifts[adjust];move(adjust,pos[0]+dx,pos[1]+dy)});b.setAttribute('aria-label','Move specimen '+({'←':'left','→':'right','↑':'up','↓':'down'}[text]));adjuster.append(b);
  }
- modal(d.name,el('p',d.brief),el('small','25 points per placement, 15 for distinct plants, 10 for the final palette requirement. Each show pays its best prize improvement per day.'),preview,select('Exhibit composition',(type===0?['Fan bouquet','Garden crescent','Low centerpiece']:['Sweep left','Reverse border','Island bed']).map((x,i)=>[i,x]),style,v=>{style=Number(v);redraw()}),adjuster,...controls,button('Submit to judges',()=>{
- const scores=R.judge(type,picks),score=scores.reduce((a,b)=>a+b[1],0);state.showPrizes??={};if(state.showPrizes.day!==state.day)state.showPrizes={day:state.day};
+ modal(d.name,el('p',d.brief),el('small','Choose your specimens, then drag them on the stage or use the arrows. Plant roles earn 60 points, variety 25 and arrangement 15.'),preview,tip,select('Exhibit composition',(type===0?['Fan bouquet','Garden crescent','Low centerpiece']:['Sweep left','Reverse border','Island bed']).map((x,i)=>[i,x]),style,v=>{style=Number(v);redraw()}),adjuster,...controls,button('Submit to judges',()=>{
+ const scores=R.judgeStaging(type,picks,style,shifts),score=scores.reduce((a,b)=>a+b[1],0);state.showPrizes??={};if(state.showPrizes.day!==state.day)state.showPrizes={day:state.day};
  const value=Math.floor(score*.65),old=state.showPrizes[type]||0,prize=Math.max(0,value-old);state.showPrizes[type]=Math.max(value,old);
- record(d.name,score,prize);state.wins[0].exhibit={type,style,shifts,ids:picks.map(p=>p.id)};refresh();modal(R.grade(score)+' · '+score+'/100',el('strong',d.name),preview,...scores.map(([label,n])=>el('p',label+' · '+n+' points')),el('p','Prize paid: '+prize+' coins.'),button('Restage exhibit',()=>design(type)))
+ preview.onpointerdown=preview.onpointermove=preview.onpointerup=preview.onpointercancel=null;record(d.name,score,prize);state.wins[0].exhibit={type,style,shifts,ids:picks.map(p=>p.id)};refresh();modal(R.grade(score)+' · '+score+'/100',el('strong',d.name),preview,...scores.map(([label,n])=>el('p',label+' · '+n+' points')),el('p','Prize paid: '+prize+' coins.'),button('Restage exhibit',()=>design(type)))
  },'primary'));
 }
 render();
