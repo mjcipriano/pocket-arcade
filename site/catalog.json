@@ -1,5 +1,13 @@
 [
   {
+    "title": "Acquire All the Plants",
+    "genre": "Cozy garden · FFA study",
+    "description": "Grow a cottage garden into an arboretum. Collect competition plants, study field marks and enter county shows.",
+    "mark": "❧",
+    "color": "#396b54",
+    "id": "acquire-all-the-plants"
+  },
+  {
     "title": "Night Signal",
     "genre": "Memory",
     "description": "Watch the constellation flash, then echo its signal.",

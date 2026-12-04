@@ -1,0 +1,28 @@
+// Own only the arcade shell and this game's files. Other games use their usual network paths.
+const revision='development';
+const cacheName='plant-garden-'+revision;
+const root=new URL('./',self.location.href),folder='games/acquire-all-the-plants/';
+const release=revision==='development'?'':'releases/'+revision+'/';
+const files=['catalog.json','sets.json','rules.mjs','art.mjs','game.mjs','garden.css'];
+const paths=['','index.html','app.js','style.css','catalog.json',folder+'index.html',...files.map(f=>release+folder+f)];
+const urls=paths.map(path=>new URL(path,root).href);
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+ const cache=await caches.open(cacheName);
+ await cache.addAll(urls.map(url=>new Request(url,{cache:'reload'})));
+ await self.skipWaiting();
+})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+ for(const key of await caches.keys())if(key.startsWith('plant-garden-')&&key!==cacheName)await caches.delete(key);
+ await self.clients.claim();
+})()));
+self.addEventListener('fetch',event=>{
+ const request=event.request,url=new URL(request.url);
+ if(request.method!=='GET'||url.origin!==root.origin)return;
+ url.search='';url.hash='';if(!urls.includes(url.href))return;
+ event.respondWith((async()=>{
+ const cache=await caches.open(cacheName);
+ if(release&&url.href.includes('/'+release)){const hit=await cache.match(url.href);if(hit)return hit}
+ try{const response=await fetch(request);if(response.ok)return response}catch{}
+ return await cache.match(url.href)||Response.error();
+ })());
+});

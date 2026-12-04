@@ -25,3 +25,5 @@ const home = join(output,'index.html');
 const html = await readFile(home,'utf8');
 await writeFile(home,html.replace('src="app.js"', 'src="app.js?v=' + revision + '"')
   .replace('href="style.css"', 'href="style.css?v=' + revision + '"'));
+const worker = join(output,'plant-offline.js');
+await writeFile(worker,(await readFile(worker,'utf8')).replace("revision='development'", "revision='"+revision+"'"));
