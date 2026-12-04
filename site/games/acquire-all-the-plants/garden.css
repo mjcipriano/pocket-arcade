@@ -8,3 +8,33 @@ canvas.overheadSprite,.plant canvas.overheadSprite{background:transparent}.plotF
 .lifeStrip{display:grid;grid-template-columns:repeat(3,1fr);padding:8px;background:#edf0df}.lifeStrip figure{margin:3px;text-align:center}.lifeStrip figcaption{font-size:.75rem}
 nav{grid-template-columns:repeat(6,minmax(0,1fr))}.trailCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.trailCards .panel{margin:0}.trailCards button{width:100%;margin-top:6px}.trailCards canvas{width:100%;image-rendering:pixelated}textarea[aria-label="Backup JSON"]{width:100%;min-height:6rem}@media(max-width:620px){nav{grid-template-columns:repeat(3,minmax(0,1fr))}.trailCards{grid-template-columns:1fr}.trailCards .scene{max-height:100px;object-fit:cover}}
 .trailAtlas{position:relative}.trailAtlas .scene{display:block;width:100%;margin:0}.trailLabel{position:absolute;transform:translateX(-50%);min-height:0;line-height:1.15;font-size:clamp(.72rem,2.8vw,.9rem);border-radius:5px;border:1px solid #687a53;background:#fff4cf;color:#263e32;padding:3px 7px;white-space:nowrap}.trailAtlas button.trailLabel{min-height:28px;box-shadow:0 2px #52674d}.trailAtlas button.trailLabel:active{transform:translateX(-50%)}
+
+/* A persistent status strip and task-based workspaces. */
+:root{background:#f6f5ec;--pine:#285a48;--line:#d5d9c9}
+main{max-width:820px;padding-inline:clamp(14px,3vw,26px)}
+header{justify-content:flex-start;gap:12px;background:#234b3e;padding-block:4px;min-height:43px;font-variant-numeric:tabular-nums}
+#season{flex:1}#wallet{white-space:nowrap}#preferences{background:transparent;color:#f7efd6;border:0;font-size:21px;line-height:1;min-height:36px;min-width:36px;padding:4px}#preferences[aria-pressed=true]{background:#446e5c}
+#nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;background:#fcfcf4;border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:18px}
+#nav button{display:flex;align-items:center;justify-content:center;gap:7px;border:0;background:transparent;color:#536656;font-size:.9rem}
+#nav button.active{background:#e4ecdf;color:#244f3f}#nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+h1{font-size:clamp(1.65rem,4vw,2.15rem);color:#214637}#board>.hero,#board>h1{margin-block:5px 10px}
+.sections{display:flex;gap:3px;padding:3px;background:#e8ebde;border-radius:10px;margin:10px 0 14px}
+.sections button{flex:1;border:0;background:transparent;color:#546552;font-size:.91rem;min-height:38px;padding:6px 8px}
+.sections .chosen{background:#fffef7;box-shadow:0 1px 3px #233e3022;color:#244c3b}
+.panel{background:#fffef7;border-radius:12px}.plotFrame .scene{border-radius:12px}
+.dailyActions{margin:12px 0}.dailyActions button{flex:1}.dailyActions button:first-child{background:var(--pine);color:#fff}
+.fold{padding:10px 12px;background:#fcfbf4;border:1px solid var(--line);border-radius:9px;margin:10px 0}.fold summary{cursor:pointer;font-weight:650;color:#3e5d48}.fold[open]>*+*{margin-top:10px}
+.studyPicker{font-size:.8rem;max-width:58%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:transparent;border-color:var(--line)}
+.journalRow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.journalRow small{display:block}
+.stall{border-top:3px solid #b67a58}.stall>.scene{max-height:140px;object-fit:cover}
+.trailCards{margin:10px 0}.trailCards .panel{min-width:0}.trailCards button{font-size:.85rem}.trailCards small{display:block}
+button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #b06e27;outline-offset:2px}
+@media(max-width:620px){
+ main{padding:10px 12px calc(72px + env(safe-area-inset-bottom))}
+ header{padding-inline:10px;gap:6px;font-size:.78rem}
+ #nav{position:fixed;bottom:0;left:0;right:0;z-index:3;border-radius:0;border-width:1px 0 0;margin:0;padding:3px 4px calc(3px + env(safe-area-inset-bottom));box-shadow:0 -2px 10px #244c3b0c}
+ #nav button{flex-direction:column;gap:2px;font-size:.72rem;min-height:47px}
+ #notice:not(:empty){bottom:calc(61px + env(safe-area-inset-bottom))}
+ html{scroll-padding-bottom:65px}.trailCards{grid-template-columns:repeat(2,minmax(0,1fr))}.trailCards .panel{padding:8px}.trailCards .scene{margin:0 0 8px;height:auto}.trailCards h3{font-size:1rem}.trailCards button{min-height:44px}
+ .sections button{min-height:40px}.panel select,input[type=file]{max-width:100%}
+}
