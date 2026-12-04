@@ -1,3 +1,4 @@
+import {events,eventSkills,eventRound} from './competitions.mjs';
 import {bowlRound, mixed, stations} from './bowl.mjs';
 import * as R from './rules.mjs';
 import * as H from './husbandry.mjs';
@@ -278,25 +279,39 @@ function shows(){
  if(state.session){quizRound();return}
  board.append(el('h1','County showground'),el('p','Enter a knowledge bowl or stage a three-plant exhibit. Study rounds draw from your selected competition set.','intro'));
  const pool=eligible(), ids=new Set(pool.map(p=>p.id));
- const panel=group('panel',el('h3','Knowledge bowl'),el('p','Work through a plant clinic, propagation bench, floral studio, landscape desk and forest plot. Read a field note or solve a nursery calculation along the way.'));
- const missed=(state.bowlMisses||[]).filter(q=>!q.id||ids.has(q.id));
- const choices=[mixed,...stations.filter(t=>t!=='Field notebook'||pool.length>1),...R.topics.filter(t=>R.quiz(pool,t).length),...(missed.length||pool.some(p=>state.mistakes.includes(p.id))?['Review misses']:[])];
- let topic=mixed,length=7;
+ const selected=events.find(e=>e.name===state.bowlEvent), overview='All event skills';
+ const panel=group('panel',el('h3','Knowledge bowl'));
+ const chooser=select('Competition',[['Open bowl','Open bowl · all subjects'],...events.map(e=>[e.name,e.name+' · '+e.region])],selected?.name||'Open bowl',v=>{state.bowlEvent=v;state.bowlFocus=null;refresh()});
+ panel.append(el('strong','Competition'),chooser);
+ const missed=(state.bowlMisses||[]).filter(q=>(!q.id||ids.has(q.id))&&(!selected||q.event===selected.name));
+ let choices;
+ if(selected){
+  const skills=eventSkills(selected,pool);
+  panel.append(el('p',skills.join(' · ')),anchor(selected.region+' event guide ↗',selected.url));
+  choices=[overview,...skills];
+ }else{
+  panel.append(el('p','Enter a competition above to train for its specific events, or play a mixed round here.'));
+  choices=[mixed,...stations.filter(t=>t!=='Field notebook'||pool.length>1),...R.topics.filter(t=>R.quiz(pool,t).length)];
+ }
+ if(missed.length||(!selected&&pool.some(p=>state.mistakes.includes(p.id))))choices.push('Review misses');
+ let topic=choices.includes(state.bowlFocus)?state.bowlFocus:choices[0],length=state.bowlLength||7;
  const start=()=>{
   let qs;
   if(topic==='Review misses'){
    qs=R.mix(missed).map(q=>({...q,options:R.mix(q.options)}));
-   const legacy=pool.filter(p=>state.mistakes.includes(p.id)&&!qs.some(q=>q.id===p.id));
+   const legacy=selected?[]:pool.filter(p=>state.mistakes.includes(p.id)&&!qs.some(q=>q.id===p.id));
    qs=qs.concat(R.quiz(legacy,'Field marks')).slice(0,length);
+  }else if(selected){
+   qs=eventRound(selected,pool,topic,length,state.bowlRecent);
   }else if(topic===mixed||stations.includes(topic)){
    qs=bowlRound(pool,topic,length,state.bowlRecent);
   }else qs=R.quiz(pool,topic,state.mistakes).slice(0,length);
   if(!qs.length){message('Choose another station for this study set.');return}
   qs=qs.map(q=>({...q,typed:q.typed||q.options.length===1}));
   state.bowlRecent=[...(state.bowlRecent||[]),...qs.map(q=>q.key).filter(Boolean)].slice(-24);
-  state.session={topic,qs,i:0,hits:0,answered:false,results:[]};refresh();
+  state.session={topic:selected?selected.name+' · '+topic:topic,qs,i:0,hits:0,answered:false,results:[]};refresh();
  };
- panel.append(group('actions',select('Quiz topic',choices.map(t=>[t,t]),topic,v=>topic=v),select('Round length',[[4,'Quick · up to 4'],[7,'Standard · up to 7'],[12,'Tournament · up to 12']],length,v=>length=Number(v)),button('Enter quiz',start,'primary')),el('small','8 coins per correct answer · 15 extra for a perfect multi-question round. Field notebook and identification use your study set.'));board.append(panel);
+ panel.append(el('strong',selected?'Practice focus':'Quiz topic'),group('actions',select('Quiz topic',choices.map(t=>[t,t]),topic,v=>{topic=v;state.bowlFocus=v;save()}),select('Round length',[[4,'Quick · up to 4'],[7,'Standard · up to 7'],[12,'Tournament · up to 12']],length,v=>{length=Number(v);state.bowlLength=length;save()}),button(selected?'Enter competition':'Enter quiz',start,'primary')),el('small','8 coins per correct answer · 15 extra for a perfect multi-question round. Field notebook and identification use your study set.'));board.append(panel);
  R.designs.forEach((d,i)=>board.append(group('panel',el('h3',d.name),el('p',d.brief),button('Stage exhibit',()=>design(i)))));
  if(state.wins.length){board.append(el('h2','Ribbon book'));for(const w of state.wins.slice(0,8)){const entry=group('panel',el('p','Day '+w.day+' · '+w.label+' · '+w.name+' · '+w.score+'/100 · +'+w.prize+' coins'));if(w.exhibit)entry.append(button('View exhibit',()=>{const c=el('canvas','','scene'),e=w.exhibit;exhibit(c,e.ids.map(id=>byId.get(id)),e.type,e.style,e.shifts);modal(w.name,c,el('p',w.label+' · '+w.score+'/100'))}));board.append(entry)}}
 
@@ -309,7 +324,7 @@ function quizRound(){
  function answer(value){if(round.answered)return;const normalize=s=>s.trim().toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'');const correct=q.numeric?value.trim()!==''&&Number(value.replace(/,/g,''))===Number(q.answer):normalize(value)===normalize(q.answer);round.answered=true;round.correct=correct;
  if(correct)round.hits++;
  (round.results??=[]).push({station:q.station||round.topic,correct});
- if(q.key){state.bowlMisses=(state.bowlMisses||[]).filter(card=>card.key!==q.key);if(!correct)state.bowlMisses.push(q)}
+ if(q.key){state.bowlMisses=(state.bowlMisses||[]).filter(card=>card.key!==q.key||card.event!==q.event);if(!correct)state.bowlMisses.push(q)}
  if(correct&&p&&!q.math){state.studied[p.id]=(state.studied[p.id]||0)+1;state.mistakes=state.mistakes.filter(id=>id!==p.id)}
  else if(!correct&&p&&!q.math&&!state.mistakes.includes(p.id))state.mistakes.push(p.id);refresh()}
  if(round.answered){panel.append(el('strong',round.correct?'Correct!':'Answer: '+q.answer),el('p',q.why),button(round.i+1===round.qs.length?'Collect result':'Next question →',()=>{
