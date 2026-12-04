@@ -3,7 +3,7 @@ const revision='development';
 const cacheName='plant-garden-'+revision;
 const root=new URL('./',self.location.href),folder='games/acquire-all-the-plants/';
 const release=revision==='development'?'':'releases/'+revision+'/';
-const files=['catalog.json','sets.json','rules.mjs','art.mjs','husbandry.mjs','game.mjs','garden.css'];
+const files=['catalog.json','sets.json','rules.mjs','bowl.mjs','art.mjs','husbandry.mjs','game.mjs','garden.css'];
 const paths=['','index.html','app.js','style.css','catalog.json',folder+'index.html',...files.map(f=>release+folder+f)];
 const urls=paths.map(path=>new URL(path,root).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{

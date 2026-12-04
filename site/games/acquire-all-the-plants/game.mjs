@@ -1,3 +1,4 @@
+import {bowlRound, mixed, stations} from './bowl.mjs';
 import * as R from './rules.mjs';
 import * as H from './husbandry.mjs';
 import {icon,landscape,estate,mapLocations,awardShelf,workbench,exhibit} from './art.mjs';
@@ -276,34 +277,46 @@ function record(name,score,prize){
 function shows(){
  if(state.session){quizRound();return}
  board.append(el('h1','County showground'),el('p','Enter a knowledge bowl or stage a three-plant exhibit. Study rounds draw from your selected competition set.','intro'));
- const pool=eligible();const panel=group('panel',el('h3','Knowledge bowl'),el('p','Up to five questions. Each correct answer earns 8 coins, with a 15-coin bonus for a perfect multi-question round.'));
- let topic=R.topics[0];
- const ops=[...R.topics,'Nursery math','Review misses'].filter(t=>{
- if(t==='Review misses')return pool.some(p=>state.mistakes.includes(p.id));
- return R.quiz(pool,t).length>0;
- });
- const start=()=>{let src=pool;if(topic==='Review misses')src=pool.filter(p=>state.mistakes.includes(p.id));let qs=topic==='Nursery math'?R.benchMath(src):R.quiz(src,topic==='Review misses'?'Field marks':topic,state.mistakes);
- // A one-specimen set still supports active recall.
- qs=qs.map(q=>({...q,typed:q.options.length===1}));state.session={topic,qs,i:0,hits:0,answered:false};refresh()};
- panel.append(group('actions',select('Quiz topic',ops.map(x=>[x,x]),topic,v=>topic=v),button('Enter quiz',start,'primary')));board.append(panel);
+ const pool=eligible(), ids=new Set(pool.map(p=>p.id));
+ const panel=group('panel',el('h3','Knowledge bowl'),el('p','Work through a plant clinic, propagation bench, floral studio, landscape desk and forest plot. Read a field note or solve a nursery calculation along the way.'));
+ const missed=(state.bowlMisses||[]).filter(q=>!q.id||ids.has(q.id));
+ const choices=[mixed,...stations.filter(t=>t!=='Field notebook'||pool.length>1),...R.topics.filter(t=>R.quiz(pool,t).length),...(missed.length||pool.some(p=>state.mistakes.includes(p.id))?['Review misses']:[])];
+ let topic=mixed,length=7;
+ const start=()=>{
+  let qs;
+  if(topic==='Review misses'){
+   qs=R.mix(missed).map(q=>({...q,options:R.mix(q.options)}));
+   const legacy=pool.filter(p=>state.mistakes.includes(p.id)&&!qs.some(q=>q.id===p.id));
+   qs=qs.concat(R.quiz(legacy,'Field marks')).slice(0,length);
+  }else if(topic===mixed||stations.includes(topic)){
+   qs=bowlRound(pool,topic,length,state.bowlRecent);
+  }else qs=R.quiz(pool,topic,state.mistakes).slice(0,length);
+  if(!qs.length){message('Choose another station for this study set.');return}
+  qs=qs.map(q=>({...q,typed:q.typed||q.options.length===1}));
+  state.bowlRecent=[...(state.bowlRecent||[]),...qs.map(q=>q.key).filter(Boolean)].slice(-24);
+  state.session={topic,qs,i:0,hits:0,answered:false,results:[]};refresh();
+ };
+ panel.append(group('actions',select('Quiz topic',choices.map(t=>[t,t]),topic,v=>topic=v),select('Round length',[[4,'Quick · up to 4'],[7,'Standard · up to 7'],[12,'Tournament · up to 12']],length,v=>length=Number(v)),button('Enter quiz',start,'primary')),el('small','8 coins per correct answer · 15 extra for a perfect multi-question round. Field notebook and identification use your study set.'));board.append(panel);
  R.designs.forEach((d,i)=>board.append(group('panel',el('h3',d.name),el('p',d.brief),button('Stage exhibit',()=>design(i)))));
  if(state.wins.length){board.append(el('h2','Ribbon book'));for(const w of state.wins.slice(0,8)){const entry=group('panel',el('p','Day '+w.day+' · '+w.label+' · '+w.name+' · '+w.score+'/100 · +'+w.prize+' coins'));if(w.exhibit)entry.append(button('View exhibit',()=>{const c=el('canvas','','scene'),e=w.exhibit;exhibit(c,e.ids.map(id=>byId.get(id)),e.type,e.style,e.shifts);modal(w.name,c,el('p',w.label+' · '+w.score+'/100'))}));board.append(entry)}}
 
 }
 function quizRound(){
  const round=state.session,q=round.qs[round.i],p=byId.get(q.id);
- board.append(el('p',round.topic+' · '+(round.i+1)+' / '+round.qs.length,'pill'),el('h1',q.prompt));const panel=group('panel');
+ board.append(el('p',round.topic+' · '+(round.i+1)+' / '+round.qs.length,'pill'),el('small',q.station||''),el('h1',q.prompt));const panel=group('panel');
  // Canvas alt text does not reveal the answer to a name-identification round.
- const illustration=icon(p,false,88);illustration.setAttribute('aria-label','Illustrated practice specimen');panel.append(illustration);
- function answer(value){if(round.answered)return;const normalize=s=>s.trim().toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'');const correct=normalize(value)===normalize(q.answer);round.answered=true;round.correct=correct;
+ if(p){const illustration=icon(p,false,88);illustration.setAttribute('aria-label','Illustrated practice specimen');panel.append(illustration)}
+ function answer(value){if(round.answered)return;const normalize=s=>s.trim().toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'');const correct=q.numeric?value.trim()!==''&&Number(value.replace(/,/g,''))===Number(q.answer):normalize(value)===normalize(q.answer);round.answered=true;round.correct=correct;
  if(correct)round.hits++;
- if(correct&&!q.math){state.studied[p.id]=(state.studied[p.id]||0)+1;state.mistakes=state.mistakes.filter(id=>id!==p.id)}
- else if(!correct&&!q.math&&!state.mistakes.includes(p.id))state.mistakes.push(p.id);refresh()}
+ (round.results??=[]).push({station:q.station||round.topic,correct});
+ if(q.key){state.bowlMisses=(state.bowlMisses||[]).filter(card=>card.key!==q.key);if(!correct)state.bowlMisses.push(q)}
+ if(correct&&p&&!q.math){state.studied[p.id]=(state.studied[p.id]||0)+1;state.mistakes=state.mistakes.filter(id=>id!==p.id)}
+ else if(!correct&&p&&!q.math&&!state.mistakes.includes(p.id))state.mistakes.push(p.id);refresh()}
  if(round.answered){panel.append(el('strong',round.correct?'Correct!':'Answer: '+q.answer),el('p',q.why),button(round.i+1===round.qs.length?'Collect result':'Next question →',()=>{
  if(++round.i<round.qs.length){round.answered=false;refresh();return}
- const score=Math.round(100*round.hits/round.qs.length),prize=round.hits*8+(round.hits===round.qs.length&&round.hits>1?15:0);record(round.topic,score,prize);state.session=null;refresh();modal(R.grade(score)+' ribbon',el('p',round.hits+' / '+round.qs.length+' correct · '+score+' points'),el('strong','Prize: '+prize+' coins'),el('p','Missed specimens return in future rounds and appear under Review in the field guide.'))
+ const score=Math.round(100*round.hits/round.qs.length),prize=round.hits*8+(round.hits===round.qs.length&&round.hits>1?15:0);record(round.topic,score,prize);state.session=null;refresh();modal(R.grade(score)+' ribbon',el('p',round.hits+' / '+round.qs.length+' correct · '+score+' points'),el('strong','Prize: '+prize+' coins'),...Array.from(new Set(round.results?.map(r=>r.station))).map(station=>{const rows=round.results.filter(r=>r.station===station);return el('p',station+' · '+rows.filter(r=>r.correct).length+' / '+rows.length)}),el('small','Choose Review misses to revisit missed questions.'))
  },'primary'))}
- else if(q.typed){const input=el('input');input.placeholder='Type the plant name';input.setAttribute('aria-label','Your answer');panel.append(input,button('Check answer',()=>answer(input.value)))}
+ else if(q.typed){const input=el('input');input.placeholder=q.numeric?'Enter a number':'Type your answer';if(q.numeric)input.inputMode='numeric';input.onkeydown=e=>{if(e.key==='Enter')answer(input.value)};input.setAttribute('aria-label','Your answer');panel.append(input,button('Check answer',()=>answer(input.value)))}
  else panel.append(group('choices',...q.options.map(opt=>button(opt,()=>answer(opt)))));
  board.append(panel,button('Leave round',()=>{state.session=null;refresh('Round ended.')}));
 }
