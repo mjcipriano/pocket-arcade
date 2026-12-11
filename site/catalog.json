@@ -8,6 +8,14 @@
     "id": "acquire-all-the-plants"
   },
   {
+    "title": "Decked Out Garden",
+    "genre": "Solo deck builder · botanical study",
+    "description": "Draft a botanical deck, challenge rival growers, and collect plants through six garden competitions.",
+    "mark": "♧",
+    "color": "#214e42",
+    "id": "decked-out-garden"
+  },
+  {
     "title": "Night Signal",
     "genre": "Memory",
     "description": "Watch the constellation flash, then echo its signal.",
