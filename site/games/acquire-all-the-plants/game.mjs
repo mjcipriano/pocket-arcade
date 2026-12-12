@@ -663,7 +663,6 @@ function itemCard(x){
  if(x.cause)rows.push(el('p',(x.category==='beneficial'?'Role · ':'Cause · ')+x.cause+'.'));
  if(x.manage)rows.push(el('p',(x.category==='beneficial'?'Why it matters · ':'Management · ')+x.manage));
  if(x.mouth)rows.push(el('p','Mouthparts · '+x.mouth+' · Economic impact · '+x.impact));
- if(x.group)rows.push(el('p','Causal category · '+x.group));
  if(x.note)rows.push(el('p',x.note,'hint'));
  const list=idLists.find(l=>l.items.includes(x));rows.push(el('small',x.event+' · '+x.list+' · list number '+x.num),el('small','Name and number from the '+list.source+'. The description is a study note written for this game.'),anchor(x.event+' event page ↗',list.url));
  modal(x.name,...rows);

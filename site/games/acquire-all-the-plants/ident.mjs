@@ -10,16 +10,16 @@ mite:'bug:mite|Fine pale stippling on leaves with delicate webbing; the tiny eig
 leafhopper:'bug:leafhopper|Slender wedge-shaped insects that hop or fly sideways when disturbed; feeding causes pale stippling and browned, curled leaf edges.|Insect with piercing-sucking mouthparts|Monitor with sticky cards and treat when numbers build.',
 leafminer:'leaf:mine|Pale winding tunnels or blotches inside a leaf, between its upper and lower surfaces.|Insect larva feeding inside the leaf|Remove mined leaves; time controls for the adults before eggs are laid.',
 slug:'bug:slug|Ragged holes in leaves and flowers with silvery slime trails; soft-bodied animals that feed at night and in damp weather.|Mollusk (not an insect) with rasping mouthparts|Remove hiding places, hand-pick at night, use traps or baits.',
-whitefly:'bug:whitefly|Tiny white moth-like insects that flutter up when a plant is disturbed; scale-like nymphs under leaves produce honeydew.|Insect with piercing-sucking mouthparts|Yellow sticky cards for monitoring; insecticidal soap, oil or biological controls.',
-thrips:'bug:thrips|Very slender, tiny insects hiding in flowers and buds; feeding leaves silvery scars, black specks and distorted blooms.|Insect with rasping-sucking mouthparts; can carry tospoviruses|Blue or yellow sticky cards, screening, predatory mites and insecticide rotation.',
+whitefly:'bug:whitefly|Tiny white moth-like insects that flutter up when a plant is disturbed; scale-like nymphs under leaves produce honeydew.|Insect with piercing-sucking mouthparts (the national Agronomy insect list codes whitefly as rasping-sucking)|Yellow sticky cards for monitoring; insecticidal soap, oil or biological controls.',
+thrips:'bug:thrips|Very slender, tiny insects hiding in flowers and buds; feeding leaves silvery scars, black specks and distorted blooms.|Insect with rasping-sucking mouthparts (the national Agronomy insect list codes thrips as piercing-sucking); can carry tospoviruses|Blue or yellow sticky cards, screening, predatory mites and insecticide rotation.',
 botrytis:'leaf:graymold|Tan, water-soaked spots on petals and leaves that grow a fuzzy gray mass of spores in cool, humid air.|Fungal (Botrytis cinerea)|Remove spent blooms and debris, space plants, ventilate to lower humidity, apply fungicide if needed.',
 powdery:'leaf:powdery|White to gray powdery patches on the upper leaf surface, buds and young shoots.|Fungal; favored by humid air without needing wet leaves|Improve air movement, grow resistant cultivars, apply fungicide early.',
-rootrot:'stem:rootrot|Plants wilt and yellow although the medium is wet; roots are brown and soft and the outer layer slips off the core.|Water molds (Pythium, Phytophthora) and fungi (Rhizoctonia, Thielaviopsis)|Improve drainage, avoid overwatering, use clean media and containers, discard badly rotted plants.',
-canker:'stem:canker|A sunken, discolored dead area of bark on a stem or trunk; shoots beyond it may wilt and die back.|Fungal or bacterial, usually entering through a wound or stressed tissue|Prune well below the canker in dry weather, disinfect tools, avoid wounding and stress.',
+rootrot:'stem:rootrot|Plants wilt and yellow although the medium is wet; roots are brown and soft and the outer layer slips off the core.|Several soil organisms: water molds (Pythium, Phytophthora) and fungi (Rhizoctonia, Thielaviopsis)|Improve drainage, avoid overwatering, use clean media and containers, discard badly rotted plants.',
+canker:'stem:canker|A sunken, discolored dead area of bark on a stem or trunk; shoots beyond it may wilt and die back.|Usually fungal, sometimes bacterial; enters through a wound or stressed tissue|Prune well below the canker in dry weather, disinfect tools, avoid wounding and stress.',
 irondef:'leaf:iron|Newest leaves turn yellow between the veins while the veins stay green.|Abiotic: iron unavailable, most often because the root zone pH is too high|Lower the pH of the medium or soil; apply chelated iron.',
 ndef:'leaf:nitrogen|Older, lower leaves turn evenly pale green to yellow first, and growth is stunted.|Abiotic: too little nitrogen, a mobile nutrient that moves to new growth|Apply a nitrogen fertilizer at the labeled rate.',
 frost:'leaf:frost|Tender new growth turns water-soaked, then limp and black or brown, soon after a cold night.|Abiotic: ice crystals rupture plant cells|Protect or cover tender plants; wait to prune until new growth shows the extent of injury.',
-dampoff:'stem:damping|Seedlings fail to emerge, or pinch in at the soil line and topple over in patches.|Water molds and fungi (Pythium, Rhizoctonia, Fusarium, Phytophthora)|Clean trays and fresh media, good drainage and air movement, avoid overwatering.',
+dampoff:'stem:damping|Seedlings fail to emerge, or pinch in at the soil line and topple over in patches.|Several soil organisms: water molds (Pythium, Phytophthora) and fungi (Rhizoctonia, Fusarium)|Clean trays and fresh media, good drainage and air movement, avoid overwatering.',
 rust:'leaf:rust|Raised orange, yellow or rusty-brown pustules, usually on the underside of leaves, that rub off as powder.|Fungal; many rusts need two different host plants to complete their life cycle|Remove infected leaves, keep foliage dry, grow resistant cultivars, apply fungicide.',
 ladybeetle:'beetle:#c9342b:spots:#222|Dome-shaped beetle, usually red or orange with black spots; the larva is dark, spiny and alligator-shaped.|Beneficial predator|Adults and larvae eat aphids, scales and mites. Protect them.',
 lacewing:'bug:lacewing|Delicate pale green insect with large, clear, net-veined wings and golden eyes; eggs sit on thin stalks.|Beneficial predator|The larvae, called aphid lions, eat aphids, mites and other soft-bodied pests.'
@@ -34,8 +34,8 @@ const data={
 'FL|Floriculture|Equipment and supply identification|tool':`
 301|#100 ribbon (satin, sheer, wired)|floral:ribbon:20|The widest ribbon on the list, about 4 inches across. Ribbon numbers rise with width.||Large bows for wreaths, sprays and door pieces.
 302|#3 ribbon (satin, sheer, wired)|floral:ribbon:4|Narrow ribbon about 5/8 inch wide. Ribbon numbers rise with width.||Corsage and boutonniere bows.
-303|#40 ribbon (satin, sheer, wired)|floral:ribbon:14|Wide ribbon about 2 3/4 inches across. Ribbon numbers rise with width.||Bows for large potted plants and large arrangements.
-304|#9 ribbon (satin, sheer, wired)|floral:ribbon:8|Medium ribbon about 1 1/2 inches wide. Ribbon numbers rise with width.||Everyday bows for potted plants and arrangements.
+303|#40 ribbon (satin, sheer, wired)|floral:ribbon:14|Wide ribbon about 2 1/2 to 2 3/4 inches across. Ribbon numbers rise with width.||Bows for large potted plants and large arrangements.
+304|#9 ribbon (satin, sheer, wired)|floral:ribbon:8|Medium ribbon just under 1 1/2 inches wide. Ribbon numbers rise with width.||Everyday bows for potted plants and arrangements.
 305|18-gauge floral wire|floral:wire:3|Thick, stiff straight wire. The lower the gauge number, the thicker the wire.||Supports heavy stems and blooms.
 306|28-gauge floral wire|floral:wire:1|Very fine, flexible wire. The higher the gauge number, the thinner the wire.||Delicate corsage work and securing bows.
 307|Anvil-and-blade pruner|tool:anvil|Hand pruner with one straight blade that closes down onto a flat plate (the anvil).||Suited to dead or woody stems; it can crush soft green stems.
@@ -90,7 +90,7 @@ const data={
 356|Oscillating sprinkler|irrig:oscillating|Sprinkler with a curved bar of nozzles that rocks back and forth.||Waters a rectangular area.
 357|Peat moss|media:peat|Brown, fibrous, partly decomposed sphagnum from bogs; acidic.||A growing-media base that holds water well.
 358|Peat pots|pot:peat|Pots pressed from peat and wood fiber.||Planted pot and all; roots grow through the walls.
-359|Pest strips|floral:peststrip|Strips or cards hung among plants; sticky yellow cards are the usual kind.||Trap flying insects so pest numbers can be monitored.
+359|Pest strips|floral:peststrip|Strips hung among plants: sticky cards (usually yellow) that trap flying insects, or insecticide-impregnated strips.||Monitor or reduce flying insect pests.
 360|pH testing meter|meter:ph|Hand-held meter with a probe and a digital display.||Measures how acidic or alkaline a solution or medium is.
 361|Polyethylene film|floral:film|Clear, flexible plastic sheeting sold on large rolls.||Covers greenhouses, usually in two air-inflated layers.
 362|Polyethylene pipe|irrig:polypipe|Flexible black plastic pipe sold in coils.||Carries low-pressure irrigation water; emitters are punched into it.
@@ -134,7 +134,7 @@ const data={
 'FL|Floriculture|Disorder identification|disorder':`
 401|Cold temperature (freeze)|@frost
 402|Cold water damage|leaf:coldwater|Pale yellow or white rings and blotches on leaves that were wetted with cold water; classic on African violet.|Abiotic: water much colder than the leaf damages leaf cells|Water with room-temperature water and keep it off the foliage.
-403|Ethylene damage|leaf:ethylene|Buds and petals drop, leaves bend downward, and flowers fade or fail to open early.|Abiotic: ethylene gas from ripening fruit, decaying plant material, engine exhaust or faulty heaters|Ventilate, keep fruit and exhaust away from flowers, remove dying plant material, service heaters.
+403|Ethylene damage|leaf:ethylene|Buds and petals drop, leaves bend downward (epinasty), and flowers fade early or fail to open.|Abiotic: ethylene gas from ripening fruit, decaying plant material, engine exhaust or faulty heaters|Ventilate, keep fruit and exhaust away from flowers, remove dying plant material, service heaters.
 404|Insufficient water damage|leaf:wilt|Plants wilt, lower leaves yellow and drop, and leaf edges turn dry and brown.|Abiotic: the root zone is too dry|Water thoroughly and check irrigation coverage.
 405|Iron deficiency|@irondef
 406|Nitrogen deficiency|@ndef
@@ -146,7 +146,7 @@ const data={
 412|Powdery mildew|@powdery
 413|Root rot|@rootrot
 414|Rust|@rust
-415|Stem rot|stem:rot|A dark, soft or sunken lesion on the stem at or near the soil line; the plant wilts and collapses.|Fungi (Rhizoctonia, Sclerotinia) and water molds|Avoid deep planting and overwatering; discard infected plants and sanitize.
+415|Stem rot|stem:rot|A dark, soft or sunken lesion on the stem at or near the soil line; the plant wilts and collapses.|Several organisms: fungi (Rhizoctonia, Sclerotinia) and water molds|Avoid deep planting and overwatering; discard infected plants and sanitize.
 416|Tospovirus (INSV and TSWV)|leaf:virus|Ring spots, dark streaks and brown dead patches on leaves and stems, with stunted, distorted growth.|Viral (impatiens necrotic spot virus and tomato spotted wilt virus), spread by thrips|No cure: discard infected plants, control thrips and remove weed hosts.
 417|Aphids|@aphid
 418|Fungus gnats|bug:gnat|Small, dark, long-legged flies running over wet media; the clear larvae with black heads feed on roots.|Insect; larvae chew roots and can spread root disease|Let the medium surface dry, use yellow sticky cards, apply biological larvicides.
@@ -211,7 +211,7 @@ const data={
 262|Spider|bug:spider|Eight legs and two body regions, with no wings or antennae; many spin webs.|Beneficial predator (an arachnid, not an insect)|Spiders eat large numbers of insects.`,
 'FO|Forestry|Equipment identification|tool':`
 1|Abney level|meter:abney|Hand-held sighting tube with a bubble level and a graduated arc.||Measures slope and, with distance, tree height.
-2|Altimeter|meter:altimeter|Dial or digital instrument for measuring height.||Reads elevation; forestry models such as the Haga altimeter measure tree height.
+2|Altimeter|meter:altimeter|Pistol-grip instrument with a trigger and a rotating scale for several baseline distances (Haga type), or a dial that reads elevation.||Reads elevation; forestry models such as the Haga altimeter measure tree height.
 3|Angle gauge|meter:anglegauge|Small gauge with a fixed-width sight held a set distance from the eye.||Trees wider than the sight are counted to estimate basal area.
 4|Ascender|gear:ascender|Metal rope clamp with a handle and a toothed cam.||Slides up a climbing rope and locks under load.
 5|Axe|tool:axe|Wedge-shaped steel head on a long handle.||Chops, limbs and splits wood.
@@ -224,7 +224,7 @@ const data={
 12|Chainsaw chaps|gear:chaps|Leg coverings of cut-resistant fibers that buckle over the trousers.||The fibers jam a moving chain on contact.
 13|Chipper|machine:chipper|Machine with a feed chute, a cutting drum or disc and a discharge spout.||Reduces limbs and small stems to chips.
 14|Climbing harness|gear:harness|Webbing belt with leg loops and attachment rings.||Supports a climber and connects to the rope.
-15|Clinometer|meter:clinometer|Small hand-held instrument read through a peephole against a scale.||Measures slope angle, and tree height from a known distance.
+15|Clinometer|meter:clinometer|Pocket-sized metal case with a single peephole; you sight a tree with both eyes open and read percent or degrees off a floating scale.||Measures slope angle, and tree height from a known distance.
 16|Cruising vest|gear:vest|Bright vest with many pockets, including a large back pouch.||Carries a timber cruiser's instruments and tally sheets.
 17|Data recorder|meter:recorder|Rugged hand-held field computer with a keypad or screen.||Records inventory data in the field.
 18|Densiometer|meter:densiometer|Small box holding a curved mirror etched with a grid.||Estimates how much of the sky the forest canopy covers.
@@ -265,10 +265,10 @@ const data={
 53|Pole saw|tool:polesaw|Saw blade or small chainsaw head on a long pole.||Prunes high branches from the ground.
 54|Pruning saw|tool:pruningsaw|Hand saw with a narrow, usually curved blade and coarse teeth.||Cuts live branches, mainly on the pull stroke.
 55|Pulley|gear:pulley|Grooved wheel in a frame, also called a block.||Redirects a rope and gains mechanical advantage.
-56|Relaskop|meter:relaskop|Compact optical instrument with internal scales read through an eyepiece.||Measures basal area, tree height and upper-stem diameter.
+56|Relaskop|meter:relaskop|Heavier optical instrument with a brake button; its eyepiece shows black-and-white bands for basal area and upper-stem diameter.||Measures basal area, tree height and upper-stem diameter.
 57|Safety glasses|gear:glasses|Impact-resistant glasses with side shields.||Protects eyes from chips and debris.
 58|Safety hard hat|gear:hardhat|Rigid helmet with an inner suspension.||Protects the head from falling limbs.
-59|Scale stick|meter:scalestick|Flat stick printed with scales, such as a Biltmore stick.||Estimates tree diameter and height, and log volume.
+59|Scale stick|meter:scalestick|Flat graduated stick printed with a log rule; combination sticks add Biltmore and Merritt hypsometer scales.||Reads the board-foot volume of a log from its end diameter and length; combination sticks also estimate tree diameter and height.
 60|Skidder|machine:skidder|Articulated four-wheel-drive machine with a grapple or winch cable at the rear.||Drags logs from the stump to the landing.
 61|Staff compass|meter:staffcompass|Large compass with folding sights, mounted on a staff or tripod.||Runs accurate bearings for boundary and survey lines.
 62|Stereoscope|meter:stereoscope|Pair of lenses on folding legs.||Views overlapping aerial photographs in three dimensions.
@@ -277,7 +277,7 @@ const data={
 65|Tally meter|meter:tally|Hand-held counter with a thumb lever and number wheels.||Each click adds one to the count.
 66|Timber tongs|tool:tongs|Two hinged, curved arms with pointed tips.||Grips a log so it can be lifted or dragged.
 67|Tree caliper|meter:caliper|Graduated beam with one fixed and one sliding arm.||Measures trunk or log diameter directly.
-68|Tree climbers|gear:spurs|Leg irons with a sharp spur (gaff) at the instep and straps.||Lets a climber ascend a trunk; used only on trees being removed.
+68|Tree climbers|gear:spurs|Leg irons with a sharp spur (gaff) at the instep and straps.||Lets a climber ascend a trunk; the spurs wound the bark, so arborists use them only on removals.
 69|Tree marking gun|tool:paintgun|Hand-pumped gun that screws onto a can of paint.||Squirts paint to mark trees for harvest or boundaries.
 70|Tree planting hoe or bar|tool:plantbar|Planting hoe (hoedad) or a dibble bar: a heavy steel blade on a handle.||Opens a slit in the soil for a seedling.
 71|Wedge prism|meter:prism|Small wedge of glass that shifts the image of a tree trunk sideways.||Trees whose shifted image still overlaps the trunk are counted for basal area.
@@ -361,7 +361,7 @@ const data={
 38|Medium density fiberboard|prod:mdf|Smooth, uniform panel pressed from fine wood fibers and resin, with no visible grain.||Cabinets, shelving and molding (MDF).
 39|Molding and millwork|prod:molding|Wood machined to a shaped profile.||Trim, casings, baseboards and door and window parts.
 40|Oriented strand board|prod:osb|Panel of large, thin wood strands arranged in cross-oriented layers and bonded with resin.||Wall and roof sheathing and subfloors (OSB).
-41|Paperboard packaging|prod:paperboard|Thick single-layer paper stock.||Folding cartons such as cereal boxes.
+41|Paperboard packaging|prod:paperboard|Thick, stiff paper stock with no fluted layer.||Folding cartons such as cereal boxes.
 42|Particle board|prod:particle|Panel pressed from small wood particles and resin; coarser than fiberboard.||Furniture cores, shelving and underlayment.
 43|Pellets|prod:pellets|Small cylinders of compressed sawdust.||Fuel for pellet stoves and boilers.
 44|Pole or piling|prod:pole|Long, round, peeled and preservative-treated timber.||Utility poles, and pilings driven into the ground for foundations and docks.
@@ -428,7 +428,7 @@ const data={
 154|Smartweed|herb:upright:lance:#e58aa8:pinkspike|Swollen nodes wrapped in a papery sheath, lance-shaped leaves often marked with a dark blotch, and pink flower spikes.|Persicaria spp.
 155|Sowthistle|herb:upright:prickly:#f2cf2e:dandelion|Milky sap, prickly-edged leaves that clasp the stem and yellow dandelion-like flower heads.|Sonchus spp.
 156|Spurge, leafy|herb:upright:narrow:#c9d64a:bracts|Deep-rooted perennial with milky sap, narrow leaves and paired yellow-green bracts beneath the flowers.|Euphorbia esula
-157|Spurge, prostrate|herb:mat:tinyspot:#d9d2c0:tiny|Flat mat with milky sap and tiny opposite leaves, often marked with a maroon spot.|Euphorbia prostrata
+157|Spurge, prostrate|herb:mat:tinyspot:#d9d2c0:tiny|Flat mat of hairy, branching stems with milky sap and tiny opposite oval leaves that sometimes carry a faint maroon spot.|Euphorbia prostrata
 158|Sunflower, common|herb:upright:coarse:#f2b91f:sunflower|Rough, hairy plant with large heart-shaped leaves and yellow-rayed heads with dark centers.|Helianthus annuus
 159|Tansymustard, pinnate|herb:upright:ferny:#eee07a:four|Finely dissected, lacy gray-green leaves, small pale yellow flowers and short club-shaped pods.|Descurainia pinnata
 160|Thistle, bull|herb:upright:spiny:#b04aa0:bigthistle|Biennial with spiny-winged stems, prickly leaves and large purple heads above spine-tipped bracts.|Cirsium vulgare
@@ -482,7 +482,7 @@ const data={
 243|Spinach|veg:spinach|Rosette of dark green, smooth or crinkled leaves.|Spinacia oleracea
 244|Squash|veg:squash|Sprawling plant with large, rough, lobed leaves, big yellow flowers and fleshy fruits.|Cucurbita pepo
 245|Strawberry|veg:strawberry|Low plant with three toothed leaflets, white flowers, runners and red fruit dotted with seeds.|Fragaria spp.
-246|Sudangrass|seed:grain:#b9844a:hull|Small sorghum-type seed, often still enclosed in glossy hulls; the plant is a tall, fine-stemmed forage grass.|Sorghum bicolor
+246|Sudangrass|seed:grain:#b9844a:hull|Small sorghum-type seed, often still enclosed in glossy hulls; the plant is a tall, fine-stemmed forage grass.|Sorghum bicolor|Sudangrass is now often treated as Sorghum × drummondii.
 247|Sugar beet|veg:sugarbeet|Rosette of glossy leaves above a large, white, cone-shaped root.|Beta vulgaris
 248|Sugarcane|grass:cane:#8fae6a|Very tall grass with thick, jointed, juicy stalks.|Saccharum spp.
 249|Sunflower|herb:upright:coarse:#f2b91f:sunflower|Tall, rough, hairy plant with one large yellow-rayed head; seeds are black or striped.|Helianthus annuus
@@ -534,29 +534,29 @@ const data={
 43|Stink bug|bug:stinkbug|Broad, shield-shaped green or brown bug that gives off a strong odor when handled.|various species · Hemiptera: Pentatomidae|PS|R
 44|Striped cucumber beetle|beetle:#e6d24a:threestripes:#e6b82a:slim|Small yellow beetle with three black stripes down its back and a black head.|Acalymma vittatum · Coleoptera: Chrysomelidae|C|FV
 45|Tarnished plant bug|bug:plantbug|Small, oval, mottled brown bug with a pale Y or V on its back and yellow-tipped wing covers.|Lygus lineolaris · Hemiptera: Miridae|PS|R
-46|Thrips|bug:thrips|Tiny, very slender insects with narrow fringed wings, found in flowers and leaf folds.|various species · Thysanoptera: Thripidae|PS|R
+46|Thrips|bug:thrips|Tiny, very slender insects with narrow fringed wings, found in flowers and leaf folds.|various species · Thysanoptera: Thripidae|PS|R|The national list codes thrips PS (piercing-sucking) and R (removal of plant fluids): answer the contest that way. Entomology references describe thrips mouthparts as rasping-sucking.
 47|Tomato or tobacco hornworm|larva:#5aa04a:horn|Very large green caterpillar with pale diagonal stripes or V marks along its sides and a horn at the rear.|Manduca sp. · Lepidoptera: Sphingidae|C|FV
-48|Whitefly|bug:whitefly|Tiny white, moth-like insects that flutter up from the undersides of leaves.|various species · Homoptera: Aleyrodidae|RS|V
+48|Whitefly|bug:whitefly|Tiny white, moth-like insects that flutter up from the undersides of leaves.|various species · Homoptera: Aleyrodidae|RS|V|The national list codes whitefly RS (rasping-sucking) and V (vegetative part destruction): answer the contest that way. Entomology references describe whiteflies as piercing-sucking sap feeders that remove plant fluids.
 49|Wireworm|larva:#c98a3a:wire|Slender, hard, shiny yellow-brown larva of click beetles; lives in soil and bores into seeds and roots.|various species · Coleoptera: Elateridae|C|V`,
 'AG|Agronomy|Disorder agents|agent':`
-B|Bacteria|agent:bacteria|Caused by bacteria: microscopic, single-celled living organisms.|Biological
-Ch|Chemical|agent:chemical|Damage after a plant contacts a natural or manufactured pesticide product.|Cultural
-Co|Compaction|agent:compaction|Caused when soil has been compacted.|Cultural
-D|Drought|agent:drought|Caused by a lack of rainfall or irrigation.|Environmental
-Fr|Frost damage|agent:frost|Caused when temperatures drop rapidly or fall below freezing.|Environmental
-Fn|Fungus|agent:fungus|Caused by fungi: spore-producing organisms without chlorophyll, including molds, rusts, mildews and smuts.|Biological
-Ha|Hail|agent:hail|Caused by hail.|Environmental
-Ht|Heat|agent:heat|Caused by excessive heat.|Environmental
-I|Insect|agent:insect|Insects injure plants by chewing leaves, stems and roots, sucking juices, laying eggs or transmitting diseases.|Biological
-L|Lightning|agent:lightning|Caused by lightning.|Environmental
-Me|Mechanical|agent:mechanical|Plant parts crushed, cut, punctured, rubbed or struck, by accident or through improper machine operation.|Cultural
-Mo|Moisture|agent:moisture|Caused by overwatering or flooded conditions.|Environmental
-Ne|Nematodes|agent:nematode|Damage from soil nematodes.|Biological
-Nu|Nutritional|agent:nutrition|Symptoms of a deficiency or toxicity of a plant nutrient, or from a fertilizer application.|Cultural
-P|Pollution|agent:pollution|Caused by a form of pollution, such as air pollution or soil contamination.|Cultural
-S|Sun scald|agent:sun|Damage to plant tissue, especially bark or fruit, from exposure to excessive sunlight.|Environmental
-V|Virus|agent:virus|Caused by a virus: a submicroscopic particle of nucleic acid in a protein coat that multiplies only in living cells.|Biological
-W|Wind damage|agent:wind|Caused by excessive wind.|Environmental`
+B|Bacteria|agent:bacteria|Caused by bacteria: microscopic, single-celled living organisms.
+Ch|Chemical|agent:chemical|Damage after a plant contacts a natural or manufactured pesticide product.
+Co|Compaction|agent:compaction|Caused when soil has been compacted.
+D|Drought|agent:drought|Caused by a lack of rainfall or irrigation.
+Fr|Frost damage|agent:frost|Caused when temperatures drop rapidly or fall below freezing.
+Fn|Fungus|agent:fungus|Caused by fungi: spore-producing organisms without chlorophyll, including molds, rusts, mildews and smuts.
+Ha|Hail|agent:hail|Caused by hail.
+Ht|Heat|agent:heat|Caused by excessive heat.
+I|Insect|agent:insect|Insects injure plants by chewing leaves, stems and roots, sucking juices, laying eggs or transmitting diseases.
+L|Lightning|agent:lightning|Caused by lightning.
+Me|Mechanical|agent:mechanical|Plant parts crushed, cut, punctured, rubbed or struck, by accident or through improper machine operation.
+Mo|Moisture|agent:moisture|Caused by overwatering or flooded conditions.
+Ne|Nematodes|agent:nematode|Damage from soil nematodes.
+Nu|Nutritional|agent:nutrition|Symptoms of a deficiency or toxicity of a plant nutrient, or from a fertilizer application.
+P|Pollution|agent:pollution|Caused by a form of pollution, such as air pollution or soil contamination.
+S|Sun scald|agent:sun|Damage to plant tissue, especially bark or fruit, from exposure to excessive sunlight.
+V|Virus|agent:virus|Caused by a virus: a submicroscopic particle of nucleic acid in a protein coat that multiplies only in living cells.
+W|Wind damage|agent:wind|Caused by excessive wind.`
 };
 const mouthNames={C:'Chewing',CL:'Chewing-lapping',PS:'Piercing-sucking',RS:'Rasping-sucking',S:'Siphoning'};
 const impactNames={B:'Beneficial',F:'Fruit or flower destruction',V:'Vegetative part destruction',FV:'Fruit or flower and vegetative part destruction',IS:'Indicator species',R:'Removal of plant fluids'};
@@ -570,8 +570,8 @@ for(const [head,text] of Object.entries(data)){
   if(art[0]==='@')[art,clue,cause,manage]=shared[art.slice(1)].split('|');
   const item={id:code+'-'+category+'-'+num,num,name,art,clue,category,event,list:title};
   if(category==='weed'||category==='crop'){item.latin=cause;item.note=manage}
-  else if(category==='insect'){item.latin=cause;item.mouth=mouthNames[manage];item.impact=impactNames[line.split('|')[6]]}
-  else if(category==='agent'){item.group=cause}
+  else if(category==='insect'){item.latin=cause;item.mouth=mouthNames[manage];item.impact=impactNames[line.split('|')[6]];item.note=line.split('|')[7]||''}
+  else if(category==='agent'){} // the handbook does not map agents to causal categories, so none is recorded or quizzed
   else if(category==='tool'||category==='wood'||category==='product'){item.use=manage}
   else{item.cause=cause;item.manage=manage}
   list.items.push(item);items.push(item);
@@ -588,7 +588,53 @@ export const identStations={
 };
 export const stationItems=station=>(identStations[station]||[]).flatMap(key=>{const [code,category]=key.split('|');return items.filter(item=>item.id.startsWith(code+'-'+category+'-'))});
 const shuffle=(list,rng)=>{const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const kindOf=cause=>/^Fung/.test(cause)?'Fungal':/^Bacteri/.test(cause)?'Bacterial':/^Viral/.test(cause)?'Viral':/^Water mold/.test(cause)?'Water mold (oomycete)':/^Abiotic/.test(cause)?'Abiotic (non-living cause)':/^Nematode/.test(cause)?'Nematode':/^Arachnid/.test(cause)?'Arachnid':/^Mollusk/.test(cause)?'Mollusk':/^Insect/.test(cause)?'Insect':/^Parasitic/.test(cause)?'Parasitic plant':'';
+// --- Guards that keep every offered option false except the key ------------------------------
+const kindTests=[['Fungal',/fung/i],['Bacterial',/bacteri/i],['Viral',/\bvir(al|us)/i],['Water mold (oomycete)',/water mold|oomycete/i],['Abiotic (non-living cause)',/abiotic/i],['Nematode',/nematode/i],['Arachnid',/arachnid/i],['Mollusk',/mollusk/i],['Insect',/insect/i]];
+// Every kind of cause the text names. A cause question is asked only when there is exactly one.
+export const kindsIn=cause=>kindTests.filter(([,test])=>test.test(cause||'')).map(([kind])=>kind);
+const kindOf=cause=>{const kinds=kindsIn(cause);return kinds.length===1?kinds[0]:''};
+// Hand-made groups of items whose use or management overlaps; distractors never come from the asked item's group.
+const classes=[
+ '#100 ribbon|#3 ribbon|#40 ribbon|#9 ribbon|Tulle','18-gauge floral wire|28-gauge floral wire|Chenille stem|Wooden pick',
+ 'Anvil-and-blade pruner|Hook-and-blade pruners|Corsage snips|Floral knife|Ribbon shears|Wire cutter|Rose and stem flower stripper|PVC pipe cutter|Sharpening stone',
+ 'Gas mask|Respirator|Dust mask','Chemical resistant gloves|Spray suit|Safety goggles|Gas mask|Respirator',
+ 'Coconut coir|Peat moss|Rice hulls|Sand|Vermiculite|Rockwool propagation cubes|Ellepot propagation cubes','Ellepot propagation cubes|Rockwool propagation cubes|Propagation trays|Peat pots|Cell pack containers|Propagation mat|Mist nozzle',
+ 'Dry foam|Floral foam|Styrofoam|Nosegay holder|Waterproof container tape|Sure-Stik cling','Sheet moss|Spanish moss|Sphagnum moss|Fern (greening) pins',
+ 'Granular fertilizer|Resin-coated fertilizer|Water soluble fertilizer|Fertilizer injector|Siphon injector|Hose-end sprayer','Compressed air sprayer|Duster|Fogger|Hose-end sprayer|Pest strips',
+ 'Impulse sprinkler|Oscillating sprinkler|Mist nozzle|Water breaker|Fogger','Drip emitter|Drip irrigation tape|Spaghetti tubing|Polyethylene pipe|PVC (polyvinyl chloride) pipe|Hose punch',
+ 'Hose repair coupling|Hose-end repair fitting|Hose-end washer','Irrigation timer|Solenoid valve|Greenhouse thermostat|Backflow preventer','pH testing meter|Soil moisture meter',
+ 'Water picks|Water tubes|Floral preservative|Glass vase','Glue gun|Glue pan|Glue sticks|Floral adhesive','Floral stem tape|Waterproof container tape|Sure-Stik cling',
+ 'Corsage pin|Fern (greening) pins|Wrist corsage holder|Corsage box','Ceramic container|Glass vase|Nursery container|Hanging basket|Pot covers|Peat pots|Cell pack containers','Corsage box|Bouquet sleeve|Pot covers',
+ 'Scoop shovel|Square point (flat) shovel|Bulb planter','Polyethylene film|Shade fabric','Cardette|Enclosure card','Hearing protection|Safety goggles|Dust mask',
+ 'Abney level|Clinometer|Altimeter|Relaskop|Scale stick','Angle gauge|Wedge prism|Relaskop','Diameter tape|Tree caliper|Scale stick|Log rule|Logger\'s tape|Bark gauge|Relaskop','Cant hook|Peavy|Timber tongs',
+ 'Endloader|Skidder|Yarder|Timber tongs|Bulldozer','Feller buncher|Harvester|Chainsaw|Delimber|Chipper|Stump grinder','Axe|Maul|Felling wedge|Chainsaw','Lopper|Pole saw|Pruning saw',
+ 'Ascender|Foot ascender|Tree climbers|Climbing harness|Carabiner|Pulley','Hand compass|Staff compass|GPS receiver|Jacob staff','Fiberglass measuring tape|Logger\'s tape|Hip chain',
+ 'Tally book|Tally meter|Data recorder','Fire rake|Fire swatter|Backpack fire pump|Bulldozer','Drip torch|Gas tank','Safety glasses|Safety hard hat|Chainsaw chaps|Ear protection|First aid kit|Fire shelter',
+ 'Dot grid|Planimeter|Stereoscope','Hypo-Hatchet|Tree marking gun','Tree planting hoe or bar|Increment borer','Fire weather kit|Flow/current meter|pH meter','Plant press|Hand lens|Cruising vest|Plastic flagging',
+ // management
+ 'Root rot|Stem rot|Damping-off|Damping off|Fungus gnats|Shore flies|Insufficient water damage','Tospovirus (INSV and TSWV)|Thrips','Aphid|Aphids|Mealybugs|Whitefly|Whiteflies|Scale|Spider mite|Spider mites|Leafhopper|Thrips|Hemlock woolly adelgid',
+ 'Botrytis|Botrytis (gray mold)|Downy mildew|Leaf spot (black)|Powdery mildew|Rust|Anthracnose|Apple scab|Black spot|Cedar-apple rust|Needle cast','Canker|Fire blight|Black knot|Crown gall|Mistletoe|Rust',
+ 'Douglas-fir beetle|Eastern larch beetle|Fir engraver beetle|Ips engraver beetle|Mountain pine beetle|Spruce beetle|Western pine beetle|Dutch elm disease|Nematode|Emerald ash borer|Asian longhorned beetle|Borer|Climatic injury (snow, wind, frost, drought, hail)|Lightning damage',
+ 'Mechanical damage|Butt or heart rot|Canker|Crown gall|String trimmer injury|Wetwood or slime flux|Fire damage|Borer|Wildlife/livestock damage','Frost/freeze injury|Cold temperature (freeze)|Leaf scorch (drought/winter burn)|Sunscald|Insufficient water damage|Climatic injury (snow, wind, frost, drought, hail)',
+ 'Iron deficiency|Nitrogen deficiency|Phosphorus deficiency','Bagworm|Spongy moth|Tent caterpillar|Sawfly|Spruce budworm|Fir tussock moth|Cicada','Chemical damage|2,4-D injury','Leaf miner|Fungus gnats|Snails/slugs|Snail/slug|White grub',
+ 'Sudden oak death|Dutch elm disease|Butt or heart rot','Cold water damage|Ethylene damage|Insufficient water damage'
+].map(group=>group.split('|'));
+const short=name=>name.replace(/ \(satin.*$| \(mist bed\)| \(bypass pruners\)| \(1\/4.*$|, irrigation$/,'');
+const classOf=new Map();classes.forEach((group,i)=>group.forEach(name=>{(classOf.get(name)||classOf.set(name,new Set()).get(name)).add(i)}));
+const words=text=>new Set(text.toLowerCase().replace(/[^a-z ]/g,' ').split(/\s+/).filter(w=>w.length>3&&!/^(with|from|that|this|them|their|into|also|used|such|only|when|where|other|plants?|trees?|each|more|most|well|before|after|needs?|apply|avoid|remove|infected|keep)$/.test(w)).map(w=>w.replace(/(ing|ed|es|s)$/,'')));
+const alikeText=(a,b)=>{const x=words(a),y=words(b);let n=0;for(const w of x)if(y.has(w))n++;return n>=2&&n/Math.min(x.size,y.size)>=.34};
+const bucket=x=>{const k=kindsIn(x.cause);return /^Abiotic/.test(x.cause||'')?'abiotic':k.some(v=>['Insect','Arachnid','Mollusk'].includes(v))&&!k.some(v=>['Fungal','Bacterial','Viral','Water mold (oomycete)'].includes(v))?'animal':'disease'};
+// True when offering b's use or management text beside a's could leave two defensible answers.
+export function sameClass(a,b,field){
+ if(a===b||a.name===b.name)return true;
+ const ca=classOf.get(short(a.name)),cb=classOf.get(short(b.name));if(ca&&cb)for(const i of ca)if(cb.has(i))return true;
+ if(field&&a[field]&&b[field]&&(a[field]===b[field]||alikeText(a[field],b[field])))return true;
+ if(field==='manage'&&bucket(a)===bucket(b))return true;
+ return false;
+}
+// A species and its own variety are never offered against each other.
+export const sameTaxon=(a,b)=>a===b||a.startsWith(b+' ')||b.startsWith(a+' ');
+const nounFor=x=>/mite/i.test(x.name)?'mite':/tick/i.test(x.name)?'pest (an arachnid)':/snail|slug/i.test(x.name)?'pest (a mollusk)':({tool:'item',wood:'wood',product:'forest product',weed:'weed',crop:'crop',insect:'insect',agent:'causal agent',beneficial:'beneficial organism',pest:'pest',disease:'disease'}[x.category]||'problem');
 // Builds identification cards for a station. Every prompt stands on its own in words; `item` lets a screen add the picture.
 export function identCards(station,rng=Math.random,limit=14){
  const pool=stationItems(station);if(!pool.length)return [];
@@ -598,15 +644,16 @@ export function identCards(station,rng=Math.random,limit=14){
   const pick=(answer,choices)=>shuffle([answer,...shuffle([...new Set(choices)].filter(c=>c!==answer),rng).slice(0,3)],rng);
   const base={station,item:x.id,key:'id/'+x.id};
   const named=x.name+(x.latin&&!/various/.test(x.latin)&&x.category!=='insect'?' ('+x.latin+')':'');
-  const variants=[{...base,prompt:'Identify this '+({tool:'item',wood:'wood',product:'forest product',weed:'weed',crop:'crop',insect:'insect',agent:'causal agent',beneficial:'beneficial organism'}[x.category]||'problem')+': '+x.clue,answer:x.name,options:pick(x.name,others),why:named+' · '+x.clue}];
-  if(x.use)variants.push({...base,key:base.key+'/use',prompt:x.name+': what is it used for?',answer:x.use,options:pick(x.use,pool.filter(p=>p.use).map(p=>p.use)),why:x.name+' · '+x.clue+' '+x.use});
-  if(x.cause&&kindOf(x.cause)){const kinds=['Fungal','Bacterial','Viral','Water mold (oomycete)','Abiotic (non-living cause)','Insect','Arachnid','Nematode'];variants.push({...base,key:base.key+'/cause',prompt:x.name+': what kind of cause is behind it?',answer:kindOf(x.cause),options:pick(kindOf(x.cause),kinds),why:x.name+' · '+x.cause+'.'})}
-  if(x.manage&&x.category!=='beneficial')variants.push({...base,key:base.key+'/manage',prompt:x.name+': which response fits?',answer:x.manage,options:pick(x.manage,pool.filter(p=>p.manage&&p.category!=='beneficial').map(p=>p.manage)),why:x.name+' · '+x.cause+'. '+x.manage});
-  if(x.mouth){variants.push({...base,key:base.key+'/mouth',prompt:x.name+': which mouthparts does the national insect list give?',answer:x.mouth,options:pick(x.mouth,Object.values(mouthNames)),why:x.name+' · '+x.latin+' · '+x.mouth+' mouthparts.'});
-   variants.push({...base,key:base.key+'/impact',prompt:x.name+': which economic impact does the national insect list give?',answer:x.impact,options:pick(x.impact,Object.values(impactNames)),why:x.name+' · '+x.impact+'.'})}
-  if(x.group)variants.push({...base,key:base.key+'/group',prompt:'In the agronomic disorders practicum, which causal category does the agent "'+x.name+'" belong to?',answer:x.group,options:shuffle(['Biological','Cultural','Environmental'],rng),why:x.name+' · '+x.clue+' Category: '+x.group+'.'});
-  if((x.category==='weed'||x.category==='crop')&&x.latin)variants.push({...base,key:base.key+'/latin',prompt:x.name+': which scientific name does the national list give?',answer:x.latin,options:pick(x.latin,pool.filter(p=>p.latin).map(p=>p.latin)),why:x.name+' · '+x.latin+'. '+x.clue});
+  const variants=[{...base,prompt:'Identify this '+nounFor(x)+': '+x.clue,answer:x.name,options:pick(x.name,others),why:named+' · '+x.clue}];
+  // Wood uses overlap too much to be diagnostic, so woods are identification-only.
+  if(x.use&&x.category==='tool')variants.push({...base,key:base.key+'/use',prompt:x.name+': what is it used for?',answer:x.use,options:pick(x.use,pool.filter(p=>p.use&&p.category==='tool'&&!sameClass(x,p,'use')).map(p=>p.use)),why:x.name+' · '+x.clue+' '+x.use});
+  if(x.cause&&kindOf(x.cause)){const kinds=['Fungal','Bacterial','Viral','Water mold (oomycete)','Abiotic (non-living cause)','Insect','Arachnid','Nematode'];variants.push({...base,key:base.key+'/cause',prompt:x.name+': what kind of cause is behind it?',answer:kindOf(x.cause),options:pick(kindOf(x.cause),kinds.filter(k=>!kindsIn(x.cause).includes(k))),why:x.name+' · '+x.cause+'.'})}
+  if(x.manage&&x.category!=='beneficial')variants.push({...base,key:base.key+'/manage',prompt:x.name+': which response fits?',answer:x.manage,options:pick(x.manage,pool.filter(p=>p.manage&&p.category!=='beneficial'&&!sameClass(x,p,'manage')).map(p=>p.manage)),why:x.name+' · '+x.cause+'. '+x.manage});
+  if(x.mouth){variants.push({...base,key:base.key+'/mouth',prompt:x.name+': which mouthparts does the national insect list give?',answer:x.mouth,options:pick(x.mouth,Object.values(mouthNames)),why:x.name+' · '+x.latin+' · '+x.mouth+' mouthparts.'+(x.note?' '+x.note:'')});
+   variants.push({...base,key:base.key+'/impact',prompt:x.name+': which economic impact does the national insect list give?',answer:x.impact,options:pick(x.impact,Object.values(impactNames)),why:x.name+' · '+x.impact+'.'+(x.note?' '+x.note:'')})}
+  if((x.category==='weed'||x.category==='crop')&&x.latin)variants.push({...base,key:base.key+'/latin',prompt:x.name+': which scientific name does the national list give?',answer:x.latin,options:pick(x.latin,pool.filter(p=>p.latin&&!sameTaxon(x.latin,p.latin)).map(p=>p.latin)),why:x.name+' · '+x.latin+'. '+x.clue});
   // Lead with the identification card; rotate the follow-up kinds for variety.
-  return i%2||variants.length===1?variants[0]:variants[1+Math.floor(rng()*(variants.length-1))];
+  const usable=variants.filter((q,n)=>!n||q.options.length>=3);
+  return i%2||usable.length===1?usable[0]:usable[1+Math.floor(rng()*(usable.length-1))];
  }).filter(q=>q.options.length>1);
 }
