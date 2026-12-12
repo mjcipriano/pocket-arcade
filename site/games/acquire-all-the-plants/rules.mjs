@@ -23,14 +23,15 @@ export function layer(p){if(['tree','conifer'].includes(p.form))return 'Canopy';
 export const topics=['Name that plant','Botanical names','Field marks','Floriculture','Nursery bench','Forest ID','Bulbs & storage','Design roles'];
 export function pick(list,rng=Math.random){return list[Math.floor(rng()*list.length)]}
 export function mix(list,rng=Math.random){const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-export function quiz(data,topic,misses=[],rng=Math.random){
+// `size` is optional: callers that omit it keep the original five-plant round.
+export function quiz(data,topic,misses=[],rng=Math.random,size=5){
  let pool=data;
  const track={'Floriculture':'F','Nursery bench':'N','Forest ID':'T'}[topic];
  if(track)pool=data.filter(p=>p.ref.some(r=>r.startsWith(track)));
  if(topic==='Bulbs & storage')pool=data.filter(p=>storageOrgans[p.id]);
  if(topic==='Design roles')pool=data.filter(p=>p.ref.some(r=>r[0]==='F'));
- const review=mix(pool.filter(p=>misses.includes(p.id)),rng).slice(0,2);
- const plants=mix([...review,...mix(pool.filter(p=>!review.includes(p)),rng).slice(0,5-review.length)],rng);
+ const review=mix(pool.filter(p=>misses.includes(p.id)),rng).slice(0,Math.max(2,Math.round(size*.4)));
+ const plants=mix([...review,...mix(pool.filter(p=>!review.includes(p)),rng).slice(0,size-review.length)],rng);
  return plants.map((p,i)=>{
   let kind=topic;if(track)kind=['Field marks','Botanical names','Name that plant'][i%3];
   let prompt,answer,others,why=p.clue;

@@ -20,7 +20,7 @@ export function readBackup(text,byId){
  for(const a of s.custom||[])check(obj(a)&&str(a.id)&&a.id.startsWith('class-')&&str(a.name)&&list(a.ids,id)&&!a.url);
  if(s.area!==undefined)check(int(s.area,0,s.zones-1));
  if(s.hut)check(int(s.hut.benches,1)&&list(s.hut.trays,x=>obj(x)&&id(x.id)&&int(x.start)&&int(x.finish)));
- if(s.forcing)check(id(s.forcing.id)&&int(s.forcing.day)&&int(s.forcing.pay));
+ if(s.forcing)check(slot(s.forcing.id)&&int(s.forcing.day)&&int(s.forcing.pay));
  const question=q=>obj(q)&&(!q.id||id(q.id))&&str(q.prompt)&&str(q.answer)&&str(q.why)&&list(q.options,str);
  if(s.session){const r=s.session;check(list(r.qs,question)&&r.qs.length&&int(r.i,0,r.qs.length-1)&&int(r.hits)&&(!r.results||list(r.results,x=>obj(x)&&str(x.station))))}
  check(list(s.bowlMisses||[],question)&&list(s.receipts||[],r=>obj(r)&&list(r.needs,str)));
@@ -29,7 +29,10 @@ export function readBackup(text,byId){
  if(s.expeditions){
   const j=s.expeditions,route=n=>int(n,0,routes.length-1);
   check(obj(j)&&int(j.releases)&&int(j.used,0,2)&&int(j.usageDay)&&list(j.ward,x=>obj(x)&&id(x.id)&&int(x.health,0,100)&&int(x.last)&&int(x.care,0,treatments.length-1))&&list(j.log,x=>obj(x)&&id(x.id)&&route(x.route)));
-  if(j.trip){const t=j.trip;check(route(t.route)&&id(t.id)&&list(t.choices,id)&&t.choices.includes(t.id)&&list(t.path,m=>markers.includes(m))&&t.path.length===3&&int(t.step,0,3)&&int(t.errors)&&list(t.wrong,id)&&['map','walk','identify','collect'].includes(t.stage)&&(['walk','map'].includes(t.stage)?t.step<3:t.step===3))}
+  if(j.trip){const t=j.trip;check(route(t.route)&&id(t.id)&&list(t.choices,id)&&t.choices.includes(t.id)&&list(t.path,m=>markers.includes(m))&&t.path.length>=3&&t.path.length<=6&&int(t.step,0,t.path.length)&&int(t.errors)&&list(t.wrong,id)&&['map','walk','identify','collect'].includes(t.stage)&&(['walk','map'].includes(t.stage)?t.step<t.path.length:t.step===t.path.length))}
  }
+ for(const key of ['quizDay','stall','today','goals','tour','ledger','seen'])if(s[key]!==undefined)check(obj(s[key]));
+ for(const key of ['festivals','setRewards'])if(s[key]!==undefined)check(Array.isArray(s[key]));
+ for(const key of ['answerStreak','saleStreak'])if(s[key]!==undefined)check(int(s[key]));
  const restored={...fresh(),...s};initialize(restored);return restored;
 }

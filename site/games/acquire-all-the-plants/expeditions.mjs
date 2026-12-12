@@ -16,6 +16,10 @@ export const markers=['Bridge','Gate','Bench','Pond'];
 export function journal(s){return s.expeditions??={trip:null,ward:[],log:[],releases:0,usageDay:0,used:0}}
 export const capacity=s=>2+Math.min(3,Math.floor(journal(s).releases/3));
 export const tickets=s=>journal(s).usageDay===s.day?2-journal(s).used:2;
+// Seasoned rescuers get longer trails and more convincing lookalikes.
+export const trailLength=s=>3+Math.min(2,Math.floor(journal(s).releases/3));
+export const labelCount=s=>4+Math.min(2,Math.floor(journal(s).releases/4));
+function trail(length,rng){const path=[];while(path.length<length){const m=pick(markers,rng);if(m!==path[path.length-1]&&(path.length>=markers.length||!path.includes(m)))path.push(m)}return path}
 export function depart(s,route,pool,rng=Math.random){
  const j=journal(s),list=pool.filter(routes[route].match);
  if(j.trip||tickets(s)<=0||!list.length)return false;
@@ -23,9 +27,12 @@ export function depart(s,route,pool,rng=Math.random){
  const rare=list.filter(p=>nurseryTier(p)===2),seek=rare.length&&rng()<Math.min(.45,.13+j.releases*.025);
  const available=seek?rare:list,seasonal=available.filter(p=>profile(p).bloom===daySeason(s.day));
  const target=pick(seasonal.length&&rng()<.35?seasonal:available,rng);
- const peers=mix(pool.filter(p=>p.n!==target.n&&p.s!==target.s),rng).sort((a,b)=>Number(b.form===target.form)-Number(a.form===target.form));
- const choices=[target];for(const p of peers){if(!choices.some(q=>q.n===p.n))choices.push(p);if(choices.length===4)break}
- j.trip={route,id:target.id,choices:mix(choices,rng).map(p=>p.id),path:mix(markers,rng).slice(0,3),step:0,stage:'map',errors:0,wrong:[],day:s.day};
+ const alike=p=>2*Number(p.form===target.form)+Number(p.color===target.color)+2*Number(p.s.split(' ')[0]===target.s.split(' ')[0]);
+ const peers=mix(pool.filter(p=>p.n!==target.n&&p.s!==target.s),rng),ranked=[...peers].sort((a,b)=>alike(b)-alike(a));
+ // Lookalikes (same genus, form and colour) crowd the labels as rescues are established.
+ const total=labelCount(s),close=Math.min(total-1,1+Math.floor(j.releases/2));
+ const choices=[target];for(const p of [...ranked.slice(0,close),...peers]){if(!choices.some(q=>q.n===p.n))choices.push(p);if(choices.length===total)break}
+ j.trip={route,id:target.id,choices:mix(choices,rng).map(p=>p.id),path:trail(trailLength(s),rng),step:0,stage:'map',errors:0,wrong:[],day:s.day};
  return true;
 }
 export function walk(s,mark){
