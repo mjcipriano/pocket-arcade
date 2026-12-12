@@ -5,6 +5,8 @@ import {backupText,readBackup} from './backup.mjs';
 import * as R from './rules.mjs';
 import * as H from './husbandry.mjs';
 import {icon,landscape,estate,mapLocations,trailMap,awardShelf,workbench,exhibit,lifeSprite} from './art.mjs';
+import {items as idItems,lists as idLists,itemById,categoryNames} from './ident.mjs';
+import {itemIcon} from './identart.mjs';
 import {fx} from '../../shared/feedback.mjs';
 
 const $=id=>document.getElementById(id);
@@ -61,7 +63,9 @@ const [plants,archives]=await Promise.all(['catalog','sets'].map(async name=>{
 })).catch(()=>{board.textContent='The plant files could not be opened. Reconnect and refresh to install the garden.';throw Error('Catalog unavailable')});
 const byId=new Map(plants.map(p=>[p.id,p]));
 const key='pocket-arcade:acquire-all-the-plants:v1';
-let state=R.fresh();try{const data=JSON.parse(localStorage.getItem(key));if(data?.v===1)state={...state,...data}}catch{}
+// Gardens started under the current rules (era 2) begin with a smaller purse and a costlier first expansion; older saves keep their terms.
+const newGarden=()=>({...R.fresh(),coins:45,era:2});
+let state=newGarden();try{const data=JSON.parse(localStorage.getItem(key));if(data?.v===1){state={...R.fresh(),...data}}}catch{}
 // New fields always get defaults here so older saves and backups keep loading.
 function upgrade(s){
  s.custom??=[];s.active??='all';s.studied??={};s.best??={};s.mistakes??=[];s.wins??=[];s.awards??=[];s.orders??=[];
@@ -79,7 +83,10 @@ function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{messag
 const setName=a=>[a.name,a.division,a.years].filter(Boolean).join(' · ');
 const sets=()=>[...archives,...state.custom];
 const current=()=>sets().find(a=>a.id===state.active);
-const eligible=()=>{const a=current();return a?a.ids.map(id=>byId.get(id)).filter(Boolean):plants};
+// A set may carry the wording of its own contest list; those labels become the plant's name while that set is studied.
+const labelled=new Map();
+const eligible=()=>{const a=current();if(!a)return plants;if(!a.labels)return a.ids.map(id=>byId.get(id)).filter(Boolean);
+ if(!labelled.has(a.id))labelled.set(a.id,a.ids.map(id=>byId.get(id)).filter(Boolean).map(p=>a.labels[p.id]?{...p,n:a.labels[p.id],listed:p.n}:p));return labelled.get(a.id)};
 // A plant counts as held while any copy (the original or an `id~n` duplicate) is planted.
 const heldIds=()=>new Set(Object.keys(state.owned).map(slot=>slot.split('~')[0]));
 const slotsOf=id=>Object.keys(state.owned).filter(slot=>slot.split('~')[0]===id);
@@ -91,6 +98,8 @@ let knownLevel=H.level(state),lastCoins=state.coins,shownCoins=state.coins,lastC
 const pending=[],openFolds=new Set(),stallView={query:'',form:'All forms',trait:'All traits',limit:12};
 function seeded(seed){return()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const festival=()=>state.day%6===0;
+const zoneTerms=i=>{const z=R.zones[i];return z&&i===1&&state.era>=2?[z[0],z[1],120,8]:z};
+function openZone(){const next=zoneTerms(state.zones);if(!next||state.coins<next[2]||R.count(state)<next[3])return false;state.coins-=next[2];state.zones++;return true}
 const visitorsToday=()=>H.dailyVisitors(state)+(festival()?3:0);
 // --- Daily goals -----------------------------------------------------------
 const goalKinds={tended:['Tend # plants',4],packed:['Pack # batches of stall stock',4],sold:['Serve # market customers',6],perfect:['Make # perfect-match sale',7],answers:['Answer # quiz questions correctly',6],found:['Discover # new plant',8],shows:['Enter # exhibit',7],trips:['Complete # expedition',6],coins:['Earn # coins',5]};
@@ -116,7 +125,7 @@ function tourMark(step){
 }
 function nextGoal(){
  const t=state.tour;if(!t.dismissed){const step=tourSteps.find(([k])=>!t[k]);if(step)return 'Next · '+step[1]+' ('+step[2]+')'}
- const zoneNext=R.zones[state.zones],total=R.count(state);
+ const zoneNext=zoneTerms(state.zones),total=R.count(state);
  if(zoneNext&&state.coins>=zoneNext[2]&&total>=zoneNext[3])return 'Next · You can open the '+zoneNext[0].toLowerCase()+' (Garden › Property)';
  const dead=Object.values(state.owned).filter(x=>!x.health).length;if(dead)return 'Next · '+dead+' spent '+(dead===1?'plant needs':'plants need')+' replanting or clearing';
  const open=goals().list.find(g=>!g.done);if(open)return 'Goal · '+goalText(open)+' · '+Math.min(open.n,today()[open.k]||0)+' / '+open.n;
@@ -142,12 +151,13 @@ function collectionRewards(notes){
   const pay=setPrize(a);state.coins+=pay;H.earn(state,20);notes.push('Set complete · '+a.name+' · +'+pay+' coins');cheer('Set complete!',a.name+' · +'+pay+' coins');fx.cue('win');
  }
 }
+function coinPop(n){if(calm.matches)return;const pop=el('span','+'+n,'coinPop');pop.setAttribute('aria-hidden','true');$('wallet').after(pop);setTimeout(()=>pop.remove(),420)}
 function badge(){fx.badge('acquire-all-the-plants',R.count(state)+' / '+plants.length+' plants · Level '+H.level(state))}
 function refresh(msg){
  const notes=msg?[msg]:[],found=R.count(state)-lastCount;
  if(found>0){lastCount+=found;bump('found',found)}else lastCount=R.count(state);
  collectionRewards(notes);
- const gain=state.coins-lastCoins;if(gain>0){state.ledger.earned+=gain;bump('coins',gain)}lastCoins=state.coins;
+ const gain=state.coins-lastCoins;if(gain>0){state.ledger.earned+=gain;bump('coins',gain);coinPop(gain)}lastCoins=state.coins;
  notes.push(...pending.splice(0));
  const current=H.level(state);if(current>knownLevel){knownLevel=current;notes.push('Garden society level '+current+'!');cheer('Level '+current,state.title+' · '+H.dailyVisitors(state)+' market visitors a day');fx.cue('level')}
  save();render();badge();if(notes.length)message(notes.join(' · '))
@@ -238,7 +248,7 @@ function preferences(){
  board.append(group('panel',el('h3','Start over'),el('p','Begin a brand-new garden on day 1. Your current collection, coins, class sets and ribbons are erased from this device.'),button('Start a new garden…',()=>{
   const sure=el('input');sure.type='checkbox';const label=el('label','','confirmRow');label.append(sure,' I understand this erases day '+state.day+' · '+R.count(state)+' species · '+state.coins+' coins.');
   const wipe=button('Erase and start a new garden',()=>{
-   const next=upgrade(R.fresh());try{localStorage.setItem(key,JSON.stringify(next))}catch{message('Reset failed. Your existing garden is still saved.');return}
+   const next=upgrade(newGarden());try{localStorage.setItem(key,JSON.stringify(next))}catch{message('Reset failed. Your existing garden is still saved.');return}
    state=next;knownLevel=H.level(state);lastCoins=shownCoins=state.coins;lastCount=R.count(state);zone=0;plotPage=0;page=0;term='';filter='All';gardenView='Plot';trailView='Trails';showView='Knowledge bowl';top=false;marketTab='Stall';tab='Garden';stageSeen.clear();picked.clear();openFolds.clear();dialog.close();render();badge();window.scrollTo(0,0);message('A new garden begins.');
   },'danger',true);sure.onchange=()=>wipe.disabled=!sure.checked;
   modal('Start a new garden?',el('p','This cannot be undone. Save a backup first if you might want this garden again.'),button('Export a backup first',exportFile,'primary'),label,wipe,button('Keep my garden',()=>dialog.close()));
@@ -378,10 +388,10 @@ function hut(){
 
 function travel(i){
  if(i<state.zones){zone=state.area=i;plotPage=0;gardenView='Plot';if(dialog.open)dialog.close();refresh();window.scrollTo(0,0);return}
- const [name,cap,cost,need]=R.zones[i],c=el('canvas','','scene');
+ const [name,cap,cost,need]=zoneTerms(i),c=el('canvas','','scene');
  landscape(c,[],i,R.daySeason(state.day),false,state,H.stage);
  const next=i===state.zones,can=next&&state.coins>=cost&&R.count(state)>=need;
- modal(name,c,el('p',H.sites[i].detail),el('p',cap+' spaces · '+(H.sites[i].warm?'Winter shelter':'Open air')),el('p',next?'Requires '+need+' discoveries and '+cost+' coins.':'Open '+R.zones[i-1][0]+' first.'),button('Open and visit · '+cost+' coins',()=>{if(next&&R.unlockZone(state)){H.earn(state,12);fx.cue('win');cheer(name+' opened',cap+' new spaces');travel(i)}},'primary',!can));
+ modal(name,c,el('p',H.sites[i].detail),el('p',cap+' spaces · '+(H.sites[i].warm?'Winter shelter':'Open air')),el('p',next?'Requires '+need+' discoveries and '+cost+' coins.':'Open '+R.zones[i-1][0]+' first.'),button('Open and visit · '+cost+' coins',()=>{if(next&&openZone()){H.earn(state,12);fx.cue('win');cheer(name+' opened',cap+' new spaces');travel(i)}},'primary',!can));
 }
 function receiptBook(){
  modal('Market ledger',el('h3',state.sales+(state.sales===1?' customer served':' customers served')),...(state.receipts.length?state.receipts.map(r=>group('panel',el('strong','Day '+r.day+' · '+r.name+' bought '+r.plant),el('p',r.kind+' · '+r.needs.join(' + ')),el('p',(r.match==='partial'?'Partial match · ':'')+r.base+' base + '+r.requestBonus+' request + '+r.supplyBonus+' stock premium'+(r.tip?' + '+r.tip+' tip':'')+' = '+(r.base+r.requestBonus+r.supplyBonus+(r.tip||0))+' coins · '+r.points+' points'))):[el('p','Your first completed sale will appear here.')]));
@@ -592,9 +602,9 @@ function garden(){
  board.append(group('actions',button('Propagation hut',hut),button('Next day →',day)));return;
  }
  board.append(mapPanel());
- const next=R.zones[state.zones], total=R.count(state);const progress=el('progress','','progress');progress.max=plants.length;progress.value=total;
+ const next=zoneTerms(state.zones), total=R.count(state);const progress=el('progress','','progress');progress.max=plants.length;progress.value=total;
  board.append(group('panel',el('h3','Property ledger'),button('Titles and awards',profileBook),trophies(),el('p',state.honors.filter(n=>H.honors.some(h=>h[0]===n&&h[3]==='Award')).join(' · ')),el('small',state.title+' · Level '+H.level(state)),el('p',total+' / '+plants.length+' discovered · '+occupants().length+' planted'),progress));
- if(next)board.append(group('panel',el('h3','Expand to the '+next[0].toLowerCase()),el('p',next[1]+' more spaces · requires '+next[3]+' collected plants.'),button('Open for '+next[2]+' coins',()=>{if(R.unlockZone(state)){gardenView='Plot';zone=state.area=state.zones-1;plotPage=0;H.earn(state,12);fx.cue('win');cheer(next[0]+' opened',next[1]+' new spaces');refresh('New grounds opened.')}},'',state.coins<next[2]||total<next[3])));
+ if(next)board.append(group('panel',el('h3','Expand to the '+next[0].toLowerCase()),el('p',next[1]+' more spaces · requires '+next[3]+' collected plants.'),button('Open for '+next[2]+' coins',()=>{if(openZone()){gardenView='Plot';zone=state.area=state.zones-1;plotPage=0;H.earn(state,12);fx.cue('win');cheer(next[0]+' opened',next[1]+' new spaces');refresh('New grounds opened.')}},'',state.coins<next[2]||total<next[3])));
  if(state.zones>3&&state.glass<3){const cost=160*(state.glass+1);board.append(group('panel',el('h3','Glasshouse improvements'),el('p','Each level improves glasshouse cuttings. Level one also opens year-round catalog orders.'),button('Upgrade to level '+(state.glass+1)+' · '+cost+' coins',()=>{if(state.coins>=cost){state.coins-=cost;state.glass++;fx.cue('level');refresh('Glasshouse upgraded.')}},'',state.coins<cost)))}
 
 }
@@ -605,7 +615,7 @@ function market(){
  if(stock.length)board.append(group('grid',...stock.map(p=>plantCard(p,(state.wishes.includes(p.id)?'★ Requested · ':'')+(held.has(p.id)?'In your garden':'◈ '+R.price(p))))));
  else board.append(el('p','This set has no seasonal stock today. Advance the season or use an upgraded glasshouse.','panel'));
  const requests=[...pool].sort((a,b)=>R.seedOf(state.day+'order'+a.id)-R.seedOf(state.day+'order'+b.id));
- const wanted=state.wishes.map(id=>byId.get(id)).filter(p=>p&&pool.includes(p));
+ const wanted=state.wishes.map(id=>byId.get(id)).filter(p=>p&&pool.some(q=>q.id===p.id));
  if(wanted.length)board.append(group('panel',el('h3','Customer wish list'),el('p','Visitors left asking for these. A perfect sale of one pays a 5-coin wish bonus.','hint'),group('actions',...wanted.map(p=>button(p.n+(held.has(p.id)?' ✓':''),()=>specimen(p))))));
  const available=requests.filter(p=>held.has(p.id));const requestsToday=[...available.slice(0,1),...requests.filter(p=>p!==available[0]).slice(0,2)];
  board.append(el('h2','Florist commissions'),el('p','Supply a nursery cutting for a premium. One order per plant each day.','intro'));
@@ -619,7 +629,9 @@ function specimen(p){
  const x=bed(p),inSet=eligible().some(q=>q.id===p.id);
  const thumbs=group('thumbs',...['Side','Overhead'].map((v,i)=>{const f=el('figure');f.append(icon(p,!!i,86,x?H.stage(p,x,state):'Mature',R.daySeason(state.day)),el('figcaption',v));return f}));
  const study=el('p',stars(p.id)+' Study mastery · '+(state.studied[p.id]||0)+' correct quiz '+((state.studied[p.id]||0)===1?'answer':'answers')+(state.mistakes.includes(p.id)?' · on your review list':''),'hint mastery');study.setAttribute('aria-label','Study mastery '+mastery(p.id)+' of 3 stars');
- const parts=[el('i',p.s),thumbs,el('p',p.clue),study];const notes=[el('p',R.formNames[p.form]+' · '+R.layer(p)+' layer · '+R.role(p)+' studio role.','hint')];
+ const parts=[el('i',p.s),thumbs,el('p',p.clue),study];
+ if(p.listed)parts.push(el('small','Named “'+p.n+'” on this contest list; also known as '+p.listed+'.'));
+ if(p.aka)parts.push(el('small',p.aka,'aka'));const notes=[el('p',R.formNames[p.form]+' · '+R.layer(p)+' layer · '+R.role(p)+' studio role.','hint')];
  notes.push(group('chips',...H.profile(p).tags.map(t=>el('span',t,'tag'))));if(x)parts.push(packing(p));
  const stages=el('details');stages.append(el('summary','Growth and decline'));
  const strip=group('lifeStrip');for(const phase of ['Sprout','Young','Mature','Wilting','Dying','Spent']){const fig=el('figure');fig.append(icon(p,false,42,phase,R.daySeason(state.day)),el('figcaption',phase));strip.append(fig)}stages.append(strip);notes.push(stages);
@@ -643,8 +655,34 @@ function specimen(p){
  },'primary',!spaces.length||!sale||state.coins<fee));}
  modal(p.n,...parts,fold('Field notes and references',...notes));
 }
+let guideView='Plants',idList='all',idTerm='',idPage=0;
+function itemCard(x){
+ const rows=[itemIcon(x,112),el('p',x.clue)];
+ if(x.latin)rows.push(el('i',x.latin));
+ if(x.use)rows.push(el('p','Use · '+x.use));
+ if(x.cause)rows.push(el('p',(x.category==='beneficial'?'Role · ':'Cause · ')+x.cause+'.'));
+ if(x.manage)rows.push(el('p',(x.category==='beneficial'?'Why it matters · ':'Management · ')+x.manage));
+ if(x.mouth)rows.push(el('p','Mouthparts · '+x.mouth+' · Economic impact · '+x.impact));
+ if(x.group)rows.push(el('p','Causal category · '+x.group));
+ if(x.note)rows.push(el('p',x.note,'hint'));
+ const list=idLists.find(l=>l.items.includes(x));rows.push(el('small',x.event+' · '+x.list+' · list number '+x.num),el('small','Name and number from the '+list.source+'. The description is a study note written for this game.'),anchor(x.event+' event page ↗',list.url));
+ modal(x.name,...rows);
+}
+function idGuide(){
+ board.append(el('p',idItems.length+' identification items from the national Floriculture, Nursery/Landscape, Forestry and Agronomy lists: tools and supplies, pests, diseases, disorders, weeds, crops, insects and forest products. Practice them at the Showground under the ID stations.','intro'));
+ const input=el('input','','grow');input.type='search';input.placeholder='Search items';input.setAttribute('aria-label','Search identification items');input.value=idTerm;
+ const result=el('div');function results(){
+  const q=idTerm.trim().toLowerCase(),list=idItems.filter(x=>(idList==='all'||x.id.startsWith(idList))&&(!q||[x.name,x.clue,x.latin||'',x.cause||'',categoryNames[x.category]].join(' ').toLowerCase().includes(q)));
+  idPage=Math.max(0,Math.min(idPage,Math.ceil(list.length/18)-1));
+  const prev=button('← Previous',()=>{idPage--;results()},'',idPage===0),next=button('Next →',()=>{idPage++;results()},'',(idPage+1)*18>=list.length);
+  result.replaceChildren(el('p',list.length+' items','hint'),group('grid',...list.slice(idPage*18,idPage*18+18).map(x=>{const b=button('',()=>itemCard(x),'card plant idCard');b.append(itemIcon(x,56),el('strong',x.name),el('small',x.event+' · '+categoryNames[x.category]));return b})),group('row',prev,el('small',(idPage+1)+' / '+Math.max(1,Math.ceil(list.length/18))),next));
+ }
+ input.oninput=()=>{idTerm=input.value;idPage=0;results()};
+ board.append(group('row',input,select('Identification list',[['all','All lists'],...idLists.map(l=>[l.code+'-'+l.category+'-',l.event+' · '+l.title+' ('+l.items.length+')'])],idList,v=>{idList=v;idPage=0;results()})),result);results();
+}
 function guide(){
- const pool=eligible();board.append(group('hero',el('h1','Field guide'),studyPicker()),el('p',pool.filter(p=>state.discovered[p.id]).length+' of '+pool.length+' discovered in this set · '+pool.filter(p=>mastery(p.id)===3).length+' mastered ★★★. Inspect a specimen to study it or place a seasonal order. Stars fill as you answer quiz questions about a plant.','intro'));
+ if(guideView==='ID items'){board.append(group('hero',el('h1','Field guide'),studyPicker()),sections(['Plants','ID items'],guideView,v=>guideView=v));idGuide();return}
+ const pool=eligible();board.append(group('hero',el('h1','Field guide'),studyPicker()),sections(['Plants','ID items'],guideView,v=>guideView=v),el('p',pool.filter(p=>state.discovered[p.id]).length+' of '+pool.length+' discovered in this set · '+pool.filter(p=>mastery(p.id)===3).length+' mastered ★★★. Inspect a specimen to study it or place a seasonal order. Stars fill as you answer quiz questions about a plant.','intro'));
  const held=heldIds(),weakness=p=>(state.mistakes.includes(p.id)?-1:0)+(state.studied[p.id]||0);
  const input=el('input','','grow');input.type='search';input.placeholder='Search plants or catalog codes';input.setAttribute('aria-label','Search field guide');input.value=term;
  const result=el('div');function results(){
@@ -734,7 +772,8 @@ function quizRound(){
  const round=state.session,q=round.qs[round.i],p=byId.get(q.id);
  board.append(el('p',round.topic+' · '+(round.i+1)+' / '+round.qs.length+(state.answerStreak>1?' · streak ×'+state.answerStreak:''),'pill'),el('small',q.station||''),el('h1',q.prompt));const panel=group('panel');
  // Canvas alt text does not reveal the answer to a name-identification round.
- if(p){const illustration=icon(p,false,88);illustration.setAttribute('aria-label','Illustrated practice specimen');panel.append(illustration)}
+ const card=q.item&&itemById.get(q.item);
+ if(p||card){const illustration=p?icon(p,false,88):itemIcon(card,96);illustration.setAttribute('aria-label','Illustrated practice specimen');if(!round.answered)illustration.classList.add('flipIn');panel.append(illustration)}
  function answer(value){if(round.answered)return;const normalize=s=>s.trim().toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'');const correct=q.numeric?value.trim()!==''&&Number(value.replace(/,/g,''))===Number(q.answer):normalize(value)===normalize(q.answer);round.answered=true;round.correct=correct;
  if(correct){round.hits++;state.answerStreak++;round.pay=(round.pay??(round.hits-1)*quizCoin)+quizCoin+streakBonus(state.answerStreak);bump('answers');fx.cue('good',1+Math.min(.5,state.answerStreak*.04))}else{state.answerStreak=0;fx.cue('bad')}
  (round.results??=[]).push({station:q.station||round.topic,correct});
@@ -744,7 +783,7 @@ function quizRound(){
  if(q.key){state.bowlMisses=(state.bowlMisses||[]).filter(card=>card.key!==q.key||card.event!==q.event);if(!correct)state.bowlMisses.push(q)}
  if(correct&&p&&!q.math){state.studied[p.id]=(state.studied[p.id]||0)+1;state.mistakes=state.mistakes.filter(id=>id!==p.id)}
  else if(!correct&&p&&!q.math&&!state.mistakes.includes(p.id))state.mistakes.push(p.id);refresh()}
- if(round.answered){panel.append(el('strong',round.correct?'Correct!':'Answer: '+q.answer),el('p',q.why),button(round.i+1===round.qs.length?'Collect result':'Next question →',()=>{
+ if(round.answered){panel.append(el('strong',round.correct?'Correct!':'Answer: '+q.answer,round.correct?'stamp':'miss'),el('p',q.why),button(round.i+1===round.qs.length?'Collect result':'Next question →',()=>{
  if(++round.i<round.qs.length){round.answered=false;refresh();return}
  const score=Math.round(100*round.hits/round.qs.length),flawless=round.hits===round.qs.length&&round.hits>1,full=(round.pay??round.hits*quizCoin)+(flawless?quizPerfect:0),played=quizDay().rounds,scale=quizScale(played),prize=round.hits?Math.max(1,Math.round(full*scale)):0;
  quizDay().rounds++;record(round.topic,score,prize,Math.ceil(full/4));state.session=null;fx.cue(score>=90?'win':score>=50?'coin':'lose');refresh();const left=Math.max(0,quizFull-quizDay().rounds);

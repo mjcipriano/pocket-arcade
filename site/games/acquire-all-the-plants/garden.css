@@ -68,3 +68,10 @@ details:not(.fold)>summary{min-height:44px;display:flex;align-items:center;curso
  @keyframes burst{from{opacity:1;transform:rotate(var(--a)) translateY(0)}to{opacity:0;transform:rotate(var(--a)) translateY(-90px) scale(.5)}}
 }
 #cheer{inset:58px 0 auto 0;margin:0;border:0;padding:0;background:transparent;width:auto;height:auto;overflow:visible}#cheer:not(:popover-open):not(:has(*)){display:none}
+.itemIcon{image-rendering:pixelated;background:linear-gradient(#f6f3e4,#ebe6d0);border:1px solid var(--line);border-radius:8px}.idCard .itemIcon{align-self:center}
+.coinPop{position:absolute;right:58px;top:30px;color:#ffe496;font-weight:800;pointer-events:none;text-shadow:0 1px 2px #0008}.miss{color:#8f3a2e}.stamp{display:inline-block;color:#2c6a45}
+@media(prefers-reduced-motion:no-preference){
+ .coinPop{animation:coinPop .38s ease-out forwards}@keyframes coinPop{from{opacity:0;transform:translateY(8px) scale(.8)}40%{opacity:1}to{opacity:0;transform:translateY(-12px) scale(1.15)}}
+ .stamp{animation:stamp .3s cubic-bezier(.2,1.6,.4,1)}@keyframes stamp{from{opacity:0;transform:scale(1.8) rotate(-8deg)}to{opacity:1;transform:none}}
+ .flipIn{animation:flipIn .32s ease-out}@keyframes flipIn{from{transform:rotateY(90deg) scale(.9);opacity:.3}to{transform:none;opacity:1}}
+}

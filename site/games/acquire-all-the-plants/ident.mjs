@@ -1,0 +1,612 @@
+// Identification items for FFA career development events: tools, supplies, pests, diseases,
+// disorders, weeds, crops, insects and forest products. Item names and numbers follow the
+// National FFA 2026 handbooks named in `lists`; descriptions are study notes written for this game.
+// Line format: number|name|art|identifying note|cause or Latin name|management or extra
+// A third field starting with @ copies art and notes from `shared`.
+const shared={
+aphid:'bug:aphid|Small, soft, pear-shaped insects clustered on new growth and under leaves; they leave sticky honeydew and white cast skins.|Insect with piercing-sucking mouthparts|Wash off with water, protect lady beetles and lacewings, or use insecticidal soap.',
+scale:'bug:scale|Small immobile bumps or waxy shells stuck to stems and leaves; heavy feeding yellows foliage and leaves sticky honeydew.|Insect with piercing-sucking mouthparts under a protective cover|Treat the mobile crawler stage; horticultural oil smothers settled scales.',
+mite:'bug:mite|Fine pale stippling on leaves with delicate webbing; the tiny eight-legged pests gather under leaves in hot, dry conditions.|Arachnid (eight legs), not an insect; pierces cells and removes their contents|Raise humidity, rinse foliage, release predatory mites or apply a miticide.',
+leafhopper:'bug:leafhopper|Slender wedge-shaped insects that hop or fly sideways when disturbed; feeding causes pale stippling and browned, curled leaf edges.|Insect with piercing-sucking mouthparts|Monitor with sticky cards and treat when numbers build.',
+leafminer:'leaf:mine|Pale winding tunnels or blotches inside a leaf, between its upper and lower surfaces.|Insect larva feeding inside the leaf|Remove mined leaves; time controls for the adults before eggs are laid.',
+slug:'bug:slug|Ragged holes in leaves and flowers with silvery slime trails; soft-bodied animals that feed at night and in damp weather.|Mollusk (not an insect) with rasping mouthparts|Remove hiding places, hand-pick at night, use traps or baits.',
+whitefly:'bug:whitefly|Tiny white moth-like insects that flutter up when a plant is disturbed; scale-like nymphs under leaves produce honeydew.|Insect with piercing-sucking mouthparts|Yellow sticky cards for monitoring; insecticidal soap, oil or biological controls.',
+thrips:'bug:thrips|Very slender, tiny insects hiding in flowers and buds; feeding leaves silvery scars, black specks and distorted blooms.|Insect with rasping-sucking mouthparts; can carry tospoviruses|Blue or yellow sticky cards, screening, predatory mites and insecticide rotation.',
+botrytis:'leaf:graymold|Tan, water-soaked spots on petals and leaves that grow a fuzzy gray mass of spores in cool, humid air.|Fungal (Botrytis cinerea)|Remove spent blooms and debris, space plants, ventilate to lower humidity, apply fungicide if needed.',
+powdery:'leaf:powdery|White to gray powdery patches on the upper leaf surface, buds and young shoots.|Fungal; favored by humid air without needing wet leaves|Improve air movement, grow resistant cultivars, apply fungicide early.',
+rootrot:'stem:rootrot|Plants wilt and yellow although the medium is wet; roots are brown and soft and the outer layer slips off the core.|Water molds (Pythium, Phytophthora) and fungi (Rhizoctonia, Thielaviopsis)|Improve drainage, avoid overwatering, use clean media and containers, discard badly rotted plants.',
+canker:'stem:canker|A sunken, discolored dead area of bark on a stem or trunk; shoots beyond it may wilt and die back.|Fungal or bacterial, usually entering through a wound or stressed tissue|Prune well below the canker in dry weather, disinfect tools, avoid wounding and stress.',
+irondef:'leaf:iron|Newest leaves turn yellow between the veins while the veins stay green.|Abiotic: iron unavailable, most often because the root zone pH is too high|Lower the pH of the medium or soil; apply chelated iron.',
+ndef:'leaf:nitrogen|Older, lower leaves turn evenly pale green to yellow first, and growth is stunted.|Abiotic: too little nitrogen, a mobile nutrient that moves to new growth|Apply a nitrogen fertilizer at the labeled rate.',
+frost:'leaf:frost|Tender new growth turns water-soaked, then limp and black or brown, soon after a cold night.|Abiotic: ice crystals rupture plant cells|Protect or cover tender plants; wait to prune until new growth shows the extent of injury.',
+dampoff:'stem:damping|Seedlings fail to emerge, or pinch in at the soil line and topple over in patches.|Water molds and fungi (Pythium, Rhizoctonia, Fusarium, Phytophthora)|Clean trays and fresh media, good drainage and air movement, avoid overwatering.',
+rust:'leaf:rust|Raised orange, yellow or rusty-brown pustules, usually on the underside of leaves, that rub off as powder.|Fungal; many rusts need two different host plants to complete their life cycle|Remove infected leaves, keep foliage dry, grow resistant cultivars, apply fungicide.',
+ladybeetle:'beetle:#c9342b:spots:#222|Dome-shaped beetle, usually red or orange with black spots; the larva is dark, spiny and alligator-shaped.|Beneficial predator|Adults and larvae eat aphids, scales and mites. Protect them.',
+lacewing:'bug:lacewing|Delicate pale green insect with large, clear, net-veined wings and golden eyes; eggs sit on thin stalks.|Beneficial predator|The larvae, called aphid lions, eat aphids, mites and other soft-bodied pests.'
+};
+const sources={
+ FL:['National FFA Floriculture CDE Handbook, 2026 edition (revised June 2025)','https://www.ffa.org/participate/cdes/floriculture/'],
+ NL:['National FFA Nursery/Landscape CDE Handbook, 2026 edition (revised May 2026)','https://www.ffa.org/participate/cdes/nursery-landscape/'],
+ FO:['National FFA Forestry CDE Handbook, 2026 edition (revised January 2026)','https://www.ffa.org/participate/cdes/forestry/'],
+ AG:['National FFA Agronomy CDE Handbook, 2026 edition (revised January 2026)','https://www.ffa.org/participate/cdes/agronomy/']
+};
+const data={
+'FL|Floriculture|Equipment and supply identification|tool':`
+301|#100 ribbon (satin, sheer, wired)|floral:ribbon:20|The widest ribbon on the list, about 4 inches across. Ribbon numbers rise with width.||Large bows for wreaths, sprays and door pieces.
+302|#3 ribbon (satin, sheer, wired)|floral:ribbon:4|Narrow ribbon about 5/8 inch wide. Ribbon numbers rise with width.||Corsage and boutonniere bows.
+303|#40 ribbon (satin, sheer, wired)|floral:ribbon:14|Wide ribbon about 2 3/4 inches across. Ribbon numbers rise with width.||Bows for large potted plants and large arrangements.
+304|#9 ribbon (satin, sheer, wired)|floral:ribbon:8|Medium ribbon about 1 1/2 inches wide. Ribbon numbers rise with width.||Everyday bows for potted plants and arrangements.
+305|18-gauge floral wire|floral:wire:3|Thick, stiff straight wire. The lower the gauge number, the thicker the wire.||Supports heavy stems and blooms.
+306|28-gauge floral wire|floral:wire:1|Very fine, flexible wire. The higher the gauge number, the thinner the wire.||Delicate corsage work and securing bows.
+307|Anvil-and-blade pruner|tool:anvil|Hand pruner with one straight blade that closes down onto a flat plate (the anvil).||Suited to dead or woody stems; it can crush soft green stems.
+308|Backflow preventer|irrig:backflow|Valve assembly in a water line that lets water flow one way only.||Keeps fertilizer or pesticide solution from being drawn back into the clean water supply.
+309|Bouquet sleeve|floral:sleeve|Cone-shaped clear plastic or paper wrap that slides over a bunch of flowers or a potted plant.||Protects blooms in handling and transport.
+310|Bulb planter|tool:bulbplanter|Hand tool with a tapered metal cylinder, often marked for depth, that lifts out a plug of soil.||Makes a planting hole for bulbs.
+311|Cardette|floral:cardette|Plastic pick with a pronged head, pushed into an arrangement or pot.||Holds the enclosure card.
+312|Cell pack containers|pot:cellpack|Thin plastic packs of joined small cells that fit into a flat.||Bedding plants are grown and sold in them.
+313|Ceramic container|pot:ceramic|Glazed, fired clay container that holds water.||Used for arrangements and as a decorative pot.
+314|Chemical resistant gloves|gear:gloves|Unlined, long-cuffed gloves of nitrile, neoprene or similar material.||Worn when mixing and applying pesticides; the label names the type required.
+315|Chenille stem|floral:chenille|Wire covered in short fuzzy fibers, also called a pipe cleaner.||Used in corsage and craft work; the fibers can carry water to a stem.
+316|Coconut coir|media:coir|Brown, fibrous material made from coconut husks, sold loose or as compressed bricks.||A growing-media component that holds water and air; an alternative to peat.
+317|Compressed air sprayer|irrig:pumpsprayer|Tank with a hand pump on top, a hose and a spray wand.||Pumping pressurizes the tank to spray pesticides or other liquids.
+318|Corsage box|floral:corsagebox|Small clear or windowed box.||Packages and protects a finished corsage or boutonniere.
+319|Corsage pin|floral:pin|Long straight pin with a pearl or teardrop head.||Fastens a corsage or boutonniere to clothing.
+320|Corsage snips|tool:snips|Small, light scissors-like cutters with short blades.||Used for fine cutting in corsage and detail work.
+321|Drip emitter, irrigation|irrig:emitter|Small plastic device that plugs into irrigation tubing and releases water a drop at a time.||Delivers a measured flow to one pot or plant.
+322|Dry foam|media:dryfoam|Firm, dense foam, usually gray or brown, that does not absorb water.||Holds dried and artificial stems.
+323|Dust mask|gear:dustmask|Light cup-shaped mask over the nose and mouth, held by elastic bands.||Filters nuisance dust such as peat and perlite; it does not protect against pesticide vapors.
+324|Duster|irrig:duster|Applicator with a hopper and a plunger or hand crank.||Blows dry pesticide dust onto plants.
+325|Ellepot propagation cubes|media:ellepot|Small plugs of growing mix wrapped in a thin paper sleeve, set in a tray.||Used to root cuttings and start seedlings; the paper breaks down after planting.
+326|Enclosure card|floral:card|Small card with a matching envelope.||Carries the sender's message with a floral order.
+327|Fern (greening) pins|floral:greeningpin|U-shaped wire pins shaped like hairpins.||Pin moss and foliage to foam or wreath forms.
+328|Fertilizer injector|irrig:injector|Device plumbed into the water line with a suction tube running to a stock tank.||Meters concentrated fertilizer solution into irrigation water at a set ratio.
+329|Floral adhesive|floral:adhesive|Clear liquid glue in a tube that bonds to fresh, moist plant tissue.||Used for corsages and glued designs.
+330|Floral foam|media:foam|Green, lightweight brick that soaks up water.||Holds fresh stems in place and supplies them with water.
+331|Floral knife|tool:knife|Small knife with a short, sharp, straight blade, often folding.||Makes clean angled cuts on flower stems.
+332|Floral preservative|floral:preservative|Powder in packets or liquid concentrate that is mixed into vase water.||Supplies sugar, lowers pH and slows microbial growth to extend vase life.
+333|Floral stem tape|floral:stemtape|Stretchy, waxy paper tape, often green, that sticks to itself when stretched.||Covers wires and binds corsage stems.
+334|Fogger|irrig:fogger|Machine that breaks liquid into a very fine mist that hangs in the air.||Applies pesticides or adds humidity throughout a greenhouse.
+335|Gas mask|gear:gasmask|Full-face mask with a clear lens and a filter canister.||Protects the eyes and lungs from toxic gases and vapors.
+336|Glass vase|pot:vase|Clear glass container.||Holds water for fresh cut arrangements.
+337|Glue gun|floral:gluegun|Pistol-shaped electric tool that melts glue sticks and releases glue through a nozzle.||Attaches dry and artificial materials.
+338|Glue pan|floral:gluepan|Small electric heated pan that keeps glue pellets melted.||Stems and materials are dipped into the glue.
+339|Glue sticks|floral:gluestick|Solid cylinders of hot-melt glue.||Loaded into a glue gun.
+340|Granular fertilizer|media:granular|Dry fertilizer in small uncoated granules.||Spread over or mixed into soil; nutrients become available as it dissolves.
+341|Greenhouse thermostat|meter:thermostat|Temperature-sensing control mounted at plant level, often in a shaded, aspirated box.||Switches heaters, fans and vents on and off.
+342|Hanging basket|pot:basket|Pot fitted with wire or plastic hangers and a hook.||Grows trailing plants overhead.
+343|Hearing protection|gear:earmuff|Padded ear muffs on a headband, or ear plugs.||Reduces noise from engines and machinery.
+344|Hook-and-blade pruners (bypass pruners)|tool:bypass|Hand pruner whose curved blade slides past a curved hook like scissors.||Makes clean, close cuts on live green stems.
+345|Hose punch|irrig:punch|Hand tool with a sharp hollow tip.||Punches holes in polyethylene pipe for drip emitters and tubing.
+346|Hose repair coupling|irrig:coupling|Barbed or clamping fitting that joins two cut ends of hose.||Mends a hose after a damaged section is cut out.
+347|Hose-end repair fitting|irrig:endfitting|Replacement threaded male or female hose end that clamps onto cut hose.||Replaces a damaged hose end.
+348|Hose-end sprayer|irrig:hosesprayer|Spray head on a jar that screws onto a garden hose.||Water flow draws concentrate from the jar and sprays the mixture.
+349|Hose-end washer|irrig:washer|Flat rubber ring that seats inside the female hose coupling.||Seals the connection so it does not leak.
+350|Impulse sprinkler|irrig:impulse|Sprinkler whose spring-loaded arm strikes the water stream, turning the head in steps.||Waters a full or partial circle.
+351|Drip irrigation tape|irrig:driptape|Thin-walled flat tubing with emitters built in at regular spacing.||Laid along crop rows to water at the roots.
+352|Irrigation timer|irrig:timer|Clock or electronic controller connected to irrigation valves.||Turns watering on and off on a schedule.
+353|Mist nozzle (mist bed)|irrig:mist|Small nozzle that breaks water into a very fine spray.||Keeps cuttings moist in a propagation bed.
+354|Nosegay holder|floral:nosegay|Plastic handle topped with a cage of floral foam.||Holds the stems of a hand-held bouquet.
+355|Nursery container|pot:nursery|Sturdy plastic pot, usually black, with drain holes, sized by trade gallon.||Grows and sells woody plants and perennials.
+356|Oscillating sprinkler|irrig:oscillating|Sprinkler with a curved bar of nozzles that rocks back and forth.||Waters a rectangular area.
+357|Peat moss|media:peat|Brown, fibrous, partly decomposed sphagnum from bogs; acidic.||A growing-media base that holds water well.
+358|Peat pots|pot:peat|Pots pressed from peat and wood fiber.||Planted pot and all; roots grow through the walls.
+359|Pest strips|floral:peststrip|Strips or cards hung among plants; sticky yellow cards are the usual kind.||Trap flying insects so pest numbers can be monitored.
+360|pH testing meter|meter:ph|Hand-held meter with a probe and a digital display.||Measures how acidic or alkaline a solution or medium is.
+361|Polyethylene film|floral:film|Clear, flexible plastic sheeting sold on large rolls.||Covers greenhouses, usually in two air-inflated layers.
+362|Polyethylene pipe|irrig:polypipe|Flexible black plastic pipe sold in coils.||Carries low-pressure irrigation water; emitters are punched into it.
+363|Pot covers|pot:cover|Decorative foil, paper or plastic wraps that slip over a pot.||Dress up a potted plant for sale.
+364|Propagation mat|floral:mat|Flat rubber or plastic mat with an electric heating element inside.||Gives bottom heat to speed germination and rooting.
+365|Propagation trays|pot:tray|Shallow plastic flats, plain or divided into many small plug cells.||Used to start seeds and root cuttings.
+366|PVC (polyvinyl chloride) pipe|irrig:pvc|Rigid white plastic pipe joined with primer and solvent cement.||Used for irrigation main and supply lines.
+367|PVC pipe cutter|tool:pvccutter|Ratcheting hand cutter with one wide blade closing into a curved cradle.||Makes clean square cuts on plastic pipe.
+368|Resin-coated fertilizer|media:resin|Small round beads (prills) with a hard coating.||Controlled-release fertilizer: nutrients pass slowly through the coating over months.
+369|Respirator|gear:respirator|Half-face mask with replaceable filter cartridges on each side.||Filters pesticide vapors and particles; the label names the cartridge type.
+370|Ribbon shears|tool:shears|Sharp scissors with long straight blades.||Reserved for cutting ribbon and fabric cleanly.
+371|Rice hulls|media:hulls|Light tan, boat-shaped seed husks.||Used in growing media for aeration, and as a top-dressing.
+372|Rockwool propagation cubes|media:rockwool|Cubes of spun mineral fiber, pale yellow-gray and spongy.||A sterile medium for seeds and cuttings, common in hydroponics.
+373|Rose and stem flower stripper|tool:stripper|Hand-held tool of metal or plastic that closes around a stem and is pulled downward.||Removes thorns and leaves from stems.
+374|Safety goggles|gear:goggles|Close-fitting eye protection with a flexible frame and strap.||Shields eyes from splashes and flying debris.
+375|Sand|media:sand|Coarse mineral grains.||Adds weight and drainage to growing media; used in propagation.
+376|Scoop shovel|tool:scoop|Shovel with a wide, deep, flat-bottomed blade.||Moves loose material such as media, mulch or grain.
+377|Shade fabric|floral:shade|Woven or knitted mesh, usually black, rated by the percent of light it blocks.||Reduces light and heat over a crop.
+378|Sharpening stone|tool:stone|Flat rectangular abrasive block.||Hones knife and pruner blades.
+379|Sheet moss|media:sheetmoss|Flat, green, carpet-like pieces of moss.||Covers soil or foam in dish gardens and designs.
+380|Siphon injector|irrig:siphon|Small brass fitting between faucet and hose with a thin suction tube to a bucket.||Draws concentrated fertilizer into the hose water at a fixed ratio of about 1:16.
+381|Soil moisture meter|meter:moisture|Meter with a long metal probe and a dial or display.||Shows how wet the root zone is.
+382|Solenoid valve|irrig:solenoid|Irrigation valve topped with a cylinder that has two wires.||Opens and closes electrically on a signal from a timer or controller.
+383|Spaghetti tubing (1/4 inch diameter or less)|irrig:spaghetti|Very thin, flexible tubing.||Carries water from a supply line to individual pots.
+384|Spanish moss|media:spanish|Gray, stringy, hanging strands; a rootless bromeliad (Tillandsia usneoides), not a true moss.||Covers mechanics and soil in designs.
+385|Sphagnum moss|media:sphagnum|Long, light tan, stringy fibers of dried bog moss.||Lines wire baskets and holds moisture in mossed designs.
+386|Spray suit|gear:suit|Hooded, chemical-resistant coverall.||Keeps pesticide off the skin and clothing during application.
+387|Square point (flat) shovel|tool:square|Shovel with a flat, straight-edged blade.||Scoops from hard flat surfaces and cuts straight edges.
+388|Styrofoam|media:styrofoam|White, rigid, lightweight plastic foam in sheets, blocks and shapes.||A base for dried and artificial designs.
+389|Sure-Stik cling|floral:cling|Sticky, waterproof putty sold as a ribbon on a roll.||Anchors pin holders and anchor pins to a dry container.
+390|Tulle|floral:tulle|Fine, stiff netting fabric sold on rolls.||Adds a soft backing to corsages and bouquets.
+391|Vermiculite|media:vermiculite|Light, gold-tan, shiny flakes of heat-expanded mica.||Holds water and nutrients in growing media and covers germinating seed.
+392|Water breaker|irrig:breaker|Round nozzle head with many small holes, fitted to a hose or wand.||Gives a soft, full flow that does not wash out the medium.
+393|Water picks|floral:waterpick|Pointed plastic tube with a rubber cap.||Filled with water and pushed into a design to supply a single stem.
+394|Water soluble fertilizer|media:soluble|Fine crystals, often dyed blue or green.||Dissolves completely in water for liquid feeding.
+395|Water tubes|floral:watertube|Round-bottomed plastic vial with a rubber cap.||Holds water for one stem, as in boxed flowers or corsages.
+396|Waterproof container tape|floral:tape|Narrow, strong, water-resistant tape, usually green, white or clear.||Straps floral foam into a container.
+397|Wire cutter|tool:wirecutter|Pliers-like tool with short hardened jaws.||Cuts floral wire and wired stems without damaging scissors.
+398|Wooden pick|floral:woodpick|Short pointed wooden stick, usually green, with a fine wire attached at the top.||Lengthens or stiffens a stem for insertion into foam.
+399|Wrist corsage holder|floral:wristlet|Elastic or snap-on band with a small mounting plate.||Holds a corsage on the wrist.`,
+'FL|Floriculture|Disorder identification|disorder':`
+401|Cold temperature (freeze)|@frost
+402|Cold water damage|leaf:coldwater|Pale yellow or white rings and blotches on leaves that were wetted with cold water; classic on African violet.|Abiotic: water much colder than the leaf damages leaf cells|Water with room-temperature water and keep it off the foliage.
+403|Ethylene damage|leaf:ethylene|Buds and petals drop, leaves bend downward, and flowers fade or fail to open early.|Abiotic: ethylene gas from ripening fruit, decaying plant material, engine exhaust or faulty heaters|Ventilate, keep fruit and exhaust away from flowers, remove dying plant material, service heaters.
+404|Insufficient water damage|leaf:wilt|Plants wilt, lower leaves yellow and drop, and leaf edges turn dry and brown.|Abiotic: the root zone is too dry|Water thoroughly and check irrigation coverage.
+405|Iron deficiency|@irondef
+406|Nitrogen deficiency|@ndef
+407|Phosphorus deficiency|leaf:phosphorus|Stunted plants with dark green older leaves that develop purple or reddish tints.|Abiotic: too little available phosphorus, often worsened by cold root zones|Supply phosphorus; keep the root zone warm enough for uptake.
+408|Botrytis (gray mold)|@botrytis
+409|Damping-off|@dampoff
+410|Downy mildew|leaf:downy|Yellow, angular patches on the upper leaf surface with gray to purplish fuzz directly beneath on the underside.|Water mold (oomycete); needs wet leaves and humid air|Keep leaves dry, lower humidity, remove infected plants, apply fungicides labeled for downy mildew.
+411|Leaf spot (black)|leaf:blackspot|Dark brown to black spots on leaves, often with a yellow halo; spotted leaves yellow and drop.|Mostly fungal; black spot of rose (Diplocarpon rosae) is the classic example|Remove infected leaves, water at the base, improve air movement, apply fungicide.
+412|Powdery mildew|@powdery
+413|Root rot|@rootrot
+414|Rust|@rust
+415|Stem rot|stem:rot|A dark, soft or sunken lesion on the stem at or near the soil line; the plant wilts and collapses.|Fungi (Rhizoctonia, Sclerotinia) and water molds|Avoid deep planting and overwatering; discard infected plants and sanitize.
+416|Tospovirus (INSV and TSWV)|leaf:virus|Ring spots, dark streaks and brown dead patches on leaves and stems, with stunted, distorted growth.|Viral (impatiens necrotic spot virus and tomato spotted wilt virus), spread by thrips|No cure: discard infected plants, control thrips and remove weed hosts.
+417|Aphids|@aphid
+418|Fungus gnats|bug:gnat|Small, dark, long-legged flies running over wet media; the clear larvae with black heads feed on roots.|Insect; larvae chew roots and can spread root disease|Let the medium surface dry, use yellow sticky cards, apply biological larvicides.
+419|Leaf miner|@leafminer
+420|Leafhopper|@leafhopper
+421|Mealybugs|bug:mealybug|White, cottony, waxy masses in leaf axils and on stems, with sticky honeydew.|Insect with piercing-sucking mouthparts|Isolate infested plants; dab with alcohol, apply soap or oil, or release predators.
+422|Scale|@scale
+423|Shore flies|bug:shorefly|Stout dark flies with pale spots on the wings, resting on algae-covered wet surfaces.|Insect; feeds on algae and is mainly a nuisance that leaves fecal specks|Control algae and correct overwatering.
+424|Snails/slugs|@slug
+425|Spider mites|@mite
+426|Thrips|@thrips
+427|Whiteflies|@whitefly`,
+'NL|Nursery/Landscape|Pests|pest':`
+218|Aphid|@aphid
+219|Bagworm|bug:bagworm|Spindle-shaped silk bags covered with bits of foliage hanging from twigs, mostly on evergreens such as arborvitae and juniper.|Insect: a caterpillar that feeds from inside its bag|Hand-pick bags in winter; spray young larvae in early summer (Bt works on small larvae).
+220|Borer|stem:borer|Holes in bark with sawdust-like frass or oozing sap; branches above die back.|Insect larvae tunneling under bark and in wood|Keep trees vigorous and unwounded; time protective sprays to adult emergence.
+221|Leafhopper|@leafhopper
+222|Leaf miner|@leafminer
+223|Scale|@scale
+224|Spider mite|@mite
+225|Snail/slug|@slug
+226|Tick|bug:tick|Small, flat, oval, eight-legged parasite that clings to skin; it swells after feeding on blood.|Arachnid; a health pest of people and animals working in landscapes, able to carry disease|Wear repellent and light-colored clothing, check for ticks after outdoor work, keep grass short.
+227|Whitefly|@whitefly
+228|White grub|bug:grub|Cream-white, C-shaped larva with a tan head and six legs, found in soil under turf.|Insect: larva of scarab beetles such as Japanese beetle and June beetles; chews grass roots|Sample the root zone and treat only when counts are high; turf lifts like carpet where damage is severe.`,
+'NL|Nursery/Landscape|Diseases|disease':`
+229|Anthracnose|leaf:anthracnose|Irregular dark, dead blotches on leaves, often along veins, with twig dieback after cool, wet springs.|Fungal|Rake and remove fallen leaves, prune for air movement, grow resistant selections.
+230|Apple scab|leaf:scab|Olive-green to brown velvety spots on leaves and fruit; leaves yellow and drop early on apple and crabapple.|Fungal (Venturia inaequalis)|Grow resistant cultivars, remove fallen leaves, apply fungicide from bud break.
+231|Black spot|leaf:blackspot|Round black spots with fringed edges on rose leaves; the leaves yellow and fall.|Fungal (Diplocarpon rosae)|Water at the base, remove infected leaves, grow resistant roses, apply fungicide.
+232|Botrytis|@botrytis
+233|Canker|@canker
+234|Cedar-apple rust|leaf:cedarrust|Brown galls on juniper or redcedar that sprout orange jelly-like horns in wet spring weather; yellow-orange spots on apple and crabapple leaves.|Fungal (Gymnosporangium juniperi-virginianae); needs both a juniper and an apple-family host|Grow resistant cultivars; separate the two hosts where practical.
+235|Crown gall|stem:gall|Rough, rounded, tumor-like swellings at the base of the stem and on roots.|Bacterial (Agrobacterium tumefaciens), entering through wounds|Reject galled nursery stock, avoid wounding, disinfect tools.
+236|Fire blight|stem:fireblight|Shoots and blossoms turn brown to black as if scorched, and shoot tips bend into a shepherd's crook; on pear, apple, crabapple and pyracantha.|Bacterial (Erwinia amylovora)|Prune well below the dead wood in dry weather, disinfect tools, avoid heavy nitrogen, grow resistant cultivars.
+237|Powdery mildew|@powdery
+238|Root rot|@rootrot`,
+'NL|Nursery/Landscape|Weeds|weed':`
+239|Annual bluegrass|grass:tuft:#e9efd8|Light green, low-growing grass with boat-shaped leaf tips and whitish seedheads, even in closely mown turf.|Poa annua
+240|Broadleaf plantain|herb:rosette:broad:#8a8f5a:spike|Rosette of broad oval leaves with strong parallel veins and slender rat-tail seed spikes.|Plantago major
+241|Buckhorn plantain|herb:rosette:narrow:#7a6a4a:knob|Rosette of narrow, ribbed, lance-shaped leaves; a short dense head tops a long leafless stalk.|Plantago lanceolata
+242|Chickweed|herb:mat:small:#ffffff:star|Low mat with small opposite leaves and tiny white flowers whose five petals are so deeply notched they look like ten.|Stellaria media
+243|Clovers|herb:mat:tri:#f3f0e6:ball|Leaves of three leaflets, often marked with a pale crescent, and round flower heads.|Trifolium spp.
+244|Crabgrass|grass:finger:#9aa86a|Spreading summer annual grass with wide blades and a seedhead of several finger-like spikes.|Digitaria spp.
+245|Dandelion|herb:rosette:toothed:#f0c531:puff|Rosette of deeply toothed leaves on a thick taproot; yellow flower heads become white puffballs.|Taraxacum officinale
+246|Henbit|herb:upright:scallop:#b565a7:whorl|Square stems with rounded, scalloped leaves that clasp the upper stem, and pink-purple tubular flowers.|Lamium amplexicaule
+247|Nutsedge|grass:sedge:#c9b24f|Glossy yellow-green, grass-like leaves in three ranks on a triangular stem; spreads by tubers.|Cyperus spp.
+248|Oxalis|herb:mat:heart3:#f0d23c:five|Three heart-shaped leaflets like a shamrock, with small yellow five-petaled flowers and upright seed capsules.|Oxalis spp.
+249|Purslane|herb:mat:paddle:#e8cf45:five|Mat of smooth, reddish, fleshy stems with thick paddle-shaped leaves.|Portulaca oleracea
+250|Poison ivy|herb:vine:three:#e8e4c9:berry|Woody vine or shrub with alternate leaves of three leaflets, the middle one on a longer stalk; white berries.|Toxicodendron radicans|All parts carry urushiol oil, which causes a skin rash.`,
+'NL|Nursery/Landscape|Physiological problems|disorder':`
+251|Frost/freeze injury|@frost
+252|Iron deficiency|@irondef
+253|Leaf scorch (drought/winter burn)|leaf:scorch|Leaf edges and tips, or the tissue between veins, turn brown and dry; evergreens brown on the windward side in winter.|Abiotic: leaves lose water faster than roots can supply it|Water deeply in dry spells and before the ground freezes; mulch; shelter exposed evergreens.
+254|Nitrogen deficiency|@ndef
+255|Pot-bound roots|stem:potbound|Roots circle densely around the inside of the container, with little medium left visible.|Abiotic: the plant was held too long in its container|Shift up sooner; at planting, cut or tease apart circling roots.
+256|String trimmer injury|stem:trimmer|Bark is torn or stripped away in a band at the base of the trunk.|Abiotic: mechanical wounding that can girdle the tree|Keep a mulched, grass-free ring around trunks.
+257|2,4-D injury|leaf:herbicide|New leaves are twisted, cupped and strap-shaped with crowded parallel veins; stems bend and curl.|Abiotic: drift or misapplication of a growth-regulator herbicide|Spray in calm, cool conditions and keep herbicide equipment separate.`,
+'NL|Nursery/Landscape|Beneficial insects|beneficial':`
+258|Lacewing|@lacewing
+259|Lady beetle|@ladybeetle
+260|Paper wasp|bug:wasp|Slender wasp with a narrow waist and long dangling legs; builds an open, umbrella-shaped paper comb.|Beneficial predator|Adults feed caterpillars to their young.
+261|Praying mantis|bug:mantis|Large, long-bodied insect with a triangular head and spined front legs folded as if in prayer.|Beneficial predator|An ambush predator that eats many kinds of insects.
+262|Spider|bug:spider|Eight legs and two body regions, with no wings or antennae; many spin webs.|Beneficial predator (an arachnid, not an insect)|Spiders eat large numbers of insects.`,
+'FO|Forestry|Equipment identification|tool':`
+1|Abney level|meter:abney|Hand-held sighting tube with a bubble level and a graduated arc.||Measures slope and, with distance, tree height.
+2|Altimeter|meter:altimeter|Dial or digital instrument for measuring height.||Reads elevation; forestry models such as the Haga altimeter measure tree height.
+3|Angle gauge|meter:anglegauge|Small gauge with a fixed-width sight held a set distance from the eye.||Trees wider than the sight are counted to estimate basal area.
+4|Ascender|gear:ascender|Metal rope clamp with a handle and a toothed cam.||Slides up a climbing rope and locks under load.
+5|Axe|tool:axe|Wedge-shaped steel head on a long handle.||Chops, limbs and splits wood.
+6|Backpack fire pump|gear:backpackpump|Water tank worn on the back, with a hose and a hand-operated slide pump.||Sprays water on small fires and hot spots.
+7|Bark gauge|meter:barkgauge|Short steel probe with a sliding scale.||Pushed through the bark to the wood to measure bark thickness.
+8|Bulldozer|machine:dozer|Tracked tractor with a wide steel blade across the front.||Builds roads, fire lines and landings.
+9|Cant hook|tool:canthook|Stout handle with a hinged hook and a blunt, toothed tip.||Rolls and turns logs.
+10|Carabiner|gear:carabiner|Metal loop with a spring-loaded gate.||Connects ropes and climbing gear.
+11|Chainsaw|tool:chainsaw|Engine-driven saw with a cutting chain running around a guide bar.||Fells, limbs and bucks trees.
+12|Chainsaw chaps|gear:chaps|Leg coverings of cut-resistant fibers that buckle over the trousers.||The fibers jam a moving chain on contact.
+13|Chipper|machine:chipper|Machine with a feed chute, a cutting drum or disc and a discharge spout.||Reduces limbs and small stems to chips.
+14|Climbing harness|gear:harness|Webbing belt with leg loops and attachment rings.||Supports a climber and connects to the rope.
+15|Clinometer|meter:clinometer|Small hand-held instrument read through a peephole against a scale.||Measures slope angle, and tree height from a known distance.
+16|Cruising vest|gear:vest|Bright vest with many pockets, including a large back pouch.||Carries a timber cruiser's instruments and tally sheets.
+17|Data recorder|meter:recorder|Rugged hand-held field computer with a keypad or screen.||Records inventory data in the field.
+18|Densiometer|meter:densiometer|Small box holding a curved mirror etched with a grid.||Estimates how much of the sky the forest canopy covers.
+19|Delimber|machine:delimber|Logging machine with knives or a boom that strips branches from felled stems.||Removes limbs at the landing or in the woods.
+20|Diameter tape|meter:dtape|Tape graduated so that wrapping it around the trunk reads diameter directly.||Measures diameter at breast height (4.5 feet).
+21|Dot grid|meter:dotgrid|Clear sheet printed with evenly spaced dots.||Laid over a map or aerial photo; dots are counted to estimate area.
+22|Drip torch|tool:driptorch|Fuel canister with a looped spout and a wick at the tip.||Drips burning fuel to light prescribed burns and backfires.
+23|Ear protection|gear:earmuff|Padded ear muffs or plugs.||Protects hearing from saws and machinery.
+24|Endloader|machine:loader|Wheeled machine with a bucket or forks on lift arms at the front.||Loads and moves logs and material at the landing.
+25|Feller buncher|machine:feller|Machine with a cutting head that grips a standing tree, severs it and gathers several stems.||Cuts trees and lays them down in bunches.
+26|Felling wedge|tool:wedge|Tapered plastic or metal wedge.||Driven into the back cut to keep the saw from pinching and to tip the tree.
+27|Fiberglass measuring tape|meter:reeltape|Long flexible tape on an open reel.||Measures plot radii and ground distances.
+28|Fire rake|tool:firerake|Long handle with a row of triangular cutting teeth.||Rakes and cuts a fire line down to mineral soil.
+29|Fire shelter|gear:shelter|Folded foil-like tent carried in a pouch.||A last-resort shield that reflects heat when a firefighter is trapped.
+30|Fire weather kit|meter:weatherkit|Belt pouch holding a sling psychrometer, wind meter, compass and tables.||Measures temperature, relative humidity and wind on a fire.
+31|Fire swatter|tool:swatter|Long handle with a wide flap of reinforced rubber.||Smothers flames in grass and light fuels.
+32|First aid kit|gear:firstaid|Case marked with a cross that holds bandages and supplies.||Treats injuries in the field.
+33|Flow/current meter|meter:flow|Rod-mounted propeller or cups linked to a counter.||Measures the velocity of water in a stream.
+34|Foot ascender|gear:footascender|Compact rope clamp strapped to the boot.||Grips the rope so a climber can step upward.
+35|Gas tank|tool:gascan|Portable container with a spout, marked for fuel.||Carries fuel for saws and equipment.
+36|GPS receiver|meter:gps|Hand-held unit with a screen and antenna.||Uses satellite signals to fix position, navigate and map boundaries.
+37|Hand compass|meter:compass|Pocket compass with a magnetic needle and a degree dial.||Finds direction and bearings.
+38|Hand lens|meter:lens|Small folding magnifier.||Shows fine detail on buds, leaves, insects and wood.
+39|Harvester|machine:harvester|Machine with a boom-mounted head that fells, delimbs and cuts a tree to length.||Processes trees into logs at the stump.
+40|Hip chain|meter:hipchain|Belt-mounted box that pays out thread through a counter.||Measures the distance walked.
+41|Hypo-Hatchet|tool:hypohatchet|Hatchet connected by a tube to a container of herbicide.||Injects a measured dose into the tree with each strike.
+42|Increment borer|tool:borer|T-handled hollow auger with a thin extractor.||Removes a pencil-thin core to count rings and measure growth.
+43|Jacob staff|meter:jacobstaff|Single straight pole with a pointed foot and a mount on top.||Supports a compass or other instrument.
+44|Log rule|meter:logrule|Table or formula, often printed on a stick, such as Doyle, Scribner or International 1/4-inch.||Estimates the board feet in a log from its diameter and length.
+45|Logger's tape|meter:loggertape|Self-retracting steel tape in a round case with a hook or nail on the end.||Measures log length; many have a diameter scale on the back.
+46|Lopper|tool:lopper|Long-handled pruning shears worked with two hands.||Cuts branches too thick for hand pruners.
+47|Maul|tool:maul|Heavy, blunt, wedge-shaped head on a long handle.||Splits wood and drives wedges.
+48|Peavy|tool:peavy|Stout handle with a hinged hook and a pointed steel spike at the tip.||Rolls and pries logs.
+49|pH meter|meter:ph|Hand-held meter with a probe and a display.||Measures the acidity of soil or water.
+50|Planimeter|meter:planimeter|Instrument with a tracing arm and a measuring wheel.||Traces a boundary on a map to measure its area.
+51|Plant press|tool:press|Wooden lattice frames with blotters and cardboard, pulled tight with straps.||Flattens and dries plant specimens.
+52|Plastic flagging|floral:flagging|Roll of bright, non-adhesive plastic ribbon.||Marks boundaries, plot centers and trees.
+53|Pole saw|tool:polesaw|Saw blade or small chainsaw head on a long pole.||Prunes high branches from the ground.
+54|Pruning saw|tool:pruningsaw|Hand saw with a narrow, usually curved blade and coarse teeth.||Cuts live branches, mainly on the pull stroke.
+55|Pulley|gear:pulley|Grooved wheel in a frame, also called a block.||Redirects a rope and gains mechanical advantage.
+56|Relaskop|meter:relaskop|Compact optical instrument with internal scales read through an eyepiece.||Measures basal area, tree height and upper-stem diameter.
+57|Safety glasses|gear:glasses|Impact-resistant glasses with side shields.||Protects eyes from chips and debris.
+58|Safety hard hat|gear:hardhat|Rigid helmet with an inner suspension.||Protects the head from falling limbs.
+59|Scale stick|meter:scalestick|Flat stick printed with scales, such as a Biltmore stick.||Estimates tree diameter and height, and log volume.
+60|Skidder|machine:skidder|Articulated four-wheel-drive machine with a grapple or winch cable at the rear.||Drags logs from the stump to the landing.
+61|Staff compass|meter:staffcompass|Large compass with folding sights, mounted on a staff or tripod.||Runs accurate bearings for boundary and survey lines.
+62|Stereoscope|meter:stereoscope|Pair of lenses on folding legs.||Views overlapping aerial photographs in three dimensions.
+63|Stump grinder|machine:grinder|Machine with a toothed cutting wheel on an arm.||Grinds stumps to below ground level.
+64|Tally book|meter:tallybook|Hinged metal or plastic cover holding tally sheets.||Keeps field records for timber cruising.
+65|Tally meter|meter:tally|Hand-held counter with a thumb lever and number wheels.||Each click adds one to the count.
+66|Timber tongs|tool:tongs|Two hinged, curved arms with pointed tips.||Grips a log so it can be lifted or dragged.
+67|Tree caliper|meter:caliper|Graduated beam with one fixed and one sliding arm.||Measures trunk or log diameter directly.
+68|Tree climbers|gear:spurs|Leg irons with a sharp spur (gaff) at the instep and straps.||Lets a climber ascend a trunk; used only on trees being removed.
+69|Tree marking gun|tool:paintgun|Hand-pumped gun that screws onto a can of paint.||Squirts paint to mark trees for harvest or boundaries.
+70|Tree planting hoe or bar|tool:plantbar|Planting hoe (hoedad) or a dibble bar: a heavy steel blade on a handle.||Opens a slit in the soil for a seedling.
+71|Wedge prism|meter:prism|Small wedge of glass that shifts the image of a tree trunk sideways.||Trees whose shifted image still overlaps the trunk are counted for basal area.
+72|Yarder|machine:yarder|Machine with a tall tower, winches and cables.||Pulls logs up steep ground to the landing.`,
+'FO|Forestry|Tree disorders|disorder':`
+1|Aphid|@aphid
+2|Asian longhorned beetle|beetle:#1b1b1f:whitespots:#1b1b1f:long|Large glossy black beetle with white spots and very long black-and-white banded antennae; leaves round exit holes in maples and other hardwoods.|Insect: larvae tunnel deep in the wood|An invasive, regulated pest: report it; infested trees are removed and destroyed.
+3|Black knot|stem:blackknot|Hard, rough, black elongated swellings on the twigs and branches of cherry and plum.|Fungal (Apiosporina morbosa)|Prune out knots well below the swelling during dormancy.
+4|Butt or heart rot|tree:conk|Decayed, soft or hollow wood in the trunk, often marked by conks or mushrooms on the bark or at the base.|Wood-decay fungi, entering through wounds|Avoid wounding trees during logging and fire; harvest affected stems.
+5|Canker|@canker
+6|Chemical damage|leaf:herbicide|Twisted, cupped, spotted or scorched foliage appearing soon after a chemical was applied nearby.|Abiotic: herbicide drift, road salt or other chemicals|Follow labels, avoid drift and protect non-target trees.
+7|Cicada|bug:cicada|Stout insect with large clear wings and bulging eyes; the female slits twigs to lay eggs, so twig tips brown and hang ("flagging").|Insect: egg-laying wounds on twigs; nymphs suck sap from roots|Established trees outgrow the injury; net small trees in emergence years.
+8|Climatic injury (snow, wind, frost, drought, hail)|tree:broken|Broken tops and limbs, uprooted trees, torn bark or scorched and browned foliage after severe weather.|Abiotic: weather|Match species to the site and salvage damaged timber promptly.
+9|Damping off|@dampoff
+10|Douglas-fir beetle|beetle:#4a2f22:gallery:#2a1b14|Reddish-brown boring dust in bark crevices of Douglas-fir and straight egg galleries under the bark; the crown fades to red.|Insect: bark beetle (Dendroctonus pseudotsugae)|Remove windthrown and fire-damaged trees that breed beetles; thin dense stands.
+11|Dutch elm disease|tree:flagging|Leaves on one branch wilt, yellow and brown in summer; brown streaks show in the sapwood under the bark.|Fungal (Ophiostoma), spread by elm bark beetles and through root grafts|Remove infected elms promptly, break root grafts, plant resistant elms.
+12|Eastern larch beetle|beetle:#3a2a22:gallery:#241812|Bark beetle of tamarack (eastern larch): resin flow and boring dust on the trunk, with needles yellowing in summer.|Insect: bark beetle (Dendroctonus simplex)|Salvage infested and stressed trees.
+13|Emerald ash borer|beetle:#1f9d55:plain:#167a40:slim|Slender metallic-green beetle; ash trees show D-shaped exit holes, S-shaped galleries under the bark and thinning crowns.|Insect: larvae feed under the bark and girdle the tree|Do not move firewood; protect valuable ash with systemic insecticide.
+14|Fir engraver beetle|beetle:#2a211c:gallery:#15100d:cross|Bark beetle of true firs whose egg gallery runs across the grain and scores the wood.|Insect: bark beetle (Scolytus ventralis)|Keep stands vigorous; remove infested trees.
+15|Fir tussock moth|larva:#6b6258:tufts|Hairy caterpillar with dense tufts on its back and long dark hair "pencils"; strips needles from Douglas-fir and true firs from the top down.|Insect: Douglas-fir tussock moth caterpillar|Outbreaks usually collapse from a natural virus; high-value stands may be sprayed.
+16|Fire damage|tree:fire|Charred bark and scorched crown; basal wounds later heal into triangular scars ("cat faces").|Abiotic: fire|Use prescribed fire carefully; scars are entry points for decay.
+17|Hemlock woolly adelgid|bug:adelgid|Small white woolly tufts at the base of the needles on the underside of hemlock twigs.|Insect with piercing-sucking mouthparts; invasive|Systemic insecticides on valued trees; predatory beetles are released as biological control.
+18|Ips engraver beetle|beetle:#3b2a1e:gallery:#20150e:y|Bark beetle of pines and spruces with Y- or H-shaped galleries; the rear of the wing covers is scooped out and edged with spines.|Insect: bark beetle (Ips)|Avoid leaving fresh slash and stressed trees; thin stands in the cooler months.
+19|Lightning damage|tree:lightning|A long strip of bark and wood blown off the trunk, often in a spiral from top to base.|Abiotic: lightning|Remove hazard trees; struck pines often attract bark beetles.
+20|Mechanical damage|stem:wound|Bark scraped or torn from the trunk or roots by equipment.|Abiotic: wounding during logging, mowing or construction|Plan skid trails and train operators; wounds admit decay.
+21|Mistletoe|tree:mistletoe|Clumps of green shoots growing from a branch (leafy mistletoe), or swollen branches with dense witches' brooms on conifers (dwarf mistletoe).|Parasitic flowering plant that takes water and nutrients from its host|Prune out infected branches; remove infected overstory trees.
+22|Mountain pine beetle|beetle:#1c1a19:gallery:#0f0e0d|Popcorn-like pitch tubes on the trunks of lodgepole, ponderosa and other pines, with blue-stained sapwood.|Insect: bark beetle (Dendroctonus ponderosae)|Thin dense stands; remove infested trees before the beetles emerge.
+23|Needle cast|leaf:needlecast|Older, inner needles of a conifer spot, turn brown and drop early, leaving thin branches.|Fungal|Improve air movement and avoid planting susceptible species off-site.
+24|Nematode|bug:nematode|Microscopic roundworms; pinewood nematode makes a pine wilt and die suddenly with its brown needles still attached.|Nematode; pinewood nematode is carried by pine sawyer beetles|Remove and destroy dead pines before the beetles emerge.
+25|Rust|tree:rust|Swollen galls or cankers on pine stems that release orange-yellow spores, as in fusiform rust and white pine blister rust.|Fungal; needs an alternate host such as oaks or currants and gooseberries|Plant resistant stock and prune infected branches.
+26|Sawfly|larva:#7d9a5a:rows|Caterpillar-like larvae feeding in groups on needles or leaves; they rear up together when disturbed.|Insect: larvae of a stingless relative of wasps|Natural enemies usually control outbreaks; treat small trees if needed.
+27|Scale|@scale
+28|Spongy moth|larva:#55504a:bluered|Hairy caterpillar with five pairs of blue dots followed by six pairs of red dots; tan, felt-like egg masses on bark.|Insect (Lymantria dispar), formerly called gypsy moth; defoliates oaks and other hardwoods|Destroy egg masses, band trunks, spray Bt on young larvae.
+29|Spruce beetle|beetle:#3a2418:gallery:#1e120b|Reddish-brown boring dust on the bark and around the base of large spruce; needles fade and drop.|Insect: bark beetle (Dendroctonus rufipennis)|Remove windthrow and infested trees.
+30|Spruce budworm|larva:#7a5a3a:dots|Brown caterpillar with pale spots that webs and eats the new shoots of fir and spruce; damaged tips turn reddish-brown.|Insect: caterpillar feeding on buds and new needles|Harvest or spray stands at risk during outbreaks.
+31|Sudden oak death|tree:bleeding|Dark, sap-bleeding cankers on the trunks of oaks and tanoak; leaf spots on other hosts such as bay laurel and rhododendron.|Water mold (Phytophthora ramorum)|Quarantines limit the movement of host plants; remove infected hosts.
+32|Sunscald|tree:sunscald|Bark on the sun-exposed southwest side of a thin-barked trunk dies, cracks and peels.|Abiotic: bark warmed by sun and then frozen, or suddenly exposed after thinning|Leave shading trees and wrap or shade young trunks.
+33|Tent caterpillar|larva:#3a2f25:tent|Silk tents in the branch forks of cherry and other trees in spring, filled with hairy caterpillars.|Insect: caterpillars that leave the tent to feed on leaves|Remove tents and egg bands by hand; healthy trees leaf out again.
+34|Western pine beetle|beetle:#33241b:gallery:#1b130e:wind|Winding, crisscrossing galleries under the bark of ponderosa pine; woodpeckers flake off the outer bark.|Insect: bark beetle (Dendroctonus brevicomis)|Thin stands and remove infested trees.
+35|Wetwood or slime flux|tree:slime|Dark, wet streaks of sour-smelling sap seeping down the bark from wounds and branch crotches.|Bacterial infection of the inner wood|No cure; keep the tree vigorous and avoid wounding.
+36|Wildlife/livestock damage|tree:browse|Browsed shoots, bark rubbed off by antlers, stems gnawed or girdled, or roots trampled.|Animals such as deer, rodents, porcupines, beavers and livestock|Fence or tube seedlings and manage animal numbers.`,
+'FO|Forestry|Forest products: species|wood':`
+1|Alder (Alnus sp.)|wood:#c99a6b:fine|Light tan to reddish-brown hardwood with a fine, even grain and little figure.||Furniture, cabinets and millwork.
+2|Ash (Fraxinus sp.)|wood:#dcc8a0:ring|Pale, straight-grained hardwood with bold open-pored growth rings; hard and shock-resistant.||Tool handles, sports equipment and furniture.
+3|Aspen/cottonwood (Populus spp.)|wood:#e8e1cf:fuzzy|Pale, soft, light hardwood with a faint grain.||Pulp, pallets, boxes and oriented strand board.
+4|Baldcypress (Taxodium distichum)|wood:#c2a26b:pecky|Yellowish-brown softwood with decay-resistant heartwood, sometimes riddled with "pecky" pockets.||Siding, outdoor structures and paneling.
+5|Basswood (Tilia americana)|wood:#efe6cf:plain|Creamy white, soft and light hardwood with a fine, even texture.||Carving, boxes and window blinds.
+6|Beech, American (Fagus grandifolia)|wood:#d8b890:fleck|Pale pinkish-tan, hard, heavy wood covered with tiny dark ray flecks.||Flooring, furniture and tool handles.
+7|Birch (Betula sp.)|wood:#e3cfa8:fine|Light-colored, fine and even-grained hardwood.||Plywood, veneer, cabinets and furniture.
+8|Cherry, black (Prunus serotina)|wood:#a65a3a:fine|Reddish-brown hardwood with a fine, smooth grain that darkens with age.||Fine furniture, cabinets and veneer.
+9|Elm (Ulmus sp.)|wood:#b8946a:wavy|Light brown hardwood with interlocked grain that resists splitting, and wavy bands in each growth ring.||Furniture, crates and pallets.
+10|Fir, balsam (Abies balsamea)|wood:#eadfc4:soft|Pale, soft, light softwood.||Pulpwood and light framing lumber.
+11|Fir, Douglas (Pseudotsuga menziesii)|wood:#d19a66:bold|Reddish-tan softwood with strong contrast between the pale and dark bands of each ring; very strong.||Structural lumber, plywood and beams.
+12|Hackberry (Celtis occidentalis)|wood:#d6c9a3:wavy|Pale yellowish-gray hardwood with an elm-like grain.||Furniture, boxes and pallets.
+13|Hemlock (Tsuga sp.)|wood:#e2cfae:soft|Pale, light, non-resinous softwood.||Framing lumber, pulp and paper.
+14|Hickory/pecan (Carya spp.)|wood:#c49a6c:ringdark|Very hard, heavy and tough hardwood, pale sapwood with tan to reddish-brown heartwood.||Tool handles, flooring and smoking wood.
+15|Larch (Larix sp.)|wood:#bb7d4a:bold|Reddish-brown softwood with distinct growth rings; heavy and strong for a softwood.||Posts, poles and structural lumber.
+16|Maple (Acer sp.)|wood:#ecdcb8:plain|Pale cream hardwood with a fine, tight grain; sugar maple is hard and heavy.||Flooring, cabinets, cutting boards and furniture.
+17|Oak, red|wood:#c98f6a:ray|Reddish-tinted hardwood with large open pores and short ray flecks.||Flooring, furniture and cabinets.
+18|Oak, white|wood:#bfa06a:raylong|Tan-brown hardwood whose pores are plugged, so the wood holds liquid; long ray flecks.||Barrels, flooring, furniture and boat building.
+19|Pine, white|wood:#eedfb5:softknot|Soft, light, creamy softwood with an even texture and faint rings.||Trim, millwork, paneling and patterns.
+20|Pine, red|wood:#e0b77c:knot|Pale softwood with reddish-tinted heartwood; moderately strong.||Poles, posts and treated lumber.
+21|Pine, southern yellow|wood:#e0aa4e:bold|Heavy, strong, yellowish softwood with bold dark bands in each ring.||Framing, treated decking, poles and pulp.
+22|Pine, western yellow (ponderosa or lodgepole)|wood:#e8cf9a:softknot|Light, soft, yellowish softwood with small knots.||Millwork, doors, windows, studs and posts.
+23|Poplar, yellow (Liriodendron tulipifera)|wood:#cfd0a0:green|Light, soft hardwood with pale sapwood and greenish heartwood.||Paint-grade trim, furniture frames and plywood cores.
+24|Redcedar, eastern (Juniperus virginiana)|wood:#a5485a:streak|Purplish-red heartwood streaked with white sapwood, knotty and strongly aromatic.||Closet linings, chests and fence posts.
+25|Redcedar, western (Thuja plicata)|wood:#a8643c:straight|Reddish-brown, very light, straight-grained softwood that is aromatic and resists decay.||Shingles, siding, decking and fencing.
+26|Sassafras (Sassafras albidum)|wood:#b89a72:ring|Light grayish-brown hardwood with an ash-like grain and a spicy scent.||Fence posts, furniture and boat parts.
+27|Spruce (Picea sp.)|wood:#f0e4c4:straight|Pale, light, straight-grained softwood that is strong for its weight.||Framing lumber, pulp and musical instrument soundboards.
+28|Sweetgum (Liquidambar styraciflua)|wood:#a8705a:plain|Hardwood with reddish-brown heartwood and interlocked grain.||Veneer, plywood, furniture parts and pulp.
+29|Sycamore (Platanus sp.)|wood:#dbb98e:lace|Pale hardwood with interlocked grain; quartersawn boards show a lacy ray-fleck pattern.||Butcher blocks, drawer sides and veneer.
+30|Walnut, black (Juglans nigra)|wood:#5a3b28:fine|Dark chocolate-brown heartwood with pale sapwood.||Fine furniture, gunstocks and veneer.
+31|Willow, black (Salix nigra)|wood:#cdb598:plain|Very light, soft hardwood with pale brown heartwood.||Boxes, crates and furniture cores.`,
+'FO|Forestry|Forest products: engineered and processed|product':`
+32|Chips, shavings or mulch|prod:chips|Loose small pieces of wood.||Used for pulp, animal bedding, landscaping and fuel.
+33|Corrugated paper packaging|prod:corrugated|Paperboard with a wavy fluted layer glued between flat liners.||Shipping boxes.
+34|Crosstie|prod:crosstie|Heavy rectangular timber, usually preservative-treated.||Supports railroad rails.
+35|Finger joint material|prod:fingerjoint|Short pieces of wood joined end to end with interlocking, glued, finger-shaped cuts.||Makes long, straight stock from short pieces.
+36|Glued laminated timber|prod:glulam|Layers of dimension lumber glued face to face with the grain running the same way.||Large beams, arches and columns (glulam).
+37|Laminated veneer lumber|prod:lvl|Many thin veneers glued together with the grain all running lengthwise.||Beams, headers and rim boards (LVL).
+38|Medium density fiberboard|prod:mdf|Smooth, uniform panel pressed from fine wood fibers and resin, with no visible grain.||Cabinets, shelving and molding (MDF).
+39|Molding and millwork|prod:molding|Wood machined to a shaped profile.||Trim, casings, baseboards and door and window parts.
+40|Oriented strand board|prod:osb|Panel of large, thin wood strands arranged in cross-oriented layers and bonded with resin.||Wall and roof sheathing and subfloors (OSB).
+41|Paperboard packaging|prod:paperboard|Thick single-layer paper stock.||Folding cartons such as cereal boxes.
+42|Particle board|prod:particle|Panel pressed from small wood particles and resin; coarser than fiberboard.||Furniture cores, shelving and underlayment.
+43|Pellets|prod:pellets|Small cylinders of compressed sawdust.||Fuel for pellet stoves and boilers.
+44|Pole or piling|prod:pole|Long, round, peeled and preservative-treated timber.||Utility poles, and pilings driven into the ground for foundations and docks.
+45|Primed boards|prod:primed|Boards coated at the mill with a base coat of primer.||Trim and siding sold ready for paint.
+46|Plywood|prod:plywood|Panel made of an odd number of veneer layers glued with the grain of each at right angles to the next.||Sheathing, cabinets and concrete forms.
+47|Tongue and groove|prod:tg|Boards milled with a projecting tongue on one edge and a matching groove on the other.||Flooring, paneling and decking that lock edge to edge.
+48|Treated dimensional lumber|prod:treated|Lumber pressure-treated with preservative; often greenish or brown, sometimes with rows of small incisions.||Decks, sill plates and other outdoor or ground-contact uses.
+49|Untreated dimensional lumber|prod:lumber|Sawn and surfaced lumber in standard sizes such as 2x4, with no preservative.||Indoor framing.
+50|Veneer|prod:veneer|Very thin sheet of wood sliced or peeled from a log.||Faces of plywood and furniture.`,
+'AG|Agronomy|Weeds|weed':`
+101|Amaranth, Palmer|herb:upright:diamond:#7c9a4d:longspike|Smooth, hairless pigweed whose leaf stalks are as long as or longer than the blades, with very long seedhead spikes.|Amaranthus palmeri
+102|Barnyardgrass|grass:coarse:#7b5a6e|Coarse summer grass with flattened stems, often purple at the base, and no ligule where the blade meets the sheath.|Echinochloa crus-galli
+103|Bindweed, field|herb:vine:arrow:#f4e9ee:funnel|Twining perennial vine with arrowhead-shaped leaves and white to pink funnel-shaped flowers.|Convolvulus arvensis
+104|Brome, downy|grass:droop:#b9a56a|Softly hairy winter annual grass with drooping, one-sided seedheads bearing long awns; also called cheatgrass.|Bromus tectorum
+105|Buckwheat, wild|herb:vine:heart:#cfd8b0:tiny|Twining annual vine with heart- to arrow-shaped leaves, a papery sheath at each node and tiny greenish flowers.|Fallopia convolvulus
+106|Carrot, wild|herb:upright:ferny:#ffffff:umbel|Finely divided, ferny leaves and a flat white flower cluster that curls into a "bird's nest" as seed sets; Queen Anne's lace.|Daucus carota
+107|Cheat|grass:droop:#c6b272:plump|Winter annual brome of grain fields with a nodding seedhead of plump spikelets and short awns.|Bromus secalinus
+108|Chickweed, common|herb:mat:small:#ffffff:star|Low mat with small opposite leaves and tiny white flowers whose five petals are deeply notched.|Stellaria media
+109|Cocklebur, common|herb:upright:rough:#8a7a3a:bur|Rough, sandpapery leaves on purple-spotted stems, with oval burs covered in hooked prickles.|Xanthium strumarium
+110|Crabgrass, large|grass:finger:#9aa86a|Hairy summer annual grass that roots at the nodes and bears a seedhead of finger-like spikes.|Digitaria sanguinalis
+111|Crownvetch, trailing|herb:mat:pinnate:#e7a9c9:crown|Trailing perennial legume with many small paired leaflets and pink-and-white flowers in crown-like clusters.|Securigera varia
+112|Dandelion|herb:rosette:toothed:#f0c531:puff|Rosette of deeply toothed leaves on a taproot; yellow heads become white puffballs.|Taraxacum officinale
+113|Dock, curly|herb:rosette:wavy:#8b4a2c:tallseed|Long leaves with wavy, crisped edges on a thick taproot, and a tall rusty-brown seed stalk.|Rumex crispus
+114|Dodder|herb:vine:none:#e9a53a:thread|Leafless, yellow-orange, thread-like stems twining over other plants; a parasite.|Cuscuta spp.
+115|Foxtail, giant|grass:foxtail:#9db35f:nod|Large, nodding, bristly seedhead; the upper leaf surface is covered with short hairs.|Setaria faberi
+116|Foxtail, green|grass:foxtail:#86b04a|Soft green, bristly, bottlebrush seedhead held nearly upright; leaves are hairless.|Setaria viridis
+117|Foxtail, yellow|grass:foxtail:#d9b23a|Upright seedhead with yellow bristles; long wispy hairs sit on the leaf near its base.|Setaria pumila
+118|Goatgrass, jointed|grass:joint:#b9a56a|Winter annual grass resembling wheat, with a narrow cylindrical spike that breaks apart into joints.|Aegilops cylindrica
+119|Groundcherry|herb:upright:broad:#e9d25a:lantern|Yellow bell-shaped flowers followed by a berry enclosed in a papery lantern-like husk.|Physalis spp.
+120|Groundsel, cressleaf|herb:upright:lobed:#f2cf2e:daisy|Winter annual with a hollow, succulent stem, deeply lobed leaves and clusters of yellow daisy-like flowers; butterweed.|Packera glabella
+121|Hairy galinsoga|herb:upright:toothedpair:#ffffff:tinydaisy|Hairy plant with opposite, toothed leaves and tiny flower heads of five small white rays around a yellow center.|Galinsoga quadriradiata
+122|Hemlock, poison|herb:upright:ferny:#ffffff:umbelspot|Tall biennial with smooth, hollow, purple-spotted stems, ferny leaves and white umbrella-shaped flower clusters.|Conium maculatum|All parts are highly poisonous.
+123|Horsenettle|herb:upright:spiny:#e7e0f5:starberry|Perennial with spines on stems and leaf midribs, white to violet star-shaped flowers and yellow berries.|Solanum carolinense
+124|Horseweed (marestail)|herb:upright:crowded:#f3f1e4:tinyheads|Single erect stem crowded with many narrow leaves, branching at the top into many tiny white flower heads.|Conyza canadensis|Also known as Erigeron canadensis.
+125|Jimsonweed|herb:upright:coarse:#efe6f7:trumpet|Foul-smelling plant with large, coarsely toothed leaves, white to purple trumpet flowers and a spiny egg-shaped seed capsule.|Datura stramonium|Poisonous.
+126|Johnsongrass|grass:panicle:#7b4a5e:tall|Tall perennial grass with thick scaly rhizomes, a prominent white midrib and an open purplish seedhead.|Sorghum halepense
+127|Knapweed, Russian|herb:upright:narrowgray:#c07ab8:thistle|Creeping-rooted perennial with pink-purple thistle-like heads whose bracts have papery tips and no spines.|Rhaponticum repens
+128|Knotweed, prostrate|herb:mat:tinyblue:#e9e3d2:tiny|Tough, wiry mat of small blue-green leaves with a papery sheath at each node; common on compacted soil.|Polygonum aviculare
+129|Kochia|herb:bush:narrow:#b5523c:none|Bushy annual with narrow hairy leaves that often turns red in autumn and breaks off as a tumbleweed.|Bassia scoparia|Formerly Kochia scoparia.
+130|Kudzu|herb:vine:three:#8a4aa0:cluster|Fast-growing perennial vine with hairy stems, large leaves of three leaflets and hanging purple flower clusters.|Pueraria montana var. lobata
+131|Lambsquarters, common|herb:upright:goosefoot:#dfe6dc:mealy|Goosefoot-shaped leaves with a white mealy coating, heaviest on the new growth.|Chenopodium album
+132|Lettuce, prickly|herb:upright:clasp:#e9d86a:tinyheads|Milky sap, leaves that twist to stand on edge, and a row of prickles along the underside of the midrib.|Lactuca serriola
+133|Mallow, common|herb:mat:round:#f2e6f0:five|Round, crinkled, shallowly lobed leaves on long stalks; the fruit looks like a tiny wheel of cheese.|Malva neglecta
+134|Milkweed, common|herb:upright:pairbroad:#c98aa8:pod|Broad opposite leaves, milky sap, ball-shaped clusters of pink-purple flowers and warty pods of silky-tufted seeds.|Asclepias syriaca
+135|Morning glory|herb:vine:heart:#6a7fd0:funnel|Twining annual vine with heart-shaped or three-lobed leaves and funnel-shaped flowers.|Ipomoea spp.
+136|Mustard, wild|herb:upright:lobed:#f2d21f:four|Bristly lower leaves with deep lobes, yellow four-petaled flowers and slender beaked seedpods.|Sinapis arvensis
+137|Nightshade, black|herb:upright:broad:#ffffff:blackberry|Oval leaves, small white star-shaped flowers and clusters of berries that turn from green to black.|Solanum nigrum
+138|Nightshade, silverleaf|herb:upright:silver:#8f6ad0:starberry|Silvery-white, wavy-edged leaves, purple star-shaped flowers and yellow berries; often prickly.|Solanum elaeagnifolium
+139|Nutsedge|grass:sedge:#c9b24f|Glossy yellow-green leaves in three ranks on a triangular stem; spreads by tubers (nutlets).|Cyperus spp.
+140|Oat, wild|grass:oat:#c9b98a:dark|Looks like cultivated oat, with an open drooping seedhead and dark, hairy seeds bearing a bent, twisted awn.|Avena fatua
+141|Onion/garlic, wild|grass:onion:#b8c8a0|Slender, waxy leaves with an onion or garlic odor growing from underground bulbs.|Allium spp.
+142|Pennycress, field|herb:upright:clasp:#ffffff:penny|Flat, round, notched seedpods like small coins; crushed plants smell of garlic.|Thlaspi arvense
+143|Pigweed, redroot|herb:upright:diamond:#7c9a4d:stubby|Hairy upper stem, a pink to red taproot and short, thick, bristly seedhead spikes.|Amaranthus retroflexus
+144|Plantain, broadleaf|herb:rosette:broad:#8a8f5a:spike|Rosette of broad oval leaves with strong parallel veins and slender rat-tail seed spikes.|Plantago major
+145|Plantain, buckhorn|herb:rosette:narrow:#7a6a4a:knob|Rosette of narrow, ribbed, lance-shaped leaves; a short dense head tops a long leafless stalk.|Plantago lanceolata
+146|Puncturevine|herb:mat:pinnate:#f0d23c:goathead|Prostrate mat with small paired leaflets, yellow flowers and hard burs armed with sharp spines (goatheads).|Tribulus terrestris
+147|Purslane, common|herb:mat:paddle:#e8cf45:five|Mat of smooth, reddish, fleshy stems with thick paddle-shaped leaves.|Portulaca oleracea
+148|Quackgrass|grass:spike:#8fae6a:rhizome|Perennial grass spreading by sharp-tipped white rhizomes, with clasping auricles and a slender wheat-like spike.|Elymus repens
+149|Ragweed, common|herb:upright:ferny:#a8b85a:greenspike|Hairy plant with finely divided, ferny leaves and slender spikes of small green flowers that shed allergenic pollen.|Ambrosia artemisiifolia
+150|Ragweed, giant|herb:upright:threelobe:#a8b85a:greenspike|Very tall annual with large, rough, opposite leaves cut into three (sometimes five) lobes.|Ambrosia trifida
+151|Sandbur, field|grass:bur:#c9b56a|Grass whose seedhead is a row of sharp, spiny burs.|Cenchrus spinifex
+152|Shepherd's-purse|herb:rosette:lobed:#ffffff:heartpod|Rosette of lobed leaves and a thin stalk lined with flat, heart-shaped to triangular seedpods.|Capsella bursa-pastoris
+153|Sicklepod|herb:upright:pairs3:#f0cf2e:sickle|Legume with leaves of about three pairs of rounded leaflets, widest near the tip, and long, curved, sickle-shaped pods.|Senna obtusifolia
+154|Smartweed|herb:upright:lance:#e58aa8:pinkspike|Swollen nodes wrapped in a papery sheath, lance-shaped leaves often marked with a dark blotch, and pink flower spikes.|Persicaria spp.
+155|Sowthistle|herb:upright:prickly:#f2cf2e:dandelion|Milky sap, prickly-edged leaves that clasp the stem and yellow dandelion-like flower heads.|Sonchus spp.
+156|Spurge, leafy|herb:upright:narrow:#c9d64a:bracts|Deep-rooted perennial with milky sap, narrow leaves and paired yellow-green bracts beneath the flowers.|Euphorbia esula
+157|Spurge, prostrate|herb:mat:tinyspot:#d9d2c0:tiny|Flat mat with milky sap and tiny opposite leaves, often marked with a maroon spot.|Euphorbia prostrata
+158|Sunflower, common|herb:upright:coarse:#f2b91f:sunflower|Rough, hairy plant with large heart-shaped leaves and yellow-rayed heads with dark centers.|Helianthus annuus
+159|Tansymustard, pinnate|herb:upright:ferny:#eee07a:four|Finely dissected, lacy gray-green leaves, small pale yellow flowers and short club-shaped pods.|Descurainia pinnata
+160|Thistle, bull|herb:upright:spiny:#b04aa0:bigthistle|Biennial with spiny-winged stems, prickly leaves and large purple heads above spine-tipped bracts.|Cirsium vulgare
+161|Thistle, Canada|herb:upright:spinysmall:#b98ad0:smallthistle|Perennial that spreads by creeping roots into patches, with small lavender heads and spineless bracts.|Cirsium arvense
+162|Thistle, Russian|herb:bush:spine:#c9b9a0:none|Bushy, red-striped plant whose leaves become short and spine-tipped; breaks off as a tumbleweed.|Salsola tragus
+163|Velvetleaf|herb:upright:heartbig:#f0b53a:cupcapsule|Large, heart-shaped, velvety leaves, yellow-orange flowers and a cup-shaped seed capsule ringed with beaks.|Abutilon theophrasti
+164|Waterhemp|herb:upright:lance:#7c9a4d:slimspike|Hairless, glossy pigweed with long, narrow leaves and slender seedhead spikes.|Amaranthus tuberculatus`,
+'AG|Agronomy|Crops|crop':`
+201|Alfalfa|herb:upright:tri:#7a5ac0:cluster|Perennial forage legume with three narrow leaflets toothed at the tip, purple flower clusters and coiled pods.|Medicago sativa
+202|Barley|grass:awned:#d9c06a|Cereal grain whose head carries very long awns; long clasping auricles wrap the stem.|Hordeum vulgare
+203|Bermudagrass|grass:finger:#8fa86a:low|Low, creeping warm-season grass spreading by stolons and rhizomes, with a seedhead of three to seven fingers.|Cynodon dactylon
+204|Black bean|seed:bean:#1c1a1e|Small, shiny black, oval dry bean with a white eye.|Phaseolus vulgaris
+205|Broccoli|veg:broccoli|Thick stalk topped with a dense green head of unopened flower buds.|Brassica oleracea var. italica
+206|Buckwheat|herb:upright:heart:#ffffff:cluster|Broadleaf grain crop with heart-shaped leaves, white flowers and dark, three-sided seeds.|Fagopyrum sagittatum|Accepted name today: Fagopyrum esculentum.
+207|Cabbage|veg:cabbage|Broad, smooth, waxy leaves wrapped into a tight round head.|Brassica oleracea
+208|Canola|herb:upright:lobed:#f2d21f:four|Oilseed crop with waxy blue-green leaves, bright yellow four-petaled flowers and slender pods of small round black seeds.|Brassica napus
+209|Cantaloupe|veg:cantaloupe|Trailing vine bearing round melons with a tan, netted rind and orange flesh.|Cucumis melo var. cantalupensis
+210|Carrot|veg:carrot|Finely divided, ferny leaves above a tapered orange taproot.|Daucus carota var. sativus
+211|Cauliflower|veg:cauliflower|Large leaves surrounding a dense white head, called the curd.|Brassica oleracea var. botrytis
+212|Cereal rye|grass:awned:#b9b08a:slim|Tall cereal with a long, slender, bearded head, bluish-green foliage and slim grayish kernels.|Secale cereale
+213|Chickpea|seed:chickpea:#e2c79a|Rounded, cream-colored seed with a pointed beak; also called garbanzo bean.|Cicer arietinum
+214|Chili pepper|veg:chili|Bushy plant with white flowers and hanging, tapered, glossy fruits that ripen to red.|Capsicum annuum
+215|Corn|grass:corn:#d9b84a|Tall grass with broad leaves, a tassel at the top and ears on the stalk.|Zea mays
+216|Cotton|veg:cotton|Lobed leaves and bolls that split open to release white lint.|Gossypium hirsutum
+217|Cranberry|veg:cranberry|Low, trailing evergreen vine with small leaves and tart red berries, grown in bogs.|Vaccinium macrocarpon
+218|Cucumber|veg:cucumber|Trailing vine with tendrils, yellow flowers and long green fruits.|Cucumis sativus
+219|Dent corn|seed:kernel:#e3b23c:dent|Corn kernel with a dimple in its crown.|Zea mays var. indentata
+220|Dry bean|herb:upright:tri:#f3ead8:pods|Bush or vining plant with leaves of three leaflets and pods harvested when mature and dry.|Phaseolus vulgaris
+221|Durum wheat|seed:grain:#d9a441:long|Large, long, hard, amber and glassy wheat kernel; the wheat used for pasta.|Triticum durum
+222|Flax|herb:upright:narrow:#6a9ae0:five|Slender stems with narrow leaves, sky-blue five-petaled flowers and round capsules of flat, glossy brown seeds.|Linum usitatissimum
+223|Hops|veg:hops|Climbing bine with lobed leaves and papery green cones.|Humulus lupulus
+224|Kentucky bluegrass|grass:panicle:#9ab07a:low|Fine-leaved, sod-forming grass with boat-shaped leaf tips and an open pyramid-shaped seedhead.|Poa pratensis
+225|Lentil|seed:lens:#a8875a|Small, flat, lens-shaped seed.|Lens culinaris
+226|Lettuce|veg:lettuce|Rosette or loose head of broad, tender leaves with milky sap.|Lactuca sativa
+227|Lima bean|seed:bean:#efe9d8:flat|Large, flat, pale green to cream seed.|Phaseolus lunatus
+228|Oat|grass:oat:#d9c98a|Cereal with an open, drooping panicle of hanging spikelets.|Avena sativa
+229|Onion|veg:onion|Hollow, tubular leaves rising from a layered bulb.|Allium cepa
+230|Orchardgrass|grass:clump:#a8b07a|Bunchgrass with flattened shoots and a seedhead of dense one-sided clusters.|Dactylis glomerata
+231|Pea|herb:vine:pairs:#ffffff:pods|Vine with tendrils, large leaf-like stipules and pods of round seeds.|Pisum sativum
+232|Peanut|veg:peanut|Low legume with four leaflets and yellow flowers; its pegs grow down into the soil, where the pods form.|Arachis hypogaea
+233|Pinto bean|seed:bean:#d9b99a:speckle|Tan, oval dry bean mottled with brown.|Phaseolus vulgaris
+234|Popcorn|seed:kernel:#e3a52c:small|Small, hard, glossy corn kernel, pointed or rounded.|Zea mays var. everta
+235|Potato|veg:potato|Compound leaves with white to purple flowers above ground, and tubers on underground stems.|Solanum tuberosum
+236|Red bean|seed:bean:#8a2a2a|Small, oval, dark red dry bean.|Phaseolus vulgaris
+237|Red clover|herb:upright:tri:#c0508a:ball|Hairy legume with three leaflets, each marked with a pale V, and rounded rose-pink flower heads.|Trifolium pratense
+238|Red wheat|seed:grain:#a8643c|Reddish-brown wheat kernel with a crease down one side.|Triticum aestivum
+239|Rice|grass:droop:#d9c06a:rice|Grass of flooded fields with a drooping panicle of grains enclosed in rough hulls.|Oryza sativa
+240|Safflower|herb:upright:spiny:#f08a2a:bigthistle|Thistle-like oilseed crop with spiny leaves and yellow to orange-red flower heads; white, angular seeds.|Carthamus tinctorius
+241|Sorghum|grass:head:#a8552f|Corn-like plant topped with a compact head of small round grains.|Sorghum bicolor
+242|Soybean|herb:upright:tri:#c9b98a:hairypod|Bushy legume with leaves of three leaflets and hairy pods holding two to four round seeds.|Glycine max
+243|Spinach|veg:spinach|Rosette of dark green, smooth or crinkled leaves.|Spinacia oleracea
+244|Squash|veg:squash|Sprawling plant with large, rough, lobed leaves, big yellow flowers and fleshy fruits.|Cucurbita pepo
+245|Strawberry|veg:strawberry|Low plant with three toothed leaflets, white flowers, runners and red fruit dotted with seeds.|Fragaria spp.
+246|Sudangrass|seed:grain:#b9844a:hull|Small sorghum-type seed, often still enclosed in glossy hulls; the plant is a tall, fine-stemmed forage grass.|Sorghum bicolor
+247|Sugar beet|veg:sugarbeet|Rosette of glossy leaves above a large, white, cone-shaped root.|Beta vulgaris
+248|Sugarcane|grass:cane:#8fae6a|Very tall grass with thick, jointed, juicy stalks.|Saccharum spp.
+249|Sunflower|herb:upright:coarse:#f2b91f:sunflower|Tall, rough, hairy plant with one large yellow-rayed head; seeds are black or striped.|Helianthus annuus
+250|Sweet corn|seed:kernel:#e9cf6a:wrinkled|Corn kernel that is wrinkled, shrunken and translucent when dry.|Zea mays var. saccharata
+251|Sweet potato|veg:sweetpotato|Trailing vine with heart-shaped to lobed leaves and swollen, tapered storage roots.|Ipomoea batatas
+252|Sweetclover|herb:upright:tri:#ffffff:slimspike|Tall, sweet-smelling legume with three toothed leaflets and long, slender spikes of small white flowers.|Melilotus albus
+253|Tall fescue|grass:panicle:#9ab07a:coarse|Coarse bunchgrass whose dark green leaves are ribbed above and glossy beneath.|Festuca arundinacea|Also known as Schedonorus arundinaceus.
+254|Timothy|grass:cattail:#b9c08a|Bunchgrass with a dense, cylindrical, cattail-like head and a swollen bulb-like stem base.|Phleum pratense
+255|Tobacco|veg:tobacco|Tall plant with very large, sticky-hairy leaves and pink tubular flowers.|Nicotiana tabacum
+256|Tomato|veg:tomato|Strong-smelling, hairy plant with divided leaves, yellow flowers and fleshy fruits.|Lycopersicon esculentum|Accepted name today: Solanum lycopersicum.
+257|Watermelon|veg:watermelon|Trailing vine with deeply lobed leaves and large, smooth, green-striped melons.|Citrullus lanatus
+258|Wheat|grass:wheat:#d9b96a|Cereal grass with a compact spike, bearded or beardless, and short hairy auricles.|Triticum aestivum
+259|White bean|seed:bean:#f2efe6|Small, white, oval dry bean, such as navy bean.|Phaseolus vulgaris
+260|White clover|herb:mat:tri:#f3f0e6:ball|Low, creeping legume that roots along its stems, with three leaflets and white flower heads on long stalks.|Trifolium repens
+261|White wheat|seed:grain:#e6cf9a|Pale, cream to light tan wheat kernel.|Triticum aestivum`,
+'AG|Agronomy|Insects|insect':`
+11|Alfalfa weevil, adult or larva|beetle:#7a5a3a:snout:#5a4028|Small brown snout beetle with a dark stripe down its back; the larva is green with a white stripe and a black head.|Hypera postica · Coleoptera: Curculionidae|C|V
+12|Aphid|bug:aphid|Small, soft, pear-shaped insects clustered on new growth, with a pair of tube-like cornicles at the rear.|various species · Homoptera: Aphididae|PS|R
+13|Armyworm adult|moth:#b59a6a:dot|Tan to gray-brown moth; the true armyworm moth has a small white dot on each forewing.|Mythimna unipuncta (listed as Pseudaletia unipuncta), Spodoptera frugiperda, Spodoptera exigua · Lepidoptera: Noctuidae|S|IS
+14|Armyworm larva|larva:#6b6a45:stripes|Smooth, striped caterpillar; the fall armyworm has a pale inverted Y on its head.|Mythimna unipuncta (listed as Pseudaletia unipuncta), Spodoptera frugiperda, Spodoptera exigua · Lepidoptera: Noctuidae|C|V
+15|Bean leaf beetle|beetle:#c9a53a:fourspots:#222|Small yellow, tan or red beetle with a black triangle behind the head, usually four black spots and a black edge to the wing covers.|Cerotoma trifurcata · Coleoptera: Chrysomelidae|C|FV
+16|Blister beetle|beetle:#2a2a2e:plain:#2a2a2e:soft|Soft, narrow beetle with a broad head and a distinct neck; black, gray-margined or striped.|Epicauta spp. · Coleoptera: Meloidae|C|V
+17|Boll weevil|beetle:#8a7a6a:snout:#6a5a4a:long|Grayish-brown weevil with a long, slender snout about half as long as its body.|Anthonomus grandis grandis · Coleoptera: Curculionidae|C|F
+18|Chinch bug|bug:chinch|Tiny black bug with white wings folded flat, each marked with a dark triangle; young nymphs are red with a white band.|Blissus leucopterus · Hemiptera: Lygaeidae|PS|R
+19|Colorado potato beetle, adult or larva|beetle:#e6c96a:stripes:#d98a2a|Rounded yellow beetle with ten black stripes; the humpbacked larva is red-orange with two rows of black spots on each side.|Leptinotarsa decemlineata · Coleoptera: Chrysomelidae|C|V
+20|Corn earworm adult|moth:#c9b07a:plain|Buff to light brown moth with a dark spot near the middle of each forewing and a dark band near the tip.|Helicoverpa zea · Lepidoptera: Noctuidae|S|IS
+21|Corn earworm larva|larva:#8a9a4a:stripes:tan|Caterpillar that varies from green to pink to brown, with lengthwise stripes and a tan head; found feeding in the ear tip.|Helicoverpa zea · Lepidoptera: Noctuidae|C|FV
+22|Corn rootworm adult|beetle:#c9c23a:stripes:#c9c23a:slim|Small yellow-green beetle: plain green (northern), black-striped (western) or black-spotted (southern).|Diabrotica spp. · Coleoptera: Chrysomelidae|C|FV
+23|Corn rootworm larva|larva:#efe9d2:plain:brown|Slender, creamy-white larva with a brown head and a dark plate at the tail end; found on corn roots.|Diabrotica sp. · Coleoptera: Chrysomelidae|C|V
+24|Cutworm adult|moth:#6a5a4a:dagger|Dull gray-brown moth; the black cutworm moth has a black dagger-shaped mark on each forewing.|Agrotis ipsilon, Peridroma saucia, Striacosta albicosta · Lepidoptera: Noctuidae|S|IS
+25|Cutworm larva|larva:#4a443c:curl|Plump, greasy-looking, gray to black caterpillar that curls into a C when disturbed; cuts seedlings at the soil line.|Agrotis ipsilon, Peridroma saucia, Striacosta albicosta · Lepidoptera: Noctuidae|C|V
+26|European corn borer adult|moth:#d9b96a:zigzag|Small, pale yellow-brown moth with wavy dark bands across the wings, held in a triangle at rest.|Ostrinia nubilalis · Lepidoptera: Pyralidae (now placed in Crambidae)|S|IS
+27|European corn borer larva|larva:#d8c9b0:dots:brown|Cream to pinkish-gray caterpillar with a dark head and rows of small dark spots; tunnels in stalks and ears.|Ostrinia nubilalis · Lepidoptera: Pyralidae (now placed in Crambidae)|C|FV
+28|Field cricket|bug:cricket|Black to dark brown insect with long antennae, large jumping hind legs and two tail-like cerci.|Gryllus sp. · Orthoptera: Gryllidae|C|F
+29|Flea beetle|beetle:#1c1c22:plain:#1c1c22:tiny|Tiny, shiny, dark beetle with enlarged hind legs that jumps like a flea; chews small shot-holes in leaves.|Chaetocnema pulicaria, Systena blanda, Phyllotreta striolata · Coleoptera: Chrysomelidae|C|V
+30|Grain weevil|beetle:#5a3a22:snout:#4a2e1a:tiny|Small dark brown snout beetle found in stored grain; larvae develop inside the kernels.|Sitophilus granarius, Sitophilus oryzae · Coleoptera: Curculionidae|C|F
+31|Grasshopper|bug:grasshopper|Large insect with short antennae and long, powerful hind legs for jumping.|various species · Orthoptera: Acrididae|C|V
+32|Green lacewing|bug:lacewing|Delicate pale green insect with large, clear, net-veined wings and golden eyes.|Chrysopa sp. · Neuroptera: Chrysopidae|C|B
+33|Honeybee|bug:bee|Golden-brown, hairy bee with a banded abdomen and pollen baskets on the hind legs.|Apis mellifera · Hymenoptera: Apidae|CL|B
+34|Imported cabbageworm|larva:#6fae4a:velvet|Velvety green caterpillar with a faint yellow stripe down its back; the adult is a white butterfly with black wing spots.|Pieris rapae · Lepidoptera: Pieridae|C|FV
+35|Japanese beetle|beetle:#b5682a:tufts:#1f8a4a|Metallic green beetle with copper-brown wing covers and a row of white hair tufts along each side.|Popillia japonica · Coleoptera: Scarabaeidae|C|FV
+36|Lady beetle, adult or larva|beetle:#c9342b:spots:#222|Dome-shaped beetle, usually red or orange with black spots; the larva is dark, spiny and alligator-shaped.|various species · Coleoptera: Coccinellidae|C|B
+37|Leafhopper|bug:leafhopper|Small, pale green, wedge-shaped insect that moves sideways and hops when disturbed.|Empoasca fabae (potato leafhopper) · Homoptera: Cicadellidae|PS|R
+38|Mexican bean beetle, adult or larva|beetle:#c98a3a:manyspots:#c98a3a|Copper-colored, dome-shaped beetle with sixteen black spots; the larva is yellow with branched spines.|Epilachna varivestis · Coleoptera: Coccinellidae|C|FV
+39|Saltmarsh caterpillar|larva:#b5803a:hairy|Very hairy caterpillar, yellow-brown to dark; the adult is a white moth with black spots.|Estigmene acrea · Lepidoptera: Arctiidae (now placed in Erebidae)|C|V
+40|Spider mite|bug:mite|Tiny eight-legged pests under leaves that cause pale stippling and spin fine webbing.|various species · Trombidiformes: Tetranychidae|PS|R
+41|Spittlebug|bug:spittle|Nymphs hide inside a mass of white, frothy "spittle" on stems; adults are small, stout hoppers.|various species · Hemiptera: Cercopidae|PS|R
+42|Squash bug|bug:squashbug|Flat-backed, dark gray-brown bug about 5/8 inch long, found on squash and pumpkin; clusters of bronze eggs under leaves.|Anasa tristis · Hemiptera: Coreidae|PS|R
+43|Stink bug|bug:stinkbug|Broad, shield-shaped green or brown bug that gives off a strong odor when handled.|various species · Hemiptera: Pentatomidae|PS|R
+44|Striped cucumber beetle|beetle:#e6d24a:threestripes:#e6b82a:slim|Small yellow beetle with three black stripes down its back and a black head.|Acalymma vittatum · Coleoptera: Chrysomelidae|C|FV
+45|Tarnished plant bug|bug:plantbug|Small, oval, mottled brown bug with a pale Y or V on its back and yellow-tipped wing covers.|Lygus lineolaris · Hemiptera: Miridae|PS|R
+46|Thrips|bug:thrips|Tiny, very slender insects with narrow fringed wings, found in flowers and leaf folds.|various species · Thysanoptera: Thripidae|PS|R
+47|Tomato or tobacco hornworm|larva:#5aa04a:horn|Very large green caterpillar with pale diagonal stripes or V marks along its sides and a horn at the rear.|Manduca sp. · Lepidoptera: Sphingidae|C|FV
+48|Whitefly|bug:whitefly|Tiny white, moth-like insects that flutter up from the undersides of leaves.|various species · Homoptera: Aleyrodidae|RS|V
+49|Wireworm|larva:#c98a3a:wire|Slender, hard, shiny yellow-brown larva of click beetles; lives in soil and bores into seeds and roots.|various species · Coleoptera: Elateridae|C|V`,
+'AG|Agronomy|Disorder agents|agent':`
+B|Bacteria|agent:bacteria|Caused by bacteria: microscopic, single-celled living organisms.|Biological
+Ch|Chemical|agent:chemical|Damage after a plant contacts a natural or manufactured pesticide product.|Cultural
+Co|Compaction|agent:compaction|Caused when soil has been compacted.|Cultural
+D|Drought|agent:drought|Caused by a lack of rainfall or irrigation.|Environmental
+Fr|Frost damage|agent:frost|Caused when temperatures drop rapidly or fall below freezing.|Environmental
+Fn|Fungus|agent:fungus|Caused by fungi: spore-producing organisms without chlorophyll, including molds, rusts, mildews and smuts.|Biological
+Ha|Hail|agent:hail|Caused by hail.|Environmental
+Ht|Heat|agent:heat|Caused by excessive heat.|Environmental
+I|Insect|agent:insect|Insects injure plants by chewing leaves, stems and roots, sucking juices, laying eggs or transmitting diseases.|Biological
+L|Lightning|agent:lightning|Caused by lightning.|Environmental
+Me|Mechanical|agent:mechanical|Plant parts crushed, cut, punctured, rubbed or struck, by accident or through improper machine operation.|Cultural
+Mo|Moisture|agent:moisture|Caused by overwatering or flooded conditions.|Environmental
+Ne|Nematodes|agent:nematode|Damage from soil nematodes.|Biological
+Nu|Nutritional|agent:nutrition|Symptoms of a deficiency or toxicity of a plant nutrient, or from a fertilizer application.|Cultural
+P|Pollution|agent:pollution|Caused by a form of pollution, such as air pollution or soil contamination.|Cultural
+S|Sun scald|agent:sun|Damage to plant tissue, especially bark or fruit, from exposure to excessive sunlight.|Environmental
+V|Virus|agent:virus|Caused by a virus: a submicroscopic particle of nucleic acid in a protein coat that multiplies only in living cells.|Biological
+W|Wind damage|agent:wind|Caused by excessive wind.|Environmental`
+};
+const mouthNames={C:'Chewing',CL:'Chewing-lapping',PS:'Piercing-sucking',RS:'Rasping-sucking',S:'Siphoning'};
+const impactNames={B:'Beneficial',F:'Fruit or flower destruction',V:'Vegetative part destruction',FV:'Fruit or flower and vegetative part destruction',IS:'Indicator species',R:'Removal of plant fluids'};
+export const categoryNames={tool:'Tools, equipment and supplies',disorder:'Disorders',pest:'Pests',disease:'Diseases',weed:'Weeds',crop:'Crops',insect:'Insects',beneficial:'Beneficial insects',wood:'Wood species',product:'Forest products',agent:'Disorder agents'};
+export const lists=[];
+export const items=[];
+for(const [head,text] of Object.entries(data)){
+ const [code,event,title,category]=head.split('|'),list={code,event,title,category,source:sources[code][0],url:sources[code][1],items:[]};
+ for(const line of text.trim().split('\n')){
+  let [num,name,art,clue,cause='',manage='']=line.split('|');
+  if(art[0]==='@')[art,clue,cause,manage]=shared[art.slice(1)].split('|');
+  const item={id:code+'-'+category+'-'+num,num,name,art,clue,category,event,list:title};
+  if(category==='weed'||category==='crop'){item.latin=cause;item.note=manage}
+  else if(category==='insect'){item.latin=cause;item.mouth=mouthNames[manage];item.impact=impactNames[line.split('|')[6]]}
+  else if(category==='agent'){item.group=cause}
+  else if(category==='tool'||category==='wood'||category==='product'){item.use=manage}
+  else{item.cause=cause;item.manage=manage}
+  list.items.push(item);items.push(item);
+ }
+ lists.push(list);
+}
+export const itemById=new Map(items.map(item=>[item.id,item]));
+// Station name → the lists it draws from.
+export const identStations={
+ 'Floral tools & supplies ID':['FL|tool'],'Floriculture disorders ID':['FL|disorder'],
+ 'Landscape pests & disorders ID':['NL|pest','NL|disease','NL|disorder','NL|beneficial'],'Landscape weeds ID':['NL|weed'],
+ 'Forestry equipment ID':['FO|tool'],'Tree disorders ID':['FO|disorder'],'Forest products ID':['FO|wood','FO|product'],
+ 'Weed ID':['AG|weed'],'Crop ID':['AG|crop'],'Insect ID':['AG|insect'],'Disorder agents':['AG|agent']
+};
+export const stationItems=station=>(identStations[station]||[]).flatMap(key=>{const [code,category]=key.split('|');return items.filter(item=>item.id.startsWith(code+'-'+category+'-'))});
+const shuffle=(list,rng)=>{const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const kindOf=cause=>/^Fung/.test(cause)?'Fungal':/^Bacteri/.test(cause)?'Bacterial':/^Viral/.test(cause)?'Viral':/^Water mold/.test(cause)?'Water mold (oomycete)':/^Abiotic/.test(cause)?'Abiotic (non-living cause)':/^Nematode/.test(cause)?'Nematode':/^Arachnid/.test(cause)?'Arachnid':/^Mollusk/.test(cause)?'Mollusk':/^Insect/.test(cause)?'Insect':/^Parasitic/.test(cause)?'Parasitic plant':'';
+// Builds identification cards for a station. Every prompt stands on its own in words; `item` lets a screen add the picture.
+export function identCards(station,rng=Math.random,limit=14){
+ const pool=stationItems(station);if(!pool.length)return [];
+ const names=cat=>[...new Set(pool.filter(x=>x.category===cat).map(x=>x.name))];
+ return shuffle(pool,rng).slice(0,limit).map((x,i)=>{
+  const same=names(x.category).filter(n=>n!==x.name),others=(same.length>=3?same:[...new Set(pool.map(p=>p.name))].filter(n=>n!==x.name));
+  const pick=(answer,choices)=>shuffle([answer,...shuffle([...new Set(choices)].filter(c=>c!==answer),rng).slice(0,3)],rng);
+  const base={station,item:x.id,key:'id/'+x.id};
+  const named=x.name+(x.latin&&!/various/.test(x.latin)&&x.category!=='insect'?' ('+x.latin+')':'');
+  const variants=[{...base,prompt:'Identify this '+({tool:'item',wood:'wood',product:'forest product',weed:'weed',crop:'crop',insect:'insect',agent:'causal agent',beneficial:'beneficial organism'}[x.category]||'problem')+': '+x.clue,answer:x.name,options:pick(x.name,others),why:named+' · '+x.clue}];
+  if(x.use)variants.push({...base,key:base.key+'/use',prompt:x.name+': what is it used for?',answer:x.use,options:pick(x.use,pool.filter(p=>p.use).map(p=>p.use)),why:x.name+' · '+x.clue+' '+x.use});
+  if(x.cause&&kindOf(x.cause)){const kinds=['Fungal','Bacterial','Viral','Water mold (oomycete)','Abiotic (non-living cause)','Insect','Arachnid','Nematode'];variants.push({...base,key:base.key+'/cause',prompt:x.name+': what kind of cause is behind it?',answer:kindOf(x.cause),options:pick(kindOf(x.cause),kinds),why:x.name+' · '+x.cause+'.'})}
+  if(x.manage&&x.category!=='beneficial')variants.push({...base,key:base.key+'/manage',prompt:x.name+': which response fits?',answer:x.manage,options:pick(x.manage,pool.filter(p=>p.manage&&p.category!=='beneficial').map(p=>p.manage)),why:x.name+' · '+x.cause+'. '+x.manage});
+  if(x.mouth){variants.push({...base,key:base.key+'/mouth',prompt:x.name+': which mouthparts does the national insect list give?',answer:x.mouth,options:pick(x.mouth,Object.values(mouthNames)),why:x.name+' · '+x.latin+' · '+x.mouth+' mouthparts.'});
+   variants.push({...base,key:base.key+'/impact',prompt:x.name+': which economic impact does the national insect list give?',answer:x.impact,options:pick(x.impact,Object.values(impactNames)),why:x.name+' · '+x.impact+'.'})}
+  if(x.group)variants.push({...base,key:base.key+'/group',prompt:'In the agronomic disorders practicum, which causal category does the agent "'+x.name+'" belong to?',answer:x.group,options:shuffle(['Biological','Cultural','Environmental'],rng),why:x.name+' · '+x.clue+' Category: '+x.group+'.'});
+  if((x.category==='weed'||x.category==='crop')&&x.latin)variants.push({...base,key:base.key+'/latin',prompt:x.name+': which scientific name does the national list give?',answer:x.latin,options:pick(x.latin,pool.filter(p=>p.latin).map(p=>p.latin)),why:x.name+' · '+x.latin+'. '+x.clue});
+  // Lead with the identification card; rotate the follow-up kinds for variety.
+  return i%2||variants.length===1?variants[0]:variants[1+Math.floor(rng()*(variants.length-1))];
+ }).filter(q=>q.options.length>1);
+}

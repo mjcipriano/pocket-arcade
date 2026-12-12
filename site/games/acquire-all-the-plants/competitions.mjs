@@ -4,10 +4,10 @@ import {bowlRound} from './bowl.mjs';
 const national='https://www.ffa.org/participate/cdes/';
 const california='https://www.calagteachers.org/assets/docs/CurricularCode/CuricularCodeContests/Complete%20Code%202024-2025.pdf';
 export const events=[
- ['Floriculture','National FFA',national+'floriculture/',['Floral studio','Greenhouse production','Flower sales','Field notebook'],'F'],
- ['Nursery/Landscape','National FFA',national+'nursery-landscape/',['Landscape desk','Propagation bench','Plant clinic','Landscape estimating','Field notebook'],'N'],
- ['Agronomy','National FFA',national+'agronomy/',['Crop scouting','Grain and seed quality','Crop calculations']],
- ['Forestry','National FFA',national+'forestry/',['Forestry fieldwork','Stand management','Forest inventory','Field notebook'],'T'],
+ ['Floriculture','National FFA',national+'floriculture/',['Floral studio','Greenhouse production','Flower sales','Field notebook','Floral tools & supplies ID','Floriculture disorders ID'],'F'],
+ ['Nursery/Landscape','National FFA',national+'nursery-landscape/',['Landscape desk','Propagation bench','Plant clinic','Landscape estimating','Field notebook','Landscape pests & disorders ID','Landscape weeds ID'],'N'],
+ ['Agronomy','National FFA',national+'agronomy/',['Crop scouting','Grain and seed quality','Crop calculations','Weed ID','Crop ID','Insect ID','Disorder agents']],
+ ['Forestry','National FFA',national+'forestry/',['Forestry fieldwork','Stand management','Forest inventory','Field notebook','Forestry equipment ID','Tree disorders ID','Forest products ID'],'T'],
  ['Environmental & Natural Resources','National FFA',national+'environmental-and-natural-resources/',['Watershed monitoring','Ecology and mapping','Monitoring calculations']],
  ['Floral Design','Georgia FFA','https://www.georgiaffa.org/floraldesigncde',['Floral studio','Design mechanics','Flower sales']],
  ['Land Evaluation','Georgia FFA','https://www.georgiaffa.org/landevaluation',['Soil profile','Land treatment','Slope survey']],
@@ -86,7 +86,7 @@ const written={
  ['Why record past erosion and slope separately during a land evaluation?','One describes prior soil loss and one describes terrain','Both measure the same depth','Slope directly measures fertility','Land-use decisions consider both existing damage and potential limitations.'],
  ['A steep, shallow site is highly erosion-prone under annual tillage. Which alternative best protects soil?','Maintain suitable perennial cover','Increase bare-soil periods','Work soil down the slope','Continuous cover reduces exposure and roots help hold soil.']],
  'Range plants':[
- ['A forage plant has grass blades with parallel veins and jointed stems. Which broad group fits?','Grass','Broadleaf forb','Woody shrub','Grasses have nodes on their stems and commonly have parallel-veined leaves.'],
+ ['A forage plant has narrow blades with parallel veins and hollow, jointed stems. Which broad group fits?','Grass','Broadleaf forb','Woody shrub','Grasses have nodes on their stems and commonly have parallel-veined leaves.'],
  ['A plant has persistent woody stems branching near ground level. Which range life form fits?','Shrub','Annual grass','Herbaceous forb','Woody stems remain above ground between growing seasons.'],
  ['Which observation distinguishes a perennial from an annual in a permanent plot?','The same established individual regrows in later years','Many seedlings appear once','Flowers open at noon','A perennial individual survives across years. Annual populations can return from seed.'],
  ['A desirable perennial declines as heavy grazing persists on a particular site. What response is being recorded?','A decreaser response on that site','A change in botanical family','Proof that the plant is an annual','Response categories describe abundance under a grazing history and site context.']],
@@ -111,7 +111,7 @@ const written={
  ['On a grafted orchard tree, a shoot grows from below the graft union. Which tissue produced it?','Rootstock','Scion cultivar','Pollen donor','A shoot originating below the union belongs to the rootstock.'],
  ['You are comparing two trees trained to an open center. Which observation supports the higher placing?','Well-spaced outward scaffolds admitting light into the center','Dense upright shoots filling the center','Crossing scaffolds that rub together','An open-center framework distributes limbs around a light-admitting interior.']],
  'Fruit identification':[
- ['Which part of an orange supplies the colored zest?','The outer colored rind','The white pith alone','The juice vesicles','The colored outer rind contains aromatic oil glands.'],
+ ['Which part of an orange supplies the colored zest?','The flavedo (outer colored rind)','The white pith alone','The juice vesicles','The colored outer rind contains aromatic oil glands.'],
  ['A citrus fruit has a leathery aromatic rind and juice-filled segments. What is this specialized berry called?','Hesperidium','Pome','Samara','A hesperidium is the characteristic fruit structure of citrus.'],
  ['A judge needs a repeatable measure of soluble solids in expressed fruit juice. Which instrument is appropriate?','Refractometer','Soil penetrometer','Diameter tape','A refractometer estimates soluble solids from refractive index.'],
  ['A tasting panel compares varieties. What makes its observations more interpretable?','Compare fruit at comparable maturity and record the stage','Choose green fruit from only one variety','Pool all labels before recording','Maturity affects firmness, sugar and acidity. Recording it helps separate variety from stage.']]

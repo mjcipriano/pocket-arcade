@@ -1,4 +1,5 @@
-import {mix} from './rules.mjs';
+import {mix,distractors} from './rules.mjs';
+import {identStations,identCards} from './ident.mjs';
 
 // Each station card stores a prompt, a correct response, two alternatives and feedback.
 const banks = {
@@ -19,7 +20,7 @@ const banks = {
   ['A grower suspects high soluble salts after leaf margins burn. Which test directly addresses that hypothesis?', 'Electrical conductivity of a medium extract', 'Air humidity above the bench', 'Soil pH alone', 'Dissolved ions conduct electricity. Conductivity helps assess total soluble salts but does not identify each ion.']
  ],
  'Floral studio': [
-  ['In a low dinner centerpiece, the tallest stems block conversation. What revision best meets the brief?', 'Build width with a low focal cluster', 'Raise the focal cluster above eye level by a few inches', 'Add upright line stems in the center', 'A low profile preserves seated sightlines while the focal cluster still draws attention.'],
+  ['In a low dinner centerpiece, the tallest stems block conversation. What revision best meets the brief?', 'Build width with a low focal cluster', 'Raise the focal cluster to seated eye level', 'Add upright line stems in the center', 'A low profile preserves seated sightlines while the focal cluster still draws attention.'],
   ['Your crescent arrangement reads as a tight ball. What would most clearly establish the silhouette?', 'Extend curved line material at the tips', 'Fill every gap between the flowers', 'Make every stem the same length', 'Curved line material traces the outer sweep. Open space helps the crescent read clearly.'],
   ['A bouquet has three equally dominant, widely spaced blooms. How can you create one focal area?', 'Group dominant blooms around one visual center', 'Space all dominant blooms farther apart', 'Give every filler stem equal prominence', 'Grouping creates emphasis and gives the eye a starting point.'],
   ['A florist wants a complementary palette around violet blooms. Which color sits opposite violet on a traditional color wheel?', 'Yellow', 'Blue', 'Red-violet', 'Yellow and violet form a complementary pair. Neighboring hues such as blue-violet create a closer harmony.'],
@@ -44,11 +45,13 @@ const banks = {
  ]
 };
 export const mixed = 'Mixed challenge';
-export const stations = [...Object.keys(banks), 'Field notebook', 'Nursery calculations'];
+export const identStationNames = Object.keys(identStations);
+export const stations = [...Object.keys(banks), 'Field notebook', 'Nursery calculations', ...identStationNames];
 function stationCards(station, pool, rng) {
+ if (identStations[station]) return identCards(station, rng);
  if (station === 'Field notebook') {
   return mix(pool,rng).slice(0,12).map(p=>{
-   const alternatives=mix([...new Set(pool.filter(o=>o.s!==p.s && o.n!==p.n).map(o=>o.clue))].filter(c=>c!==p.clue),rng).slice(0,3);
+   const alternatives=mix([...new Set(distractors(pool,p).map(o=>o.clue))].filter(c=>c!==p.clue),rng).slice(0,3);
    return {id:p.id,station,prompt:'Which field-guide observation is recorded for '+p.n+' ('+p.s+')?',answer:p.clue,options:mix([p.clue,...alternatives],rng),why:p.n+' · '+p.clue,key:'field/'+p.id};
   }).filter(q=>q.options.length>1);
  }

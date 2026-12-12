@@ -4,16 +4,27 @@ export const zones=[
  ['Cottage garden',8,0,0],['Potting porch',10,70,3],['Cut-flower beds',18,140,7],['Glasshouse',26,240,12],['Nursery rows',40,400,20],['Woodland walk',55,650,32],['Arboretum',75,900,48],['Conservatory',400,1300,65]
 ];
 export const storageOrgans={
- F106:'tuber',F117:'tuber',F118:'tuber',F123:'rhizome',F133:'corm',F137:'tuber',F140:'tuberous root',F157:'corm',F160:'corm',F167:'true bulb',F170:'true bulb',F175:'true bulb',F180:'true bulb',F187:'true bulb',F225:'true bulb',F228:'rhizome'
+ F106:'tuber',F117:'tuber',F118:'tuber',F123:'rhizome',F133:'corm',F137:'tuber',F140:'tuberous root',F157:'corm',F160:'corm',F167:'true bulb',F170:'true bulb',F175:'true bulb',F180:'true bulb',F187:'true bulb',F225:'true bulb',F228:'tuber',
+ A08:'true bulb',A22:'true bulb',NC122:'true bulb',GS36:'true bulb',NC5:'corm',A09:'tuber',A28:'rhizome',GS17:'rhizome',GS33:'tuberous root'
 };
-export const organTip={'true bulb':'Fleshy leaf scales surround a compressed basal stem.','corm':'A corm is a solid swollen stem, rather than layers of fleshy scales.','rhizome':'A rhizome is a horizontal stem with nodes and buds.','tuber':'A tuber stores reserves in a swollen structure with growing points.','tuberous root':'A thickened storage root supplies shoots from buds on the attached crown.'};
+export const organTip={'true bulb':'Fleshy leaf scales surround a compressed basal stem.','corm':'A corm is a solid swollen stem, rather than layers of fleshy scales.','rhizome':'A rhizome is a horizontal stem with nodes and buds.','tuber':'A tuber is a swollen underground stem or stem base with buds (eyes), and no papery tunic or basal plate.','tuberous root':'A thickened storage root supplies shoots from buds on the attached crown.'};
 export const formNames={tree:'Broadleaf tree',conifer:'Conifer',shrub:'Woody shrub',vine:'Climber',runner:'Groundcover',trail:'Trailing plant',grass:'Blade clump',leaf:'Foliage plant',palm:'Palm-like crown',fern:'Feathery foliage',rosette:'Rosette',cactus:'Cactus',succulent:'Succulent',herb:'Leafy herb',bulb:'Bulb flower',spike:'Flower spike',plume:'Plume',orchid:'Orchid',spathe:'Spathe flower',cup:'Cup flower',spray:'Flower spray',cloud:'Fine flower cluster',globe:'Rounded flower head',mound:'Flowering mound',fruit:'Fruiting plant',daisy:'Composite flower head'};
 export const starter=['F164','F162','F160','F188','N103','N114'];
 export const seedOf=str=>Array.from(String(str)).reduce((n,c)=>Math.imul(n^c.charCodeAt(0),16777619)>>>0,2166136261);
 export const daySeason=d=>Math.floor((d-1)/6)%4;
 export function price(p){return (p.ref.some(x=>x[0]==='T')?22:10)+seedOf(p.id)%38}
 export function offerSeason(p){if(['F187','F170','F225','F175'].includes(p.id))return 2;if(storageOrgans[p.id])return 0;return seedOf(p.id+'stock')%4}
+// Cut-flower roles taught in floral design, where the art form alone would mislead.
+const roleOverride={F217:'Filler',GD27:'Filler',F161:'Filler',GD7:'Filler',F126:'Filler',GS10:'Filler',GS9:'Line',
+ F171:'Focal',GD26:'Focal',N199:'Focal',GD99:'Focal',F219:'Focal',F158:'Focal',A18:'Focal',N115:'Focal',F206:'Focal',A29:'Focal',F150:'Focal',F177:'Focal',GD28:'Focal',F131:'Focal',A20:'Focal',F105:'Focal',A19:'Focal'};
+// Entries a student could not fairly be asked to tell apart in a plain identification question.
+export const genusOf=p=>p.s.replace(/^[×x]\s+/,'').split(/\s+/)[0].toLowerCase();
+export const confusable=(a,b)=>a===b||genusOf(a)===genusOf(b)||a.n.toLowerCase()===b.n.toLowerCase()||a.s===b.s;
+const generic=p=>/\b(spp?\.|hybrid|group|cultivars)/i.test(p.s)||p.s.trim().split(/\s+/).length===1;
+// Distractor plants for `p`: other genera first; same-genus species only when a small pool leaves no choice.
+export function distractors(pool,p){const far=pool.filter(q=>!confusable(p,q));if(new Set(far.map(q=>q.n)).size>=3)return far;return [...far,...pool.filter(q=>q!==p&&genusOf(q)===genusOf(p)&&q.s!==p.s&&q.n.toLowerCase()!==p.n.toLowerCase()&&!generic(q)&&!generic(p))]}
 export function role(p){
+ if(roleOverride[p.id])return roleOverride[p.id];
  if(['spike','plume'].includes(p.form))return 'Line';
  if(['cloud','spray'].includes(p.form))return 'Filler';
  if(['daisy','globe','cup','bulb','spathe','orchid','mound'].includes(p.form))return 'Focal';
@@ -35,10 +46,10 @@ export function quiz(data,topic,misses=[],rng=Math.random,size=5){
  return plants.map((p,i)=>{
   let kind=topic;if(track)kind=['Field marks','Botanical names','Name that plant'][i%3];
   let prompt,answer,others,why=p.clue;
-  if(kind==='Bulbs & storage'){prompt='Which storage organ belongs to '+p.n+'?';answer=storageOrgans[p.id];others=Object.keys(organTip);why=organTip[answer]}
-  else if(kind==='Design roles'){prompt='Which role does '+p.n+' fill in this studio’s planting palette?';answer=role(p);others=['Line','Filler','Focal','Foliage'];why=formNames[p.form]+' is assigned to the '+answer.toLowerCase()+' palette for this game.'}
-  else if(kind==='Botanical names'){prompt='Choose the botanical label for '+p.n+'.';answer=p.s;others=pool.filter(q=>q.n!==p.n).map(q=>q.s)}
-  else{prompt=kind==='Field marks'?p.clue:'Which common name belongs to '+p.s+'?';answer=p.n;others=pool.filter(q=>q.s!==p.s).map(q=>q.n)}
+  if(kind==='Bulbs & storage'){prompt='Which storage organ belongs to '+p.n+'?';answer=storageOrgans[p.id];others=Object.keys(organTip).filter(o=>!(o==='corm'&&['F106','F118','F137'].includes(p.id))&&!(o==='rhizome'&&p.id==='F228'));why=organTip[answer]+(p.id==='F228'?' Colored florist calla hybrids grow from tubers; the white calla (Zantedeschia aethiopica) is rhizomatous.':'')}
+  else if(kind==='Design roles'){prompt='Which role does '+p.n+' fill in this studio’s planting palette?';answer=role(p);others=['Line','Filler','Focal','Foliage'];why=(roleOverride[p.id]?p.n+' is used as '+answer.toLowerCase()+' material in floral design.':formNames[p.form]+' is assigned to the '+answer.toLowerCase()+' palette for this game.')}
+  else if(kind==='Botanical names'){prompt='Choose the botanical label for '+p.n+'.';answer=p.s;others=distractors(pool,p).map(q=>q.s)}
+  else{prompt=kind==='Field marks'?p.clue:'Which common name belongs to '+p.s+'?';answer=p.n;others=distractors(pool,p).map(q=>q.n)}
   return {id:p.id,prompt,answer,options:mix([answer,...mix([...new Set(others)].filter(s=>s!==answer),rng).slice(0,3)],rng),why:p.n+' · '+p.s+'. '+why};
  });
 }

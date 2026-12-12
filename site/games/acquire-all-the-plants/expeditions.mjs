@@ -1,4 +1,4 @@
-import {daySeason, mix, nurseryTier, pick, space} from './rules.mjs';
+import {daySeason, mix, nurseryTier, pick, space, confusable} from './rules.mjs';
 import {earn, profile} from './husbandry.mjs';
 
 export const routes=[
@@ -27,9 +27,10 @@ export function depart(s,route,pool,rng=Math.random){
  const rare=list.filter(p=>nurseryTier(p)===2),seek=rare.length&&rng()<Math.min(.45,.13+j.releases*.025);
  const available=seek?rare:list,seasonal=available.filter(p=>profile(p).bloom===daySeason(s.day));
  const target=pick(seasonal.length&&rng()<.35?seasonal:available,rng);
- const alike=p=>2*Number(p.form===target.form)+Number(p.color===target.color)+2*Number(p.s.split(' ')[0]===target.s.split(' ')[0]);
- const peers=mix(pool.filter(p=>p.n!==target.n&&p.s!==target.s),rng),ranked=[...peers].sort((a,b)=>alike(b)-alike(a));
- // Lookalikes (same genus, form and colour) crowd the labels as rescues are established.
+ const alike=p=>2*Number(p.form===target.form)+Number(p.color===target.color);
+ // Same-genus entries are left out: the field mark shown is often true of both.
+ const strict=pool.filter(p=>!confusable(target,p)),peers=mix(strict.length>=3?strict:pool.filter(p=>p.n!==target.n&&p.s!==target.s),rng),ranked=[...peers].sort((a,b)=>alike(b)-alike(a));
+ // Lookalikes (same form and colour) crowd the labels as rescues are established.
  const total=labelCount(s),close=Math.min(total-1,1+Math.floor(j.releases/2));
  const choices=[target];for(const p of [...ranked.slice(0,close),...peers]){if(!choices.some(q=>q.n===p.n))choices.push(p);if(choices.length===total)break}
  j.trip={route,id:target.id,choices:mix(choices,rng).map(p=>p.id),path:trail(trailLength(s),rng),step:0,stage:'map',errors:0,wrong:[],day:s.day};
