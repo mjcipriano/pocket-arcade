@@ -14,7 +14,7 @@ const rows = [
 ['📚','Mystery novels',18,2],['🕯️','Reading candle',14],['💡','Desk lamp',36,2]
 ];
 const collections=['Ready for a Camping Trip','Coffee Break','Kitchen Garden','Radio Hour','Game Night','Art Afternoon','Sunday Supper','Beach Day','Garage Workshop','Photo Walk','Cozy Weekend','Reading Nook'];
-const tiers=[['Suitcase',6],['Closet',16,250],['Garage',40,1800],['Warehouse',100,3200],['Freight depot',160,5000],['Distribution hall',240,7500],['Bonded vault',360,11000],['Collector’s estate',540,16000]];
+const tiers=[['Suitcase',6],['Closet',16,250],['Garage',40,2100],['Warehouse',100,4000],['Freight depot',160,6000],['Distribution hall',240,9000],['Bonded vault',360,14000],['Collector’s estate',540,22000]];
 const key='pocketArcade.spending.v1', $=id=>document.getElementById(id);
 const jobs=[['Errand runner',12,0],['Shop assistant',16,150],['Shift lead',20,400],['Store manager',25,900],['Market director',32,2000]];
 const departments=['Outdoor gear','Coffee','Gardening','Audio','Tabletop','Art supplies','Kitchenware','Beachwear','Hardware','Photography','Clothing','Books'];
@@ -72,7 +72,7 @@ for(const item of state.bag){
  item.retail??=retailPrice(item.id,item.grade);
 }
 const ranks=[
- ['Browser',0,0],['Regular',15,10],['Insider',40,20],['Curator',85,35],['Market patron',160,50]
+ ['Browser',0,0],['Regular',25,10],['Insider',80,20],['Curator',200,35],['Market patron',450,50]
 ];
 const contacts=[
  {key:'dealer',name:'Dealer introduction',description:'Save another 20% on your next 3 purchases, including sale items.',rank:0,cost:6,uses:3},
@@ -342,8 +342,8 @@ function tab(view){for(const [button,panel,value] of [['shop','store',false],['s
  const active=value===view;$(panel).hidden=!active;$(button).setAttribute('aria-pressed',active)}$('shelves').scrollTop=0}
 $('shop').onclick=()=>{if(!$('store').hidden&&($('department').value||$('search').value)){$('search').value='';$('department').value='';catalog()}tab(false)};$('storage').onclick=()=>tab(true);$('book').onclick=()=>tab('album');
 $('sort').onchange=()=>{state.sort=$('sort').value;save();render()};
-$('mode').onclick=()=>{state.advanced=!state.advanced;save();render();notice(state.advanced?'Advanced shifts pay double, but a wrong answer forfeits that shift’s pay.':'Casual work pays with one tap per shift.')};
-function paycheck(){return jobs[state.job][1]*(state.advanced?2:1)}
+$('mode').onclick=()=>{state.advanced=!state.advanced;save();render();notice(state.advanced?'Advanced shifts pay half as much again, but a wrong answer forfeits that shift’s pay.':'Casual work pays with one tap per shift.')};
+function paycheck(){return Math.round(jobs[state.job][1]*(state.advanced?1.5:1))}
 function pay(){const amount=paycheck();state.cash+=amount;if(state.advanced)earn(2);save();render();cue('coin');motion($('work'),[{transform:'scale(.94)'},{transform:'scale(1)'}],250);const left=shiftsLeft();notice(jobs[state.job][0]+' shift · +$'+amount+' earned.'+(state.advanced?' +2 pts':'')+' · '+(left?left+' shift'+(left===1?'':'s')+' left':'Last shift used. Next in '+clock(nextShiftIn())+', or take a delivery'))}
 function shuffle(list){for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}return list}
 function shift(){

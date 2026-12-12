@@ -127,6 +127,12 @@ function deliverOrder(pieces){
  state.buyerReceipt=a.name+(pieces?' sold · '+pieces.length+' items · You paid $'+paid+' · '+difference(paid,cash):' · Prior earned reward')+' · +$'+cash+' · +'+points+' pts';
  unlock();save();render();cue('sell');notice(state.buyerReceipt,'bonus');
 }
+// Passing costs nothing but time: the next buyer comes with the next delivery, and this one returns later with the same request.
+function passOrder(){
+ if(orderWaiting())return;
+ const who=state.patron==null?'Dot':patrons[state.patron].name;state.patron=state.patron==null?0:(state.patron+1)%(state.club.rank>=1?3:2);state.orderAfter=state.delivery;state.ready=false;
+ save();render();cue('card');notice(who+' will come back later with the same request. The next buyer arrives with the next delivery.');
+}
 function openOrder(){
  const a=orderSet(),lists=orderChoices(a),body=$('orderBody'),dlg=$('orderDialog');if(orderWaiting())return;
  if(!lists.every(list=>list.length)){if(state.ready)deliverOrder(null);return}
@@ -200,8 +206,10 @@ function celebrate(title,detail,sound='level'){
  cheerBusy=Date.now()+2600;
  const box=$('cheer');box.replaceChildren();appendText(box,'strong',title);if(detail)appendText(box,'span',detail);
  for(let i=0;i<12;i++){const bit=appendText(box,'i',['✦','●','★','◆'][i%4]);bit.setAttribute('aria-hidden','true');bit.style.left=(4+i*8)+'%';bit.style.animationDelay=(i%5)*70+'ms';bit.style.color=inks[2+i%6]}
- box.hidden=false;box.classList.remove('go');void box.offsetWidth;box.classList.add('go');cue(sound);
- clearTimeout(cheerTimer);cheerTimer=setTimeout(()=>{box.hidden=true},4600);
+ // A popover sits in the top layer, so the cheer also shows above an open dialog such as the collector club.
+ box.hidden=false;try{if(box.matches(':popover-open'))box.hidePopover();box.showPopover?.()}catch{}
+ box.classList.remove('go');void box.offsetWidth;box.classList.add('go');cue(sound);
+ clearTimeout(cheerTimer);cheerTimer=setTimeout(()=>{try{box.hidePopover?.()}catch{}box.hidden=true},4600);
 }
 function netWorth(now=Date.now()){return state.cash+state.bag.reduce((n,x)=>n+resale(x,now).value,0)+state.consignments.lots.reduce((n,l)=>n+resale(l.item,now).value,0)}
 function showEnding(win){
@@ -237,7 +245,7 @@ function afterRender(){
  paintWork();paintDelivery();
  const opened=syncUnlocks();
  if(opened.length){save();unlockNews.push(...opened);if(booted)setTimeout(()=>{if(!unlockNews.length)return;const names=unlockNews.splice(0);celebrate('New in Town',names.join(' · '),'good')},0);else unlockNews=[]}
- paintLocks();paintGuide();tagCards();
+ paintLocks();paintGuide();tagCards();$('orderPass').hidden=orderWaiting()||orderReady();
  const fill=state.village.people.filter(canFill).length,ready=unlocked('auction')&&state.auction.live;
  $('town').textContent='Town'+(fill?' ('+fill+')':'')+(ready?' 🔨':'');
  const on=fxlib?fxlib.sound:true;$('sound').textContent=on?'Sound on':'Sound off';$('sound').setAttribute('aria-pressed',String(on));
@@ -279,7 +287,7 @@ function importSave(){
 function setupExtras(){
  $('delivery').onclick=()=>takeDelivery(false);$('rush').onclick=()=>takeDelivery(true);
  $('saleBanner').onclick=()=>{$('search').value='';$('department').value=$('department').value==='sale'?'':'sale';catalog()};
- $('orderKeep').onclick=()=>$('orderDialog').close();
+ $('orderKeep').onclick=()=>$('orderDialog').close();$('orderPass').onclick=passOrder;
  $('guideDismiss').onclick=()=>{state.guide.dismissed=true;save();render();notice('Checklist hidden. Bring it back from ⚙ settings.')};
  $('guideShow').onclick=()=>{state.guide.dismissed=false;save();$('settings').close();render()};
  $('welcomeClose').onclick=()=>$('welcome').close();$('endingClose').onclick=()=>$('ending').close();
