@@ -1,76 +1,152 @@
-import {charts,startRun,tiles,sail,canMove,canDock,cost} from './voyage.mjs';
+import {fx} from '../../shared/feedback.mjs';
+import {charts,chartAt,dailyChart,startRun,tiles,sail,canMove,canDock,cost,best,stars,neighbors} from './voyage.mjs';
 const $=id=>document.getElementById(id),key='pocket-arcade.tideline.v2';
-let landed=[],route=[],records=[0,0,0],banked=false;
+const today=()=>new Date().toISOString().slice(0,10);
+// The expedition slot keeps its original save shape; the daily chart has its own route.
+let data={route:[],landed:[],records:[],banked:false,mode:'expedition',daily:{date:today(),route:[],banked:false,best:0}};
 try{
- const data=JSON.parse(localStorage.getItem(key));
- if(data&&Array.isArray(data.landed)&&data.landed.length<charts.length&&data.landed.every((v,i)=>Number.isInteger(v)&&v>=charts[i].quota)){
-  landed=data.landed;route=Array.isArray(data.route)?data.route:[];banked=data.banked===true;
-  if(Array.isArray(data.records))records=charts.map((_,i)=>Number.isInteger(data.records[i])?data.records[i]:0);
+ const d=JSON.parse(localStorage.getItem(key));
+ if(d&&Array.isArray(d.landed)&&d.landed.length<400&&d.landed.every((v,i)=>Number.isInteger(v)&&v>=chartAt(i).quota)){
+  data.landed=d.landed;data.route=Array.isArray(d.route)?d.route:[];data.banked=d.banked===true;
+  if(Array.isArray(d.records))data.records=d.records.map(v=>Number.isInteger(v)?v:0);
  }
+ if(d?.mode==='daily')data.mode='daily';
+ if(d?.daily?.date===today()&&Array.isArray(d.daily.route))data.daily={date:today(),route:d.daily.route,banked:d.daily.banked===true,best:Number.isInteger(d.daily.best)?d.daily.best:0};
 }catch{}
-const chart=()=>charts[landed.length];
+const daily=()=>data.mode==='daily';
+const slot=()=>daily()?data.daily:data;
+const chart=()=>daily()?dailyChart(data.daily.date):chartAt(data.landed.length);
 function replay(){
- let run=startRun(chart()),valid=[];
- for(const n of route){
-  if(!Number.isInteger(n)||!canMove(chart(),run,n))break;
-  run=sail(chart(),run,n);valid.push(n);
+ const s=slot(),c=chart();
+ let run=startRun(c),valid=[];
+ for(const n of s.route){
+  if(!Number.isInteger(n)||!canMove(c,run,n))break;
+  run=sail(c,run,n);valid.push(n);
  }
- route=valid;
- if(banked&&canDock(chart(),run))run.phase='landed';
- banked=run.phase==='landed';return run;
+ s.route=valid;
+ if(s.banked&&canDock(c,run))run.phase='landed';
+ s.banked=run.phase==='landed';return run;
 }
-let run=replay();
-function save(){try{localStorage.setItem(key,JSON.stringify({route,landed,records,banked}))}catch{}}
-function refresh(){if(run.phase==='landed'){banked=true;records[landed.length]=Math.max(records[landed.length],run.pearls)}save();draw()}
+let run=replay(),moved=false;
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(data))}catch{}
+ const done=data.landed.length+(data.banked&&!daily()?1:0);
+ if(done)fx.badge('tideline',done+' chart'+(done===1?'':'s')+' landed');
+}
+function refresh(){
+ if(run.phase==='landed'){
+  const s=slot();s.banked=true;
+  if(daily())data.daily.best=Math.max(data.daily.best,run.pearls);
+  else data.records[data.landed.length]=Math.max(data.records[data.landed.length]??0,run.pearls);
+ }
+ save();draw();
+}
 function move(n){
- if(!canMove(chart(),run,n))return;
- route.push(n);run=sail(chart(),run,n);refresh();
+ const c=chart();
+ if(!canMove(c,run,n))return;
+ slot().route.push(n);run=sail(c,run,n);moved=true;
+ const l=run.last;
+ if(run.phase==='landed')fx.cue('win');
+ else if(run.phase==='stranded')fx.cue('lose');
+ else if(l.haul)fx.cue('coin',1+l.haul*.05);
+ else if(l.buoy)fx.cue('good');
+ else if(l.warped||l.pushed)fx.cue('whoosh');
+ else fx.cue('water');
+ refresh();
 }
-function symbol(t,empty){
+const arrows={'<':['←','west'],'>':['→','east'],'^':['↑','north'],'v':['↓','south']};
+function symbol(t,empty,hidden){
  if(t==='H')return ['⚓','Harbor','harbor'];
  if(t==='#')return ['▲','Reef','rock'];
  if(t==='~')return ['≈','Shallows','shallow'];
+ if(t==='W')return ['◎','Whirlpool','whirl'];
+ if(arrows[t])return [arrows[t][0],'Current flowing '+arrows[t][1],'current'];
  if(!empty&&t==='B')return ['⚑','Supply buoy','buoy'];
- if(!empty&&/\d/.test(t))return ['● '+t,t+' pearls','pearl'];
+ if(!empty&&/\d/.test(t))return hidden?['● ?','Pearl bed hidden by fog','pearl fog']:['● '+t,t+' pearls','pearl'];
  return ['∿','Open water','water'];
 }
+const starText=n=>'★'.repeat(n)+'☆'.repeat(3-n);
 function draw(){
- const c=chart(),map=tiles(c),won=run.phase==='landed',failed=run.phase==='stranded',last=landed.length===charts.length-1;
- $('name').textContent=c.name;$('leg').textContent=(landed.length+1)+' / 3';$('haul').textContent=run.pearls+' / '+c.quota;$('time').textContent=run.time;
- $('objective').textContent='Deliver '+c.quota+' pearls to ⚓ harbor. Gold haul: '+c.gold+'.';
- $('extraKey').textContent=map.includes('B')?'≈ Shallows · ⚑ Supply buoy':'▲ Reef';
+ const c=chart(),map=tiles(c),s=slot(),won=run.phase==='landed',failed=run.phase==='stranded',leg=data.landed.length,max=best(c);
+ const finale=!daily()&&leg===charts.length-1;
+ $('name').textContent=c.name;$('leg').textContent=daily()?'Daily':String(leg+1);$('haul').textContent=run.pearls+' / '+c.quota;$('time').textContent=run.time;
+ $('objective').textContent='Deliver '+c.quota+' pearls to ⚓ harbor. Gold haul: '+c.gold+'. Perfect: '+max+'.';
+ for(const b of document.querySelectorAll('#modes button'))b.setAttribute('aria-pressed',b.dataset.mode===data.mode);
+ const legend=[];
+ if(map.includes('#'))legend.push('▲ Reef');if(map.includes('~'))legend.push('≈ Shallows −2');if(map.includes('B'))legend.push('⚑ Buoy +3');
+ if(/[<>^v]/.test(map))legend.push('→ Current');if(map.includes('W'))legend.push('◎ Whirlpool');if(c.fog?.length)legend.push('? Fog');
+ $('extraKey').textContent=legend.join(' · ');
+ // Fog lifts from any pearl bed next to a square the boat has visited.
+ const near=new Set((run.seen??[]).flatMap(p=>[p,...neighbors(p)]));
  $('board').replaceChildren(...Array.from(map,(t,n)=>{
-  const boat=n===run.pos,[mark,label,kind]=symbol(t,run.taken.includes(n)),legal=canMove(c,run,n);
+  const boat=n===run.pos,hidden=c.fog?.includes(n)&&!near.has(n),[mark,label,kind]=symbol(t,run.taken.includes(n),hidden),legal=canMove(c,run,n);
   const b=document.createElement('button');b.className='tile '+(boat?'boat':kind)+(legal?' move':'');b.disabled=!legal;
-  b.textContent=boat?'⛵':mark;b.setAttribute('aria-label',(boat?'Your boat on ':'')+label+', row '+(1+Math.floor(n/5))+', column '+(1+n%5)+(legal?', costs '+cost(t)+' tide':''));b.onclick=()=>move(n);return b;
+  b.textContent=boat?'⛵':mark;
+  let after='';
+  if(legal){
+   // Preview the tide you would have left after this move, including buoys and currents.
+   const next=sail(c,run,n),tide=document.createElement('i');
+   tide.textContent=next.time;tide.className=next.phase==='stranded'?'risk':'';b.append(tide);
+   after=', costs '+cost(t)+' tide, leaves '+next.time+(next.phase==='stranded'?', strands you':'');
+  }
+  b.setAttribute('aria-label',(boat?'Your boat on ':'')+label+', row '+(1+Math.floor(n/5))+', column '+(1+n%5)+after);b.onclick=()=>move(n);
+  if(boat&&moved&&run.last){
+   const from=run.last.warped?run.pos:run.last.from;
+   b.style.setProperty('--dx',from%5-n%5);b.style.setProperty('--dy',Math.floor(from/5)-Math.floor(n/5));
+   b.classList.add(run.last.warped?'surface':'arrive');
+  }
+  return b;
  }));
+ if(moved&&run.last?.haul){$('haul').classList.remove('pulse');void $('haul').offsetWidth;$('haul').classList.add('pulse')}
+ moved=false;
  const dock=canDock(c,run),needed=Math.max(0,c.quota-run.pearls),primary=$('primary');
- primary.hidden=!won&&!dock;primary.textContent=won?(last?'Start another expedition':'Sail to '+charts[landed.length+1].name):'Dock & bank '+run.pearls;
- $('undo').disabled=won||route.length===0;$('retry').hidden=won;
+ primary.hidden=!won&&!dock;
+ primary.textContent=won?(daily()?'Sail today’s chart again':finale?'Sail on to open waters':'Sail to '+chartAt(leg+1).name):'Dock & bank '+run.pearls;
+ $('undo').disabled=won||s.route.length===0;$('retry').hidden=won;$('share').hidden=!(daily()&&won);
  let heading,detail;
  if(won){
-  heading=last?'Expedition complete':run.pearls>=c.gold?'Gold haul landed!':'Cargo delivered!';
-  const cargo=[...landed,run.pearls];
-  detail=last?cargo.reduce((a,b)=>a+b,0)+' pearls banked across three charts · '+cargo.filter((v,i)=>v>=charts[i].gold).length+'/3 gold hauls.':run.pearls+' pearls safely banked. '+(run.pearls>=c.gold?'You reached the gold target.':'Gold target was '+c.gold+'.');
+  const rating=stars(c,run.pearls);
+  heading=(run.pearls>=max?'Perfect haul! ':run.pearls>=c.gold?'Gold haul landed! ':'Cargo delivered! ')+starText(rating);
+  if(daily())detail=run.pearls+' of a possible '+max+' pearls. Today’s best: '+data.daily.best+'. A new chart arrives tomorrow.';
+  else if(finale){const cargo=[...data.landed,run.pearls];detail='Expedition complete: '+cargo.reduce((a,b)=>a+b,0)+' pearls banked across three charts · '+cargo.filter((v,i)=>v>=charts[i].gold).length+'/3 gold hauls. Uncharted waters lie beyond.'}
+  else detail=run.pearls+' pearls safely banked. '+(run.pearls>=max?'No route carries more.':run.pearls>=c.gold?'Gold reached — the perfect haul is '+max+'.':'Gold target was '+c.gold+'.');
  }else if(failed){heading='Caught by the tide';detail=(needed?'Still needed '+needed+' more pearls.':'Your hold met quota, but you needed to reach harbor.')+' Undo a move or try this chart again.'}
- else if(dock){heading='Safe in harbor';detail='Bank this haul, or spend your remaining tide chasing '+(run.pearls<c.gold?'gold.':'a bigger catch.')}
- else if(!route.length){heading='Cast off';detail=landed.length?'Shallows cost 2 tide. A buoy restores 3 after you reach it.':'Tap an outlined neighbor. Collect numbered pearls and reach the anchor before your 8 tide runs out.'}
- else{
-  const tile=map[run.pos],first=!route.slice(0,-1).includes(run.pos);
-  heading=tile==='H'?'Harbor reached':first&&/\d/.test(tile)?'Gathered '+tile+' pearls':first&&tile==='B'?'Buoy supplied +3 tide':tile==='~'?'Crossed shallows · −2 tide':'Sailing';
+ else if(dock){heading='Safe in harbor';detail='Bank this haul, or spend your remaining tide chasing '+(run.pearls<c.gold?'gold.':run.pearls<max?'the perfect '+max+'.':'nothing more — this is the perfect haul.')}
+ else if(!s.route.length){
+  heading='Cast off';
+  detail=daily()?'One chart for everyone today. The small number on each square is the tide you would have left.':leg===0?'Tap an outlined neighbor. Collect numbered pearls and reach the anchor before your 8 tide runs out.':map.includes('W')?'Whirlpools (◎) drag you to their twin.':c.fog?.length?'Fog hides pearl counts until you sail alongside.':/[<>^v]/.test(map)?'Currents (→) carry you one extra square for free.':'Shallows cost 2 tide. A buoy restores 3 after you reach it.';
+ }else{
+  const l=run.last;
+  heading=tiles(c)[run.pos]==='H'?'Harbor reached':l.haul?'Gathered '+l.haul+' pearls':l.buoy?'Buoy supplied +3 tide':l.warped?'Pulled through the whirlpool':l.pushed?'The current carried you':l.spent===2?'Crossed shallows · −2 tide':'Sailing';
   detail=needed?'Collect '+needed+' more pearl'+(needed===1?'':'s')+' and reach harbor.':'Quota aboard. Reach the anchor to bank your haul.';
  }
  $('headline').textContent=heading;$('detail').textContent=detail;
- $('record').textContent='Best hauls · '+records.map(v=>v||'—').join(' / ');
+ $('record').textContent=daily()?'Today’s best · '+(data.daily.best||'—'):'Best hauls · '+(data.records.length?data.records.slice(-5).map(v=>v||'—').join(' / '):'—');
+ $('sound').textContent=fx.sound?'♪ On':'♪ Off';$('sound').setAttribute('aria-pressed',fx.sound);
+ $('fresh').hidden=daily();
 }
 $('primary').onclick=()=>{
- if(canDock(chart(),run)){run={...run,phase:'landed'};refresh();return}
+ const c=chart(),s=slot();
+ if(canDock(c,run)){run={...run,phase:'landed'};fx.cue('win');refresh();return}
  if(run.phase!=='landed')return;
- landed=landed.length===charts.length-1?[]:[...landed,run.pearls];
- route=[];banked=false;run=startRun(chart());refresh();
+ if(!daily())data.landed=[...data.landed,run.pearls];
+ s.route=[];s.banked=false;run=startRun(chart());fx.cue('whoosh');refresh();
 };
-$('undo').onclick=()=>{if(!banked&&route.length){route.pop();run=replay();refresh()}};
+$('undo').onclick=()=>{const s=slot();if(!s.banked&&s.route.length){s.route.pop();run=replay();fx.cue('tap');refresh()}};
 $('retry').onclick=()=>$('confirm').showModal();$('keep').onclick=()=>$('confirm').close();
-$('restart').onclick=()=>{route=[];banked=false;run=startRun(chart());$('confirm').close();refresh()};
+$('restart').onclick=()=>{const s=slot();s.route=[];s.banked=false;run=startRun(chart());$('confirm').close();refresh()};
+$('fresh').onclick=()=>{data.landed=[];data.route=[];data.banked=false;run=startRun(chart());$('confirm').close();refresh()};
 $('guide').onclick=()=>$('manual').showModal();$('close').onclick=()=>$('manual').close();
+$('sound').onclick=()=>{fx.setSound(!fx.sound);fx.cue('pop');draw()};
+for(const b of document.querySelectorAll('#modes button'))b.onclick=()=>{
+ if(data.mode===b.dataset.mode)return;
+ data.mode=b.dataset.mode;run=replay();fx.cue('tap');refresh();
+};
+$('share').onclick=async()=>{
+ const c=chart(),text='Tideline daily '+data.daily.date+' · '+data.daily.best+'/'+best(c)+' pearls '+starText(stars(c,data.daily.best));
+ try{
+  if(navigator.share)await navigator.share({text});
+  else{await navigator.clipboard.writeText(text);$('detail').textContent='Copied: '+text}
+ }catch{$('detail').textContent=text}
+};
 refresh();
