@@ -74,7 +74,7 @@ function home(){
  view.append(disclose('Grower’s ladder · '+rank()+(next?' · '+(next[0]-s.xp)+' XP to '+next[1]:''),...E.ranks.map(([xp,title,unlock],i)=>el('p',(i<=at?'✔ ':'○ ')+title+' · '+xp+' XP · '+unlock,i<=at?'':'dim'))));
  if(s.ribbons.length)view.append(disclose('Ribbon book · '+s.ribbons.length,...s.ribbons.slice(-15).reverse().map(x=>el('p',x))));
 }
-function downloadLost(){try{const raw=localStorage.getItem(backupKey);if(!raw){note('No unreadable save is stored.');return}const url=URL.createObjectURL(new Blob([raw],{type:'application/json'})),a=el('a');a.href=url;a.download='decked-out-garden-unreadable-save.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)}catch{note('Unable to download the copy.')}}
+function downloadLost(){try{const raw=localStorage.getItem(backupKey)||(hold?localStorage.getItem(key):null);if(!raw){note('No unreadable save is stored.');return}const url=URL.createObjectURL(new Blob([raw],{type:'application/json'})),a=el('a');a.href=url;a.download='decked-out-garden-unreadable-save.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)}catch{note('Unable to download the copy.')}}
 function disclose(label,...nodes){const d=el('details');d.append(el('summary',label),...nodes);return d}
 function begin(board,boss,practice=false){
  const date=today(),r=E.newRun(s,mode,stock(),date,Date.now(),myPerks());s.run=r;r.boss=boss;
@@ -85,8 +85,8 @@ function begin(board,boss,practice=false){
 function setup(){
  if(studyEvent==='Review misses'&&!s.missed.some(q=>!q.id||pool().some(p=>p.id===q.id)))studyEvent='Floriculture';
  let board=mode===1?s.level%3:0,boss=0;const opts=[atlas(mode,3,2,'festival.webp','banner'),el('p',E.modes[mode][1]),el('small',pool().length+' study plants · '+s.settings.difficulty)];
- const probe={mode,step:1,difficulty:s.settings.difficulty,tier:rankIndex()>=4?2:rankIndex()>=2?1:0},lives=(s.settings.difficulty==='Middle school'?3:2)+(rankIndex()>=3?1:0);
- if(mode===0)opts.push(el('p','Each bed must reach the client’s target: '+E.brief(probe)+' at the first stop, rising by 1 at each later stop. You have '+lives+' lives; a missed brief costs one and earns no card.'),select('First client',E.boards.map((b,i)=>[i,b.name]),board,v=>board=+v));
+ const probe={mode,step:1,difficulty:s.settings.difficulty,tier:rankIndex()>=2?1:0},lives=(s.settings.difficulty==='Middle school'?3:2)+(rankIndex()>=3?1:0);
+ if(mode===0)opts.push(el('p','Each bed must reach the client’s target: '+[1,2,3].map(step=>E.brief({...probe,step})).join(', then ')+' across the three stops. You have '+lives+' lives; a missed brief costs one and earns no card.'),select('First client',E.boards.map((b,i)=>[i,b.name]),board,v=>board=+v));
  if(mode===1){const [sig,rule]=E.signatures[s.level%3];opts.push(atlas(12+s.level%3,4,4,'fieldkit.webp','portrait'),el('p','Best of three. Your opponent: '+E.rivals[s.level%3]+'. A tie stays with the defending grower. Two bed ribbons win the match.'),el('p','Signature · '+sig+': '+rule,'gift'))}
  if(mode===2)opts.push(el('p','Choose one of two venues at each stop, then face the Grand marquee. Rivals take more turns at later stops. You have '+lives+' lives; a lost match costs one and earns no card.'));
  if(mode===3)opts.push(el('p','Each bench must score '+E.brief(probe)+'. Waves deal 2, 2, 3, then 3 stress to the threatened bench, plus 1 if it holds a tender plant in frost or a plant without the low-water trait in heat. Shelter or guard the bench before each wave.'),select('Challenge',[['0','Glasshouse Breakdown · frost'],['1','Summer Lockdown · heat']],boss,v=>boss=+v));

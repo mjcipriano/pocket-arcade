@@ -35,7 +35,7 @@ export const boards=[
 ];
 export const rivals=['Iris Bell · floral designer','Rowan Vale · woodland grower','Kit Moss · nursery propagator'];
 export const signatures=[['Showpiece','Iris scores +1 on every bed that holds a showy flower.'],['Windbreak','Weather cannot stress Rowan’s beds that hold a canopy tree.'],['Cuttings','After rounds 2 and 4 Kit strikes a free cutting of a plant he is already growing.']];
-export const ranks=[[0,'Apprentice grower','Garden League, Contracts and the Daily draft'],[60,'Journeyman grower','Master commissions in Nursery Contracts'],[120,'Senior grower','A fourth card in every reward pick · targets rise by 1'],[250,'Head grower','An extra life in Contracts and Festival runs'],[500,'Master gardener','A second Expert call each match · targets rise by 2']];
+export const ranks=[[0,'Apprentice grower','Garden League, Contracts and the Daily draft'],[60,'Journeyman grower','Master commissions in Nursery Contracts'],[120,'Senior grower','A fourth card in every reward pick · Contracts and Conservatory targets rise by 1'],[250,'Head grower','An extra life in Contracts and Festival runs'],[500,'Master gardener','A second Expert call each match']];
 export const rankOf=xp=>ranks.reduce((n,x,i)=>xp>=x[0]?i:n,0);
 export const collections=[
  {id:'floral',name:'Florist’s folio',need:12,test:p=>p.ref?.some(x=>x[0]==='F'),perk:'On Florist’s showcase boards your first plant arrives with +1 care.',kind:'Floral'},
@@ -168,7 +168,7 @@ export function newRun(s,mode,pool,date,seed=Date.now(),own=null){
  const daily=mode===4,settings=s.settings,rank=rankOf(s.xp);
  const r={mode,step:1,wins:0,ref:s.level%3,difficulty:settings.difficulty,seed:daily?seedOf([date,settings.difficulty,...pool.map(p=>p.id),...settings.packs].join('/')):seed>>>0,deck:daily?[]:build(s,pool),phase:daily?'draft':'setup',date,reward:[],history:[],boss:s.level%2};
  r.dailyKey=date+'-'+r.seed;if(daily)r.ref=r.seed%3;
- r.tier=daily?0:rank>=4?2:rank>=2?1:0;r.heat=mode===1?Math.min(2,Math.floor(s.level/3)):0;r.lives=(settings.difficulty==='Middle school'?3:2)+(rank>=3?1:0);r.losses=0;r.perks=daily?{turf:[],rank:0}:own||{turf:[],rank};
+ r.tier=daily||rank<2?0:1;r.heat=mode===1?Math.min(2,Math.floor(s.level/3)):0;r.lives=(settings.difficulty==='Middle school'?3:2)+(rank>=3?1:0);r.losses=0;r.perks=daily?{turf:[],rank:0}:own||{turf:[],rank};
  if(mode===2){r.map=festivalMap(r);r.route=[];r.phase='path'}
  return r;
 }
@@ -210,7 +210,8 @@ export const canShelter=r=>r.phase==='match'&&!r.question&&r.actions>0&&r.beds[r
 export function shelter(r){if(!canShelter(r))return false;r.beds[r.target].guard=1;r.actions--;r.selected=null;r.did='guard';r.log='You sheltered '+boards[r.board].beds[r.target]+' for this round.';return true}
 export const versus=r=>[1,2,4].includes(r.mode);
 // Contracts and Conservatory judge against a brief that rises with each stop, the difficulty and the grower's rank.
-export function brief(r){return (r.mode===3?8:6+(r.step||1))+(r.difficulty==='Advanced'?1:r.difficulty==='Middle school'?-2:0)+(r.master?2:0)+(r.tier||0)}
+// Simulation showed a ranked-up grower fell under 45% at the last stop, so rank does not raise the final brief.
+export function brief(r){return (r.mode===3?8:6+(r.step||1))+(r.difficulty==='Advanced'?1:r.difficulty==='Middle school'?-2:0)+(r.master?2:0)+(r.mode===0&&(r.step||1)>=3?0:r.tier||0)}
 export function tally(r,db){
  return r.beds.map((b,i)=>{const goal=boards[r.board].beds[i],site=boards[r.board].sites[i],own=score(b,goal,db,site),foe=versus(r)?score(r.foe[i],goal,db,site,r.ref):null,target=foe?foe.total:brief(r);return {goal,...own,target,foe:foe?.rows,won:foe?own.total>target:own.total>=target}});
 }
