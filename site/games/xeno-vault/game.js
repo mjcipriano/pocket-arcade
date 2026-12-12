@@ -18,6 +18,8 @@ try{
   }
 }catch{}
 career(state);
+let shown=state.credits;
+if(!state.career.spins)state.message='Welcome aboard. Tap Spin: match three or more from the left. You have 50 spins of fuel — bank the biggest balance you can.';
 function save(){
   try{localStorage.setItem(key,JSON.stringify({state,sound,turbo}));}catch{}
   const c=state.career;
@@ -90,7 +92,10 @@ function render(){
   const finalDrop=state.drops?.at(-1);
   columns.forEach((_,i)=>drawReel(i,finalDrop?.board??state.board,finalDrop?.hits??state.hits));
   relayPanel();
-  for(const id of ['credits','vault','last','best'])$(id).textContent=state[id].toLocaleString();
+  for(const id of ['vault','last','best'])$(id).textContent=state[id].toLocaleString();
+  // Credits tick toward their new value instead of jumping.
+  fx.countUp($('credits'),shown,state.credits,undefined,turbo?150:450);shown=state.credits;
+  $('spin').classList.toggle('nudge',!state.career.spins&&!busy);
   $('charge').textContent=state.charge+'/8';$('meter').replaceChildren();
   for(let i=0;i<8;i++){const bar=document.createElement('i');bar.className=i<state.charge?'on':'';$('meter').append(bar);}
   const event=state.event && phenomena[state.event.kind];

@@ -59,6 +59,7 @@ function renderMenu() {
     return wrap;
   });
   byId('cards').replaceChildren(...cards);
+  byId('tip').hidden = shelf.recent.length > 0 || !!term;
   byId('more').hidden = matches.length <= limit;
   byId('empty').hidden = !!matches.length;
 }

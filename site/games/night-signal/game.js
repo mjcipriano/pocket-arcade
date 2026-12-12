@@ -66,7 +66,7 @@ function next(){
   const round=sequence.length+1,count=padCount(round);
   sequence.push(Math.floor(rng()*count));
   show();
-  if(round>1&&count>padCount(round-1))status.textContent='A new star joins the constellation! · Round '+round;
+  if(round>1&&count>padCount(round-1)){status.textContent='A new star joins the constellation! · Round '+round;pads[count-1].classList.add('join');}
 }
 const expected=()=>data.mode==='reverse'?sequence[sequence.length-1-cursor]:sequence[cursor];
 function guess(i){
@@ -82,6 +82,7 @@ function guess(i){
     const cleared=sequence.length-1,record=cleared>bestNow();
     if(record){if(data.mode==='daily')data.daily.best=cleared;else data.best[data.mode]=cleared}
     save();hud();fx.cue(record?'win':'lose');
+    if(record){$('best').classList.remove('record');void $('best').offsetWidth;$('best').classList.add('record');}
     status.textContent='Signal lost · Rounds cleared: '+cleared+(record?' · New best!':'');
     reset.textContent='Play again';playing=false;
     return;
@@ -91,6 +92,7 @@ function guess(i){
   cursor++;
   if(cursor===sequence.length){
     input(false);status.textContent='Signal matched!';
+    board.classList.remove('clear');void board.offsetWidth;board.classList.add('clear');
     later(()=>fx.cue('good'),180);later(next,800);
   }else status.textContent='Matched '+cursor+' of '+sequence.length;
 }
@@ -114,3 +116,5 @@ for(const [mode,label] of Object.entries(modes)){
 }
 $('sound').onclick=()=>{fx.setSound(!fx.sound);hud();fx.cue('pop')};
 input(false);layout();hud();save();
+// First visit: point at the start button until a game begins.
+if(!Math.max(data.best.classic,data.best.reverse,data.daily.best)){status.textContent='New here? Tap Start signal, watch, then repeat.';reset.classList.add('nudge');reset.addEventListener('click',()=>reset.classList.remove('nudge'),{once:true});}

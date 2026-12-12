@@ -89,6 +89,7 @@ function draw(){
    tide.textContent=next.time;tide.className=next.phase==='stranded'?'risk':'';b.append(tide);
    after=', costs '+cost(t)+' tide, leaves '+next.time+(next.phase==='stranded'?', strands you':'');
   }
+  if(boat&&moved&&run.last?.haul){const pop=document.createElement('span');pop.className='gain';pop.textContent='+'+run.last.haul;pop.setAttribute('aria-hidden','true');b.append(pop)}
   b.setAttribute('aria-label',(boat?'Your boat on ':'')+label+', row '+(1+Math.floor(n/5))+', column '+(1+n%5)+after);b.onclick=()=>move(n);
   if(boat&&moved&&run.last){
    const from=run.last.warped?run.pos:run.last.from;
@@ -99,6 +100,9 @@ function draw(){
  }));
  if(moved&&run.last?.haul){$('haul').classList.remove('pulse');void $('haul').offsetWidth;$('haul').classList.add('pulse')}
  moved=false;
+ // Until the very first move, the legal squares pulse to show where to tap.
+ $('board').classList.toggle('coach',!daily()&&leg===0&&!s.route.length&&!data.records.length);
+ $('headline').classList.toggle('stars',won);
  const dock=canDock(c,run),needed=Math.max(0,c.quota-run.pearls),primary=$('primary');
  primary.hidden=!won&&!dock;
  primary.textContent=won?(daily()?'Sail today’s chart again':finale?'Sail on to open waters':'Sail to '+chartAt(leg+1).name):'Dock & bank '+run.pearls;

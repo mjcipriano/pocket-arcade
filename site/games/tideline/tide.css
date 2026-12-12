@@ -10,3 +10,11 @@ button{min-height:44px}#guide{width:44px}
 @keyframes surface{from{transform:scale(.2) rotate(-200deg);opacity:0}}
 .pulse{animation:pulse .5s}@keyframes pulse{40%{transform:scale(1.35);color:#ffe192}}
 @media(prefers-reduced-motion:reduce){.tile.arrive,.tile.surface,.pulse{animation:none}}
+
+.gain{position:absolute;left:50%;top:0;font:700 15px ui-monospace,monospace;color:#ffe192;pointer-events:none;animation:gain .7s ease-out forwards}
+@keyframes gain{from{transform:translate(-50%,40%);opacity:0}25%{opacity:1}to{transform:translate(-50%,-120%);opacity:0}}
+.coach .tile.move{animation:coach 1.3s ease-in-out infinite}
+@keyframes coach{50%{outline-color:#fff;box-shadow:0 0 12px #ffdf9688}}
+.stars{animation:stars .5s ease-out}
+@keyframes stars{from{transform:scale(.8);opacity:0}60%{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.gain{display:none}.coach .tile.move,.stars{animation:none}}

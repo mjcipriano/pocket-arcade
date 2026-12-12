@@ -25,7 +25,7 @@ export const missions=[
   {id:'envoy',name:'Diplomat',goal:'Make contact with all three allies',reward:200,progress:c=>Object.values(c.allies).filter(Boolean).length+'/3',test:c=>Object.values(c.allies).every(Boolean)},
   {id:'bond',name:'Old friends',goal:'Raise any ally to bond level 3',reward:300,test:c=>Object.values(c.allies).some(n=>n>=6)},
   {id:'lane',name:'Clear channel',goal:'Fill a whole Echo Relay lane',reward:150,test:c=>c.lane},
-  {id:'rich',name:'High orbit',goal:'Finish a flight with 2,500 credits',reward:400,test:c=>c.bestFlight>=2500},
+  {id:'rich',name:'High orbit',goal:'Finish a flight with 2,000 credits',reward:400,test:c=>c.bestFlight>=2000},
   {id:'veteran',name:'Deep space veteran',goal:'Fly 250 paid spins',reward:500,progress:c=>Math.min(250,c.spins)+'/250',test:c=>c.spins>=250}
 ];
 // Pay out any missions completed since the last check and return them for the announcement.

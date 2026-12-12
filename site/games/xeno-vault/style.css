@@ -16,3 +16,7 @@ footer{flex-wrap:wrap}footer button{min-height:44px}footer button[aria-pressed=t
 #landScore{font:700 30px ui-monospace,monospace;color:#ffe697;margin:6px 0}
 .log{list-style:none;padding:0;margin:0 0 10px}.log li{padding:6px 0;border-bottom:1px solid #3a3752}.log b,.log small{display:block}.log small{color:#b9c2d8;font-size:12px}.log li.done b{color:#9df2c8}
 dialog h3{margin:12px 0 4px;font-size:14px;color:#ffd79a}
+
+#spin.nudge{animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{box-shadow:0 0 0 8px #ffe69733}}
+@media(prefers-reduced-motion:reduce){#spin.nudge{animation:none}}

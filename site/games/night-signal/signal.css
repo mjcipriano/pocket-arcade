@@ -11,3 +11,13 @@
 .shake{animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
 @media(prefers-reduced-motion:reduce){.shake{animation:none}.signal .lit{transform:none}}
+
+.clear{animation:clear .5s ease-out}
+@keyframes clear{35%{filter:brightness(1.35) drop-shadow(0 0 14px #ffe5a488)}}
+.join{animation:join .45s ease-out}
+@keyframes join{from{transform:scale(.3);opacity:0}70%{transform:scale(1.12)}}
+.record{animation:record .9s ease-out}
+@keyframes record{30%{transform:scale(1.25);color:#ffe5a4}}
+.nudge{animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{box-shadow:0 0 0 7px #f2ca8e44}}
+@media(prefers-reduced-motion:reduce){.clear,.join,.record,.nudge{animation:none}}
