@@ -1,0 +1,13 @@
+#modes{display:flex;gap:6px;justify-content:center;margin-bottom:12px}
+#modes button{font-size:15px;padding:8px 14px;background:#263247}
+#modes button[aria-pressed=true]{background:#8a67a2;border-color:#e6c8ff}
+#hint{min-height:3em}
+.signal.wide{grid-template-columns:repeat(3,1fr);max-width:340px}
+.signal button[hidden]{display:none}
+.signal button{transition:background .08s,transform .08s}
+.signal .lit{transform:scale(1.05)}
+.meta{display:flex;justify-content:space-between;gap:8px;max-width:340px;font-size:14px;color:#d7cbe6}
+.quiet{background:transparent;font-size:14px;font-weight:600}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+@media(prefers-reduced-motion:reduce){.shake{animation:none}.signal .lit{transform:none}}
