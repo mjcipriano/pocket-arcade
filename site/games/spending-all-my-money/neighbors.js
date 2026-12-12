@@ -84,7 +84,7 @@ function requestLine(r){
 }
 function deal(r,x,disclose=true){
  const p=identity(r.id);
- const value=Math.max(1,Math.round(resale(x.fault&&!disclose?{...x,fault:false}:x).value*(2.3+(p.trait===5?.3:0)+Math.max(0,r.trust)*.008)));
+ const value=Math.max(1,Math.round(resale(x.fault&&!disclose?{...x,fault:false}:x).value*(2.5+(p.trait===5?.3:0)+Math.max(0,r.trust)*.008)));
  let trust=5+(x.color===p.color?(p.trait===1?4:2):0)+(x.restored?(p.trait===0?5:2):0);
  if(x.fault)trust=disclose?(p.trait===3?4:1):-8;
  if(r.promised&&trust>0)trust+=p.trait===4?5:2;
