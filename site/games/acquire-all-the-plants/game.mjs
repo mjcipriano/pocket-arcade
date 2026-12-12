@@ -76,12 +76,12 @@ function seeded(seed){return()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^see
 const festival=()=>state.day%6===0;
 const visitorsToday=()=>H.dailyVisitors(state)+(festival()?3:0);
 // --- Daily goals -----------------------------------------------------------
-const goalKinds={tended:['Tend # plants',10],packed:['Pack # batches of stall stock',10],sold:['Serve # market customers',14],perfect:['Make # perfect-match sale',16],answers:['Answer # quiz questions correctly',12],found:['Discover # new plant',18],shows:['Enter # exhibit',16],trips:['Complete # expedition',14],coins:['Earn # coins',12]};
+const goalKinds={tended:['Tend # plants',4],packed:['Pack # batches of stall stock',4],sold:['Serve # market customers',6],perfect:['Make # perfect-match sale',7],answers:['Answer # quiz questions correctly',6],found:['Discover # new plant',8],shows:['Enter # exhibit',7],trips:['Complete # expedition',6],coins:['Earn # coins',5]};
 function today(){if(state.today?.day!==state.day)state.today={day:state.day};return state.today}
 function goals(){
  if(state.goals?.day===state.day&&Array.isArray(state.goals.list))return state.goals;
  const rng=seeded(R.seedOf('goals/'+state.day)),live=Object.values(state.owned).filter(x=>x.health).length;
- const size={tended:Math.max(1,Math.min(6,live)),packed:2,sold:2,perfect:1,answers:5,found:1,shows:1,trips:1,coins:40+10*Math.min(8,H.level(state))};
+ const size={tended:Math.max(1,Math.min(6,live)),packed:2,sold:2,perfect:1,answers:5,found:1,shows:1,trips:1,coins:25+10*Math.min(10,H.level(state))};
  const list=[R.pick(['tended','packed'],rng),...R.mix(['sold','perfect','answers','found','shows','trips','coins'],rng).slice(0,2)].map(k=>({k,n:size[k],done:false}));
  return state.goals={day:state.day,list,bonus:false};
 }
@@ -89,13 +89,13 @@ const goalText=g=>goalKinds[g.k][0].replace('#',g.n)+(g.n>1&&['perfect','found',
 function bump(kind,n=1){
  const t=today();t[kind]=(t[kind]||0)+n;const g=goals();
  for(const goal of g.list)if(!goal.done&&(t[goal.k]||0)>=goal.n){goal.done=true;const pay=goalKinds[goal.k][1];state.coins+=pay;H.earn(state,3);pending.push('Goal met · '+goalText(goal)+' · +'+pay+' coins');fx.cue('good')}
- if(!g.bonus&&g.list.every(x=>x.done)){g.bonus=true;state.coins+=20;H.earn(state,5);pending.push('All daily goals met · +20 coins');cheer('Daily goals complete','+20 coins · +5 points')}
+ if(!g.bonus&&g.list.every(x=>x.done)){g.bonus=true;state.coins+=10;H.earn(state,5);pending.push('All daily goals met · +10 coins');cheer('Daily goals complete','+10 coins · +5 points')}
 }
 // --- First-run checklist ---------------------------------------------------
 const tourSteps=[['tend','Tend your plot','Garden › Tend this plot'],['pack','Pack stall stock','Garden › Nursery › Pack stall stock'],['sell','Serve a market customer','Market › Stall › Offer'],['buy','Buy a new plant','Market › Seed exchange'],['visit','Visit the field guide, shows or trails','Any other tab']];
 function tourMark(step){
  const t=state.tour;if(t.dismissed||t[step])return;t[step]=true;
- if(tourSteps.every(([k])=>t[k])){t.dismissed=true;state.coins+=25;H.earn(state,5);pending.push('Getting started complete · +25 coins');cheer('You know the ropes','+25 coins')}
+ if(tourSteps.every(([k])=>t[k])){t.dismissed=true;state.coins+=15;H.earn(state,5);pending.push('Getting started complete · +15 coins');cheer('You know the ropes','+15 coins')}
 }
 function nextGoal(){
  const t=state.tour;if(!t.dismissed){const step=tourSteps.find(([k])=>!t[k]);if(step)return 'Next · '+step[1]+' ('+step[2]+')'}
@@ -110,7 +110,7 @@ function coach(){
  const t=state.tour,nodes=[];
  if(!t.dismissed){
   const list=el('ol','','tourList');for(const [k,label,where] of tourSteps){const li=el('li',(t[k]?'✓ ':'')+label,t[k]?'done':'');if(!t[k])li.append(el('small',' '+where));list.append(li)}
-  nodes.push(group('panel tour',group('hero',el('h3','Getting started · '+tourSteps.filter(([k])=>t[k]).length+' / 5'),button('Dismiss',()=>{t.dismissed=true;refresh('Checklist dismissed. The next-goal hint stays above.')})),list,el('small','Finish all five for 25 coins.')));
+  nodes.push(group('panel tour',group('hero',el('h3','Getting started · '+tourSteps.filter(([k])=>t[k]).length+' / 5'),button('Dismiss',()=>{t.dismissed=true;refresh('Checklist dismissed. The next-goal hint stays above.')})),list,el('small','Finish all five for 15 coins.')));
  }
  const hint=el('p',nextGoal(),'nextGoal');hint.setAttribute('aria-label','Next goal');nodes.unshift(hint);return nodes;
 }
@@ -438,7 +438,7 @@ function stallOrder(pool){
  const outside=(rng>>>5)%3===0?pool.filter(p=>!held.has(p.id)):[],inSeason=outside.filter(p=>R.offerSeason(p)===R.daySeason(state.day)),wishes=inSeason.length?inSeason:outside;
  let base,kind,wish;
  if(wishes.length){base=wishes[rng%wishes.length];const kinds=H.profile(base).kinds;kind=kinds[(rng>>>9)%kinds.length];wish=base.id}
- else{const item=items[rng%items.length];base=item.p;kind=item.kind}
+ else{const packed=items.filter(i=>i.source==='packed'),shelf=packed.length?packed:items,item=shelf[rng%shelf.length];base=item.p;kind=item.kind}
  const traits=[...H.profile(base).tags].sort((a,b)=>R.seedOf(a+id)-R.seedOf(b+id)),needs=traits.slice(0,1+rng%Math.min(4,traits.length));
  const freq=plants.filter(p=>needs.every(t=>H.profile(p).tags.includes(t))).length/plants.length,rare=freq<0.035?3:freq<0.12?2:1;
  const visitors=[['Rae','I’m choosing a plant for the library.'],['Ellis','I have a spot picked out at home.'],['Tess','I’m putting together a gift for a neighbor.'],['Jo','The garden club asked me to shop for them.'],['Wren','I brought a wish list to the market.'],['Milo','I’d love your help choosing something today.'],['Ines','I’m replanting after the storm.'],['Bram','My classroom needs something living.']];
@@ -446,10 +446,15 @@ function stallOrder(pool){
  return state.customer={key:id,name,greeting,needs,kind,rare,patience:2,...(wish?{wish}:{})};
 }
 // perfect: every trait and the requested form. partial: at least half the traits. Otherwise refused.
+// Stall prices start modest and climb with society level and opened grounds, so income grows with the garden.
+const trade=()=>Math.min(2.4,1+.07*(H.level(state)-1)+.05*(state.zones-1));
+const stallTip=()=>1+Math.min(4,state.saleStreak)+(festival()?3:0);
+const requestPay=order=>Math.round((order.needs.length+2*(order.rare-1))*trade());
+const stockPremium=p=>[0,3,8][R.nurseryTier(p)];
 function appraise(order,p,kind){
- const q=H.quote(order,p,kind),need=order.needs.length,form=kind===order.kind;
- if(q.valid){const tip=3+Math.min(12,3*state.saleStreak)+(festival()?5:0)+(state.wishes.includes(p.id)?10:0);return {...q,verdict:'perfect',tip,coins:q.coins+tip}}
- if(q.fits&&q.fits*2>=need){const coins=Math.max(3,Math.round(q.base*(.4+.45*(q.fits+Number(form))/(need+1))+q.supplyBonus*.4));return {...q,verdict:'partial',tip:0,base:coins,requestBonus:0,supplyBonus:0,coins,points:2}}
+ const q=H.quote(order,p,kind),need=order.needs.length,form=kind===order.kind,base=Math.max(2,Math.round(R.price(p)*({'Cutting':.17,'Seed packet':.11,'Potted plant':.28}[kind])*trade()));
+ if(q.valid){const tip=stallTip()+(state.wishes.includes(p.id)?5:0),requestBonus=requestPay(order),supplyBonus=stockPremium(p);return {...q,points:Math.max(2,Math.ceil(q.points/2)),verdict:'perfect',base,requestBonus,supplyBonus,tip,coins:base+requestBonus+supplyBonus+tip}}
+ if(q.fits&&q.fits*2>=need){const coins=Math.max(2,Math.round(base*(.45+.45*(q.fits+Number(form))/(need+1))));return {...q,verdict:'partial',tip:0,base:coins,requestBonus:0,supplyBonus:0,coins,points:2}}
  return {...q,verdict:'refused',coins:0,points:0};
 }
 function departs(order,walked){
@@ -479,13 +484,13 @@ function salesFloor(pool){
  H.stockStarter(state,owned());const order=stallOrder(pool);save();
  const desk=group('panel stall');
  const scene=el('canvas','','scene');workbench(scene,false,pool.filter(p=>state.lots[p.id]&&Object.values(state.lots[p.id]).some(n=>n>0)).slice(0,7),(state.day+state.turn)%6);desk.append(scene);board.append(desk);
- if(festival())desk.append(el('p','★ Festival day · three extra visitors and +5 on every perfect-sale tip.','festivalNote'));
+ if(festival())desk.append(el('p','★ Festival day · three extra visitors and +3 on every perfect-sale tip.','festivalNote'));
  const last=state.receipts[0];if(last&&last.day===state.day)desk.append(el('p','Last sale · '+last.plant+' · '+(last.base+last.requestBonus+last.supplyBonus+(last.tip||0))+' coins + '+last.points+' points','summary'));
  if(!order){desk.append(el('p',state.turn>=visitorsToday()?'Your visitors have finished shopping today.':'Pack nursery goods from an established plant in this set to open the stall.'),button('Next day →',day));return}
  const hearts=el('span','♥'.repeat(order.patience)+'♡'.repeat(Math.max(0,2-order.patience)),'hearts');hearts.setAttribute('aria-label','Patience: '+order.patience+' of 2 offers left');
  desk.append(group('hero',el('h3',order.name+' · Visitor '+(state.turn+1)+' of '+visitorsToday()),hearts),el('blockquote',order.greeting+' Could I buy a '+order.kind.toLowerCase()+'? '+H.requestText(order)),group('chips',el('span',order.kind,'tag form'),...order.needs.map(t=>el('span',t,'tag'))),
- el('small',['','Common request','Unusual request','Rare request'][order.rare]+' · perfect match pays the full price + '+(5*order.needs.length**2+8*(order.rare-1))+' request bonus + '+(3+Math.min(12,3*state.saleStreak)+(festival()?5:0))+' tip · a near match pays less · a poor match costs patience'),
- el('p',state.saleStreak?'Perfect-sale streak ×'+state.saleStreak+' · each perfect sale raises the next tip (up to +15).':'Offer any stock line. Read the tags: matching every wish in the requested form starts a tip streak.','hint'));
+ el('small',['','Common request','Unusual request','Rare request'][order.rare]+' · perfect match pays the full price + '+requestPay(order)+' request bonus + '+stallTip()+' tip · a near match pays less · a poor match costs patience'),
+ el('p',state.saleStreak?'Perfect-sale streak ×'+state.saleStreak+' · each perfect sale raises the next tip (up to +5).':'Offer any stock line. Read the tags: matching every wish in the requested form starts a tip streak.','hint'));
  const search=el('input');search.type='search';search.placeholder='Search stock by name, form or growing condition';search.setAttribute('aria-label','Search stall stock');search.value=stallView.query;
  if(stallView.trait!=='All traits'&&!order.needs.includes(stallView.trait))stallView.trait='All traits';
  const out=el('div');
@@ -496,7 +501,7 @@ function salesFloor(pool){
  out.replaceChildren(el('small',list.length+' stock lines'));for(const item of list.slice(0,stallView.limit)){const {p,kind,n,source,slot}=item;
  const go=button(source==='garden'?'Offer planted specimen':'Offer '+kind.toLowerCase(),()=>{
  if(source==='garden')modal('Offer this display plant?',el('p',p.n+' will leave your property if '+order.name+' accepts. Its field guide discovery and your packed stock are saved.'),button('Offer '+p.n,()=>{dialog.close();offer(order,item)},'primary'));else offer(order,item)},'primary');go.setAttribute('aria-label','Offer '+p.n+' '+kind.toLowerCase()+(source==='garden'?' from the garden':''));
- out.append(group('panel stockLine',group('entry',icon(p,false,38),button(p.n,()=>specimen(slot?{...p,slot}:p)),el('small',source==='garden'?'Planted in '+R.zones[state.owned[slot].zone][0]:kind+' × '+n)),group('chips',...H.profile(p).tags.map(t=>el('span',t,'tag'))),el('small',R.supplyNames[R.nurseryTier(p)]+(R.nurseryTier(p)?' · +'+[0,9,24][R.nurseryTier(p)]+' premium on a perfect match':'')),go))}
+ out.append(group('panel stockLine',group('entry',icon(p,false,38),button(p.n,()=>specimen(slot?{...p,slot}:p)),el('small',source==='garden'?'Planted in '+R.zones[state.owned[slot].zone][0]:kind+' × '+n)),group('chips',...H.profile(p).tags.map(t=>el('span',t,'tag'))),el('small',R.supplyNames[R.nurseryTier(p)]+(R.nurseryTier(p)?' · +'+stockPremium(p)+' premium on a perfect match':'')),go))}
  if(list.length>stallView.limit)out.append(button('More stock',()=>{stallView.limit+=24;draw()}));
  }
  search.oninput=()=>{stallView.query=search.value;stallView.limit=24;draw()};draw();desk.append(group('actions',skip),fold('Search and filter stock',search,group('actions',select('Sale form',['All forms','Seed packet','Cutting','Potted plant'].map(k=>[k,k]),stallView.form,v=>{stallView.form=v;stallView.limit=24;draw()}),select('Requested condition',['All traits',...order.needs].map(k=>[k,k]),stallView.trait,v=>{stallView.trait=v;stallView.limit=24;draw()}))),out);
@@ -538,8 +543,8 @@ function garden(){
  }
  const care=needCare();
  board.append(group('actions dailyActions',button('Tend this plot',()=>{let n=0;for(const p of here)if(H.water(state,bed(p),p))n++;if(n){bump('tended',n);tourMark('tend');fx.cue('water')}refresh('Tended '+n+' plants.')},'',!here.some(p=>bed(p).health&&bed(p).watered!==state.day)),...(state.zones>1?[button('Tend all zones'+(care?' · '+care:''),()=>refresh('Tended '+tendAll()+' plants across your property.'),'',!care)]:[]),button('Next day →',day)));
- if(festival()){const season=R.seasons[R.daySeason(state.day)],claimed=state.festivals.includes(state.day),show=occupants().filter(p=>['Mature','In bloom'].includes(H.stage(p,bed(p),state))&&bed(p).health>=85).length,prize=Math.min(120,15+4*show);
-  board.append(group('panel festival',el('h3','★ '+season+' festival'),el('p','The season ends today. Three extra visitors crowd the market, perfect sales tip +5, and the garden parade pays for every healthy mature specimen you are growing.'),button(claimed?'Parade prize collected':'Enter the garden parade · +'+prize+' coins',()=>{if(state.festivals.includes(state.day))return;state.festivals=[state.day,...state.festivals].slice(0,12);state.coins+=prize;H.earn(state,10);fx.cue('win');cheer(season+' festival',show+' show specimens · +'+prize+' coins');refresh('Parade prize · '+prize+' coins and 10 points.')},'primary',claimed)))}
+ if(festival()){const season=R.seasons[R.daySeason(state.day)],claimed=state.festivals.includes(state.day),show=occupants().filter(p=>['Mature','In bloom'].includes(H.stage(p,bed(p),state))&&bed(p).health>=85).length,prize=Math.min(90,10+3*show);
+  board.append(group('panel festival',el('h3','★ '+season+' festival'),el('p','The season ends today. Three extra visitors crowd the market, perfect sales tip +3, and the garden parade pays for every healthy mature specimen you are growing.'),button(claimed?'Parade prize collected':'Enter the garden parade · +'+prize+' coins',()=>{if(state.festivals.includes(state.day))return;state.festivals=[state.day,...state.festivals].slice(0,12);state.coins+=prize;H.earn(state,10);fx.cue('win');cheer(season+' festival',show+' show specimens · +'+prize+' coins');refresh('Parade prize · '+prize+' coins and 10 points.')},'primary',claimed)))}
  board.append(group('panel goals',el('h3','Today’s goals'),goalList(),el('small',festival()?'Festival today.':'Next festival in '+(6-state.day%6)+(6-state.day%6===1?' day.':' days.'))),fold('Plant list · '+here.length,group('grid',...here.map(p=>plantCard(p,H.stage(p,bed(p),state)+' · '+Math.round(bed(p).health)+'%')))));
  return;
  }
@@ -572,10 +577,10 @@ function market(){
  else board.append(el('p','This set has no seasonal stock today. Advance the season or use an upgraded glasshouse.','panel'));
  const requests=[...pool].sort((a,b)=>R.seedOf(state.day+'order'+a.id)-R.seedOf(state.day+'order'+b.id));
  const wanted=state.wishes.map(id=>byId.get(id)).filter(p=>p&&pool.includes(p));
- if(wanted.length)board.append(group('panel',el('h3','Customer wish list'),el('p','Visitors left asking for these. A perfect sale of one pays a 10-coin wish bonus.','hint'),group('actions',...wanted.map(p=>button(p.n+(held.has(p.id)?' ✓':''),()=>specimen(p))))));
+ if(wanted.length)board.append(group('panel',el('h3','Customer wish list'),el('p','Visitors left asking for these. A perfect sale of one pays a 5-coin wish bonus.','hint'),group('actions',...wanted.map(p=>button(p.n+(held.has(p.id)?' ✓':''),()=>specimen(p))))));
  const available=requests.filter(p=>held.has(p.id));const requestsToday=[...available.slice(0,1),...requests.filter(p=>p!==available[0]).slice(0,2)];
  board.append(el('h2','Florist commissions'),el('p','Supply a nursery cutting for a premium. One order per plant each day.','intro'));
- for(const p of requestsToday){const copies=slotsOf(p.id).map(slot=>state.owned[slot]),done=state.orders.includes(p.id),x=copies.find(c=>H.productive(p,c,state))||copies[0];const pay=R.price(p)+12;
+ for(const p of requestsToday){const copies=slotsOf(p.id).map(slot=>state.owned[slot]),done=state.orders.includes(p.id),x=copies.find(c=>H.productive(p,c,state))||copies[0];const pay=Math.round((R.price(p)*.5+5)*trade());
  board.append(group('panel entry',icon(p,false,36),el('strong',p.n),button(done?'Delivered':!x?'Collect first':!H.productive(p,x,state)?'Growing':'Supply · +'+pay,()=>{if(!H.productive(p,x,state)||state.orders.includes(p.id))return;x.ready=state.day+3;state.orders.push(p.id);state.coins+=pay;H.earn(state,4);fx.cue('sell');refresh('Order filled for '+pay+' coins.')},'',done||!H.productive(p,x,state))))}
 }
 const mastery=id=>{const n=state.studied[id]||0;return n>=6?3:n>=3?2:n>=1?1:0};
@@ -620,7 +625,7 @@ function guide(){
  input.oninput=()=>{term=input.value;page=0;results()};board.append(group('row',input,select('Field guide filter',[...['All','Collected','Uncollected','Review'].map(x=>[x,x]),['Weakest','Weakest first'],...Object.entries(R.tracks)],filter,v=>{filter=v;page=0;results()})),result);results();
 }
 // Quiz prizes pay in full for the first rounds of each game day, then taper. Points and study progress never taper.
-const quizFull=2,quizCoin=4,quizPerfect=8;
+const quizFull=2,quizCoin=3,quizPerfect=6;
 const quizDay=()=>state.quizDay?.day===state.day?state.quizDay:(state.quizDay={day:state.day,rounds:0});
 const quizScale=n=>n<quizFull?1:[.4,.2][n-quizFull]??.1;
 const streakBonus=n=>Math.min(2,Math.floor(n/4));

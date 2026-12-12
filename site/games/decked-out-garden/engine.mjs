@@ -215,10 +215,15 @@ export function tally(r,db){
  return r.beds.map((b,i)=>{const goal=boards[r.board].beds[i],site=boards[r.board].sites[i],own=score(b,goal,db,site),foe=versus(r)?score(r.foe[i],goal,db,site,r.ref):null,target=foe?foe.total:brief(r);return {goal,...own,target,foe:foe?.rows,won:foe?own.total>target:own.total>=target}});
 }
 const turns={'Middle school':[1,1,1,1],Standard:[1,1,1,2],Advanced:[1,2,1,2]};
-export function rivalActions(r){const heat=(r.heat||0)+(r.mode===2?(r.step||1)-1:0);return (turns[r.difficulty]||turns.Standard)[r.round-1]-(r.mode===4&&r.round===4&&r.difficulty!=='Middle school'?1:0)+(heat>=1&&r.round===3?1:0)+(heat>=2&&r.round===1?1:0)+(heat>=3&&r.round===4?1:0)}
+// Festival rivals escalate per stop: [turns per round, rounds with a free watering, extra cards in view].
+const circuit={'Middle school':[[[1,1,1,1],[],0],[[1,1,1,1],[3],0],[[1,1,1,1],[2,4],0]],Standard:[[[1,1,1,2],[],0],[[1,1,1,2],[3],0],[[1,1,1,2],[2,4],0]],Advanced:[[[1,1,1,2],[3],0],[[1,1,1,2],[2,4],0],[[1,1,1,2],[1,2,4],0]]};
+const stage=r=>r.mode===2?(circuit[r.difficulty]||circuit.Standard)[Math.min(3,r.step||1)-1]:null;
+export function rivalActions(r){
+ if(r.mode===2)return stage(r)[0][r.round-1];
+ const heat=r.heat||0;return (turns[r.difficulty]||turns.Standard)[r.round-1]-(r.mode===4&&r.round===4&&r.difficulty!=='Middle school'?1:0)+(heat>=1&&r.round===3?1:0)+(heat>=2&&r.round===1?1:0)}
 function rivalTurn(r,db,report){
  const who=rivals[r.ref].split(' · ')[0].split(' ')[0],B=boards[r.board],total=i=>score(r.foe[i],B.beds[i],db,B.sites[i],r.ref).total,mine=i=>score(r.beds[i],B.beds[i],db,B.sites[i]).total;
- const keen=r.difficulty==='Advanced'?0:r.difficulty==='Middle school'?2.5:.8,sight=r.difficulty==='Advanced'?6:r.difficulty==='Middle school'?2:4,kit=r.difficulty==='Middle school'?1:r.difficulty==='Advanced'?3:2;
+ const keen=r.difficulty==='Advanced'?0:r.difficulty==='Middle school'?2.5:.8,sight=(r.difficulty==='Advanced'?6:r.difficulty==='Middle school'?2:4)+(stage(r)?.[2]||0),kit=r.difficulty==='Middle school'?1:r.difficulty==='Advanced'?3:2;
  const say=(k,t)=>report.push({k,t});
  for(let n=rivalActions(r);n>0;n--){
   const moves=[];
@@ -239,6 +244,7 @@ function rivalTurn(r,db,report){
    else{const was=b.stress;b.stress=Math.max(0,b.stress-(m.tool==='drain'?2:0));b.care++;say('rival',who+(m.tool==='drain'?' improves drainage on the ':' prunes the ')+place+', +'+(total(m.i)-before)+(was>b.stress?' and less stress':'')+'.')}
   }
  }
+ if(stage(r)?.[1].includes(r.round)){const i=[0,1,2].filter(i=>r.foe[i].plants.length&&r.foe[i].care<3).sort((a,b)=>Math.abs(total(a)-mine(a))-Math.abs(total(b)-mine(b)))[0];if(i!==undefined){r.foe[i].care++;say('rival',who+' waters the '+B.beds[i]+' bed, +1.')}}
  if(r.ref===2&&r.round%2===0){
   const spots=[0,1,2].filter(i=>r.foe[i].plants.length&&r.foe[i].plants.length<3).map(i=>{const b=r.foe[i],id=b.plants.find(x=>profile(db.get(x)).kinds.includes('Cutting'))||b.plants[0];return {i,id}});
   const m=spots.sort((a,b)=>(total(a.i)-mine(a.i))-(total(b.i)-mine(b.i)))[0];
