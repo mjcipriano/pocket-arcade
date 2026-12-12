@@ -1,7 +1,7 @@
 import {role,layer,mix,seedOf,nurseryTier} from '../acquire-all-the-plants/rules.mjs';
 import {profile} from '../acquire-all-the-plants/husbandry.mjs';
 export const modes=[
- ['Nursery Contracts','Complete three commissions on rising targets. Two missed briefs end the run.'],
+ ['Nursery Contracts','Complete three commissions on rising targets. Missed briefs cost lives.'],
  ['Garden League','Contest three beds against a rival. Win two ribbons.'],
  ['Festival Circuit','Pick a route across the festival map. Each stop has its own board, rival and reward.'],
  ['Conservatory Challenges','Protect two planted benches through four escalating waves.'],
@@ -156,7 +156,7 @@ export function begin(r,board,db,pool){
  r.rivalPile=[...new Set([...shuffled(r,pool.filter(favored).map(p=>p.id)).slice(0,5),...shuffled(r,pool.map(p=>p.id))])].slice(0,12);r.rivalPile=shuffled(r,r.rivalPile);forecast(r);
 }
 const venues=[['Rose pavilion',1],['Arboretum gate',0],['Cut-flower market',1],['Fern gully',2],['Terrace gardens',0],['Timber show ring',2]];
-export const stalls={tool:['Tool shed','Add a random tool to your run deck before the match.'],thin:['Potting bench','Remove one card from your run deck before the match.'],exam:['Field exam','Answer a question first: a correct answer earns a draft pick.'],rest:['Tea tent','Recover one life before the match.'],judge:['Grand judging','The rival takes an extra turn. Win for a rare-stock reward.']};
+export const stalls={tool:['Tool shed','Add a random tool to your run deck before the match.'],thin:['Potting bench','Remove one card from your run deck before the match.'],exam:['Field exam','Answer a question first: a correct answer earns a draft pick.'],rest:['Tea tent','Recover one life before the match.'],judge:['Grand judging','The rival takes extra turns here. Win for a rare-stock reward.']};
 export const stock=['Nursery stock','Floriculture stock','Forestry stock'];
 export function festivalMap(r){
  const v=shuffled(r,venues),kinds=shuffled(r,['tool','exam','thin','rest']);

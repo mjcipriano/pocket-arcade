@@ -29,7 +29,7 @@ const backupKey=key+':unreadable';
 try{const raw=localStorage.getItem(key);if(raw){try{s=E.migrate(validate(JSON.parse(raw)))}catch(e){
  s=E.fresh();lost=e?.message||'Unreadable save.';
  try{const old=localStorage.getItem(backupKey);if(old&&old!==raw)localStorage.setItem(backupKey+':'+Date.now(),old);localStorage.setItem(backupKey,raw);localStorage.removeItem(backupKey+':seen')}catch{hold=true}}}
- else if(localStorage.getItem(backupKey)&&!localStorage.getItem(backupKey+':seen'))lost='Unreadable save.'}catch{}
+ if(!lost&&localStorage.getItem(backupKey)&&!localStorage.getItem(backupKey+':seen'))lost='Unreadable save.'}catch{}
 if(!s.deck.length){s.deck=E.starter(s,pool());for(const id of s.deck)s.owned[id]=(s.owned[id]||0)+1}
 const rankIndex=()=>E.rankOf(s.xp),rank=()=>E.ranks[rankIndex()][1];
 function save(){if(hold)return;try{localStorage.setItem(key,JSON.stringify(s))}catch{note('Save storage is full. Export your deck in Settings.')}fx.badge('decked-out-garden','Rank '+(rankIndex()+1)+' · '+Object.keys(s.owned).length+' cards')}
@@ -47,7 +47,7 @@ function card(id,action,mini=false){
  b.append(picture(id),el('strong',p.n),el('small',plant?E.trait(p).split(' · ').slice(0,2).join(' · '):p.type));
  if(plant)b.append(el('small','✦ '+E.abilities[E.ability(p)][0],'gift'));
  if(tier)b.append(el('i',tier===2?'Rare':'Limited','pip'));
- b.setAttribute('aria-label',[p.n,plant?'Plant card':p.type+' card',plant?E.trait(p).replaceAll(' · ',', '):'',plant?E.power(p).replace(' · ',': '):p.clue,plant&&tier?E.rarity(p):''].filter(Boolean).join('. '));return b}
+ b.setAttribute('aria-label',[p.n,plant?'Plant card':p.type+' card',plant?E.trait(p).replaceAll(' · ',', '):'',plant?E.power(p).replace(' · ',': '):p.clue,plant&&tier?E.rarity(p):''].filter(Boolean).map(t=>t.replace(/\.$/,'')).join('. '));return b}
 function inspect(id){const p=cards.get(id);const detail=db.has(id)?disclose('Compare field views',group('comparison',...['Side','Overhead'].map((label,i)=>{const f=el('figure');f.append(icon(p,!!i,90),el('figcaption',label));return f}))):el('span');
  dialog(p.n,group('specimen',picture(id)),el('i',p.s||p.type),el('p',p.clue),el('p',db.has(id)?E.trait(p):p.type==='Case'?'Equip as a reference. Treat one stress and gain one care. During a matching case, refund the action.':p.pack),...(db.has(id)?[el('p','✦ '+E.power(p),'gift'),...(E.rarity(p)?[el('p','◆ '+E.rarity(p),'gift')]:[])]:[]),el('small',db.has(id)?['Standard','Limited','Rare'][nurseryTier(p)]+' stock · '+p.ref.join(' / '):'Decked Out Garden'),detail)}
 const focusables=()=>[...document.querySelectorAll('#view button,#view input,#view select,#view textarea,#view summary,#nav button')];
