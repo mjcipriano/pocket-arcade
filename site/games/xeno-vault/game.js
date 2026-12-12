@@ -148,12 +148,14 @@ function landFlight(){
 // Run after anything that changes the state outside a spin animation.
 function afterAction(){
   announce(settle(state));save();render();
-  if(flightOver())landFlight();
+  if(flightOver())landFlight();else queueAuto();
 }
 function queueAuto(){
   clearTimeout(autoTimer);
   if(!auto)return;
-  if(state.relay||state.bonus||state.pods||(!state.free&&state.credits<state.bet)){auto=false;render();return;}
+  // Autospin waits through ally, pod and relay choices, then carries on.
+  if(state.relay||state.bonus||state.pods)return;
+  if(!state.free&&state.credits<state.bet){auto=false;render();return;}
   autoTimer=setTimeout(doSpin,turbo?120:420);
 }
 let held=false,holdTimer;
@@ -167,7 +169,7 @@ $('spin').onclick=()=>{
 $('auto').onclick=()=>{auto=!auto;clearTimeout(autoTimer);render();if(auto&&!busy)doSpin();};
 async function doSpin(){
   if(busy)return;
-  if(state.relay || state.bonus || state.pods){auto=false;render();return;}
+  if(state.relay || state.bonus || state.pods)return;
   clearFlare();wakeAudio();
   if(flightOver()){landFlight();return;}
   if(!state.free && state.credits<state.bet){

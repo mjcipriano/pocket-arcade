@@ -15,7 +15,8 @@ From the repository root, run `node scripts/catalog.mjs`, then `python3 -m http.
    ```json
    {"title":"Pearl Drift","genre":"Puzzle","description":"Guide a pearl through the reef.","mark":"◈","color":"#287c78"}
    ```
-4. Run the catalog command to preview and validate. Commit the game folder and push to main. The publishing workflow discovers all game folders and rebuilds the menu.
+4. Optional: use the shared feedback helpers so the game matches the rest of the arcade. From a module, `import {fx} from '../../shared/feedback.mjs'`, then call `fx.cue('coin')` for a sound with matching vibration (cues: tap, pop, card, plant, water, coin, sell, good, bad, stress, whoosh, tick, level, win, lose), `fx.tone(440,.2)` for a single note, `fx.buzz(20)` to vibrate, and `fx.countUp(el,from,to)` to animate a number. `fx.sound` and `fx.setSound(on)` read and set the arcade-wide sound preference. `fx.badge('pearl-drift','Best · 12')` puts a short progress note on the game's menu card.
+5. Run the catalog command to preview and validate. Commit the game folder and push to main. The publishing workflow discovers all game folders and rebuilds the menu.
 
 ## Publish on GitHub
 
