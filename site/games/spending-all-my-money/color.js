@@ -55,7 +55,7 @@ function openColors(x){
  if(!colors.length)$('colorPreview').textContent='Buy a different shade of '+(kind?'fabric dye':'surface paint')+' from the Color studio in Town.';
  for(const code of colors)action(box,pigmentName(code)+' ×'+state.colorBox.tubes[code].length,()=>{
   const {y,price,changes,orderReady}=previewColor(x,code);
-  $('colorPreview').textContent=[colorDescription(x.id,code%8),grades[heldGrade(x)]+' → '+grades[heldGrade(y)],'Current offer $'+netOffer(x).value+' → $'+netOffer(y).value,'Dose cost $'+price+' · total invested $'+costBasis(y),...changes,orderReady?'Completes the current buyer order. Applying will automatically sell the requested items.':''].filter(Boolean).join(' · ');
+  $('colorPreview').textContent=[colorDescription(x.id,code%8),grades[heldGrade(x)]+' → '+grades[heldGrade(y)],'Current offer $'+netOffer(x).value+' → $'+netOffer(y).value,'Dose cost $'+price+' · total invested $'+costBasis(y),...changes,orderReady?'Completes the current buyer order. Deliver it from Collections when you are ready.':''].filter(Boolean).join(' · ');
   const b=$('applyColor');b.hidden=false;b.textContent='Apply '+pigmentName(code);b.onclick=()=>usePigment(x,code);
  });
  if(!dlg.open)dlg.showModal();

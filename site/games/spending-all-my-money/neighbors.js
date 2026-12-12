@@ -52,15 +52,19 @@ function advanceVillage(){
   r.promised=false;r.sold=false;r.cycle++;r.due=v.turn+3+neighborRoll(r.id,10+r.cycle,3);
  }
  if(v.turn%4)return;
- let out=null;
- if(v.turn%12===0){
-  const travelers=v.people.filter(r=>r.id>=4&&!r.promised&&v.turn-r.since>=8);
+ // The town holds at most townCap residents: once full, someone has to move away before a newcomer arrives.
+ const full=v.people.length>=townCap,crowded=v.people.length>townCap;let out=null;
+ if(full||v.turn%12===0){
+  const travelers=v.people.filter(r=>r.id>=4&&!r.promised&&(full||v.turn-r.since>=8));
   travelers.sort((a,b)=>a.trust-b.trust||a.since-b.since);
-  if(travelers.length){out=travelers[0];v.people.splice(v.people.indexOf(out),1);out.left=v.turn;v.past.push(out)}
+  if(travelers.length){out=travelers[0];v.people.splice(v.people.indexOf(out),1);out.left=v.turn;v.past.push(out);if(v.past.length>40)v.past.splice(0,v.past.length-40)}
  }
+ if(crowded||(full&&!out)){v.news=out?identity(out.id).name+' moved away. The town is settling down.':'The town is full. Nobody new can move in yet.';return}
  const newcomer=newNeighbor(v.next++,v.turn);v.people.push(newcomer);
  v.news=(out?identity(out.id).name+' moved away. ':'')+identity(newcomer.id).name+' moved in on '+street(newcomer.id)+'.';
 }
+const townCap=14;
+function canFill(r){return r.left==null&&!r.sold&&state.bag.some(x=>!x.trophy&&x.id===need(r).item)}
 function tickVillage(){setupNeighborhood();if(clockSlot()>state.village.clock)advanceVillage()}
 const blocks=['Market Lane','Juniper Row','Station Road','Lantern Court','Orchard Walk','River Terrace','Chapel Street','Foundry Mews'];
 function street(id){const n=Math.floor(id/5);return blocks[n%blocks.length]+(n>=blocks.length?' '+(1+Math.floor(n/blocks.length)):'')}
@@ -88,7 +92,7 @@ function deal(r,x,disclose=true){
 }
 function tradeNeighbor(r,x,disclose){
  const v=state.village;if(!v.people.includes(r)||r.sold||x.trophy||!state.bag.includes(x)||x.id!==need(r).item)return;
- const q=deal(r,x,disclose);r.sold=true;r.badSale=Boolean(x.fault&&!disclose);r.promised=false;unpack([x]);state.cash+=q.value;
+ const q=deal(r,x,disclose);state.guide.order=true;r.sold=true;r.badSale=Boolean(x.fault&&!disclose);r.promised=false;unpack([x]);state.cash+=q.value;
  const line=(x.fault?(disclose?'Accepted disclosed fault':'Discovered an undisclosed fault'):x.restored?'Bought a restored piece':'Rush order filled')+' · '+rows[x.id][1]+' · $'+q.value;
  remember(r,line,q.trust);if(q.trust>0)earn(2);save();render();chime('sell');
  notice(identity(r.id).name+' paid $'+q.value+' · You paid $'+x.paid+' · '+difference(costBasis(x),q.value)+'.');
@@ -126,10 +130,10 @@ function portrait(id){
 }
 let directoryPast=false,directoryPage=0,profileId=null;
 function paintNeighborhood(){
- setupNeighborhood();const v=state.village,all=directoryPast?v.past.slice().reverse():v.people;
+ setupNeighborhood();const v=state.village,all=directoryPast?v.past.slice().reverse():v.people.slice().sort((a,b)=>Number(canFill(b))-Number(canFill(a)));
  const pages=Math.max(1,Math.ceil(all.length/5));directoryPage=Math.min(directoryPage,pages-1);
  $('streetName').textContent=v.people.length<8?'Market village':v.people.length<18?'Market town':'Market borough';
- $('census').textContent=v.people.length+' neighbors · '+(1+Math.floor((v.next-1)/5))+' streets · Town turn '+(v.turn+1)+'. New arrival in '+(4-v.turn%4)+' turns.';
+ $('census').textContent=v.people.length+' neighbors · '+(1+Math.floor((v.next-1)/5))+' streets · Town turn '+(v.turn+1)+'. '+(v.people.length>=townCap?'The town is full ('+townCap+' homes): a newcomer arrives only when someone moves away.':'New arrival in '+(4-v.turn%4)+' turns.');
  $('townNews').textContent=v.news;
  $('locals').setAttribute('aria-pressed',String(!directoryPast));$('departed').setAttribute('aria-pressed',String(directoryPast));
  const box=$('neighbors');box.replaceChildren();
@@ -137,7 +141,8 @@ function paintNeighborhood(){
  for(const r of all.slice(directoryPage*5,directoryPage*5+5)){
   const {p,item}=need(r),b=action(box,'',()=>{profileId=r.id;paintProfile(r);$('neighborDialog').showModal()});b.className='neighborCard';
   b.append(portrait(r.id));const copy=appendText(b,'span','');appendText(copy,'strong',p.name);
-  appendText(copy,'small',trustLabel(r.trust)+' · '+(r.left!=null?'Former resident':r.sold?'Request filled':(r.promised?'Promised: ':'Wants ')+rows[item][1]+(state.bag.some(x=>x.id===item&&!x.trophy)?' · In storage':'')));
+  appendText(copy,'small',trustLabel(r.trust)+' · '+(r.left!=null?'Former resident':r.sold?'Request filled':(r.promised?'Promised: ':'Wants ')+rows[item][1]));
+  if(!directoryPast&&canFill(r)){b.classList.add('canFill');appendText(copy,'em','✓ You can fill this now')}
  }
  const nav=$('directoryPages');nav.replaceChildren();if(pages>1){action(nav,'Previous',()=>{directoryPage--;paintNeighborhood()}).disabled=directoryPage===0;appendText(nav,'small',(directoryPage+1)+' / '+pages);action(nav,'Next',()=>{directoryPage++;paintNeighborhood()}).disabled=directoryPage===pages-1}
  if($('neighborDialog').open){const r=v.people.find(x=>x.id===profileId)||v.past.find(x=>x.id===profileId);if(r)paintProfile(r)}
