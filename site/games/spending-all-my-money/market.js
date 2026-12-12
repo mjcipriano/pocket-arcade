@@ -14,9 +14,9 @@ const rows = [
 ['📚','Mystery novels',18,2],['🕯️','Reading candle',14],['💡','Desk lamp',36,2]
 ];
 const collections=['Ready for a Camping Trip','Coffee Break','Kitchen Garden','Radio Hour','Game Night','Art Afternoon','Sunday Supper','Beach Day','Garage Workshop','Photo Walk','Cozy Weekend','Reading Nook'];
-const tiers=[['Suitcase',6],['Closet',16,100],['Garage',40,250],['Warehouse',100,600],['Freight depot',160,1800],['Distribution hall',240,4500],['Bonded vault',360,11000],['Collector’s estate',540,26000]];
+const tiers=[['Suitcase',6],['Closet',16,250],['Garage',40,1800],['Warehouse',100,3200],['Freight depot',160,5000],['Distribution hall',240,7500],['Bonded vault',360,11000],['Collector’s estate',540,16000]];
 const key='pocketArcade.spending.v1', $=id=>document.getElementById(id);
-const jobs=[['Errand runner',20,0],['Shop assistant',35,70],['Shift lead',55,150],['Store manager',85,300],['Market director',130,600]];
+const jobs=[['Errand runner',12,0],['Shop assistant',16,150],['Shift lead',20,400],['Store manager',25,900],['Market director',32,2000]];
 const departments=['Outdoor gear','Coffee','Gardening','Audio','Tabletop','Art supplies','Kitchenware','Beachwear','Hardware','Photography','Clothing','Books'];
 extraDepartments.forEach(([set,dept,products])=>{collections.push(set);departments.push(dept);rows.push(...products)});
 const group=id=>Math.floor(id/3);
@@ -274,7 +274,7 @@ function render(){paintDistrict();$('clubOpen').textContent='★ '+state.club.po
  const held=r=>i===-1?state.bag.some(x=>!x.trophy&&matches(x,r)):owns(r);
  for(const r of a.needs){const button=document.createElement('button');button.className='piece';button.textContent=(held(r)?'✓ ':'⌕ ')+rows[r.id][1]+(r.color==null?'':' · '+colorDescription(r.id,r.color))+(r.min?' · Rare or better':'');button.onclick=()=>{if(r.id>=craftStart)return goPattern(r.id);$('search').value=rows[r.id][1];$('department').value='';catalog();tab(false)};el.append(button)}
  const footer=document.createElement(done&&!paid?'button':'small');footer.textContent=paid?'✓ Claimed · $'+a.bonus:done?'Claim $'+purse(a)+' + '+claimPoints(i)+' pts':a.needs.filter(owns).length+'/3 held · $'+purse(a)+' + '+claimPoints(i)+' pts';if(done&&!paid){footer.className='buy';footer.onclick=()=>i===-1?openOrder():claim(i)}el.append(footer);
- if(i===-1)footer.textContent=done?'Review & deliver · $'+purse(a)+' + '+claimPoints(i)+' pts':a.needs.filter(held).length+'/3 held · Pays $'+purse(a)+' + '+claimPoints(i)+' pts';
+ if(i===-1)footer.textContent=orderWaiting()?'Order delivered · the next buyer arrives with the next delivery':done?'Review & deliver · $'+purse(a)+' + '+claimPoints(i)+' pts':a.needs.filter(held).length+'/3 held · Pays $'+purse(a)+' + '+claimPoints(i)+' pts';
  return el}
  $('commission').replaceChildren(entry(orderSet(),-1));
  $('buyerReceipt').textContent=state.buyerReceipt||'Hold all three requested items, then choose which copies to hand over. Nothing is sold without your say-so.';
@@ -295,7 +295,7 @@ function render(){paintDistrict();$('clubOpen').textContent='★ '+state.club.po
  const locked=albums.filter(a=>(a.requires||0)>state.rewarded.length);
  $('progress').textContent=state.rewarded.length+' claimed'+(locked.length?' · Next: '+locked[0].name+' at '+locked[0].requires+' claimed.':' · All permanent collections unlocked.');
  $('sets').replaceChildren(...albums.map((a,i)=>({a,i})).filter(({a,i})=>!state.rewarded.includes(i)&&(a.requires||0)<=state.rewarded.length).sort((x,y)=>Number(state.sets.includes(y.i)&&!state.rewarded.includes(y.i))-Number(state.sets.includes(x.i)&&!state.rewarded.includes(x.i))).map(({a,i})=>entry(a,i)));
- $('buyerHistory').textContent=patrons.map((p,i)=>p.name+' · '+state.visits[i]+' orders').join('  /  ')+' · Regular status introduces Inez. Two orders with a buyer unlock their specialty.';
+ $('buyerHistory').textContent=patrons.map((p,i)=>p.name+' · '+state.visits[i]+' orders').join('  /  ')+' · Regular status introduces Inez. Every third order from a buyer is their specialty, and bigger storage brings bigger orders.';
  const pending=Number(state.guestReady!=null)+state.sets.filter(i=>!state.rewarded.includes(i)).length+Number(orderReady());
  $('book').textContent='Collections'+(pending?' ('+pending+')':'');$('mode').textContent='Mode: '+(state.advanced?'Advanced':'Casual');$('mode').setAttribute('aria-pressed',state.advanced);
  prices();afterRender()}

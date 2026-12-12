@@ -114,29 +114,34 @@ function preciousNote(x){
  return recipe?'ingredient for '+recipe.name:'';
 }
 function orderChoices(a){return a.needs.map(r=>state.bag.filter(x=>!x.trophy&&matches(x,r)).sort((p,q)=>Number(Boolean(preciousNote(p)))-Number(Boolean(preciousNote(q)))||resale(p).value-resale(q).value))}
-function orderReady(){return Boolean(state.ready)||orderChoices(orderSet()).every(list=>list.length)}
+// One buyer per delivery: after an order is handed over, the next buyer rides in with the next van.
+function orderWaiting(){return state.orderAfter!=null&&state.delivery<=state.orderAfter}
+function orderReady(){return !orderWaiting()&&(Boolean(state.ready)||orderChoices(orderSet()).every(list=>list.length))}
 function deliverOrder(pieces){
- const a=orderSet();
+ const a=orderSet();if(orderWaiting())return;
  if(pieces){if(pieces.length!==a.needs.length||new Set(pieces).size!==pieces.length||!pieces.every((x,j)=>state.bag.includes(x)&&!x.trophy&&matches(x,a.needs[j])))return}
  else if(!state.ready)return; // Older saves can hold a locked-in reward after the matching pieces were sold.
  const paid=pieces?pieces.reduce((sum,x)=>sum+costBasis(x),0):0;
  if(pieces)unpack(pieces);
- const cash=purse(a),points=claimPoints(-1);state.cash+=cash;earn(points);state.order++;if(pieces)orderFriendship(state.patron,pieces);advancePatron();state.ready=false;state.guide.order=true;
+ const cash=purse(a),points=claimPoints(-1);state.cash+=cash;earn(points);state.order++;if(pieces)orderFriendship(state.patron,pieces);advancePatron();state.ready=false;state.guide.order=true;state.orderAfter=state.delivery;
  state.buyerReceipt=a.name+(pieces?' sold · '+pieces.length+' items · You paid $'+paid+' · '+difference(paid,cash):' · Prior earned reward')+' · +$'+cash+' · +'+points+' pts';
  unlock();save();render();cue('sell');notice(state.buyerReceipt,'bonus');
 }
 function openOrder(){
- const a=orderSet(),lists=orderChoices(a),body=$('orderBody'),dlg=$('orderDialog');
+ const a=orderSet(),lists=orderChoices(a),body=$('orderBody'),dlg=$('orderDialog');if(orderWaiting())return;
  if(!lists.every(list=>list.length)){if(state.ready)deliverOrder(null);return}
  $('orderTitle').textContent=a.name;body.replaceChildren();
  const selects=lists.map((options,j)=>{
   const r=a.needs[j],label=appendText(body,'label',rows[r.id][0]+' '+rows[r.id][1]+(options.length>1?' · '+options.length+' copies':''));label.className='craftIngredient';
   const select=document.createElement('select');label.append(select);
+  // Ordinary copies sort first. If every copy is guarded, nothing is pre-selected: the player has to pick one.
+  if(preciousNote(options[0]))select.add(new Option('Only guarded copies · choose one to hand over',''));
   options.forEach((x,k)=>{const note=preciousNote(x);select.add(new Option(itemName(x)+' · paid $'+costBasis(x)+' · worth $'+resale(x).value+(note?' · ⚠ '+note:''),k))});
   return select;
  });
  function update(){
-  const pieces=selects.map((s,j)=>lists[j][Number(s.value)||0]),paid=pieces.reduce((sum,x)=>sum+costBasis(x),0),apart=pieces.reduce((sum,x)=>sum+resale(x).value,0),cash=purse(a);
+  if(selects.some(s=>s.value==='')){$('orderInfo').textContent='⚠ '+selects.map((s,j)=>s.value===''?rows[a.needs[j].id][1]:null).filter(Boolean).join(', ')+': every copy you hold is vintage, restored, still gaining value or a recipe ingredient. Choose one yourself to go ahead, or keep them.';$('orderSell').textContent='Choose copies first';$('orderSell').disabled=true;$('orderSell').onclick=null;return}
+  $('orderSell').disabled=false;const pieces=selects.map((s,j)=>lists[j][Number(s.value)||0]),paid=pieces.reduce((sum,x)=>sum+costBasis(x),0),apart=pieces.reduce((sum,x)=>sum+resale(x).value,0),cash=purse(a);
   const flagged=pieces.map(x=>[x,preciousNote(x)]).filter(([,note])=>note);
   $('orderInfo').textContent='You paid $'+paid+' · Sold one by one: $'+apart+' · This order: $'+cash+' ('+difference(paid,cash)+') + '+claimPoints(-1)+' pts.'+(flagged.length?' ⚠ You are handing over '+flagged.map(([x,note])=>rows[x.id][1]+' ('+note+')').join(', ')+'.':'');
   $('orderSell').textContent='Deliver '+pieces.length+' items for $'+cash;

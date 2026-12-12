@@ -84,7 +84,7 @@ function requestLine(r){
 }
 function deal(r,x,disclose=true){
  const p=identity(r.id);
- const value=Math.max(1,Math.round(resale(x.fault&&!disclose?{...x,fault:false}:x).value*(1.35+(p.trait===5?.2:0)+r.trust*.004)));
+ const value=Math.max(1,Math.round(resale(x.fault&&!disclose?{...x,fault:false}:x).value*(2.3+(p.trait===5?.3:0)+Math.max(0,r.trust)*.008)));
  let trust=5+(x.color===p.color?(p.trait===1?4:2):0)+(x.restored?(p.trait===0?5:2):0);
  if(x.fault)trust=disclose?(p.trait===3?4:1):-8;
  if(r.promised&&trust>0)trust+=p.trait===4?5:2;
@@ -164,14 +164,15 @@ function paintProfile(r){
   if(!r.sold){
    const cycle=r.cycle;action(body,r.promised?'You promised this item':'Promise delivery',()=>promiseNeighbor(r,cycle)).disabled=r.promised;
    appendText(body,'small','Keep your promise for extra trust. Miss it and lose 4 trust.');
-   const pieces=state.bag.filter(x=>!x.trophy&&x.id===item);
+   const pieces=state.bag.filter(x=>!x.trophy&&x.id===item).sort((a,b)=>Number(Boolean(preciousNote(a)))-Number(Boolean(preciousNote(b))));
    if(!pieces.length)action(body,'Find '+rows[item][1]+' in Shop',()=>{$('neighborDialog').close();jumpTo(item)});
    for(const x of pieces){
     const card=appendText(body,'div','');card.className='localSale';appendText(card,'strong',itemName(x));
     appendText(card,'small','Paid $'+x.paid+(x.parts?' + $'+x.parts+' parts':'')+' · '+(x.fault?'Broken':x.restored?'Restored':'Working'));
+    const guard=preciousNote(x);if(guard)appendText(card,'small','⚠ Guarded copy: '+guard+'.');
     for(const disclose of x.fault?[true,false]:[true]){
-     const q=deal(r,x,disclose),label=x.fault?(disclose?'Disclose fault':'Hide fault'):'Sell now';
-     action(card,label+' · $'+q.value+' · '+(q.trust>0?'+':'')+q.trust+' trust',()=>{if(r.cycle===cycle)tradeNeighbor(r,x,disclose)});
+     const q=deal(r,x,disclose),label=x.fault?(disclose?'Disclose fault':'Hide fault'):'Sell now';let armed=!guard;
+     const b=action(card,label+' · $'+q.value+' · '+(q.trust>0?'+':'')+q.trust+' trust',()=>{if(!armed){armed=true;b.textContent='Confirm: sell this '+guard+' copy · $'+q.value;cue('tick');return}if(r.cycle===cycle)tradeNeighbor(r,x,disclose)});
     }
    }
   }

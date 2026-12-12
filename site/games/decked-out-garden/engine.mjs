@@ -156,7 +156,7 @@ export function begin(r,board,db,pool){
  r.rivalPile=[...new Set([...shuffled(r,pool.filter(favored).map(p=>p.id)).slice(0,5),...shuffled(r,pool.map(p=>p.id))])].slice(0,12);r.rivalPile=shuffled(r,r.rivalPile);forecast(r);
 }
 const venues=[['Rose pavilion',1],['Arboretum gate',0],['Cut-flower market',1],['Fern gully',2],['Terrace gardens',0],['Timber show ring',2]];
-export const stalls={tool:['Tool shed','Add a random tool to your run deck before the match.'],thin:['Potting bench','Remove one card from your run deck before the match.'],exam:['Field exam','Answer a question first: a correct answer earns a draft pick.'],rest:['Tea tent','Recover one life before the match.'],judge:['Grand judging','The rival takes extra turns here. Win for a rare-stock reward.']};
+export const stalls={tool:['Tool shed','Add a random tool to your run deck before the match.'],thin:['Potting bench','Remove one card from your run deck before the match.'],exam:['Field exam','Answer a question first: a correct answer earns a draft pick.'],rest:['Tea tent','Recover one life before the match.'],judge:['Grand judging','The rival tends beds between turns here. Win for a rare-stock reward.']};
 export const stock=['Nursery stock','Floriculture stock','Forestry stock'];
 export function festivalMap(r){
  const v=shuffled(r,venues),kinds=shuffled(r,['tool','exam','thin','rest']);
@@ -216,7 +216,7 @@ export function tally(r,db){
 }
 const turns={'Middle school':[1,1,1,1],Standard:[1,1,1,2],Advanced:[1,2,1,2]};
 // Festival rivals escalate per stop: [turns per round, rounds with a free watering, extra cards in view].
-const circuit={'Middle school':[[[1,1,1,1],[],0],[[1,1,1,1],[3],0],[[1,1,1,1],[2,4],0]],Standard:[[[1,1,1,2],[],0],[[1,1,1,2],[3],0],[[1,1,1,2],[2,4],0]],Advanced:[[[1,1,1,2],[3],0],[[1,1,1,2],[2,4],0],[[1,1,1,2],[1,2,4],0]]};
+const circuit={'Middle school':[[[1,1,1,1],[],0],[[1,1,1,1],[3],0],[[1,1,1,1],[1,2,3,4],0]],Standard:[[[1,1,1,2],[],0],[[1,1,1,2],[3],0],[[1,1,1,2],[1,2,3,4],0]],Advanced:[[[1,1,1,2],[3],0],[[1,1,1,2],[2,4],0],[[1,1,2,2],[4],0]]};
 const stage=r=>r.mode===2?(circuit[r.difficulty]||circuit.Standard)[Math.min(3,r.step||1)-1]:null;
 export function rivalActions(r){
  if(r.mode===2)return stage(r)[0][r.round-1];
