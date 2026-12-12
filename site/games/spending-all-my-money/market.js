@@ -14,7 +14,7 @@ const rows = [
 ['📚','Mystery novels',18,2],['🕯️','Reading candle',14],['💡','Desk lamp',36,2]
 ];
 const collections=['Ready for a Camping Trip','Coffee Break','Kitchen Garden','Radio Hour','Game Night','Art Afternoon','Sunday Supper','Beach Day','Garage Workshop','Photo Walk','Cozy Weekend','Reading Nook'];
-const tiers=[['Suitcase',6],['Closet',16,250],['Garage',40,2100],['Warehouse',100,4000],['Freight depot',160,6000],['Distribution hall',240,9000],['Bonded vault',360,14000],['Collector’s estate',540,22000]];
+const tiers=[['Suitcase',6],['Closet',16,250],['Garage',40,1900],['Warehouse',100,4000],['Freight depot',160,6000],['Distribution hall',240,9000],['Bonded vault',360,14000],['Collector’s estate',540,22000]];
 const key='pocketArcade.spending.v1', $=id=>document.getElementById(id);
 const jobs=[['Errand runner',10,0],['Shop assistant',13,200],['Shift lead',16,500],['Store manager',21,1000],['Market director',30,2000]];
 const departments=['Outdoor gear','Coffee','Gardening','Audio','Tabletop','Art supplies','Kitchenware','Beachwear','Hardware','Photography','Clothing','Books'];
@@ -156,7 +156,7 @@ function previewBundle(a){
  $('bundleSell').textContent='Sell '+pieces.length+' items for $'+q.total;
  $('bundleSell').onclick=()=>{
   if(!$('bundleDialog').open||!pieces.every(x=>state.bag.includes(x)))return;
-  $('bundleDialog').close();unpack(pieces);state.club.broker-=q.brokerUses;state.cash+=q.total;save();render();chime('sell');
+  $('bundleDialog').close();unpack(pieces);state.club.broker-=q.brokerUses;state.cash+=q.total;save();render();chime('sell');coins();
   notice(a.name+' sold for $'+q.total+' including $'+q.bonus+' set bonus · You paid $'+q.paid+' · '+difference(q.paid,q.total)+'.');
  };$('bundleDialog').showModal();
 }
@@ -170,7 +170,7 @@ function claim(i){
  if(guest?state.guestReady==null:!state.sets.includes(i)||state.rewarded.includes(i))return;
  const a=guest?guestSet(state.guestReady):albums[i];
  if(guest){state.guestClaimed=state.guestReady;rememberGuest(state.guestReady);state.guestReady=null}else state.rewarded.push(i);
- const cash=purse(a),points=claimPoints(i);state.cash+=cash;earn(points);unlock();save();render();chime('bonus');notice(a.name+' claimed · +$'+cash+' · +'+points+' pts','bonus');
+ const cash=purse(a),points=claimPoints(i);state.cash+=cash;earn(points);unlock();save();render();chime('bonus');coins();notice(a.name+' claimed · +$'+cash+' · +'+points+' pts','bonus');
 }
 function rememberGuest(slot){const theme=slot%rotatingThemes.length;if(!state.guestHistory.includes(theme))state.guestHistory.push(theme)}
 if(state.guestClaimed!=null)rememberGuest(state.guestClaimed);
@@ -200,13 +200,13 @@ function fly(i){
  const ghost=document.createElement('span');ghost.className='parcel';ghost.textContent=rows[i][0];ghost.setAttribute('aria-hidden','true');
  const x=Math.min(innerWidth-36,Math.max(0,a.left)),y=Math.max(b.bottom,Math.min(innerHeight-40,a.top));
  ghost.style.left=x+'px';ghost.style.top=y+'px';document.body.append(ghost);
- const anim=ghost.animate([{transform:'scale(1)'},{transform:'translate('+ (b.left+b.width/2-x)+'px,'+(b.top-y)+'px) scale(.35)',opacity:.2}],{duration:540,easing:'ease-in'});
+ const anim=ghost.animate([{transform:'scale(1)'},{transform:'translate('+ (b.left+b.width/2-x)+'px,'+(b.top-y)+'px) scale(.35)',opacity:.2}],{duration:360,easing:'ease-in'});
  anim.onfinish=()=>ghost.remove();anim.oncancel=()=>ghost.remove();
 }
 function buy(i){if(i>=craftStart)return goPattern(i);if(!onShelf(i)&&!early(i)){syncClock();return notice('This release returns at '+localTime(nextOpening(i))+'.')}const q=quote(i,Date.now());
  if(q.cost!==Number(cards[i].button.dataset.price)){prices();return notice('Price changed. Check the new price before buying.')}
  if(used()+size(i)>tiers[state.tier][1])return notice('Needs '+size(i)+' slots. Sell an item or upgrade storage.','error',true);
- if(q.cost>state.cash)return notice('Earn $'+(q.cost-state.cash)+' more to buy this item.','error');
+ if(q.cost>state.cash)return notice('You need $'+(q.cost-state.cash)+' more. '+earnHint(),'error');
  const item={id:i,paid:q.cost,retail:regular(i),fault:shopFault(i),boughtAt:Date.now(),rated:cards[i].buzz||0,...variant(i)},wasReady=orderReady();if(q.seconds)state.guide.sale=true;state.cash-=q.cost;state.spent+=q.cost;state.bag.push(item);
  const discovery=!state.club.seen.includes(i);
  if(discovery){state.club.seen.push(i);earn(2)}
@@ -248,7 +248,7 @@ function review(id){
  $('reviewOrder').onchange=()=>{const sort=$('reviewOrder').value;ordered=sort==='latest'?reviews:[...reviews].sort((a,b)=>sort==='low'?a.rating-b.rating:b.rating-a.rating);page=0;paint()};
  $('prev').onclick=()=>{page=(page+ordered.length-1)%ordered.length;paint()};$('next').onclick=()=>{page=(page+1)%ordered.length;paint()};paint();$('reviews').showModal()}
 $('reviewClose').onclick=()=>$('reviews').close();
-function discard(index,sell,offer){const x=state.bag[index],value=sell?(offer??netOffer(x).value):0;if(x.trophy)return;if(sell&&state.club.broker)state.club.broker--;state.bag.splice(index,1);state.cash+=value;save();render();notice(sell?'Sold '+itemName(x)+' for $'+value+' · You paid $'+x.paid+' · '+difference(costBasis(x),value)+'.':'Tossed '+rows[x.id][1]+'.')}
+function discard(index,sell,offer){const x=state.bag[index],value=sell?(offer??netOffer(x).value):0;if(x.trophy)return;if(sell&&state.club.broker)state.club.broker--;state.bag.splice(index,1);state.cash+=value;save();render();if(sell)coins();notice(sell?'Sold '+itemName(x)+' for $'+value+' · You paid $'+x.paid+' · '+difference(costBasis(x),value)+'.':'Tossed '+rows[x.id][1]+'.')}
 function render(){paintDistrict();$('clubOpen').textContent='★ '+state.club.points;$('clubOpen').setAttribute('aria-label','Collector club, '+state.club.points+' points');const [tier,cap]=tiers[state.tier];paintWallet();$('score').textContent='$'+state.spent;$('space').textContent=tier+' '+used()+'/'+cap;
  $('tier').textContent='Your '+tier.toLowerCase();const next=tiers[state.tier+1];$('upgrade').replaceChildren();
  if(next){const b=document.createElement('button');b.textContent='Upgrade to '+next[0]+' · '+next[1]+' slots · $'+next[2];b.onclick=()=>{if(state.cash<next[2])return notice('Earn $'+(next[2]-state.cash)+' more to upgrade.','error');state.cash-=next[2];state.spent+=next[2];state.tier++;save();render();const opened=unlockNews.splice(0);notice('Moved into the '+next[0].toLowerCase()+'!'+(opened.length?' New in Town: '+opened.join(', ')+'.':''),'bonus');

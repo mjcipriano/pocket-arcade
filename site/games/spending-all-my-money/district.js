@@ -112,9 +112,9 @@ function hammer(a,sale){
  if(sale.leader==='You'){
   if(sale.price>state.cash||used()+size(a.id)>tiers[state.tier][1]){sale.leader=null;sale.result='Your $'+sale.price+' bid lapsed: not enough cash or space at the hammer.';save();render();return notice(sale.result,'error')}
   sale.playerWon=true;sale.result='Sold to you for $'+sale.price+'.';const suffix=acquire([lotItem(a.id,sale.price)],sale.price);cue('good');
-  return notice('Sold! '+name+' is yours for $'+sale.price+suffix,'bonus',true);
+  stampAuction();return notice('Sold! '+name+' is yours for $'+sale.price+suffix,'bonus',true);
  }
- sale.result=sale.leader?'Sold to '+sale.leader+' for $'+sale.price+'.':'No bids. The lot was withdrawn.';save();render();
+ sale.result=sale.leader?'Sold to '+sale.leader+' for $'+sale.price+'.':'No bids. The lot was withdrawn.';save();render();stampAuction();
  if(sale.leader)notice(sale.leader+' took the '+name.toLowerCase()+' for $'+sale.price+'. Another lot arrives with the next delivery.');
 }
 // Works from timestamps, so a reload or a sleeping tab replays the bids it missed in order.
@@ -147,6 +147,7 @@ function paintAuction(){
  $('bid').disabled=Boolean(sale.closed)||(live&&mine);$('pass').disabled=Boolean(sale.closed);
  $('bid').textContent=sale.closed?'Lot closed':!live?'Open bidding · from $'+a.start:mine?'You lead at $'+sale.price:'Bid $'+next+(short?' · short':'');
  $('pass').textContent=live?'Walk away':'Pass on lot';
+ const stamp=$('auctionStamp');stamp.hidden=!sale.closed;stamp.textContent=sale.playerWon?'🔨 Sold · yours':sale.price&&sale.leader?'🔨 Sold':'Passed';stamp.className=sale.playerWon?'won':'';
 }
 const lockers=[
  {hint:'Record sleeves and a coiled audio cable',common:[10,55,9],prize:54},

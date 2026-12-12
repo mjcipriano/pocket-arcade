@@ -21,7 +21,7 @@ function migrate(s){
 }
 
 // Work shifts: a small pool that deliveries top up and that trickles back over real time.
-const maxShifts=5,shiftRegen=90000,deliveryShifts=3,deliveryWait=75000,rushFees=[6,10,18,30,50,80,120,180];
+const maxShifts=5,shiftRegen=150000,deliveryShifts=2,deliveryWait=75000,rushFees=[6,10,18,30,50,80,120,180];
 function shiftsLeft(now=Date.now()){
  if(!(state.staminaAt<=now))state.staminaAt=now;
  if(state.stamina>=maxShifts){state.stamina=maxShifts;state.staminaAt=now;return maxShifts}
@@ -32,12 +32,13 @@ function shiftsLeft(now=Date.now()){
 function spendShift(){const now=Date.now();if(shiftsLeft(now)<1)return false;if(state.stamina>=maxShifts)state.staminaAt=now;state.stamina--;return true}
 function nextShiftIn(now=Date.now()){return Math.max(1,Math.ceil((state.staminaAt+shiftRegen-now)/1000))}
 function tired(){notice('Out of shifts. One returns in '+clock(nextShiftIn())+', and each delivery brings '+deliveryShifts+' more. Trade while you wait.','error')}
+let shownShifts=null;
 function paintWork(){
  const left=shiftsLeft(),b=$('work'),meter=$('workMeter');
  const label=left?(state.advanced?'Shift':'Work')+' +$'+paycheck():'Rest '+clock(nextShiftIn());
  if($('workLabel').textContent!==label)$('workLabel').textContent=label;
  if(meter.children.length!==maxShifts)meter.replaceChildren(...Array.from({length:maxShifts},()=>document.createElement('i')));
- [...meter.children].forEach((pip,i)=>pip.classList.toggle('on',i<left));
+ [...meter.children].forEach((pip,i)=>{pip.classList.toggle('on',i<left);pip.classList.toggle('fill',shownShifts!=null&&i>=shownShifts&&i<left)});shownShifts=left;
  b.classList.toggle('spent',!left);b.setAttribute('aria-disabled',String(!left));
  b.setAttribute('aria-label',(state.advanced?'Play shift':'Work')+' for $'+paycheck()+'. '+left+' of '+maxShifts+' shifts left'+(left<maxShifts?', next in '+clock(nextShiftIn()):'')+'.');
 }
@@ -77,7 +78,7 @@ function saleInfo(now=Date.now()){
 function paintSale(now){
  const s=saleInfo(now),b=$('saleBanner');
  const text=s.open?'⚡ Flash sale −'+saleCut*100+'% · '+s.ids.map(i=>rows[i][1]).join(' · ')+' · '+s.seconds+'s left':'Next flash sale in '+s.seconds+'s · three finds at half price';
- if(b.textContent!==text)b.textContent=text;b.className=s.open?'live':'';
+ if(b.textContent!==text)b.textContent=text;const live=b.classList.contains('live');if(live!==s.open)b.className=s.open?'live enter':'';
 }
 
 // What a shelf item is worth to the people who want it.
@@ -123,7 +124,7 @@ function deliverOrder(pieces){
  else if(!state.ready)return; // Older saves can hold a locked-in reward after the matching pieces were sold.
  const paid=pieces?pieces.reduce((sum,x)=>sum+costBasis(x),0):0;
  if(pieces)unpack(pieces);
- const cash=purse(a),points=claimPoints(-1);state.cash+=cash;earn(points);state.order++;if(pieces)orderFriendship(state.patron,pieces);advancePatron();state.ready=false;state.guide.order=true;state.orderAfter=state.delivery;
+ const cash=purse(a),points=claimPoints(-1);state.cash+=cash;earn(points);state.order++;if(pieces)orderFriendship(state.patron,pieces);advancePatron();state.ready=false;state.guide.order=true;state.orderAfter=state.delivery;coins();
  state.buyerReceipt=a.name+(pieces?' sold · '+pieces.length+' items · You paid $'+paid+' · '+difference(paid,cash):' · Prior earned reward')+' · +$'+cash+' · +'+points+' pts';
  unlock();save();render();cue('sell');notice(state.buyerReceipt,'bonus');
 }
@@ -178,15 +179,15 @@ function syncUnlocks(){
 }
 function paintLocks(){
  const box=$('townLocked');box.replaceChildren();
- for(const p of townPanels){const open=unlocked(p.key);$(p.el).hidden=!open;if(!open){const row=appendText(box,'p','🔒 '+p.name+' ');appendText(row,'small',unlockHint(p))}}
+ for(const p of townPanels){const open=unlocked(p.key),el=$(p.el);if(open&&el.hidden&&booted)el.classList.add('reveal');el.hidden=!open;if(!open){const row=appendText(box,'p','🔒 '+p.name+' ');appendText(row,'small',unlockHint(p))}}
 }
 
 // First-run checklist.
 const guideSteps=[
- ['Buy a flash-sale item','Watch the ⚡ banner in the Shop. Sale finds cost half, so even a plain resale breaks even.',()=>state.guide.sale,()=>{$('search').value='';$('department').value='sale';catalog();tab(false)}],
- ['Fill an order','A buyer in Collections or a neighbor in Town pays well above the resale price.',()=>state.guide.order||state.order>0,()=>tab('album')],
- ['Claim a set','Hold all three pieces of a collection at once, then claim its cash in Collections.',()=>state.rewarded.length>0,()=>tab('album')],
- ['Upgrade storage','Trade the suitcase for a closet in Storage. New parts of Town open as you move up.',()=>state.tier>0,()=>tab(true)]
+ ['Buy a flash-sale item','Tap the ⚡ banner in the Shop: three finds at half price for 60 seconds, every 90. At half price a quick resale about breaks even, and anyone who wants the item pays you a profit.',()=>state.guide.sale,()=>{$('search').value='';$('department').value='sale';catalog();tab(false)}],
+ ['Fill an order','Shop cards show who wants what. A buyer in Collections pays about $100 over shelf price for three items (one order per delivery), and neighbors in Town pay more than the shelf price for one.',()=>state.guide.order||state.order>0,()=>tab('album')],
+ ['Claim a set','Hold all three pieces of a collection at once, claim its cash in Collections, then sell the pieces or keep them for a buyer.',()=>state.rewarded.length>0,()=>tab('album')],
+ ['Upgrade storage',()=>'Trade the suitcase for a '+tiers[1][1]+'-slot closet in Storage for $'+tiers[1][2]+'. It opens the wishlist, live auction and workbench in Town.',()=>state.tier>0,()=>tab(true)]
 ];
 function paintGuide(){
  const box=$('guide'),g=state.guide,done=guideSteps.map(s=>Boolean(s[2]()));
@@ -195,7 +196,7 @@ function paintGuide(){
  const next=done.indexOf(false);$('guideTitle').textContent='Getting started · '+done.filter(Boolean).length+'/'+guideSteps.length;
  $('guideSteps').replaceChildren(...guideSteps.map(([title,hint,,go],i)=>{
   if(i!==next){const line=document.createElement('p');line.className=done[i]?'done':'';line.textContent=(done[i]?'✓ ':(i+1)+'. ')+title;return line}
-  const b=document.createElement('button');b.className='next';b.textContent=(i+1)+'. '+title;appendText(b,'small',hint);b.onclick=()=>{cue('tap');go()};return b;
+  const b=document.createElement('button');b.className='next';b.textContent=(i+1)+'. '+title;appendText(b,'small',typeof hint==='function'?hint():hint);b.onclick=()=>{cue('tap');go()};return b;
  }));
 }
 
@@ -239,10 +240,44 @@ function paintBadge(worth){
  if(!fxlib||(lastBadge&&lastBadge.tier===tier&&lastBadge.won===Boolean(state.won)&&Math.abs(worth-lastBadge.worth)<Math.max(25,lastBadge.worth*.05)))return;
  lastBadge={tier,worth,won:Boolean(state.won)};fxlib.badge('spending-all-my-money',(state.won?'★ ':'')+'Net worth '+money(worth)+' · '+tier);
 }
+// Short, non-blocking flourishes. All of them are skipped under prefers-reduced-motion.
+const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+let tapX=null,tapY=null;
+addEventListener('pointerdown',e=>{tapX=e.clientX;tapY=e.clientY},{capture:true,passive:true});
+function coins(){
+ if(tapX==null||calm()||!document.body.animate||document.querySelector('dialog[open]'))return;
+ const w=$('wallet').getBoundingClientRect(),dx=w.left+w.width/2-tapX,dy=w.top+w.height/2-tapY;
+ for(let i=0;i<5;i++){
+  const c=document.createElement('span');c.className='parcel coin';c.textContent='🪙';c.setAttribute('aria-hidden','true');c.style.left=(tapX-11)+'px';c.style.top=(tapY-11)+'px';document.body.append(c);
+  const a=c.animate([{transform:'translate('+(i*10-20)+'px,'+(i%2?-12:4)+'px) scale(1)',opacity:1},{transform:'translate('+dx+'px,'+dy+'px) scale(.55)',opacity:.4}],{duration:300,delay:i*20,easing:'ease-in',fill:'backwards'});
+  a.onfinish=a.oncancel=()=>c.remove();
+ }
+}
+function stampAuction(){const s=$('auctionStamp');s.classList.remove('thud');void s.offsetWidth;s.classList.add('thud')}
+// What to do when the wallet is empty: always name the next source of money and when it arrives.
+function earnHint(now=Date.now()){
+ const left=shiftsLeft(now),wait=deliveryIn(now),ways=[];
+ if(left)ways.push('work a shift ('+left+' left)');
+ if(state.bag.some(x=>!x.trophy))ways.push('sell something from Storage');
+ if(!left)ways.push('wait '+clock(nextShiftIn(now))+' for the next shift');
+ ways.push(wait?'take the free van in '+clock(wait)+' for '+deliveryShifts+' shifts':'take the free delivery now for '+deliveryShifts+' shifts');
+ const text=ways.join(', or ');return text[0].toUpperCase()+text.slice(1)+'.';
+}
+function paintStuck(now=Date.now()){
+ const el=$('stuck');let text='';
+ if(!shiftsLeft(now)){
+  let cheapest=Infinity;cards.forEach((card,i)=>{if(onShelf(i))cheapest=Math.min(cheapest,quote(i,now).cost)});
+  if(state.cash<cheapest){
+   const lots=state.consignments.lots.length,shelf=state.bag.some(x=>x.trophy)&&!state.bag.some(x=>!x.trophy);
+   text='Out of cash and shifts. '+earnHint(now)+(lots?' Your '+lots+' auction lot'+(lots>1?'s pay':' pays')+' out when the van arrives.':'')+(shelf?' Pieces on the trophy shelf can be taken down and sold.':'');
+  }
+ }
+ el.hidden=!text;if(el.textContent!==text)el.textContent=text;
+}
 // Runs at the end of every render().
 function afterRender(){
  checkMilestones();const worth=netWorth();$('worth').textContent='Net worth '+money(worth);paintBadge(worth);
- paintWork();paintDelivery();
+ paintWork();paintDelivery();paintStuck();
  const opened=syncUnlocks();
  if(opened.length){save();unlockNews.push(...opened);if(booted)setTimeout(()=>{if(!unlockNews.length)return;const names=unlockNews.splice(0);celebrate('New in Town',names.join(' · '),'good')},0);else unlockNews=[]}
  paintLocks();paintGuide();tagCards();$('orderPass').hidden=orderWaiting()||orderReady();
@@ -303,7 +338,7 @@ let lastSaleKey='';
 function tick(){
  const now=Date.now();
  if(lastSlot!==clockSlot(now))syncClock();
- auctionTick(now);paintWork();paintDelivery();
+ auctionTick(now);paintWork();paintDelivery();paintStuck(now);
  const s=saleInfo(now),saleKey=s.slot+(s.open?'o':'c');
  if(saleKey!==lastSaleKey){const first=!lastSaleKey;lastSaleKey=saleKey;if($('department').value==='sale')catalog();if(!first&&s.open&&!$('store').hidden)cue('pop')}
  if(!$('store').hidden)prices();
