@@ -2,8 +2,8 @@ import {role,layer,mix,seedOf,nurseryTier} from '../acquire-all-the-plants/rules
 import {profile} from '../acquire-all-the-plants/husbandry.mjs';
 export const modes=[
  ['Nursery Contracts','Complete three commissions on rising targets. Missed briefs cost lives.'],
- ['Garden League','Contest three beds against a rival. Win two ribbons.'],
- ['Festival Circuit','Pick a route across the festival map. Each stop has its own board, rival and reward.'],
+ ['Garden League','Contest three beds against a rival who takes turns after yours. Win two beds for the ribbon.'],
+ ['Festival Circuit','Pick a route across the festival map. Each stop has its own board, rival and reward. Lost matches cost lives.'],
  ['Conservatory Challenges','Protect two planted benches through four escalating waves.'],
  ['Daily Seed Draft','One scored attempt a day with a drafted loaner deck. Replays are practice.'],
  ['Study Table','Practice a competition skill to earn cards.']
@@ -90,7 +90,10 @@ export const abilities={
 const known=new Map();
 export function ability(p){
  if(known.has(p.id))return known.get(p.id);
- const h=profile(p),t=h.tags;
+ let h;try{h=profile(p)}catch{}
+ // A catalog entry the husbandry tables cannot describe still gets the plain default ability.
+ if(!h?.tags){known.set(p.id,'keeper');return 'keeper'}
+ const t=h.tags;
  const a=t.includes('Storage organ')?'reserves':h.bloom===0?'spring':h.bloom===1?'summer':h.bloom===2?'autumn':h.dry?'dry':t.includes('Climbing habit')?'climb':t.includes('Spreading habit')?'spread':p.form==='conifer'?'conifer':h.deciduous?'leafout':p.form==='tree'?'anchor':p.form==='shrub'?'shrub':t.includes('Foliage texture')?'foil':t.includes('Showy flowers')?'display':'keeper';
  known.set(p.id,a);return a;
 }
@@ -225,7 +228,7 @@ export function rivalActions(r){
 function rivalTurn(r,db,report){
  const who=rivals[r.ref].split(' · ')[0].split(' ')[0],B=boards[r.board],total=i=>score(r.foe[i],B.beds[i],db,B.sites[i],r.ref).total,mine=i=>score(r.beds[i],B.beds[i],db,B.sites[i]).total;
  const keen=r.difficulty==='Advanced'?0:r.difficulty==='Middle school'?2.5:.8,sight=(r.difficulty==='Advanced'?6:r.difficulty==='Middle school'?2:4)+(stage(r)?.[2]||0),kit=r.difficulty==='Middle school'?1:r.difficulty==='Advanced'?3:2;
- const say=(k,t)=>report.push({k,t});
+ const say=(k,t,bed,planted=false)=>report.push({k,t,bed,planted});
  for(let n=rivalActions(r);n>0;n--){
   const moves=[];
   const weigh=(i,gain)=>{const gap=total(i)-mine(i);return gain*(gap>=-3&&gap<=1?1.4:gap>4?.6:1)+random(r)*keen};
@@ -239,17 +242,17 @@ function rivalTurn(r,db,report){
   }
   const m=moves.sort((a,b)=>b.v-a.v)[0];if(!m)break;
   const b=r.foe[m.i],before=total(m.i),place=B.beds[m.i]+' bed';
-  if(m.id){establish(b,m.id,r.round,db);r.rivalPile.splice(r.rivalPile.indexOf(m.id),1);const gain=total(m.i)-before;say('rival',who+' plants '+db.get(m.id).n+' on the '+place+', '+(gain<0?'−'+-gain:'+'+gain)+'.')}
+  if(m.id){establish(b,m.id,r.round,db);r.rivalPile.splice(r.rivalPile.indexOf(m.id),1);const gain=total(m.i)-before;say('rival',who+' plants '+db.get(m.id).n+' on the '+place+', '+(gain<0?'−'+-gain:'+'+gain)+'.',m.i,true)}
   else{r.aid++;
-   if(m.tool==='cloth'){b.guard=1;say('rival',who+' pegs a shade cloth over the '+place+' to guard it.')}
-   else{const was=b.stress;b.stress=Math.max(0,b.stress-(m.tool==='drain'?2:0));b.care++;say('rival',who+(m.tool==='drain'?' improves drainage on the ':' prunes the ')+place+', +'+(total(m.i)-before)+(was>b.stress?' and less stress':'')+'.')}
+   if(m.tool==='cloth'){b.guard=1;say('rival',who+' pegs a shade cloth over the '+place+' to guard it.',m.i)}
+   else{const was=b.stress;b.stress=Math.max(0,b.stress-(m.tool==='drain'?2:0));b.care++;say('rival',who+(m.tool==='drain'?' improves drainage on the ':' prunes the ')+place+', +'+(total(m.i)-before)+(was>b.stress?' and less stress':'')+'.',m.i)}
   }
  }
- if(stage(r)?.[1].includes(r.round)){const i=[0,1,2].filter(i=>r.foe[i].plants.length&&r.foe[i].care<3).sort((a,b)=>Math.abs(total(a)-mine(a))-Math.abs(total(b)-mine(b)))[0];if(i!==undefined){r.foe[i].care++;say('rival',who+' waters the '+B.beds[i]+' bed, +1.')}}
+ if(stage(r)?.[1].includes(r.round)){const i=[0,1,2].filter(i=>r.foe[i].plants.length&&r.foe[i].care<3).sort((a,b)=>Math.abs(total(a)-mine(a))-Math.abs(total(b)-mine(b)))[0];if(i!==undefined){r.foe[i].care++;say('rival',who+' waters the '+B.beds[i]+' bed, +1.',i)}}
  if(r.ref===2&&r.round%2===0){
   const spots=[0,1,2].filter(i=>r.foe[i].plants.length&&r.foe[i].plants.length<3).map(i=>{const b=r.foe[i],id=b.plants.find(x=>profile(db.get(x)).kinds.includes('Cutting'))||b.plants[0];return {i,id}});
   const m=spots.sort((a,b)=>(total(a.i)-mine(a.i))-(total(b.i)-mine(b.i)))[0];
-  if(m){const before=total(m.i);establish(r.foe[m.i],m.id,r.round,db);say('rival','Cuttings · '+who+' strikes a cutting of '+db.get(m.id).n+' on the '+B.beds[m.i]+' bed, +'+(total(m.i)-before)+'.')}
+  if(m){const before=total(m.i);establish(r.foe[m.i],m.id,r.round,db);say('rival','Cuttings · '+who+' strikes a cutting of '+db.get(m.id).n+' on the '+B.beds[m.i]+' bed, +'+(total(m.i)-before)+'.',m.i,true)}
  }
 }
 export function endRound(r,db){
@@ -258,11 +261,11 @@ export function endRound(r,db){
  if(versus(r))rivalTurn(r,db,report);
  const hit=threat(r,db);
  if(b.guard&&b.plants.length)report.push({k:'guard',t:'Your guard on '+goal+' held against '+cause+'.'});
- else if(hit){b.stress+=hit;report.push({k:'stress',t:cause+' struck your '+goal+' bed: +'+hit+' stress.'})}
+ else if(hit){b.stress+=hit;report.push({k:'stress',t:cause+' struck your '+goal+' bed: +'+hit+' stress.',bed:i})}
  else report.push({k:'calm',t:b.plants.length?cause+' passed over your hardy '+goal+' bed.':cause+' found your '+goal+' bed empty.'});
  if(versus(r)){const who=rivals[r.ref].split(' ')[0],harm=threat(r,db,'foe');
   if(foe.plants.length&&foe.guard)report.push({k:'calm',t:who+'’s guard on '+goal+' held.'});
-  else if(harm){foe.stress+=harm;report.push({k:'rivalstress',t:cause+' struck '+who+'’s '+goal+' bed: +'+harm+' stress.'})}
+  else if(harm){foe.stress+=harm;report.push({k:'rivalstress',t:cause+' struck '+who+'’s '+goal+' bed: +'+harm+' stress.',bed:i})}
   else if(foe.plants.length&&r.ref===1)report.push({k:'calm',t:'Windbreak · '+who+'’s canopy shrugged off '+cause+'.'})}
  for(const x of [...r.beds,...r.foe])x.guard=Math.max(0,(Number(x.guard)||0)-1);
  r.report=report;r.log=report.at(-1)?.t||'';r.did='round';
