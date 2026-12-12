@@ -31,7 +31,7 @@ export function readBackup(text,byId){
   check(obj(j)&&int(j.releases)&&int(j.used,0,2)&&int(j.usageDay)&&list(j.ward,x=>obj(x)&&id(x.id)&&int(x.health,0,100)&&int(x.last)&&int(x.care,0,treatments.length-1))&&list(j.log,x=>obj(x)&&id(x.id)&&route(x.route)));
   if(j.trip){const t=j.trip;check(route(t.route)&&id(t.id)&&list(t.choices,id)&&t.choices.includes(t.id)&&list(t.path,m=>markers.includes(m))&&t.path.length>=3&&t.path.length<=6&&int(t.step,0,t.path.length)&&int(t.errors)&&list(t.wrong,id)&&['map','walk','identify','collect'].includes(t.stage)&&(['walk','map'].includes(t.stage)?t.step<t.path.length:t.step===t.path.length))}
  }
- for(const key of ['quizDay','stall','today','goals','tour','ledger','seen'])if(s[key]!==undefined)check(obj(s[key]));
+ for(const key of ['quizDay','stall','today','goals','tour','ledger','seen','cardStats','stationStats'])if(s[key]!==undefined)check(obj(s[key]));
  for(const key of ['festivals','setRewards'])if(s[key]!==undefined)check(Array.isArray(s[key]));
  for(const key of ['answerStreak','saleStreak'])if(s[key]!==undefined)check(int(s[key]));
  const restored={...fresh(),...s};initialize(restored);return restored;

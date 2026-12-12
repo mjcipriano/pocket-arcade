@@ -17,19 +17,36 @@ function group(cls,...nodes){const n=el('div','',cls);n.append(...nodes);return 
 function select(label,pairs,value,onchange){
  const box=el('select');box.setAttribute('aria-label',label);
  for(const [v,t] of pairs){const o=el('option',t);o.value=v;box.append(o)}
- box.value=value;box.onchange=()=>onchange(box.value);return box;
+ // Selects that only steer the next action keep the player's last choice across redraws.
+ if(stickySelect.test(label)){const saved=picked.get(label);if(saved!==undefined&&String(saved)!==String(value)&&pairs.some(([v])=>String(v)===saved)){value=saved;onchange(saved)}}
+ box.value=value;box.onchange=()=>{picked.set(label,box.value);onchange(box.value)};return box;
 }
+const picked=new Map(),stickySelect=/^(Choose a packed cutting|Nursery pot|Plant nursery pot in|Seed packet to sow|Sow in|Destination for|Bulb for forcing|Plant in|Move to another area)/;
 function anchor(label,url){const a=el('a',label);a.href=url;a.target='_blank';a.rel='noopener';return a}
 function message(text){$('notice').textContent=text;clearTimeout(message.timer);message.timer=setTimeout(()=>$('notice').textContent='',Math.min(8000,3200+text.length*22))}
 function modal(title,...nodes){
  const same=dialog.open&&dialog.dataset.title===title,y=dialog.scrollTop,focus=same?uiKey(document.activeElement,dialog):null;
  dialog.replaceChildren(group('hero',el('h2',title),button('Close',()=>dialog.close())),...nodes);dialog.dataset.title=title;
  if(!dialog.open){dialog.showModal();lift()}dialog.scrollTop=same?y:0;
- if(focus)refocus(focus,dialog);
+ remember(dialog,'dialog');if(focus)refocus(focus,dialog);
 }
 // Redraws rebuild the page, so remember what the player was touching and put focus back.
 function uiKey(n,scope){return n&&n!==document.body&&scope.contains(n)?n.tagName+'|'+(n.getAttribute('aria-label')||n.textContent).replace(/\d+/g,'#').slice(0,48):null}
-function refocus(key,scope){const hit=[...scope.querySelectorAll('button,select,input,summary,textarea')].find(n=>!n.disabled&&uiKey(n,scope)===key);if(hit)hit.focus({preventScroll:true})}
+function refocus(key,scope){
+ const all=[...scope.querySelectorAll('button,select,input,summary,textarea')],live=n=>n&&!n.disabled&&n.matches('button,select,input,summary,textarea')&&n.offsetParent!==null;
+ let hit=all.find(n=>live(n)&&uiKey(n,scope)===key);
+ if(!hit){
+  // The control is disabled or gone: try its neighbours, then the heading of its panel, then the page heading.
+  const ghost=all.find(n=>uiKey(n,scope)===key);
+  if(ghost){for(let n=ghost.nextElementSibling;n&&!hit;n=n.nextElementSibling)if(live(n))hit=n;for(let n=ghost.previousElementSibling;n&&!hit;n=n.previousElementSibling)if(live(n))hit=n;
+   hit??=ghost.closest('.panel,.fold')?.querySelector('h2,h3,strong,summary')}
+  hit??=scope.querySelector('h1,h2');
+  if(hit&&!hit.matches('button,select,input,summary,textarea'))hit.tabIndex=-1;
+ }
+ if(hit)hit.focus({preventScroll:true});
+}
+// Every collapsible section (fold panels and plain <details>) reopens as the player left it.
+function remember(scope,space){for(const d of scope.querySelectorAll('details')){const id=space+'/'+(d.querySelector('summary')?.textContent||'').replace(/[\d·(].*$/,'').trim();if(openFolds.has(id))d.open=true;d.addEventListener('toggle',()=>{if(d.open)openFolds.add(id);else openFolds.delete(id)})}}
 const calm=typeof matchMedia==='function'?matchMedia('(prefers-reduced-motion: reduce)'):{matches:true};
 function cheer(title,detail=''){
  let host=$('cheer');if(!host){host=el('div');host.id='cheer';host.setAttribute('role','status');host.setAttribute('popover','manual');document.body.append(host)}
@@ -183,7 +200,7 @@ function render(){
  $('preferences').onclick=()=>navigate('Settings');$('preferences').setAttribute('aria-pressed',String(tab==='Settings'));
  board.replaceChildren();({Garden:garden,Market:market,'Field guide':guide,Shows:shows,Expeditions:forage,Settings:preferences})[tab]();
  if(tab!=='Settings'&&!(tab==='Shows'&&state.session))board.prepend(...coach());
- if(focus)refocus(focus,document.querySelector('main'));
+ remember(board,tab);if(focus)refocus(focus,document.querySelector('main'));
  if(Math.abs(window.scrollY-scroll)>1)window.scrollTo(0,scroll);
 }
 function navigate(target){
@@ -197,7 +214,7 @@ function sections(labels,current,change){
 function studyPicker(){
  return button(current()?'Set · '+current().name:'Study set · All plants',settings,'studyPicker');
 }
-function fold(label,...children){const d=el('details','','fold'),id=label.replace(/[\d·(].*$/,'').trim();d.open=openFolds.has(id);d.ontoggle=()=>{if(d.open)openFolds.add(id);else openFolds.delete(id)};d.append(el('summary',label),...children);return d}
+function fold(label,...children){const d=el('details','','fold');d.append(el('summary',label),...children);return d}
 function preferences(){
  board.append(el('h1','Settings'),group('panel',el('h3','Study and play'),studyPicker(),el('p','Field notebook and expedition specimens follow your selected set.'),
  select('Expedition trail aid',[['memory','Remember landmarks'],['guide','Keep directions visible']],state.trailAid||'memory',v=>{state.trailAid=v;refresh('Trail preference saved.')})));
@@ -222,7 +239,7 @@ function preferences(){
   const sure=el('input');sure.type='checkbox';const label=el('label','','confirmRow');label.append(sure,' I understand this erases day '+state.day+' · '+R.count(state)+' species · '+state.coins+' coins.');
   const wipe=button('Erase and start a new garden',()=>{
    const next=upgrade(R.fresh());try{localStorage.setItem(key,JSON.stringify(next))}catch{message('Reset failed. Your existing garden is still saved.');return}
-   state=next;knownLevel=H.level(state);lastCoins=shownCoins=state.coins;lastCount=R.count(state);zone=0;plotPage=0;page=0;term='';filter='All';gardenView='Plot';trailView='Trails';showView='Knowledge bowl';top=false;marketTab='Stall';tab='Garden';stageSeen.clear();dialog.close();render();badge();window.scrollTo(0,0);message('A new garden begins.');
+   state=next;knownLevel=H.level(state);lastCoins=shownCoins=state.coins;lastCount=R.count(state);zone=0;plotPage=0;page=0;term='';filter='All';gardenView='Plot';trailView='Trails';showView='Knowledge bowl';top=false;marketTab='Stall';tab='Garden';stageSeen.clear();picked.clear();openFolds.clear();dialog.close();render();badge();window.scrollTo(0,0);message('A new garden begins.');
   },'danger',true);sure.onchange=()=>wipe.disabled=!sure.checked;
   modal('Start a new garden?',el('p','This cannot be undone. Save a backup first if you might want this garden again.'),button('Export a backup first',exportFile,'primary'),label,wipe,button('Keep my garden',()=>dialog.close()));
  })));
@@ -371,7 +388,7 @@ function receiptBook(){
 }
 
 function mapPanel(){
- const holder=el('div','','mapFrame'),c=el('canvas','','scene');estate(c,R.daySeason(state.day));c.setAttribute('aria-hidden','true');holder.append(c);
+ const holder=el('div','','mapFrame'),c=el('canvas','','scene');estate(c,R.daySeason(state.day));c.setAttribute('aria-hidden','true');holder.append(c);animateEstate(c);
  R.zones.forEach(([name,cap,cost,need],i)=>{
   const [x,y]=mapLocations[i],open=i<state.zones;
   const mark=button(''+(i+1),()=>travel(i),'pin '+(open?'':'locked')+(zone===i?' selected':''));
@@ -382,47 +399,59 @@ function mapPanel(){
  const legend=el('div','','mapLegend');R.zones.forEach(([n],i)=>legend.append(button((i+1)+' '+n,()=>travel(i),i===zone?'chosen':'')));
  legend.append(button('9 Propagation hut',hut));return group('mapBlock',holder,legend);
 }
-// Cheap plot animation: one cached backdrop, cached sprites, about ten frames a second.
-const stageSeen=new Map();let plotLoop=0;
-function animatePlot(c,list){
- cancelAnimationFrame(plotLoop);
+// Cheap scene animation: one cached backdrop, cached sprites, about ten frames a second.
+// Nothing is scheduled under prefers-reduced-motion, and loops end when their canvas leaves the page.
+const stageSeen=new Map();
+function animate(c,draw){
+ if(calm.matches||typeof requestAnimationFrame!=='function')return;
+ let last=0;const frame=t=>{if(!c.isConnected||calm.matches)return;requestAnimationFrame(frame);if(document.hidden||t-last<95)return;last=t;draw(t)};requestAnimationFrame(frame);
+}
+function skyToday(indoor){const season=R.daySeason(state.day),sky=R.seedOf('sky/'+state.day)%3;return indoor?'':season===3?'snow':sky===0?'rain':season===2?'leaves':sky===1?'motes':''}
+function weatherLayer(weather,w,h){
+ const bits=Array.from({length:weather==='rain'?34:weather?18:0},(_,i)=>[R.seedOf('wx'+i)%w,R.seedOf('wy'+i)%h,1+i%3]);
+ return (g,t)=>{for(const [i,b] of bits.entries()){
+  const fall=weather==='rain'?t/9*b[2]:weather==='motes'?-t/160:t/55*b[2],x=(b[0]+(weather==='rain'?0:Math.sin(t/900+i)*6)+w)%w,y=((b[1]+fall)%h+h)%h;
+  g.fillStyle=weather==='rain'?'#7da2b8':weather==='snow'?'#ffffff':weather==='leaves'?['#c8793d','#d9a441','#a8552f'][i%3]:'#fff4c2';
+  g.fillRect(Math.round(x),Math.round(y),weather==='rain'?1:2,weather==='rain'?4:weather==='leaves'?1:2);
+ }};
+}
+function animatePlot(c,list,overhead){
  const season=R.daySeason(state.day),started=performance.now();
  const sprites=list.map((p,i)=>{
   const x=bed(p),life=H.stage(p,x,state),slot=p.slot||p.id,old=stageSeen.get(slot);stageSeen.set(slot,life);
   return {p,life,x:9+i%6*51,y:44+Math.floor(i/6)*42,size:life==='Mature'||life==='In bloom'?Math.min(47,33+Math.floor(x.age/2)):40,pop:old!==undefined&&old!==life&&['Young','Mature','In bloom'].includes(life),still:['Spent','Dormant','Sprout'].includes(life),phase:R.seedOf(slot)%628/100};
  });
- if(calm.matches||!list.length&&[1,3,7].includes(zone))return;
- const back=document.createElement('canvas');landscape(back,[],zone,season,false,state,H.stage);
- for(const sp of sprites)sp.img=lifeSprite(sp.p,false,sp.life,season);
- const g=c.getContext('2d'),outdoor=![1,3,7].includes(zone),sky=R.seedOf('sky/'+state.day)%3;
- const weather=!outdoor?'':season===3?'snow':sky===0?'rain':season===2?'leaves':sky===1?'motes':'';
- const bits=Array.from({length:weather==='rain'?34:weather?18:0},(_,i)=>[R.seedOf('wx'+i)%320,R.seedOf('wy'+i)%145,1+i%3]);
- let last=0;
- const frame=t=>{
-  if(!c.isConnected)return;
-  plotLoop=requestAnimationFrame(frame);
-  if(document.hidden||t-last<95)return;last=t;
-  g.drawImage(back,0,0);
+ const indoor=[1,3,7].includes(zone);
+ if(calm.matches||!list.length&&indoor)return;
+ const back=document.createElement('canvas');if(!overhead)landscape(back,[],zone,season,false,state,H.stage);
+ for(const sp of sprites)sp.img=lifeSprite(sp.p,overhead,sp.life,season);
+ const g=c.getContext('2d'),weather=weatherLayer(skyToday(indoor),320,145);
+ animate(c,t=>{
+  if(overhead)g.clearRect(0,0,320,145);else g.drawImage(back,0,0);
   for(const sp of sprites){
    const age=t-started,size=sp.pop&&age<700?Math.round(sp.size*(1+.24*Math.sin(Math.PI*age/700))):sp.size,w=Math.floor(size/3);
    const dx=sp.x+Math.floor((43-size)/2),dy=sp.y+41-size,lean=sp.still?0:Math.round(1.3*Math.sin(t/850+sp.phase)),cut=Math.round(size*.42);
+   // Seen from above, the whole crown drifts a pixel; from the side only the top of the plant leans.
+   if(overhead){g.drawImage(sp.img,dx+lean,dy+(sp.still?0:Math.round(.8*Math.cos(t/1100+sp.phase))),size,size);continue}
    g.fillStyle='#727958';g.fillRect(sp.x+22-w,sp.y+35,2*w+1,5);g.fillRect(sp.x+22-w-2,sp.y+36,2*w+5,3);
    g.drawImage(sp.img,0,0,48,20,dx+lean,dy,size,cut);g.drawImage(sp.img,0,20,48,28,dx,dy+cut,size,size-cut);
   }
-  for(const [i,b] of bits.entries()){
-   const fall=weather==='rain'?t/9*b[2]:weather==='motes'?-t/160:t/55*b[2],x=(b[0]+(weather==='rain'?0:Math.sin(t/900+i)*6)+320)%320,y=((b[1]+fall)%145+145)%145;
-   g.fillStyle=weather==='rain'?'#7da2b8':weather==='snow'?'#ffffff':weather==='leaves'?['#c8793d','#d9a441','#a8552f'][i%3]:'#fff4c2';
-   g.fillRect(Math.round(x),Math.round(y),weather==='rain'?1:2,weather==='rain'?4:weather==='leaves'?1:2);
-  }
- };
- plotLoop=requestAnimationFrame(frame);
+  weather(g,t);
+ });
+}
+// The property map gets the day's weather and a slow cloud shadow.
+function animateEstate(c){
+ if(calm.matches)return;
+ const back=document.createElement('canvas');estate(back,R.daySeason(state.day));
+ const g=c.getContext('2d'),weather=weatherLayer(skyToday(false)||'motes',360,184);
+ animate(c,t=>{g.drawImage(back,0,0);const x=(t/70)%520-120;g.fillStyle='#20362c1c';g.fillRect(Math.round(x),40,80,26);g.fillRect(Math.round(x)+14,30,52,46);weather(g,t)});
 }
 function visitScene(here){
  const area=H.sites[zone],pages=Math.max(1,Math.ceil(here.length/12));plotPage=Math.min(plotPage,pages-1);
 
  const wrap=el('div','','plotFrame'),c=el('canvas','','scene');wrap.append(c);if(top)c.classList.add('overheadSprite');
  const drawn=landscape(c,here.slice(plotPage*12,plotPage*12+12),zone,R.daySeason(state.day),top,state,H.stage);c.setAttribute('aria-hidden','true');
- if(!top)animatePlot(c,here.slice(plotPage*12,plotPage*12+12));
+ animatePlot(c,here.slice(plotPage*12,plotPage*12+12),top);
  for(const box of drawn){const b=button('',()=>specimen(box.p),'plantHit');b.title=box.p.n+' · '+H.stage(box.p,bed(box.p),state);b.setAttribute('aria-label','Inspect '+box.p.n);Object.assign(b.style,{left:box.x/320*100+'%',top:box.y/145*100+'%',width:box.w/320*100+'%',height:box.h/145*100+'%'});wrap.append(b)}
  board.append(wrap,group('row',...(state.zones>1?[select('Property area',R.zones.slice(0,state.zones).map(([n],i)=>[i,n]),zone,v=>{zone=state.area=Number(v);plotPage=0;refresh()})]:[]),button(top?'Side view':'Overhead',()=>{top=!top;render()}),el('small',here.length+' / '+R.zones[zone][1]+' spaces')));
  if(pages>1)board.append(group('row',button('← Beds',()=>{plotPage--;render()},'',!plotPage),el('small',(plotPage+1)+' / '+pages),button('Beds →',()=>{plotPage++;render()},'',plotPage+1===pages)));
@@ -452,7 +481,7 @@ const stallTip=()=>1+Math.min(4,state.saleStreak)+(festival()?3:0);
 const requestPay=order=>Math.round((order.needs.length+2*(order.rare-1))*trade());
 const stockPremium=p=>[0,3,8][R.nurseryTier(p)];
 function appraise(order,p,kind){
- const q=H.quote(order,p,kind),need=order.needs.length,form=kind===order.kind,base=Math.max(2,Math.round(R.price(p)*({'Cutting':.17,'Seed packet':.11,'Potted plant':.28}[kind])*trade()));
+ const q=H.quote(order,p,kind),need=order.needs.length,form=kind===order.kind,base=Math.max(2,Math.round(R.price(p)*({'Cutting':.16,'Seed packet':.11,'Potted plant':.26}[kind])*trade()));
  if(q.valid){const tip=stallTip()+(state.wishes.includes(p.id)?5:0),requestBonus=requestPay(order),supplyBonus=stockPremium(p);return {...q,points:Math.max(2,Math.ceil(q.points/2)),verdict:'perfect',base,requestBonus,supplyBonus,tip,coins:base+requestBonus+supplyBonus+tip}}
  if(q.fits&&q.fits*2>=need){const coins=Math.max(2,Math.round(base*(.45+.45*(q.fits+Number(form))/(need+1))));return {...q,verdict:'partial',tip:0,base:coins,requestBonus:0,supplyBonus:0,coins,points:2}}
  return {...q,verdict:'refused',coins:0,points:0};
@@ -630,6 +659,19 @@ const quizDay=()=>state.quizDay?.day===state.day?state.quizDay:(state.quizDay={d
 const quizScale=n=>n<quizFull?1:[.4,.2][n-quizFull]??.1;
 const streakBonus=n=>Math.min(2,Math.floor(n/4));
 // Spaced repetition: missed plants first, then the least-practised ones.
+// Bowl and event rounds: draw a larger candidate deck, then favour weak plants and questions (or stations) missed before.
+function drill(deal,limit){
+ const seen=new Set(),deck=[];for(let i=0;i<3;i++)for(const q of deal()){const id=q.key||q.prompt;if(!seen.has(id)){seen.add(id);deck.push(q)}}
+ const missed=new Set((state.bowlMisses||[]).map(q=>q.key)),recent=state.bowlRecent||[],cards=state.cardStats||{},stations=state.stationStats||{};
+ const weight=q=>{
+  const st=stations[q.station],slip=st&&st.n>=3?st.m/st.n:0;let w;
+  if(q.id&&!q.math)w=1+(state.mistakes.includes(q.id)?3:0)+2/(1+(state.studied[q.id]||0));
+  else{const c=cards[q.key];w=1+(c?3*c.m/c.n:.8)+(missed.has(q.key)?2:0)}
+  return (w+2*slip)*(recent.includes(q.key)?.35:1);
+ };
+ const out=[];while(out.length<limit&&deck.length){const weights=deck.map(weight);let roll=Math.random()*weights.reduce((a,b)=>a+b,0),i=0;while(i<deck.length-1&&(roll-=weights[i])>0)i++;out.push(...deck.splice(i,1))}
+ return out;
+}
 function weakPlants(pool){const rank=p=>state.studied[p.id]||0,least=R.mix(pool).sort((a,b)=>rank(a)-rank(b)).slice(0,Math.max(6,Math.ceil(pool.length/8))).map(p=>p.id);return [...new Set([...state.mistakes,...least])]}
 function record(name,score,prize,points=Math.ceil(prize/4)){
  const label=R.grade(score);H.earn(state,points);state.coins+=prize;state.best[name]=Math.max(state.best[name]||0,score);
@@ -663,9 +705,9 @@ function shows(){
    const legacy=selected?[]:pool.filter(p=>state.mistakes.includes(p.id)&&!qs.some(q=>q.id===p.id));
    qs=qs.concat(R.quiz(legacy,'Field marks')).slice(0,length);
   }else if(selected){
-   qs=eventRound(selected,pool,topic,length,state.bowlRecent);
+   qs=drill(()=>eventRound(selected,pool,topic,36,state.bowlRecent),length);
   }else if(topic===mixed||stations.includes(topic)){
-   qs=bowlRound(pool,topic,length,state.bowlRecent);
+   qs=drill(()=>bowlRound(pool,topic,36,state.bowlRecent),length);
   }else qs=R.quiz(pool,topic,weakPlants(pool),Math.random,length).slice(0,length);
   if(!qs.length){message('Choose another station for this study set.');return}
   qs=qs.map(q=>({...q,typed:q.typed||q.options.length===1}));
@@ -696,6 +738,9 @@ function quizRound(){
  function answer(value){if(round.answered)return;const normalize=s=>s.trim().toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'');const correct=q.numeric?value.trim()!==''&&Number(value.replace(/,/g,''))===Number(q.answer):normalize(value)===normalize(q.answer);round.answered=true;round.correct=correct;
  if(correct){round.hits++;state.answerStreak++;round.pay=(round.pay??(round.hits-1)*quizCoin)+quizCoin+streakBonus(state.answerStreak);bump('answers');fx.cue('good',1+Math.min(.5,state.answerStreak*.04))}else{state.answerStreak=0;fx.cue('bad')}
  (round.results??=[]).push({station:q.station||round.topic,correct});
+ // Miss history per station and per plant-free question steers later rounds.
+ const tally=(book,id)=>{if(!id)return;const row=book[id]??={n:0,m:0};row.n++;if(!correct)row.m++};
+ tally(state.stationStats??={},q.station||round.topic);if(q.key&&!(q.id&&!q.math)){tally(state.cardStats??={},q.key);const ids=Object.keys(state.cardStats);if(ids.length>400)delete state.cardStats[ids[0]]}
  if(q.key){state.bowlMisses=(state.bowlMisses||[]).filter(card=>card.key!==q.key||card.event!==q.event);if(!correct)state.bowlMisses.push(q)}
  if(correct&&p&&!q.math){state.studied[p.id]=(state.studied[p.id]||0)+1;state.mistakes=state.mistakes.filter(id=>id!==p.id)}
  else if(!correct&&p&&!q.math&&!state.mistakes.includes(p.id))state.mistakes.push(p.id);refresh()}
