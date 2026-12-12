@@ -26,7 +26,7 @@ function patronOrder(){
  const ids=special?p.late:[0,1,2].map(j=>p.early[(visits*3+j)%p.early.length]);
  // Specialty orders used to demand one exact colour, which stalled every buyer for an hour at a time.
  const needs=ids.map(id=>({id,color:null}));
- return {name:p.name+' · '+(special?p.special:p.taste)+' · order '+(visits+1),needs,bonus:Math.round((special?240:85)*(1+state.tier*.3))+ids.reduce((n,id)=>n+rows[id][2],0)};
+ return {name:p.name+' · '+(special?p.special:p.taste)+' · order '+(visits+1),needs,bonus:Math.round((special?260:100)*(1+state.tier*.3))+ids.reduce((n,id)=>n+rows[id][2],0)};
 }
 function advancePatron(){
  const current=state.patron;

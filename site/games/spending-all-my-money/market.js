@@ -16,7 +16,7 @@ const rows = [
 const collections=['Ready for a Camping Trip','Coffee Break','Kitchen Garden','Radio Hour','Game Night','Art Afternoon','Sunday Supper','Beach Day','Garage Workshop','Photo Walk','Cozy Weekend','Reading Nook'];
 const tiers=[['Suitcase',6],['Closet',16,250],['Garage',40,2100],['Warehouse',100,4000],['Freight depot',160,6000],['Distribution hall',240,9000],['Bonded vault',360,14000],['Collector’s estate',540,22000]];
 const key='pocketArcade.spending.v1', $=id=>document.getElementById(id);
-const jobs=[['Errand runner',12,0],['Shop assistant',16,150],['Shift lead',20,400],['Store manager',25,900],['Market director',32,2000]];
+const jobs=[['Errand runner',10,0],['Shop assistant',14,150],['Shift lead',18,400],['Store manager',23,900],['Market director',30,2000]];
 const departments=['Outdoor gear','Coffee','Gardening','Audio','Tabletop','Art supplies','Kitchenware','Beachwear','Hardware','Photography','Clothing','Books'];
 extraDepartments.forEach(([set,dept,products])=>{collections.push(set);departments.push(dept);rows.push(...products)});
 const group=id=>Math.floor(id/3);
