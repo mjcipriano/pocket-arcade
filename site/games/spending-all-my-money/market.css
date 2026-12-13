@@ -48,3 +48,49 @@ body{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
 #patterns{display:grid;gap:.4rem}#patterns button{text-align:left}#patterns small,.craftIngredient{display:block}.craftIngredient{font-weight:bold;margin:.65rem 0 .2rem}.craftIngredient select{width:100%;margin:.2rem 0}#craftDialog{max-height:85dvh;overflow:auto}
 
 .packed.displayed{background:#e1dfd6;border:2px solid #8c733b;box-shadow:inset 0 0 0 2px #fff4cf}.packed.displayed span{filter:saturate(.55)}.packed.displayed b{font-size:9px;color:#514118}.onloan{display:grid;place-content:center;text-align:center;font-size:11px}#consignLog p{margin:.3rem 0 .7rem}#consignLog strong{display:block;margin-top:.8rem}
+
+/* Pacing, progression and feedback (extras.js). */
+.balance small{font-size:10px;color:#cfe3d6;white-space:nowrap;letter-spacing:0;font-weight:600}.balance{flex-wrap:wrap;row-gap:0}
+#wallet{display:inline-block}#wallet.gain{animation:cashUp .45s ease-out}#wallet.loss{animation:cashDown .45s ease-out}
+@keyframes cashUp{30%{transform:scale(1.14);color:#ffe28a}}@keyframes cashDown{30%{transform:translateY(2px);color:#ffb9a3}}
+#work{display:grid;justify-items:center;gap:3px;line-height:1.1;white-space:nowrap}#work.spent{background:#d9cfae;color:#5a5440}
+#workMeter{display:flex;gap:3px}#workMeter i{width:9px;height:5px;border-radius:3px;background:#0000002b}#workMeter i.on{background:#1d5a45}
+.vans{display:grid;gap:5px;justify-items:stretch}#delivery.waiting{color:#5c695c;border-style:dashed;font-variant-numeric:tabular-nums}#rush{font-size:13px;background:#fff0c0;white-space:nowrap}
+#saleBanner{display:block;width:100%;text-align:left;margin:0 0 10px;font-size:13px;background:#f3ecd9;border:1px dashed #b9ae99;color:#5a5440;font-variant-numeric:tabular-nums}
+#saleBanner.live{background:#fff0b7;border:1px solid #c48413;color:#6d3413}
+#items article.onsale{order:-1;border-color:#c48413;box-shadow:0 0 0 2px #f2c14e}
+.tags{display:flex;flex-wrap:wrap;gap:4px}.tags:empty{display:none}.tag{font-size:11px;font-weight:700;line-height:1.25;padding:3px 6px;border-radius:6px;background:#e4eddf;color:#1f4a37}.tag.local{background:#e3ebf2;color:#27475f}.tag.set{background:#fff0b7;color:#6b4708}.tag.piece{background:#f1ecdf;color:#55503f;font-weight:600}
+.flip{font-size:12px;font-weight:650;color:#536156}.flip.loss{color:#963e23}.flip.gain{color:#1d6a4b}.pricing{font-size:13px}
+#guide{margin:0 0 12px;padding:2px 12px 10px;border:1px solid #899d83;border-radius:12px;background:#e9f1e2}#guide summary{cursor:pointer;font-weight:750;padding:8px 0;min-height:44px;display:flex;align-items:center}
+#guideSteps{display:grid;gap:4px;margin-bottom:8px}#guideSteps button{text-align:left;background:#fffdf4}#guideSteps p{margin:0;padding:1px 4px;font-size:14px;font-weight:650;color:#4d5c50}#guideSteps p.done{color:#2c6a4c;text-decoration:line-through}#guideSteps button.next{border-width:2px}#guideSteps small{display:block;font-weight:450;margin-top:3px}#guideDismiss{font-size:13px;background:transparent}
+#saveWarn{margin:0 0 10px;padding:8px 10px;border-left:4px solid #bd5643;background:#ffebe1;font-weight:650;font-size:14px}
+#townLocked p{margin:6px 0;padding:10px 12px;border:1px dashed #b9ae99;border-radius:10px;color:#5a5f55;font-weight:650}#townLocked small{font-weight:450}
+#auctionClock{position:relative;height:22px;border-radius:11px;background:#cfd8c4;overflow:hidden}#auctionBar{position:absolute;inset:0 auto 0 0;background:#3f8467;transition:width .5s linear}#auctionTime{position:relative;display:block;text-align:center;font-size:13px;line-height:22px;color:#12281f;font-variant-numeric:tabular-nums}
+#auctionClock.once #auctionBar{background:#d59a22}#auctionClock.twice #auctionBar{background:#c2553c}#auctionClock.twice{animation:throb .5s ease-in-out infinite alternate}@keyframes throb{to{transform:scale(1.02)}}
+#auctionLog{list-style:none;margin:0;padding:0;font-size:13px;min-height:0}#auctionLog li{padding:2px 0;color:#4c5a4e}#auctionLog li:first-child{font-weight:700;color:#1d3a2d}
+.neighborCard.canFill{border:2px solid #21745a;background:#eef7ea}.neighborCard em{display:block;font-style:normal;font-weight:750;font-size:13px;color:#1d6a4b}
+#cheer{position:fixed;inset:auto;margin:0;left:50%;top:64px;transform:translateX(-50%);z-index:30;width:min(92vw,420px);padding:14px 16px;border-radius:14px;background:#163e36;color:#fff8e7;border:2px solid #f2c14e;box-shadow:0 8px 24px #0005;text-align:center;overflow:hidden;pointer-events:none}
+#cheer strong{display:block;font:bold 21px Georgia}#cheer span{display:block;font-size:14px;margin-top:3px}#cheer i{position:absolute;top:-12px;font-style:normal;font-size:13px;opacity:0}
+#cheer.go{animation:cheerIn .4s cubic-bezier(.2,1.4,.4,1)}#cheer.go i{animation:confetti 1.5s ease-in forwards}
+@keyframes cheerIn{from{transform:translateX(-50%) translateY(-24px) scale(.9);opacity:0}}@keyframes confetti{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(110px) rotate(300deg)}}
+#case.moved{animation:moved .7s cubic-bezier(.2,1.5,.4,1)}@keyframes moved{0%{transform:scale(.86) rotate(-2deg)}55%{transform:scale(1.04) rotate(1deg)}100%{transform:none}}
+#clubOpen.ranked{animation:ranked .8s ease-out}@keyframes ranked{30%{transform:scale(1.25) rotate(-6deg);background:#f2c14e;color:#163e36}}
+#ending{text-align:center}#endingArt{font-size:44px;line-height:1.3}#endingArt.win{font-size:72px;animation:trophy 1.2s cubic-bezier(.2,1.5,.4,1)}@keyframes trophy{from{transform:scale(.2) rotate(-25deg);opacity:0}}
+#ending small{font-weight:800;letter-spacing:.12em;font-size:10px}#endingStats,#welcomeList{list-style:none;padding:0;margin:12px 0;text-align:left}#endingStats li,#welcomeList li{padding:7px 0;border-bottom:1px dashed #c3b89f}#ending .buy,#welcome .buy{width:100%}
+#orderPass{background:transparent;font-size:13px}
+#saveText{width:100%;font:12px ui-monospace,monospace;border:1px solid #ada996;border-radius:7px;padding:8px;background:#fffdf4;color:#214638;resize:vertical}
+.filepick{display:inline-flex;align-items:center;min-height:44px;padding:9px 12px;border:1px solid #30554b;border-radius:8px;background:#fffdf4;color:#184035;font-weight:650;cursor:pointer;position:relative;overflow:hidden}.filepick input{position:absolute;inset:0;opacity:0;cursor:pointer}.filepick:focus-within{outline:3px solid #ffcd58}
+#saveDialog,#orderDialog,#welcome,#ending{max-height:88dvh;overflow:auto}#orderBody select{width:100%;margin:.2rem 0}#orderInfo{line-height:1.45;background:#edeedc;border-radius:8px;padding:10px}
+.marketwire button,#pack,#contacts button{min-height:44px}
+@media(max-width:460px){#work{min-width:92px}.shophead h2{font-size:24px}}
+@media(prefers-reduced-motion:reduce){#wallet.gain,#wallet.loss,#cheer.go,#cheer.go i,#case.moved,#clubOpen.ranked,#endingArt.win,#auctionClock.twice{animation:none}#cheer i{display:none}#auctionBar{transition:none}}
+
+/* Round 3 flourishes: all under 400ms, none block input. */
+.coin{font-size:20px}
+#workMeter i.fill{animation:pipFill .3s ease-out}@keyframes pipFill{from{transform:scaleX(.2);background:#ffe28a}}
+#saleBanner.enter{animation:bannerIn .35s cubic-bezier(.2,1.3,.4,1)}@keyframes bannerIn{from{transform:translateY(-8px) scale(.97);opacity:0}}
+.reveal{animation:reveal .38s ease-out}@keyframes reveal{from{opacity:0;transform:translateY(10px) scale(.98)}}
+#auctionPanel{position:relative}#auctionStamp{position:absolute;top:10px;right:10px;padding:4px 9px;border:3px double #a5412c;border-radius:6px;color:#a5412c;background:#fff7e8cc;font:800 13px/1.2 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;transform:rotate(7deg);pointer-events:none}
+#auctionStamp.won{border-color:#1d6a4b;color:#1d6a4b}#auctionStamp.thud{animation:thud .35s cubic-bezier(.3,1.6,.5,1)}@keyframes thud{from{transform:rotate(-14deg) scale(2.4);opacity:0}}
+#stuck{margin:0 0 10px;padding:9px 12px;border-left:4px solid #c48413;background:#fff4cf;font-weight:650;font-size:14px;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){#workMeter i.fill,#saleBanner.enter,.reveal,#auctionStamp.thud{animation:none}}

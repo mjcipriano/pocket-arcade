@@ -34,7 +34,7 @@ function craftSubmit(i,pieces,estimate){
  if(first){state.made.push(id);state.club.seen.push(id);earn(8)}
  const completed=unlock();save();$('craftDialog').close();render();chime('upgrade');notice('Made '+r.name+' · opening offer $'+q.offer+(first?' · +8 points':'')+(completed?' · Collection ready!':''),'bonus');
 }
-function goPattern(id){tab('town');showPattern(id-craftStart)}
+function goPattern(id){if(!unlocked('maker'))return lockedNote('maker');tab('town');showPattern(id-craftStart)}
 function showPattern(i){
  const r=patterns[i],body=$('craftBody'),dialog=$('craftDialog');body.replaceChildren();$('craftTitle').textContent=r.icon+' '+r.name;
  appendText(body,'p',r.spec+' '+(r.level===5?'Archive':'Rare')+' · '+r.slots+' storage slot'+(r.slots===1?'':'s')+'. The first ingredient sets the finished color.');

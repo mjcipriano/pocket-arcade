@@ -3,10 +3,11 @@ const revision='development';
 const cacheName='plant-garden-'+revision;
 const root=new URL('./',self.location.href),folder='games/acquire-all-the-plants/';
 const release=revision==='development'?'':'releases/'+revision+'/';
-const files=['catalog.json','sets.json','rules.mjs','bowl.mjs','competitions.mjs','expeditions.mjs','backup.mjs','art.mjs','husbandry.mjs','game.mjs','garden.css'];
+const files=['catalog.json','sets.json','rules.mjs','bowl.mjs','competitions.mjs','expeditions.mjs','backup.mjs','art.mjs','husbandry.mjs','game.mjs','garden.css','ident.mjs','identart.mjs'];
 const paths=['','index.html','app.js','style.css','catalog.json',folder+'index.html',...files.map(f=>release+folder+f)];
 const deckFolder='games/decked-out-garden/';
 paths.push(deckFolder+'index.html',...['game.mjs','engine.mjs','deck.css','festival.webp','specimens.webp','fieldkit.webp'].map(file=>release+deckFolder+file));
+paths.push(release+'shared/feedback.mjs');
 const urls=paths.map(path=>new URL(path,root).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(cacheName);

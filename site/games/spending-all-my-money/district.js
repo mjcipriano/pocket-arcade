@@ -22,10 +22,11 @@ const patrons=[
  {name:'Inez',taste:'Street photographer',early:[27,28,29,48,59,60],late:[67,68,81],special:'One last frame'}
 ];
 function patronOrder(){
- const who=state.patron,p=patrons[who],visits=state.visits[who],special=visits>=2;
+ const who=state.patron,p=patrons[who],visits=state.visits[who],special=visits%3===2;
  const ids=special?p.late:[0,1,2].map(j=>p.early[(visits*3+j)%p.early.length]);
- const needs=ids.map((id,j)=>({id,color:special&&j===0?lot(id,state.order,state.seed).color:null}));
- return {name:p.name+' · '+(special?p.special:p.taste)+' · order '+(visits+1),needs,bonus:(special?240:85)+ids.reduce((n,id)=>n+rows[id][2],0)};
+ // Specialty orders used to demand one exact colour, which stalled every buyer for an hour at a time.
+ const needs=ids.map(id=>({id,color:null}));
+ return {name:p.name+' · '+(special?p.special:p.taste)+' · order '+(visits+1),needs,bonus:Math.round((special?260:100)*(1+state.tier*.3))+ids.reduce((n,id)=>n+rows[id][2],0)};
 }
 function advancePatron(){
  const current=state.patron;
@@ -50,7 +51,7 @@ function wishlistUI(){
  action(row,'Remove',()=>{state.wishes=state.wishes.filter(x=>x!==w);save();wishlistUI()})}
  $('pinWish').disabled=state.wishes.length>=5;
 }
-function addWish(){const w={id:Number($('wishProduct').value),color:$('wishColor').value===''?null:Number($('wishColor').value),min:Number($('wishGrade').value)};
+function addWish(){if(!unlocked('wish'))return lockedNote('wish');const w={id:Number($('wishProduct').value),color:$('wishColor').value===''?null:Number($('wishColor').value),min:Number($('wishGrade').value)};
  if(state.wishes.length>=5)return;
  if(state.wishes.some(x=>x.id===w.id&&x.color===w.color&&x.min===w.min))return notice('Already pinned.');
  state.wishes.push(w);save();wishlistUI();notice('Pinned '+rows[w.id][1]+'.')}
@@ -70,21 +71,83 @@ function lotItem(id,paid){return {id,paid,retail:regular(id),boughtAt:Date.now()
 function acquire(items,total){
  state.cash-=total;state.spent+=total;state.bag.push(...items);
  for(const x of items)if(!state.club.seen.includes(x.id)){state.club.seen.push(x.id);earn(2)}
- const order=state.order,sets=unlock();save();render();chime('buy');
- return (sets?' · Collection ready!':'')+(order!==state.order?' · '+state.buyerReceipt:'');
+ const ready=orderReady(),sets=unlock();save();render();chime('buy');
+ return (sets?' · Collection ready!':'')+(!ready&&orderReady()?' · Buyer order ready to deliver.':'');
 }
 const auctionLots=[54,39,27,30,56,42,48,78,63,72,21,67];
 function auctionInfo(){const id=auctionLots[roll(19,auctionLots.length)],retail=regular(id);
  const rivals=[['Gus','Audio'],['Bea','Clothing'],['Inez','Photography']];
  return {id,start:Math.max(2,Math.floor(retail*.28)),step:Math.max(2,Math.ceil(retail*.08)),
  rivals:rivals.map(([name,taste],i)=>({name,taste,limit:Math.min(roundPurse([1,3,2][i]),Math.floor(retail*((departments[group(id)]===taste ? .95 : .36)+roll(23+i,36)/100)))}))}}
+// Live bidding: a clock, rivals who answer in their own time, and tells that hint at how far they will go.
+const auctionOpenMs=20000,auctionResetMs=10000;
+function auctionSay(sale,line){(sale.log??=[]).unshift(line);sale.log.length=Math.min(6,sale.log.length)}
+function auctionNext(a,sale){return sale.price?sale.price+a.step:a.start}
+function auctionSchedule(a,sale,now){
+ const next=auctionNext(a,sale);sale.out??=[];
+ for(const r of a.rivals)if(r.limit<next&&r.name!==sale.leader&&!sale.out.includes(r.name)){sale.out.push(r.name);auctionSay(sale,r.name+[' shakes their head and sits down.',' tucks the paddle away.',' lets it go with a shrug.'][sale.out.length%3])}
+ const live=a.rivals.filter(r=>r.name!==sale.leader&&r.limit>=next);
+ if(!live.length){sale.nextWho=null;if(sale.leader==='You')auctionSay(sale,'The room goes quiet.');return}
+ const who=live[Math.floor(Math.random()*live.length)],tight=who.limit<next+a.step*2;
+ sale.nextWho=who.name;sale.nextRival=Math.round(now+(tight?4200+Math.random()*1800:1600+Math.random()*2600));
+ if(tight&&sale.price)auctionSay(sale,who.name+' counts the notes in their wallet…');
+}
+function openAuction(){
+ const a=auctionInfo(),sale=state.auction,now=Date.now();if(sale.closed||sale.live)return;
+ Object.assign(sale,{live:true,price:0,leader:null,out:[],log:[],phase:0,endsAt:now+auctionOpenMs});
+ const dept=departments[group(a.id)],retail=regular(a.id);
+ for(const r of a.rivals)auctionSay(sale,r.taste===dept?r.name+' sits up straight. '+dept+' is their thing.':r.limit>=retail*.6?r.name+' keeps glancing at the lot.':r.limit<a.start+a.step?r.name+' is only here for the biscuits.':r.name+' looks half interested.');
+ auctionSay(sale,'Bidding opens at $'+a.start+'.');auctionSchedule(a,sale,now);save();render();cue('card');
+}
 function bid(){
  const a=auctionInfo(),sale=state.auction;if(sale.closed)return;
- const bid=sale.price?sale.price+a.step:a.start;
- if(bid>state.cash||used()+size(a.id)>tiers[state.tier][1])return notice('Bid needs $'+bid+' and '+size(a.id)+' free slots.');
- const rival=a.rivals.filter(r=>r.limit>=bid+a.step).sort((x,y)=>x.limit-y.limit)[0];
- if(rival){sale.price=bid+a.step;sale.leader=rival.name;save();paintDistrict();chime('pack');return}
- sale.closed=true;sale.playerWon=true;sale.result='Won for $'+bid;const suffix=acquire([lotItem(a.id,bid)],bid);notice(sale.result+' · '+rows[a.id][1]+suffix,'purchase',true);
+ if(!sale.live)return openAuction();
+ if(sale.leader==='You')return;
+ const amount=auctionNext(a,sale),now=Date.now();
+ if(amount>state.cash||used()+size(a.id)>tiers[state.tier][1])return notice('Bid needs $'+amount+' and '+size(a.id)+' free slots.','error');
+ sale.price=amount;sale.leader='You';sale.phase=0;sale.endsAt=Math.max(sale.endsAt,now+auctionResetMs);auctionSay(sale,'You bid $'+amount+'.');auctionSchedule(a,sale,now);save();paintAuction();cue('coin');
+}
+function hammer(a,sale){
+ sale.live=false;sale.closed=true;const name=rows[a.id][1];
+ if(sale.leader==='You'){
+  if(sale.price>state.cash||used()+size(a.id)>tiers[state.tier][1]){sale.leader=null;sale.result='Your $'+sale.price+' bid lapsed: not enough cash or space at the hammer.';save();render();return notice(sale.result,'error')}
+  sale.playerWon=true;sale.result='Sold to you for $'+sale.price+'.';const suffix=acquire([lotItem(a.id,sale.price)],sale.price);cue('good');
+  stampAuction();return notice('Sold! '+name+' is yours for $'+sale.price+suffix,'bonus',true);
+ }
+ sale.result=sale.leader?'Sold to '+sale.leader+' for $'+sale.price+'.':'No bids. The lot was withdrawn.';save();render();stampAuction();
+ if(sale.leader)notice(sale.leader+' took the '+name.toLowerCase()+' for $'+sale.price+'. Another lot arrives with the next delivery.');
+}
+// Works from timestamps, so a reload or a sleeping tab replays the bids it missed in order.
+function auctionTick(now){
+ const sale=state.auction;if(sale.closed||!sale.live)return;
+ const a=auctionInfo(),seen=!$('district').hidden;let changed=false;
+ for(let guard=0;guard<60&&sale.nextWho&&sale.nextRival<=now&&sale.nextRival<sale.endsAt;guard++){
+  const at=sale.nextRival,r=a.rivals.find(x=>x.name===sale.nextWho),amount=auctionNext(a,sale);
+  if(r&&r.limit>=amount){sale.price=amount;sale.leader=r.name;sale.phase=0;sale.endsAt=Math.max(sale.endsAt,at+auctionResetMs);auctionSay(sale,r.name+' bids $'+amount+'.');if(seen)cue('pop')}
+  auctionSchedule(a,sale,at);changed=true;
+ }
+ if(now>=sale.endsAt)return hammer(a,sale);
+ const left=sale.endsAt-now,phase=left<=3000?2:left<=6000?1:0;
+ if(phase!==sale.phase){sale.phase=phase;if(phase){auctionSay(sale,phase===1?'Going once…':'Going twice…');if(seen)cue('tick',phase===2?1.25:1)}changed=true}
+ if(changed)save();
+ if(seen)paintAuction();
+}
+function paintAuction(){
+ const a=auctionInfo(),sale=state.auction,live=Boolean(sale.live)&&!sale.closed,mine=sale.leader==='You',next=auctionNext(a,sale);
+ $('auctionName').textContent=rows[a.id][0]+' '+itemName({id:a.id,...variant(a.id)});
+ $('auctionInfo').textContent='Retail $'+regular(a.id)+' · resells for $'+resale({id:a.id,grade:variant(a.id).grade,retail:regular(a.id),boughtAt:Date.now()}).value+' · '+size(a.id)+' slot'+(size(a.id)>1?'s':'')+'. '+a.rivals.map(r=>r.name+' collects '+r.taste.toLowerCase()).join(' · ')+'.';
+ const left=live?Math.max(0,sale.endsAt-Date.now()):0;
+ $('auctionClock').hidden=!live;$('auctionClock').className=left<=3000?'twice':left<=6000?'once':'';
+ $('auctionBar').style.width=Math.min(100,left/auctionOpenMs*100)+'%';$('auctionTime').textContent=Math.ceil(left/1000)+'s';
+ const state_=sale.closed?sale.result:!live?'A fresh lot is on the block. 20 seconds on the clock; every bid resets it to at least 10.':!sale.price?'No bids yet. Opening bid $'+a.start+'.':(mine?'You lead':sale.leader+' leads')+' at $'+sale.price+(left<=3000?' · going twice…':left<=6000?' · going once…':'');
+ if($('bidState').textContent!==state_)$('bidState').textContent=state_;
+ const lines=(live||sale.closed)&&sale.log?sale.log:[],joined=lines.join('|'),log=$('auctionLog');
+ if(log.dataset.lines!==joined){log.dataset.lines=joined;log.replaceChildren(...lines.map(line=>{const li=document.createElement('li');li.textContent=line;return li}))}
+ const short=next>state.cash||used()+size(a.id)>tiers[state.tier][1];
+ $('bid').disabled=Boolean(sale.closed)||(live&&mine);$('pass').disabled=Boolean(sale.closed);
+ $('bid').textContent=sale.closed?'Lot closed':!live?'Open bidding · from $'+a.start:mine?'You lead at $'+sale.price:'Bid $'+next+(short?' · short':'');
+ $('pass').textContent=live?'Walk away':'Pass on lot';
+ const stamp=$('auctionStamp');stamp.hidden=!sale.closed;stamp.textContent=sale.playerWon?'🔨 Sold · yours':sale.price&&sale.leader?'🔨 Sold':'Passed';stamp.className=sale.playerWon?'won':'';
 }
 const lockers=[
  {hint:'Record sleeves and a coiled audio cable',common:[10,55,9],prize:54},
@@ -120,10 +183,7 @@ function repair(x){
 }
 function paintDistrict(){
  const e=townEvent();$('townEvent').textContent=e[0]+' · '+e[1]+' until '+localTime((boardSlot()+1)*boardInterval);
- const a=auctionInfo(),sale=state.auction;$('auctionName').textContent=rows[a.id][0]+' '+itemName({id:a.id,...variant(a.id)});
- $('auctionInfo').textContent='Retail $'+regular(a.id)+' · '+size(a.id)+' slots. '+a.rivals.map(r=>r.name+' collects '+r.taste.toLowerCase()).join(' · ');
- $('bidState').textContent=sale.closed?sale.result:sale.price?sale.leader+' leads at $'+sale.price+' · '+(a.rivals.filter(r=>r.limit<sale.price).map(r=>r.name).join(', ')||'Nobody')+' out':'Bidding is open.';
- $('bid').disabled=$('pass').disabled=sale.closed;$('bid').textContent='Bid $'+(sale.price?sale.price+a.step:a.start);
+ paintAuction();
  const l=lockerInfo();$('lockerArt').textContent=state.lockerOpened?l.ids.map(id=>rows[id][0]).join('  '):['💿  📦','📸  📦','🥣  📦','🗺️  📦'][roll(13,lockers.length)];$('lockerInfo').textContent=state.lockerOpened?'Unpacked: '+l.ids.map(id=>rows[id][1]).join(', '):l.hint+'. Three pieces · '+l.slots+' slots.';
  $('takeLocker').disabled=state.lockerOpened;$('takeLocker').textContent=state.lockerOpened?'Locker collected':'Buy sealed locker · $'+l.price;
  const bench=$('bench');bench.replaceChildren();
@@ -134,11 +194,11 @@ function paintDistrict(){
  wishlistUI();trophyUI();paintNeighborhood();paintCraft();paintColors();paintConsignments();
 }
 function setupDistrict(){
- $('keepLot').onclick=()=>$('consignDialog').close();$('closeRound').onclick=()=>{if(state.consignments.lots.length)$('delivery').onclick()};
+ $('keepLot').onclick=()=>$('consignDialog').close();$('closeRound').onclick=()=>{if(state.consignments.lots.length)takeDelivery(false)};
  $('closeColors').onclick=()=>$('colorDialog').close();
  $('craftClose').onclick=()=>$('craftDialog').close();
  rows.slice(0,craftStart).forEach((r,i)=>$('wishProduct').add(new Option(r[1],i)));dyeNames.forEach((n,i)=>$('wishColor').add(new Option(n,i)));grades.forEach((n,i)=>$('wishGrade').add(new Option(n+' or better',i)));
  $('pinWish').onclick=addWish;$('bid').onclick=bid;$('takeLocker').onclick=openLocker;
- $('pass').onclick=()=>{if(state.auction.closed)return;state.auction.closed=true;state.auction.result='Passed. Another lot arrives next delivery.';save();paintDistrict()};
+ $('pass').onclick=()=>{const sale=state.auction;if(sale.closed)return;const rival=sale.live&&sale.leader&&sale.leader!=='You'?sale.leader:null;if(sale.leader==='You'){sale.leader=null;sale.price=0}sale.live=false;sale.closed=true;sale.result=rival?'You walked away. Sold to '+rival+' for $'+sale.price+'.':'Passed. Another lot arrives next delivery.';save();render()};
  $('repairLeave').onclick=()=>$('repairDialog').close();$('town').onclick=()=>{paintDistrict();tab('town')};
 }

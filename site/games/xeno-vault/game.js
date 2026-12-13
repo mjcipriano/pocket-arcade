@@ -3,19 +3,31 @@ import {cue,enableAudio} from './sound.js';
 import {phenomena} from './sector.mjs';
 import {animateField} from './effects.js';
 import {art} from './art.js';
-import {bets,contact,lines,names,newGame,openPod,pays,species,spin} from './engine.mjs?v=sector1';
+import {allyPerk,bets,contact,lines,names,newGame,openPod,pays,species,spin} from './engine.mjs';
+import {allyLevel,career,fuelLeft,fuelPerFlight,missions,sectorOf,sectors,settle} from './career.mjs';
+import {fx} from '../../shared/feedback.mjs';
 const $=id=>document.getElementById(id);
 const key='pocket-arcade.xeno-vault.v1';
-let state=newGame(),sound=false,turbo=false,busy=false;
+let state=newGame(),sound=fx.sound,turbo=false,busy=false,auto=false,autoTimer;
 try{
   const saved=JSON.parse(localStorage.getItem(key));
   if(saved && bets.includes(saved.state?.bet) && saved.state.board?.length===5){
-    state=saved.state;sound=saved.sound===true;turbo=saved.turbo===true;
+    turbo=saved.turbo===true;
+    // Saves from before flights existed keep nothing but start a fresh, scoreable flight.
+    if(saved.state.flight)state=saved.state;else state.message='Flights now run on 50 spins of fuel. Bank the biggest balance you can.';
   }
 }catch{}
-function save(){try{localStorage.setItem(key,JSON.stringify({state,sound,turbo}));}catch{}}
+career(state);
+let shown=state.credits;
+if(!state.career.spins)state.message='Welcome aboard. Tap Spin: match three or more from the left. You have 50 spins of fuel — bank the biggest balance you can.';
+function save(){
+  try{localStorage.setItem(key,JSON.stringify({state,sound,turbo}));}catch{}
+  const c=state.career;
+  if(c.bestFlight)fx.badge('xeno-vault','Best flight · '+c.bestFlight.toLocaleString());
+}
+const haptic={dock:15,contact:[20,40,20],chain:12,scan:10,stop:5,launch:8};
 function wakeAudio(){enableAudio(sound);}
-function play(name,pitch=1){if(sound)cue(name,pitch);}
+function play(name,pitch=1){fx.buzz(haptic[name]??0);if(sound)cue(name,pitch);}
 function sprite(id){const img=new Image();img.src=art[id];img.alt=names[id];return img;}
 const columns=Array.from({length:5},()=>{
   const col=document.createElement('div');col.className='reel';$('reels').append(col);
@@ -34,13 +46,12 @@ function choices(){
   $('encounter').hidden=!show;$('choices').replaceChildren();
   if(!show)return;
   $('prompt').textContent=state.pods?'Salvager cache · Pick a pod':'First contact · Choose your ally';
-  const descriptions=['4 free spins with 2–5× line wins','3 free spins with stacking wilds','Pick a pod worth 4–20× your bet'];
   species.forEach((alien,i)=>{
     const button=document.createElement('button'),title=document.createElement('b'),description=document.createElement('small');
     title.textContent=state.pods?'Pod '+(i+1):alien;
-    description.textContent=state.pods?'Open cache':descriptions[i];
+    description.textContent=state.pods?'Open cache':'Bond '+allyLevel(state,alien)+' · '+allyPerk(alien,allyLevel(state,alien));
     button.append(sprite(state.pods?7:i),title,description);
-    button.onclick=()=>{if(state.pods)openPod(state,i);else contact(state,alien);save();wakeAudio();play(state.pods?'scan':'dock');render();};
+    button.onclick=()=>{const before=allyLevel(state,alien),pod=!!state.pods;if(pod)openPod(state,i);else contact(state,alien);if(!pod&&allyLevel(state,alien)>before)state.message+=' · Bond level '+allyLevel(state,alien)+'!';wakeAudio();play(pod?'scan':'dock');afterAction();};
     $('choices').append(button);
   });
 }
@@ -72,7 +83,7 @@ function relayPanel(){
       $('stored').textContent=relayValue(relay)+' credits in buffer';
       $('status').textContent=state.message;
       await delay(turbo || matchMedia('(prefers-reduced-motion: reduce)').matches?100:640);
-      busy=false;if(!state.relay)play('dock');render();
+      busy=false;if(!state.relay)play('dock');afterAction();
     };
     $('lanes').append(button);
   });
@@ -81,20 +92,27 @@ function render(){
   const finalDrop=state.drops?.at(-1);
   columns.forEach((_,i)=>drawReel(i,finalDrop?.board??state.board,finalDrop?.hits??state.hits));
   relayPanel();
-  for(const id of ['credits','vault','last','best'])$(id).textContent=state[id].toLocaleString();
+  for(const id of ['vault','last','best'])$(id).textContent=state[id].toLocaleString();
+  // Credits tick toward their new value instead of jumping.
+  fx.countUp($('credits'),shown,state.credits,undefined,turbo?150:450);shown=state.credits;
+  $('spin').classList.toggle('nudge',!state.career.spins&&!busy);
   $('charge').textContent=state.charge+'/8';$('meter').replaceChildren();
   for(let i=0;i<8;i++){const bar=document.createElement('i');bar.className=i<state.charge?'on':'';$('meter').append(bar);}
   const event=state.event && phenomena[state.event.kind];
   const step=state.sectorStep??0;
-  const until=step<2?2-step:3-(step-2)%3;
-  $('sectorTitle').textContent=state.mode || event?.name || 'Outer orbit';
+  const until=Math.max(1,(state.nextEvent??2)-step),here=sectors[sectorOf(state)],fuel=fuelLeft(state);
+  document.body.style.setProperty('--sector-color',here.color);
+  $('fuel').textContent=fuel;
+  $('sectorTitle').textContent=state.mode || event?.name || here.name;
   $('sectorNote').textContent=state.free?'Bonus flight':('Next anomaly in '+until+(until===1?' spin':' spins'));
   $('status').textContent=state.message;
   $('bet').querySelector('b').textContent=state.bet;
   $('restart').disabled=busy;
   $('bet').disabled=busy || !!(state.relay||state.free||state.bonus||state.pods);
-  $('spin').disabled=busy || !!(state.relay||state.bonus||state.pods);
-  $('spin').textContent=state.free?state.mode+' spin · '+state.free+' left':state.credits<state.bet?'Refill free credits':'Spin reels';
+  $('spin').disabled=!auto && (busy || !!(state.relay||state.bonus||state.pods));
+  const low=bets.filter(b=>b<=state.credits).at(-1);
+  $('spin').textContent=auto?'Stop autospin':state.free?state.mode+' spin · '+state.free+' left':!fuel?'Land flight':state.credits<state.bet?(low?'Lower bet to '+low:'Land flight'):'Spin reels';
+  $('auto').textContent=auto?'Auto on':'Auto off';$('auto').setAttribute('aria-pressed',auto);
   $('sound').textContent=sound?'Sound on':'Sound off';$('turbo').textContent=turbo?'Turbo on':'Turbo off';
   $('sound').setAttribute('aria-pressed',sound);$('turbo').setAttribute('aria-pressed',turbo);choices();
 }
@@ -107,16 +125,65 @@ function celebrate(){
   if(!jackpot && state.last<state.bet*10)return;
   const label=jackpot?'VAULT OPEN':state.last>=state.bet*30?'SUPERNOVA WIN':'BIG WIN';
   $('flare').textContent=label+'  +'+state.last.toLocaleString();
-  $('flare').hidden=false;
+  $('flare').hidden=false;fx.buzz([30,50,30,50,80]);
   flareTimer=setTimeout(clearFlare,1450);
 }
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-$('spin').onclick=async()=>{
-  if(busy || state.relay || state.bonus || state.pods)return;
+// A flight is 50 paid spins. It lands when the fuel is spent or the credits run dry.
+const pending=()=>!!(state.free||state.bonus||state.pods||state.relay);
+const flightOver=()=>!pending() && (!fuelLeft(state) || state.credits<bets[0]);
+function announce(earned){
+  if(!earned.length)return;
+  state.message='Mission complete · '+earned.map(m=>m.name+' +'+m.reward).join(' · ');
+  play('contact');fx.buzz([20,40,20,40,60]);
+}
+function landFlight(){
+  const c=career(state),score=state.credits,record=score>c.bestFlight,bust=state.credits<bets[0];
+  c.flights++;c.bestFlight=Math.max(c.bestFlight,score);
+  const earned=settle(state);
+  $('landTitle').textContent=bust?'Out of credits':record?'New best flight!':'Flight landed';
+  $('landScore').textContent=score.toLocaleString()+' credits';
+  $('landNote').textContent='Peak '+state.flight.peak.toLocaleString()+' · Best win '+state.best.toLocaleString()+' · Best flight '+c.bestFlight.toLocaleString()+(earned.length?' · Mission complete: '+earned.map(m=>m.name).join(', '):'');
+  state={...newGame(),career:c};career(state);
+  state.message='Fresh flight · '+fuelPerFlight+' spins of fuel. Bank the biggest balance you can.';
+  auto=false;clearTimeout(autoTimer);save();render();
+  if(sound)cue(record?'contact':'dock');fx.buzz(record?[30,50,30,50,80]:30);
+  $('landDialog').showModal();
+}
+// Run after anything that changes the state outside a spin animation.
+function afterAction(){
+  announce(settle(state));save();render();
+  if(flightOver())landFlight();else queueAuto();
+}
+function queueAuto(){
+  clearTimeout(autoTimer);
+  if(!auto)return;
+  // Autospin waits through ally, pod and relay choices, then carries on.
+  if(state.relay||state.bonus||state.pods)return;
+  if(!state.free&&state.credits<state.bet){auto=false;render();return;}
+  autoTimer=setTimeout(doSpin,turbo?120:420);
+}
+let held=false,holdTimer;
+$('spin').onpointerdown=()=>{held=false;clearTimeout(holdTimer);if(!auto)holdTimer=setTimeout(()=>{held=true;auto=true;fx.buzz(25);render();if(!busy)doSpin();},550);};
+for(const type of ['pointerup','pointerleave','pointercancel'])$('spin').addEventListener(type,()=>clearTimeout(holdTimer));
+$('spin').onclick=()=>{
+  if(held){held=false;return;}
+  if(auto){auto=false;clearTimeout(autoTimer);render();return;}
+  doSpin();
+};
+$('auto').onclick=()=>{auto=!auto;clearTimeout(autoTimer);render();if(auto&&!busy)doSpin();};
+async function doSpin(){
+  if(busy)return;
+  if(state.relay || state.bonus || state.pods)return;
   clearFlare();wakeAudio();
-  if(!state.free && state.credits<state.bet){state.credits+=1000;state.message='Refilled 1,000 free credits.';save();render();return;}
-  const flight=state.free?state.mode:null;
+  if(flightOver()){landFlight();return;}
+  if(!state.free && state.credits<state.bet){
+    state.bet=bets.filter(b=>b<=state.credits).at(-1);state.message='Bet lowered to '+state.bet+' to keep flying.';auto=false;save();render();return;
+  }
+  const flight=state.free?state.mode:null,zone=sectorOf(state);
   if(!spin(state))return;
+  if(sectorOf(state)>zone)state.message='Entering '+sectors[sectorOf(state)].name+' · '+sectors[sectorOf(state)].perk;
+  announce(settle(state));
   busy=true;$('restart').disabled=true;save();$('spin').disabled=true;$('bet').disabled=true;$('status').textContent='Scanning the sector…';
   try{
     play('launch');
@@ -129,7 +196,9 @@ $('spin').onclick=async()=>{
   }
   celebrate();
   if(state.bonus || state.relay)play('contact');else if(state.last)play('dock');
-};
+  if(flightOver()){landFlight();return;}
+  queueAuto();
+}
 async function presentSpin(flight){
   const quick=turbo || matchMedia('(prefers-reduced-motion: reduce)').matches;
   const viewport=document.querySelector('.viewport');
@@ -187,7 +256,7 @@ async function presentSpin(flight){
   }
 }
 $('bet').onclick=()=>{state.bet=bets[(bets.indexOf(state.bet)+1)%bets.length];save();render();};
-$('sound').onclick=()=>{sound=!sound;wakeAudio();if(sound)play('dock');save();$('sound').textContent=sound?'Sound on':'Sound off';$('sound').setAttribute('aria-pressed',sound);};
+$('sound').onclick=()=>{sound=fx.setSound(!sound);wakeAudio();if(sound)play('dock');save();$('sound').textContent=sound?'Sound on':'Sound off';$('sound').setAttribute('aria-pressed',sound);};
 $('turbo').onclick=()=>{turbo=!turbo;save();$('turbo').textContent=turbo?'Turbo on':'Turbo off';$('turbo').setAttribute('aria-pressed',turbo);};
 for(const info of Object.values(phenomena)){
   const item=document.createElement('li');item.textContent=info.name+' — '+info.rule;$('eventRules').append(item);
@@ -197,7 +266,8 @@ $('restart').onclick=()=>{if(!busy)restartDialog.showModal();};
 $('keep').onclick=()=>restartDialog.close();
 $('confirmRestart').onclick=()=>{
   if(busy)return;
-  state=newGame();
+  const kept=career(state);
+  state={...newGame(),career:kept};career(state);auto=false;clearTimeout(autoTimer);
   clearFlare();
   document.querySelector('.viewport').classList.remove('active');
   document.body.style.removeProperty('--event-color');
@@ -214,4 +284,22 @@ pays.forEach((pay,id)=>{
   const row=document.querySelector('tbody').insertRow();const label=row.insertCell(),img=sprite(id);img.alt='';
   label.append(img,names[id]);pay.forEach(value=>row.insertCell().textContent=value);
 });
+// Flight log: sectors, ally bonds, missions and lifetime numbers.
+function row(parent,title,detail,done){
+  const item=document.createElement('li'),b=document.createElement('b'),small=document.createElement('small');
+  b.textContent=title;small.textContent=detail;item.append(b,small);if(done)item.className='done';parent.append(item);
+}
+$('log').onclick=()=>{
+  const c=career(state),here=sectorOf(state);
+  $('logSectors').replaceChildren();$('logAllies').replaceChildren();$('logMissions').replaceChildren();$('logStats').replaceChildren();
+  sectors.forEach((sector,i)=>row($('logSectors'),(i<=here?'':'🔒 ')+sector.name,i<=here?sector.perk:'Unlocks after '+sector.at+' paid spins ('+c.spins+' flown)',i<=here));
+  for(const alien of species){const level=allyLevel(state,alien),left=3-c.allies[alien]%3;row($('logAllies'),alien+' · bond '+level,allyPerk(alien,level)+(level<5?' · next bond in '+left+' contact'+(left===1?'':'s'):' · max bond'),level>1);}
+  for(const m of missions)row($('logMissions'),(c.done[m.id]?'✓ ':'')+m.name+' · +'+m.reward,m.goal+(m.progress&&!c.done[m.id]?' · '+m.progress(c):''),c.done[m.id]);
+  const paid=c.wagered?Math.round(c.won/c.wagered*100)+'%':'—';
+  for(const [title,value] of [['Flights landed',c.flights],['Best flight',c.bestFlight.toLocaleString()],['Paid spins',c.spins.toLocaleString()],['Best single win',c.bestWin.toLocaleString()],['Longest gravity chain','×'+c.chain],['Vaults opened',c.vaults],['Return on bets',paid]])row($('logStats'),title,String(value));
+  $('logDialog').showModal();
+};
+$('logClose').onclick=()=>$('logDialog').close();
+$('landClose').onclick=()=>$('landDialog').close();
 render();
+if(flightOver())landFlight();

@@ -1,3 +1,4 @@
+import {sectorOf} from './career.mjs';
 export const phenomena = {
   meteor: {name:'Meteor shower', color:'#ffab68', rule:'Three meteors forge wilds.'},
   tractor: {name:'Mothership harvest',color:'#75f6b5',rule:'Collect one line stake per moon or crystal, plus one for docking.'},
@@ -8,7 +9,13 @@ export const phenomena = {
 };
 export function sectorEvent(s,rng){
   s.sectorStep=(s.sectorStep??0)+1;
-  if(s.sectorStep!==2 && (s.sectorStep<5 || (s.sectorStep-2)%3!==0))return null;
+  // Anomalies arrive two to four spins apart. Older saves pick up from their fixed schedule.
+  if(s.nextEvent==null){
+    if(s.sectorStep<=2)s.nextEvent=2;
+    else{let n=Math.max(5,s.sectorStep);while((n-2)%3)n++;s.nextEvent=n;}
+  }
+  if(s.sectorStep<s.nextEvent)return null;
+  s.nextEvent=s.sectorStep+2+Math.floor(rng()*3);
   if(!s.deck?.length){
     s.deck=Object.keys(phenomena);
     for(let i=s.deck.length-1;i>0;i--){
@@ -22,7 +29,7 @@ export function sectorEvent(s,rng){
   let credits=0,factor=1;
   const ordinary=s.board.flat().map((id,pos)=>({id,pos})).filter(item=>item.id<6);
   if(kind==='meteor'){
-    while(ordinary.length && targets.length<3){
+    while(ordinary.length && targets.length<(sectorOf(s)>=1?4:3)){
       const [{pos}]=ordinary.splice(Math.floor(rng()*ordinary.length),1);
       s.board[Math.floor(pos/3)][pos%3]=6;targets.push(pos);
     }
