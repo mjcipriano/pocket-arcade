@@ -6,7 +6,7 @@ const california='https://www.calagteachers.org/assets/docs/CurricularCode/Curic
 export const events=[
  ['Floriculture','National FFA',national+'floriculture/',['Floral studio','Greenhouse production','Flower sales','Field notebook','Floral tools & supplies ID','Floriculture disorders ID'],'F'],
  ['Nursery/Landscape','National FFA',national+'nursery-landscape/',['Landscape desk','Propagation bench','Plant clinic','Landscape estimating','Field notebook','Landscape pests & disorders ID','Landscape weeds ID','Landscape tools & supplies ID'],'N'],
- ['Agronomy','National FFA',national+'agronomy/',['Crop scouting','Grain and seed quality','Crop calculations','Weed ID','Crop ID','Insect ID','Disorder agents']],
+ ['Agronomy','National FFA',national+'agronomy/',['Crop scouting','Grain and seed quality','Crop calculations','Weed ID','Crop ID','Insect ID','Disorder agents','Agronomy machinery ID (2017–2021 list)']],
  ['Forestry','National FFA',national+'forestry/',['Forestry fieldwork','Stand management','Forest inventory','Field notebook','Forestry equipment ID','Tree disorders ID','Forest products ID'],'T'],
  ['Environmental & Natural Resources','National FFA',national+'environmental-and-natural-resources/',['Watershed monitoring','Ecology and mapping','Monitoring calculations']],
  ['Floral Design','Georgia FFA','https://www.georgiaffa.org/floraldesigncde',['Floral studio','Design mechanics','Flower sales']],
