@@ -5,7 +5,7 @@ const national='https://www.ffa.org/participate/cdes/';
 const california='https://www.calagteachers.org/assets/docs/CurricularCode/CuricularCodeContests/Complete%20Code%202024-2025.pdf';
 export const events=[
  ['Floriculture','National FFA',national+'floriculture/',['Floral studio','Greenhouse production','Flower sales','Field notebook','Floral tools & supplies ID','Floriculture disorders ID'],'F'],
- ['Nursery/Landscape','National FFA',national+'nursery-landscape/',['Landscape desk','Propagation bench','Plant clinic','Landscape estimating','Field notebook','Landscape pests & disorders ID','Landscape weeds ID'],'N'],
+ ['Nursery/Landscape','National FFA',national+'nursery-landscape/',['Landscape desk','Propagation bench','Plant clinic','Landscape estimating','Field notebook','Landscape pests & disorders ID','Landscape weeds ID','Landscape tools & supplies ID'],'N'],
  ['Agronomy','National FFA',national+'agronomy/',['Crop scouting','Grain and seed quality','Crop calculations','Weed ID','Crop ID','Insect ID','Disorder agents']],
  ['Forestry','National FFA',national+'forestry/',['Forestry fieldwork','Stand management','Forest inventory','Field notebook','Forestry equipment ID','Tree disorders ID','Forest products ID'],'T'],
  ['Environmental & Natural Resources','National FFA',national+'environmental-and-natural-resources/',['Watershed monitoring','Ecology and mapping','Monitoring calculations']],

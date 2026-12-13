@@ -28,7 +28,8 @@ const sources={
  FL:['National FFA Floriculture CDE Handbook, 2026 edition (revised June 2025)','https://www.ffa.org/participate/cdes/floriculture/'],
  NL:['National FFA Nursery/Landscape CDE Handbook, 2026 edition (revised May 2026)','https://www.ffa.org/participate/cdes/nursery-landscape/'],
  FO:['National FFA Forestry CDE Handbook, 2026 edition (revised January 2026)','https://www.ffa.org/participate/cdes/forestry/'],
- AG:['National FFA Agronomy CDE Handbook, 2026 edition (revised January 2026)','https://www.ffa.org/participate/cdes/agronomy/']
+ AG:['National FFA Agronomy CDE Handbook, 2026 edition (revised January 2026)','https://www.ffa.org/participate/cdes/agronomy/'],
+ NLE:['National FFA Nursery/Landscape CDE Handbook 2022–2026, equipment and supplies list revised July 2022 (copy hosted by New Mexico FFA); the 2026 edition prints no equipment list','https://www.nmffa.org/uploads/4/1/0/7/41075673/nursery_landscape_id_lists_2025_with_tools.pdf']
 };
 const data={
 'FL|Floriculture|Equipment and supply identification|tool':`
@@ -138,7 +139,7 @@ const data={
 404|Insufficient water damage|leaf:wilt|Plants wilt, lower leaves yellow and drop, and leaf edges turn dry and brown.|Abiotic: the root zone is too dry|Water thoroughly and check irrigation coverage.
 405|Iron deficiency|@irondef
 406|Nitrogen deficiency|@ndef
-407|Phosphorus deficiency|leaf:phosphorus|Stunted plants with dark green older leaves that develop purple or reddish tints.|Abiotic: too little available phosphorus, often worsened by cold root zones|Supply phosphorus; keep the root zone warm enough for uptake.
+407|Phosphorus deficiency|leaf:phosphorus|Stunted plants with dark green older leaves that may develop purple or reddish tints.|Abiotic: too little available phosphorus, often worsened by cold root zones|Supply phosphorus; keep the root zone warm enough for uptake.
 408|Botrytis (gray mold)|@botrytis
 409|Damping-off|@dampoff
 410|Downy mildew|leaf:downy|Yellow, angular patches on the upper leaf surface with gray to purplish fuzz directly beneath on the underside.|Water mold (oomycete); needs wet leaves and humid air|Keep leaves dry, lower humidity, remove infected plants, apply fungicides labeled for downy mildew.
@@ -188,7 +189,7 @@ const data={
 241|Buckhorn plantain|herb:rosette:narrow:#7a6a4a:knob|Rosette of narrow, ribbed, lance-shaped leaves; a short dense head tops a long leafless stalk.|Plantago lanceolata
 242|Chickweed|herb:mat:small:#ffffff:star|Low mat with small opposite leaves and tiny white flowers whose five petals are so deeply notched they look like ten.|Stellaria media
 243|Clovers|herb:mat:tri:#f3f0e6:ball|Leaves of three leaflets, often marked with a pale crescent, and round flower heads.|Trifolium spp.
-244|Crabgrass|grass:finger:#9aa86a|Spreading summer annual grass with wide blades and a seedhead of several finger-like spikes.|Digitaria spp.
+244|Crabgrass|grass:finger:#8a6a8a::wide|Spreading summer annual grass with wide blades and a seedhead of several finger-like spikes.|Digitaria spp.
 245|Dandelion|herb:rosette:toothed:#f0c531:puff|Rosette of deeply toothed leaves on a thick taproot; yellow flower heads become white puffballs.|Taraxacum officinale
 246|Henbit|herb:upright:scallop:#b565a7:whorl|Square stems with rounded, scalloped leaves that clasp the upper stem, and pink-purple tubular flowers.|Lamium amplexicaule
 247|Nutsedge|grass:sedge:#c9b24f|Glossy yellow-green, grass-like leaves in three ranks on a triangular stem; spreads by tubers.|Cyperus spp.
@@ -202,7 +203,7 @@ const data={
 254|Nitrogen deficiency|@ndef
 255|Pot-bound roots|stem:potbound|Roots circle densely around the inside of the container, with little medium left visible.|Abiotic: the plant was held too long in its container|Shift up sooner; at planting, cut or tease apart circling roots.
 256|String trimmer injury|stem:trimmer|Bark is torn or stripped away in a band at the base of the trunk.|Abiotic: mechanical wounding that can girdle the tree|Keep a mulched, grass-free ring around trunks.
-257|2,4-D injury|leaf:herbicide|New leaves are twisted, cupped and strap-shaped with crowded parallel veins; stems bend and curl.|Abiotic: drift or misapplication of a growth-regulator herbicide|Spray in calm, cool conditions and keep herbicide equipment separate.`,
+257|2,4-D injury|leaf:herbicide|New leaves are narrow and strap-shaped with crowded, nearly parallel veins; leaves and stems twist and curl.|Abiotic: drift or misapplication of a growth-regulator herbicide|Spray in calm, cool conditions and keep herbicide equipment separate.`,
 'NL|Nursery/Landscape|Beneficial insects|beneficial':`
 258|Lacewing|@lacewing
 259|Lady beetle|@ladybeetle
@@ -297,7 +298,7 @@ const data={
 12|Eastern larch beetle|beetle:#3a2a22:gallery:#241812|Bark beetle of tamarack (eastern larch): resin flow and boring dust on the trunk, with needles yellowing in summer.|Insect: bark beetle (Dendroctonus simplex)|Salvage infested and stressed trees.
 13|Emerald ash borer|beetle:#1f9d55:plain:#167a40:slim|Slender metallic-green beetle; ash trees show D-shaped exit holes, S-shaped galleries under the bark and thinning crowns.|Insect: larvae feed under the bark and girdle the tree|Do not move firewood; protect valuable ash with systemic insecticide.
 14|Fir engraver beetle|beetle:#2a211c:gallery:#15100d:cross|Bark beetle of true firs whose egg gallery runs across the grain and scores the wood.|Insect: bark beetle (Scolytus ventralis)|Keep stands vigorous; remove infested trees.
-15|Fir tussock moth|larva:#6b6258:tufts|Hairy caterpillar with dense tufts on its back and long dark hair "pencils"; strips needles from Douglas-fir and true firs from the top down.|Insect: Douglas-fir tussock moth caterpillar|Outbreaks usually collapse from a natural virus; high-value stands may be sprayed.
+15|Fir tussock moth|larva:#6b6258:tufts|Hairy caterpillar with dense tufts on its back and long dark hair "pencils"; strips needles from Douglas-fir and true firs, starting with the new growth.|Insect: Douglas-fir tussock moth caterpillar|Outbreaks usually collapse from a natural virus; high-value stands may be sprayed.
 16|Fire damage|tree:fire|Charred bark and scorched crown; basal wounds later heal into triangular scars ("cat faces").|Abiotic: fire|Use prescribed fire carefully; scars are entry points for decay.
 17|Hemlock woolly adelgid|bug:adelgid|Small white woolly tufts at the base of the needles on the underside of hemlock twigs.|Insect with piercing-sucking mouthparts; invasive|Systemic insecticides on valued trees; predatory beetles are released as biological control.
 18|Ips engraver beetle|beetle:#3b2a1e:gallery:#20150e:y|Bark beetle of pines and spruces with Y- or H-shaped galleries; the rear of the wing covers is scooped out and edged with spines.|Insect: bark beetle (Ips)|Avoid leaving fresh slash and stressed trees; thin stands in the cooler months.
@@ -373,22 +374,22 @@ const data={
 50|Veneer|prod:veneer|Very thin sheet of wood sliced or peeled from a log.||Faces of plywood and furniture.`,
 'AG|Agronomy|Weeds|weed':`
 101|Amaranth, Palmer|herb:upright:diamond:#7c9a4d:longspike|Smooth, hairless pigweed whose leaf stalks are as long as or longer than the blades, with very long seedhead spikes.|Amaranthus palmeri
-102|Barnyardgrass|grass:coarse:#7b5a6e|Coarse summer grass with flattened stems, often purple at the base, and no ligule where the blade meets the sheath.|Echinochloa crus-galli
+102|Barnyardgrass|grass:coarse:#7b5a6e::purplebase|Coarse summer grass with flattened stems, often purple at the base, and no ligule where the blade meets the sheath.|Echinochloa crus-galli
 103|Bindweed, field|herb:vine:arrow:#f4e9ee:funnel|Twining perennial vine with arrowhead-shaped leaves and white to pink funnel-shaped flowers.|Convolvulus arvensis
-104|Brome, downy|grass:droop:#b9a56a|Softly hairy winter annual grass with drooping, one-sided seedheads bearing long awns; also called cheatgrass.|Bromus tectorum
+104|Brome, downy|grass:droop:#a8707a::hairy|Softly hairy winter annual grass with drooping, one-sided seedheads bearing long awns; also called cheatgrass.|Bromus tectorum
 105|Buckwheat, wild|herb:vine:heart:#cfd8b0:tiny|Twining annual vine with heart- to arrow-shaped leaves, a papery sheath at each node and tiny greenish flowers.|Fallopia convolvulus
 106|Carrot, wild|herb:upright:ferny:#ffffff:umbel|Finely divided, ferny leaves and a flat white flower cluster that curls into a "bird's nest" as seed sets; Queen Anne's lace.|Daucus carota
-107|Cheat|grass:droop:#c6b272:plump|Winter annual brome of grain fields with a nodding seedhead of plump spikelets and short awns.|Bromus secalinus
+107|Cheat|grass:droop:#d9c98a:plump|Winter annual brome of grain fields with a nodding seedhead of plump spikelets and short awns.|Bromus secalinus
 108|Chickweed, common|herb:mat:small:#ffffff:star|Low mat with small opposite leaves and tiny white flowers whose five petals are deeply notched.|Stellaria media
 109|Cocklebur, common|herb:upright:rough:#8a7a3a:bur|Rough, sandpapery leaves on purple-spotted stems, with oval burs covered in hooked prickles.|Xanthium strumarium
-110|Crabgrass, large|grass:finger:#9aa86a|Hairy summer annual grass that roots at the nodes and bears a seedhead of finger-like spikes.|Digitaria sanguinalis
+110|Crabgrass, large|grass:finger:#8a6a8a::wide hairy|Hairy summer annual grass that roots at the nodes and bears a seedhead of finger-like spikes.|Digitaria sanguinalis
 111|Crownvetch, trailing|herb:mat:pinnate:#e7a9c9:crown|Trailing perennial legume with many small paired leaflets and pink-and-white flowers in crown-like clusters.|Securigera varia
 112|Dandelion|herb:rosette:toothed:#f0c531:puff|Rosette of deeply toothed leaves on a taproot; yellow heads become white puffballs.|Taraxacum officinale
 113|Dock, curly|herb:rosette:wavy:#8b4a2c:tallseed|Long leaves with wavy, crisped edges on a thick taproot, and a tall rusty-brown seed stalk.|Rumex crispus
 114|Dodder|herb:vine:none:#e9a53a:thread|Leafless, yellow-orange, thread-like stems twining over other plants; a parasite.|Cuscuta spp.
-115|Foxtail, giant|grass:foxtail:#9db35f:nod|Large, nodding, bristly seedhead; the upper leaf surface is covered with short hairs.|Setaria faberi
+115|Foxtail, giant|grass:foxtail:#9db35f:nod:hairy|Large, nodding, bristly seedhead; the upper leaf surface is covered with short hairs.|Setaria faberi
 116|Foxtail, green|grass:foxtail:#86b04a|Soft green, bristly, bottlebrush seedhead held nearly upright; leaves are hairless.|Setaria viridis
-117|Foxtail, yellow|grass:foxtail:#d9b23a|Upright seedhead with yellow bristles; long wispy hairs sit on the leaf near its base.|Setaria pumila
+117|Foxtail, yellow|grass:foxtail:#d9b23a::yellowhair|Upright seedhead with yellow bristles; long wispy hairs sit on the leaf near its base.|Setaria pumila
 118|Goatgrass, jointed|grass:joint:#b9a56a|Winter annual grass resembling wheat, with a narrow cylindrical spike that breaks apart into joints.|Aegilops cylindrica
 119|Groundcherry|herb:upright:broad:#e9d25a:lantern|Yellow bell-shaped flowers followed by a berry enclosed in a papery lantern-like husk.|Physalis spp.
 120|Groundsel, cressleaf|herb:upright:lobed:#f2cf2e:daisy|Winter annual with a hollow, succulent stem, deeply lobed leaves and clusters of yellow daisy-like flowers; butterweed.|Packera glabella
@@ -397,7 +398,7 @@ const data={
 123|Horsenettle|herb:upright:spiny:#e7e0f5:starberry|Perennial with spines on stems and leaf midribs, white to violet star-shaped flowers and yellow berries.|Solanum carolinense
 124|Horseweed (marestail)|herb:upright:crowded:#f3f1e4:tinyheads|Single erect stem crowded with many narrow leaves, branching at the top into many tiny white flower heads.|Conyza canadensis|Also known as Erigeron canadensis.
 125|Jimsonweed|herb:upright:coarse:#efe6f7:trumpet|Foul-smelling plant with large, coarsely toothed leaves, white to purple trumpet flowers and a spiny egg-shaped seed capsule.|Datura stramonium|Poisonous.
-126|Johnsongrass|grass:panicle:#7b4a5e:tall|Tall perennial grass with thick scaly rhizomes, a prominent white midrib and an open purplish seedhead.|Sorghum halepense
+126|Johnsongrass|grass:panicle:#7b4a5e:tall:midrib rhizome wide|Tall perennial grass with thick scaly rhizomes, a prominent white midrib and an open purplish seedhead.|Sorghum halepense
 127|Knapweed, Russian|herb:upright:narrowgray:#c07ab8:thistle|Creeping-rooted perennial with pink-purple thistle-like heads whose bracts have papery tips and no spines.|Rhaponticum repens
 128|Knotweed, prostrate|herb:mat:tinyblue:#e9e3d2:tiny|Tough, wiry mat of small blue-green leaves with a papery sheath at each node; common on compacted soil.|Polygonum aviculare
 129|Kochia|herb:bush:narrow:#b5523c:none|Bushy annual with narrow hairy leaves that often turns red in autumn and breaks off as a tumbleweed.|Bassia scoparia|Formerly Kochia scoparia.
@@ -419,7 +420,7 @@ const data={
 145|Plantain, buckhorn|herb:rosette:narrow:#7a6a4a:knob|Rosette of narrow, ribbed, lance-shaped leaves; a short dense head tops a long leafless stalk.|Plantago lanceolata
 146|Puncturevine|herb:mat:pinnate:#f0d23c:goathead|Prostrate mat with small paired leaflets, yellow flowers and hard burs armed with sharp spines (goatheads).|Tribulus terrestris
 147|Purslane, common|herb:mat:paddle:#e8cf45:five|Mat of smooth, reddish, fleshy stems with thick paddle-shaped leaves.|Portulaca oleracea
-148|Quackgrass|grass:spike:#8fae6a:rhizome|Perennial grass spreading by sharp-tipped white rhizomes, with clasping auricles and a slender wheat-like spike.|Elymus repens
+148|Quackgrass|grass:spike:#8fae6a::rhizome auricle|Perennial grass spreading by sharp-tipped white rhizomes, with clasping auricles and a slender wheat-like spike.|Elymus repens
 149|Ragweed, common|herb:upright:ferny:#a8b85a:greenspike|Hairy plant with finely divided, ferny leaves and slender spikes of small green flowers that shed allergenic pollen.|Ambrosia artemisiifolia
 150|Ragweed, giant|herb:upright:threelobe:#a8b85a:greenspike|Very tall annual with large, rough, opposite leaves cut into three (sometimes five) lobes.|Ambrosia trifida
 151|Sandbur, field|grass:bur:#c9b56a|Grass whose seedhead is a row of sharp, spiny burs.|Cenchrus spinifex
@@ -428,7 +429,7 @@ const data={
 154|Smartweed|herb:upright:lance:#e58aa8:pinkspike|Swollen nodes wrapped in a papery sheath, lance-shaped leaves often marked with a dark blotch, and pink flower spikes.|Persicaria spp.
 155|Sowthistle|herb:upright:prickly:#f2cf2e:dandelion|Milky sap, prickly-edged leaves that clasp the stem and yellow dandelion-like flower heads.|Sonchus spp.
 156|Spurge, leafy|herb:upright:narrow:#c9d64a:bracts|Deep-rooted perennial with milky sap, narrow leaves and paired yellow-green bracts beneath the flowers.|Euphorbia esula
-157|Spurge, prostrate|herb:mat:tinyspot:#d9d2c0:tiny|Flat mat of hairy, branching stems with milky sap and tiny opposite oval leaves that sometimes carry a faint maroon spot.|Euphorbia prostrata
+157|Spurge, prostrate|herb:mat:tinyspot:#d9d2c0:tiny|Flat mat of branching stems with milky sap and tiny, opposite, rounded leaves that lack the central maroon spot of spotted spurge.|Euphorbia prostrata
 158|Sunflower, common|herb:upright:coarse:#f2b91f:sunflower|Rough, hairy plant with large heart-shaped leaves and yellow-rayed heads with dark centers.|Helianthus annuus
 159|Tansymustard, pinnate|herb:upright:ferny:#eee07a:four|Finely dissected, lacy gray-green leaves, small pale yellow flowers and short club-shaped pods.|Descurainia pinnata
 160|Thistle, bull|herb:upright:spiny:#b04aa0:bigthistle|Biennial with spiny-winged stems, prickly leaves and large purple heads above spine-tipped bracts.|Cirsium vulgare
@@ -438,17 +439,17 @@ const data={
 164|Waterhemp|herb:upright:lance:#7c9a4d:slimspike|Hairless, glossy pigweed with long, narrow leaves and slender seedhead spikes.|Amaranthus tuberculatus`,
 'AG|Agronomy|Crops|crop':`
 201|Alfalfa|herb:upright:tri:#7a5ac0:cluster|Perennial forage legume with three narrow leaflets toothed at the tip, purple flower clusters and coiled pods.|Medicago sativa
-202|Barley|grass:awned:#d9c06a|Cereal grain whose head carries very long awns; long clasping auricles wrap the stem.|Hordeum vulgare
-203|Bermudagrass|grass:finger:#8fa86a:low|Low, creeping warm-season grass spreading by stolons and rhizomes, with a seedhead of three to seven fingers.|Cynodon dactylon
+202|Barley|grass:awned:#d9c06a::auricle|Cereal grain whose head carries very long awns; long clasping auricles wrap the stem.|Hordeum vulgare
+203|Bermudagrass|grass:finger:#8fa86a:low:stolon|Low, creeping warm-season grass spreading by stolons and rhizomes, with a seedhead of three to seven fingers.|Cynodon dactylon
 204|Black bean|seed:bean:#1c1a1e|Small, shiny black, oval dry bean with a white eye.|Phaseolus vulgaris
 205|Broccoli|veg:broccoli|Thick stalk topped with a dense green head of unopened flower buds.|Brassica oleracea var. italica
 206|Buckwheat|herb:upright:heart:#ffffff:cluster|Broadleaf grain crop with heart-shaped leaves, white flowers and dark, three-sided seeds.|Fagopyrum sagittatum|Accepted name today: Fagopyrum esculentum.
 207|Cabbage|veg:cabbage|Broad, smooth, waxy leaves wrapped into a tight round head.|Brassica oleracea
-208|Canola|herb:upright:lobed:#f2d21f:four|Oilseed crop with waxy blue-green leaves, bright yellow four-petaled flowers and slender pods of small round black seeds.|Brassica napus
+208|Canola|herb:upright:bluewaxy:#f2d21f:pods|Oilseed crop with waxy blue-green leaves, bright yellow four-petaled flowers and slender pods of small round black seeds.|Brassica napus
 209|Cantaloupe|veg:cantaloupe|Trailing vine bearing round melons with a tan, netted rind and orange flesh.|Cucumis melo var. cantalupensis
 210|Carrot|veg:carrot|Finely divided, ferny leaves above a tapered orange taproot.|Daucus carota var. sativus
 211|Cauliflower|veg:cauliflower|Large leaves surrounding a dense white head, called the curd.|Brassica oleracea var. botrytis
-212|Cereal rye|grass:awned:#b9b08a:slim|Tall cereal with a long, slender, bearded head, bluish-green foliage and slim grayish kernels.|Secale cereale
+212|Cereal rye|grass:awned:#8fa8a0:slim|Tall cereal with a long, slender, bearded head, bluish-green foliage and slim grayish kernels.|Secale cereale
 213|Chickpea|seed:chickpea:#e2c79a|Rounded, cream-colored seed with a pointed beak; also called garbanzo bean.|Cicer arietinum
 214|Chili pepper|veg:chili|Bushy plant with white flowers and hanging, tapered, glossy fruits that ripen to red.|Capsicum annuum
 215|Corn|grass:corn:#d9b84a|Tall grass with broad leaves, a tassel at the top and ears on the stalk.|Zea mays
@@ -475,7 +476,7 @@ const data={
 236|Red bean|seed:bean:#8a2a2a|Small, oval, dark red dry bean.|Phaseolus vulgaris
 237|Red clover|herb:upright:tri:#c0508a:ball|Hairy legume with three leaflets, each marked with a pale V, and rounded rose-pink flower heads.|Trifolium pratense
 238|Red wheat|seed:grain:#a8643c|Reddish-brown wheat kernel with a crease down one side.|Triticum aestivum
-239|Rice|grass:droop:#d9c06a:rice|Grass of flooded fields with a drooping panicle of grains enclosed in rough hulls.|Oryza sativa
+239|Rice|grass:droop:#e3b23c:rice:water|Grass of flooded fields with a drooping panicle of grains enclosed in rough hulls.|Oryza sativa
 240|Safflower|herb:upright:spiny:#f08a2a:bigthistle|Thistle-like oilseed crop with spiny leaves and yellow to orange-red flower heads; white, angular seeds.|Carthamus tinctorius
 241|Sorghum|grass:head:#a8552f|Corn-like plant topped with a compact head of small round grains.|Sorghum bicolor
 242|Soybean|herb:upright:tri:#c9b98a:hairypod|Bushy legume with leaves of three leaflets and hairy pods holding two to four round seeds.|Glycine max
@@ -489,7 +490,7 @@ const data={
 250|Sweet corn|seed:kernel:#e9cf6a:wrinkled|Corn kernel that is wrinkled, shrunken and translucent when dry.|Zea mays var. saccharata
 251|Sweet potato|veg:sweetpotato|Trailing vine with heart-shaped to lobed leaves and swollen, tapered storage roots.|Ipomoea batatas
 252|Sweetclover|herb:upright:tri:#ffffff:slimspike|Tall, sweet-smelling legume with three toothed leaflets and long, slender spikes of small white flowers.|Melilotus albus
-253|Tall fescue|grass:panicle:#9ab07a:coarse|Coarse bunchgrass whose dark green leaves are ribbed above and glossy beneath.|Festuca arundinacea|Also known as Schedonorus arundinaceus.
+253|Tall fescue|grass:panicle:#9ab07a:coarse:wide|Coarse bunchgrass whose dark green leaves are ribbed above and glossy beneath.|Festuca arundinacea|Also known as Schedonorus arundinaceus.
 254|Timothy|grass:cattail:#b9c08a|Bunchgrass with a dense, cylindrical, cattail-like head and a swollen bulb-like stem base.|Phleum pratense
 255|Tobacco|veg:tobacco|Tall plant with very large, sticky-hairy leaves and pink tubular flowers.|Nicotiana tabacum
 256|Tomato|veg:tomato|Strong-smelling, hairy plant with divided leaves, yellow flowers and fleshy fruits.|Lycopersicon esculentum|Accepted name today: Solanum lycopersicum.
@@ -556,7 +557,89 @@ Nu|Nutritional|agent:nutrition|Symptoms of a deficiency or toxicity of a plant n
 P|Pollution|agent:pollution|Caused by a form of pollution, such as air pollution or soil contamination.
 S|Sun scald|agent:sun|Damage to plant tissue, especially bark or fruit, from exposure to excessive sunlight.
 V|Virus|agent:virus|Caused by a virus: a submicroscopic particle of nucleic acid in a protein coat that multiplies only in living cells.
-W|Wind damage|agent:wind|Caused by excessive wind.`
+W|Wind damage|agent:wind|Caused by excessive wind.`,
+// A third field of =ID copies the picture and notes of an item defined above.
+'NL|Nursery/Landscape|Equipment and supplies identification (2022 list)|tool|NLE':`
+260|Anvil-and-blade pruner|=FL-tool-307
+261|Ball cart (B&B truck)|tool:ballcart|Two-wheeled hand truck with a curved cradle.||Moves balled-and-burlapped trees.
+262|Bark mulch|media:mulch|Shredded or chipped tree bark.||Spread over the soil to hold moisture and suppress weeds.
+263|Bow saw|tool:bowsaw|Narrow blade stretched across a curved tubular metal frame.||Cuts limbs and small logs by hand.
+264|Broadcast (cyclone) spreader|tool:broadcast|Hopper mounted above a spinning disc.||Throws seed or fertilizer in a wide swath.
+265|Bubbler head, irrigation|irrig:bubbler|Small irrigation head that releases a gentle flood of water instead of a spray.||Soaks the root zone of a single tree, shrub or planter.
+266|Bulb planter|=FL-tool-310
+267|Bunker rake|tool:bunkerrake|Wide, light rake with a long head of short teeth.||Smooths the sand in golf course bunkers.
+268|Burlap|media:burlap|Coarse, loosely woven brown fabric.||Wraps root balls of field-dug plants.
+269|Compressed air sprayer tank, pressurized|irrig:pumpsprayer|Tank that is pumped full of air pressure with a plunger before spraying through a wand.||Sprays pesticides or other liquids under stored pressure.
+270|Core aerifier|machine:aerifier|Machine with hollow tines that pull plugs of soil out of turf.||Relieves compaction and lets air and water reach grass roots.
+271|Chain saw|=FO-tool-11
+272|Cut-off machine|tool:cutoff|Hand-held engine-powered saw with a large abrasive or diamond disc.||Cuts pavers, wall block and concrete.
+273|Drip emitter, irrigation|=FL-tool-321
+274|Dry-lock wall block|media:wallblock|Concrete block with a rear lip or pins so that courses lock together without mortar.||Builds segmental retaining walls.
+275|Edger (power or hand)|tool:edger|Half-moon blade on a handle, or a wheeled machine with a vertical blade.||Cuts a clean line between turf and a bed or pavement.
+276|Edging|media:edging|Strip of plastic, metal or similar material set on edge in the ground.||Separates beds from turf and keeps mulch in place.
+277|Erosion netting|floral:netting|Open mesh of jute, coir or plastic sold in rolls.||Holds soil and seed on a slope until plants establish.
+278|Fertilizer injector|=FL-tool-328
+279|Fertilizer tablet|media:tablet|Compressed tablet of slow-release fertilizer.||Placed in the planting hole or root zone to feed a plant over time.
+280|Garden (spading) fork|tool:fork|Four flat, sturdy tines on a short D-handle.||Loosens and turns soil and lifts plants.
+281|Garden (bow) rake|tool:bowrake|Rigid steel head of short teeth joined to the handle by two curved bows.||Levels soil and breaks up clods.
+282|Grafting band|floral:graftband|Flat strip of rubber.||Wraps a graft union to hold it tight while it heals.
+283|Grafting knife|tool:graftknife|Knife with a straight blade beveled on one side only.||Makes flat, smooth cuts for grafting.
+284|Granular fertilizer|=FL-tool-340
+285|Gravity (drop) spreader|tool:dropspreader|Wheeled hopper that lets material fall straight down through openings between the wheels.||Applies seed or fertilizer in precise strips.
+286|Ground/pelleted limestone|media:lime|White to gray powder or pellets.||Raises soil pH.
+287|Hedge shears|tool:hedgeshears|Two long straight blades on long handles, worked with both hands.||Shears hedges into formal shapes by hand.
+288|Hoe|tool:hoe|Flat blade set at a right angle to a long handle.||Chops weeds and cultivates the soil surface.
+289|Hook-and-blade pruners|=FL-tool-344
+290|Hose-end repair fitting|=FL-tool-347
+291|Hose-end sprayer|=FL-tool-348
+292|Hose-end washer|=FL-tool-349
+293|Hose repair coupling|=FL-tool-346
+294|Impact sprinkler|=FL-tool-350
+295|Landscape fabric|floral:fabric|Woven or spun synthetic sheet, usually black, that lets water and air pass.||Laid under mulch or stone to suppress weeds.
+296|Leaf rake|tool:leafrake|Fan-shaped head of long, springy tines.||Gathers leaves and light debris.
+297|Loppers|=FO-tool-46
+298|Mattock|tool:mattock|Heavy head with a broad horizontal blade on one side and a pick or axe blade on the other.||Digs and chops in hard or root-filled ground.
+299|Measuring wheel|meter:wheel|Wheel on a handle with a counter.||Rolled along the ground to measure distance.
+300|Mist nozzle (mist bed)|=FL-tool-353
+301|Mower blade balancer|tool:balancer|Cone or pin on a small stand that a mower blade rests on.||Shows whether a sharpened blade is evenly balanced.
+302|Nursery container|=FL-tool-355
+303|Oscillating sprinkler|=FL-tool-356
+304|Peat moss|=FL-tool-357
+305|Pick|tool:pick|Heavy steel head pointed at the ends, on a stout handle.||Breaks up hard, rocky ground.
+306|Planting/earth/soil auger|tool:auger|Spiral steel bit turned by a drill or engine.||Bores planting holes.
+307|Pole pruner|tool:polepruner|Hooked cutting head worked by a rope, often paired with a saw blade, on a long pole.||Cuts high branches from the ground.
+308|Polyethylene pipe|=FL-tool-362
+309|Pop-up irrigation head|irrig:popup|Sprinkler whose riser lifts out of the ground under water pressure and drops back when the water stops.||Waters turf without getting in the way of mowing.
+310|Post-hole digger|tool:posthole|Two hinged, scoop-shaped blades on a pair of long handles.||Digs narrow, deep holes.
+311|Power blower|machine:blower|Engine or motor driving a fan that pushes air through a tube; hand-held or backpack.||Moves leaves and debris with a stream of air.
+312|Power hedge trimmer|tool:hedgetrimmer|Powered tool with a long bar of reciprocating teeth.||Shears hedges quickly.
+313|Pot-in-pot units|pot:potinpot|A growing container set inside a permanent socket pot sunk in the ground.||Field production of container trees: roots stay insulated and plants do not blow over.
+314|Pump sprayer tank, not pressurized|irrig:leversprayer|Sprayer whose hand lever or slide pump pushes liquid out as it is worked; the tank holds no stored air pressure.||Sprays liquids as the operator pumps.
+315|Propagation mat|=FL-tool-364
+316|Pruning saw|=FO-tool-54
+317|Reel mower|machine:reelmower|Mower with a cylinder of spiral blades turning against a fixed bedknife.||Gives a scissor-like, very close cut on fine turf.
+318|Resin-coated fertilizer|=FL-tool-368
+319|Rotary mower|machine:rotarymower|Mower with a horizontal blade spinning under a deck.||General lawn mowing.
+320|Rototiller|machine:tiller|Machine with rotating tines.||Breaks up and mixes soil.
+321|Round point shovel|tool:roundshovel|Shovel with a curved blade that ends in a point.||General digging.
+322|Scoop shovel|=FL-tool-376
+323|Shade fabric|=FL-tool-377
+324|Sharpening stone|=FL-tool-378
+325|Siphon proportioner|=FL-tool-380
+326|Soaker hose|irrig:soaker|Porous hose that weeps water along its whole length.||Waters a bed slowly at soil level.
+327|Soil sampling tube|tool:soiltube|Hollow metal tube with a cutaway side and a T-handle.||Pulls a core of soil for testing.
+328|Solenoid valve|=FL-tool-382
+329|Spade|tool:spade|Flat, nearly straight, square-edged blade on a short handle.||Cuts straight edges and digs and balls field-grown plants.
+330|Sphagnum moss|=FL-tool-385
+331|Square point (flat) shovel|=FL-tool-387
+332|String trimmer|tool:stringtrimmer|Long shaft with an engine or motor at one end and a spinning nylon line at the other.||Trims grass where a mower cannot reach.
+333|Thatch rake|tool:thatchrake|Rake with a row of sharp, crescent-shaped blades.||Pulls dead thatch out of turf by hand.
+334|Tree caliper|=FO-tool-67
+335|Tree wrap|floral:treewrap|Roll of crinkled paper or fabric strip.||Wound around a young trunk to protect it from sunscald and injury.
+336|Trowel|tool:trowel|Small hand tool with a pointed scoop blade.||Digs small holes for transplants.
+337|Vertical mower|machine:verticalmower|Machine with vertical blades that slice down into the turf.||Cuts out thatch mechanically (dethatching).
+338|Water breaker|=FL-tool-392
+339|Wire tree basket|pot:wirebasket|Tapered basket of welded wire.||Supports a large balled-and-burlapped root ball.`
 };
 const mouthNames={C:'Chewing',CL:'Chewing-lapping',PS:'Piercing-sucking',RS:'Rasping-sucking',S:'Siphoning'};
 const impactNames={B:'Beneficial',F:'Fruit or flower destruction',V:'Vegetative part destruction',FV:'Fruit or flower and vegetative part destruction',IS:'Indicator species',R:'Removal of plant fluids'};
@@ -564,10 +647,11 @@ export const categoryNames={tool:'Tools, equipment and supplies',disorder:'Disor
 export const lists=[];
 export const items=[];
 for(const [head,text] of Object.entries(data)){
- const [code,event,title,category]=head.split('|'),list={code,event,title,category,source:sources[code][0],url:sources[code][1],items:[]};
+ const [code,event,title,category,src=code]=head.split('|'),list={code,event,title,category,source:sources[src][0],url:sources[src][1],items:[]};
  for(const line of text.trim().split('\n')){
   let [num,name,art,clue,cause='',manage='']=line.split('|');
   if(art[0]==='@')[art,clue,cause,manage]=shared[art.slice(1)].split('|');
+  if(art[0]==='='){const twin=items.find(x=>x.id===art.slice(1));art=twin.art;clue=twin.clue;manage=twin.use}
   const item={id:code+'-'+category+'-'+num,num,name,art,clue,category,event,list:title};
   if(category==='weed'||category==='crop'){item.latin=cause;item.note=manage}
   else if(category==='insect'){item.latin=cause;item.mouth=mouthNames[manage];item.impact=impactNames[line.split('|')[6]];item.note=line.split('|')[7]||''}
@@ -582,7 +666,7 @@ export const itemById=new Map(items.map(item=>[item.id,item]));
 // Station name → the lists it draws from.
 export const identStations={
  'Floral tools & supplies ID':['FL|tool'],'Floriculture disorders ID':['FL|disorder'],
- 'Landscape pests & disorders ID':['NL|pest','NL|disease','NL|disorder','NL|beneficial'],'Landscape weeds ID':['NL|weed'],
+ 'Landscape pests & disorders ID':['NL|pest','NL|disease','NL|disorder','NL|beneficial'],'Landscape weeds ID':['NL|weed'],'Landscape tools & supplies ID':['NL|tool'],
  'Forestry equipment ID':['FO|tool'],'Tree disorders ID':['FO|disorder'],'Forest products ID':['FO|wood','FO|product'],
  'Weed ID':['AG|weed'],'Crop ID':['AG|crop'],'Insect ID':['AG|insect'],'Disorder agents':['AG|agent']
 };
@@ -611,6 +695,12 @@ const classes=[
  'Ascender|Foot ascender|Tree climbers|Climbing harness|Carabiner|Pulley','Hand compass|Staff compass|GPS receiver|Jacob staff','Fiberglass measuring tape|Logger\'s tape|Hip chain',
  'Tally book|Tally meter|Data recorder','Fire rake|Fire swatter|Backpack fire pump|Bulldozer','Drip torch|Gas tank','Safety glasses|Safety hard hat|Chainsaw chaps|Ear protection|First aid kit|Fire shelter',
  'Dot grid|Planimeter|Stereoscope','Hypo-Hatchet|Tree marking gun','Tree planting hoe or bar|Increment borer','Fire weather kit|Flow/current meter|pH meter','Plant press|Hand lens|Cruising vest|Plastic flagging',
+ 'Round point shovel|Square point (flat) shovel|Scoop shovel|Spade|Trowel|Garden (spading) fork|Post-hole digger|Planting/earth/soil auger|Mattock|Pick|Hoe|Bulb planter|Rototiller|Soil sampling tube',
+ 'Bunker rake|Garden (bow) rake|Leaf rake|Thatch rake|Vertical mower|Core aerifier|Power blower|Rototiller','Broadcast (cyclone) spreader|Gravity (drop) spreader|Granular fertilizer|Ground/pelleted limestone|Fertilizer tablet|Resin-coated fertilizer|Fertilizer injector|Siphon proportioner',
+ 'Anvil-and-blade pruner|Hook-and-blade pruners|Loppers|Hedge shears|Power hedge trimmer|Pole pruner|Pruning saw|Bow saw|Chain saw|Grafting knife|Sharpening stone','Reel mower|Rotary mower|String trimmer|Edger (power or hand)|Vertical mower|Mower blade balancer|Power hedge trimmer',
+ 'Compressed air sprayer tank, pressurized|Pump sprayer tank, not pressurized|Hose-end sprayer|Fertilizer injector|Siphon proportioner','Bubbler head|Impact sprinkler|Oscillating sprinkler|Pop-up irrigation head|Mist nozzle|Water breaker|Soaker hose|Drip emitter|Polyethylene pipe|Solenoid valve',
+ 'Bark mulch|Landscape fabric|Edging|Erosion netting|Burlap|Shade fabric|Tree wrap|Peat moss|Sphagnum moss','Ball cart (B&B truck)|Wire tree basket|Burlap|Pot-in-pot units|Nursery container|Spade','Grafting band|Grafting knife|Tree wrap',
+ 'Measuring wheel|Tree caliper|Soil sampling tube','Dry-lock wall block|Cut-off machine|Edging','Hose repair coupling|Hose-end repair fitting|Hose-end washer|Soaker hose',
  // management
  'Root rot|Stem rot|Damping-off|Damping off|Fungus gnats|Shore flies|Insufficient water damage','Tospovirus (INSV and TSWV)|Thrips','Aphid|Aphids|Mealybugs|Whitefly|Whiteflies|Scale|Spider mite|Spider mites|Leafhopper|Thrips|Hemlock woolly adelgid',
  'Botrytis|Botrytis (gray mold)|Downy mildew|Leaf spot (black)|Powdery mildew|Rust|Anthracnose|Apple scab|Black spot|Cedar-apple rust|Needle cast','Canker|Fire blight|Black knot|Crown gall|Mistletoe|Rust',

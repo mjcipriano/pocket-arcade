@@ -322,6 +322,7 @@ function settings(){
  function details(){
   const a=sets().find(x=>x.id===choice);
   description.replaceChildren(el('strong',a?setName(a):'Full collection'),el('p',(a?a.ids.length:plants.length)+' plants in the field guide, market, orders and competitions.'));
+  if(a?.note)description.append(el('p','⚠ '+a.note,'setNote'));
   if(a&&archives.includes(a))description.append(el('p',a.ids.filter(id=>state.discovered[id]).length+' / '+a.ids.length+' discovered · '+(state.setRewards.includes(a.id)?'Completion prize collected ✓':'Complete the set for '+setPrize(a)+' coins and 20 points.'),'hint'));
   if(a?.url)description.append(anchor('Open original competition document ↗',a.url));
   if(a&&state.custom.includes(a))description.append(button('Edit this set',()=>editSet(a)));
@@ -682,6 +683,7 @@ function idGuide(){
 function guide(){
  if(guideView==='ID items'){board.append(group('hero',el('h1','Field guide'),studyPicker()),sections(['Plants','ID items'],guideView,v=>guideView=v));idGuide();return}
  const pool=eligible();board.append(group('hero',el('h1','Field guide'),studyPicker()),sections(['Plants','ID items'],guideView,v=>guideView=v),el('p',pool.filter(p=>state.discovered[p.id]).length+' of '+pool.length+' discovered in this set · '+pool.filter(p=>mastery(p.id)===3).length+' mastered ★★★. Inspect a specimen to study it or place a seasonal order. Stars fill as you answer quiz questions about a plant.','intro'));
+ if(current()?.note)board.append(el('p','⚠ '+current().note,'setNote'));
  const held=heldIds(),weakness=p=>(state.mistakes.includes(p.id)?-1:0)+(state.studied[p.id]||0);
  const input=el('input','','grow');input.type='search';input.placeholder='Search plants or catalog codes';input.setAttribute('aria-label','Search field guide');input.value=term;
  const result=el('div');function results(){
