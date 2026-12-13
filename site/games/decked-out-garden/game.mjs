@@ -46,14 +46,27 @@ function atlas(i,cols,rows,file,cls){const a=el('span','',cls);a.style.backgroun
 function picture(id){const i=artIDs.indexOf(id);if(i>=0)return atlas(i,4,3,'specimens.webp','plate');if(db.has(id)){const a=el('span','','plate pixel');a.append(icon(db.get(id),false,100));return a}
  const k=['mildew','aphids','wet','mites','rust','scorch','mulch','drain','wire','divide','scout','stake'].indexOf(id);return atlas(k<0?15:k,4,4,'fieldkit.webp','plate')}
 const name=id=>cards.get(id)?.n||id;
-function card(id,action,mini=false){
- const p=cards.get(id),plant=db.has(id),tier=plant?nurseryTier(p):0,b=btn('',action,(mini?'card mini':'card')+(tier===2?' rare':tier===1?' limited':''));
- b.append(picture(id),el('strong',p.n),el('small',plant?E.trait(p).split(' · ').slice(0,2).join(' · '):p.type));
- if(plant)b.append(el('small','✦ '+E.abilities[E.ability(p)][0],'gift'));
- if(tier)b.append(el('i',tier===2?'Rare':'Limited','pip'));
- b.setAttribute('aria-label',[p.n,plant?'Plant card':p.type+' card',plant?E.trait(p).replaceAll(' · ',', '):'',plant?E.power(p).replace(' · ',': '):p.clue,plant&&tier?E.rarity(p):''].filter(Boolean).map(t=>t.replace(/\.$/,'')).join('. '));return b}
-function inspect(id){const p=cards.get(id);const detail=db.has(id)?disclose('Compare field views',group('comparison',...['Side','Overhead'].map((label,i)=>{const f=el('figure');f.append(icon(p,!!i,90),el('figcaption',label));return f}))):el('span');
- dialog(p.n,group('specimen',picture(id)),el('i',p.s||p.type),el('p',p.clue),el('p',db.has(id)?E.trait(p):p.type==='Case'?'Equip as a reference. Treat one stress and gain one care. During a matching case, refund the action.':p.pack),...(db.has(id)?[el('p','✦ '+E.power(p),'gift'),...(E.rarity(p)?[el('p','◆ '+E.rarity(p),'gift')]:[])]:[]),el('small',db.has(id)?['Standard','Limited','Rare'][nurseryTier(p)]+' stock · '+p.ref.join(' / '):'Decked Out Garden'),detail)}
+const grownIn=id=>s.run&&s.run.mode!==4?!!s.run.grown?.includes(id):!s.run&&!!s.grown[id];
+function gem(t,label=false){const g=el('span',E.tiers[t][1]+(label?' '+E.tiers[t][0]:''),'gem t'+t);g.setAttribute('aria-hidden','true');return g}
+// Card face: cost and rarity mark over the art, then name, type line and ability. Sizes: mini (hand), std (grids), full (packs and details).
+function card(id,action,size='std'){
+ size=size===true?'mini':size||'std';
+ const p=cards.get(id),plant=db.has(id),t=E.tierOf(p),grown=grownIn(id),g=plant?E.guild(p):'',b=btn('',action,'card t'+t+' '+size+(grown?' grown':'')),price=el('span',String(E.cost(id)),'cost');
+ price.setAttribute('aria-hidden','true');
+ b.append(group('art',picture(id),price,gem(t,size!=='mini')),el('strong',p.n+(grown?' ＋':'')),el('small',plant?E.guilds[g][0]+' · '+E.trait(p).split(' · ')[0]:p.type+(p.type==='Tool'?' · Returns':''),'kind'),el('small',plant?'✦ '+E.abilities[E.ability(p)][0]:E.cost(id)?'':'Quick · free to play','gift'));
+ if(size==='full')b.append(el('small',plant?E.abilities[E.ability(p)][1]:p.clue,'rules'));
+ b.setAttribute('aria-label',[p.n+(grown?', cultivated':''),E.tiers[t][0]+(plant?' plant card':' '+p.type.toLowerCase()+' card')+', costs '+E.cost(id)+' action'+(E.cost(id)===1?'':'s'),plant?E.guilds[g][0]+' guild, '+E.trait(p).replaceAll(' · ',', '):'',plant?E.power(p).replace(' · ',': '):p.clue,plant&&t?E.rarity(p):''].filter(Boolean).map(x=>x.replace(/\.$/,'')).join('. '));return b}
+function sprout(id,size){const p=db.get(id),t=E.tierOf(p),w=el('span','','sprout t'+t);w.append(icon(p,false,size));if(t>1)w.append(gem(t));return w}
+function inspect(id){
+ const p=cards.get(id),plant=db.has(id),t=E.tierOf(p),grown=grownIn(id);
+ const detail=plant?disclose('Compare field views',group('comparison',...['Side','Overhead'].map((label,i)=>{const f=el('figure');f.append(icon(p,!!i,90),el('figcaption',label));return f}))):el('span');
+ const words=[...(plant?['Guild',...(E.guild(p)==='bloom'?['Chain']:[])]:[...(E.cost(id)?[]:['Quick']),...(p.type==='Tool'?['Returns']:[]),...(['cloth','mulch','stake'].includes(id)?['Guard']:[])]),...(grown?['Cultivated']:[])];
+ const face=group('specimen t'+t,picture(id)),badge=el('p','','tierline');badge.append(gem(t,true),el('span',' · '+(plant?E.guilds[E.guild(p)][0]+' guild':p.type)+' · costs '+E.cost(id)));
+ const fee=E.growCost(p),can=!s.run&&s.owned[id]&&!s.grown[id];
+ dialog(p.n+(grown?' ＋':''),face,badge,el('i',p.s||p.type),el('p',p.clue),el('p',plant?E.trait(p):p.type==='Case'?'Equip as a reference. Treat one stress and gain one care. During a matching case, refund the action.':p.pack),...(plant?[el('p','✦ '+E.power(p),'gift'),...(E.rarity(p)?[el('p',E.tiers[t][1]+' '+E.rarity(p),'gift')]:[])]:[]),
+ group('words',...words.map(w=>{const row=el('small');row.append(el('b',w),' — '+E.keywords[w]);return row})),
+ ...(can?[btn('Cultivate · '+fee+' compost (you have '+s.compost+')',()=>{s.compost-=fee;s.grown[id]=true;fx.cue('level');update();inspect(id);note(p.n+' is now cultivated.')},'primary',s.compost<fee)]:grown?[el('p','Cultivated · '+(plant?'scores +1 when planted.':'also draws a card when played.'),'gift')]:[]),
+ el('small',plant?E.tiers[t][0]+' · '+p.ref.join(' / '):'Decked Out Garden'),detail)}
 const focusables=()=>[...document.querySelectorAll('#view button,#view input,#view select,#view textarea,#view summary,#nav button')];
 const focusKey=n=>n.dataset.k||n.tagName+':'+(n.getAttribute('aria-label')||n.textContent||n.placeholder||'').slice(0,48);
 function render(){
@@ -62,6 +75,7 @@ function render(){
  view.replaceChildren();if(window.parent!==window)document.querySelector('header>b').textContent='♧ '+rank();$('xp').textContent=s.xp+' XP';$('prefs').onclick=settings;
  $('nav').replaceChildren(...['Play','Deck','Binder'].map(n=>{const b=btn(n,()=>{tab=n;addSlot=null;render();window.scrollTo(0,0)},tab===n?'active':'');if(tab===n)b.setAttribute('aria-current','page');return b}));
  if(tab==='Deck')deckView();else if(tab==='Binder')binder();else if(s.run)runView();else home();
+ const screen=tab+(tab==='Play'&&s.run?s.run.phase+s.run.step+(s.run.night||''):'');if(screen!==render.screen&&!calm()){view.classList.remove('enter');void view.offsetWidth;view.classList.add('enter')}render.screen=screen;
  flash='';
  if(inside&&!dlg.open){const now=focusables().filter(n=>!n.disabled),same=now.filter(n=>focusKey(n)===fk),near=list=>list.sort((a,b)=>Math.abs(now.indexOf(a)-at)-Math.abs(now.indexOf(b)-at))[0];
   const next=near(same)||view.querySelector('.primary:not(:disabled)')||now[Math.min(at,now.length-1)];if(next)next.focus({preventScroll:true});else view.focus({preventScroll:true})}
@@ -73,7 +87,7 @@ function home(){
   const box=group('alert',el('strong','Your saved collection could not be read'),el('p',hold?'This device has no room to keep a copy, so nothing will be saved over it until you choose to start fresh. Download it first if you can.':'An untouched copy is kept on this device and can be downloaded here or from Settings → Backup & transfer. You are now playing a fresh collection.'),copy,ok);box.setAttribute('role','alert');view.append(box)}
  view.append(el('h1','Choose your game'));
  if(!s.guide)view.append(group('alert coachcard',el('strong','New here? Play a guided first match'),el('p','Five short steps walk you through cards, beds, the forecast and your rival. You can skip the guide at any time.'),btn('Start guided match',()=>{mode=1;begin(s.level%3,0)},'primary'),btn('Skip the guide',()=>{s.guide=1;update()})));
- const grid=group('modes');E.modes.forEach(([n,d],i)=>{const b=btn('',()=>{mode=i;setup()},'mode');const done=i===4&&s.daily[dayKey(today())];b.append(atlas(i,3,2,'festival.webp','venue'),group('caption',el('strong',n),el('small',done?(done.open?'Today’s attempt is under way.':'Scored today · '+done.score+(done.won?' · ribbon':'')+'. Replays are practice.'):d)));grid.append(b)});view.append(grid);
+ const grid=group('modes');E.modes.forEach(([n,d],i)=>{const b=btn('',()=>{mode=i;setup()},'mode');const done=i===4&&s.daily[dayKey(today())],extra=i===1?leagues[Math.min(2,Math.floor(s.level/3))]+' · '+s.level+' series won':i===3&&s.best.conservatory?'Best streak · '+s.best.conservatory+' night'+(s.best.conservatory===1?'':'s'):'';b.append(atlas(i,3,2,'festival.webp','venue'),group('caption',el('strong',n),el('small',done?(done.open?'Today’s attempt is under way.':'Scored today · '+done.score+(done.won?' · ribbon':'')+'. Replays are practice.'):d),...(extra?[el('small',extra,'gift')]:[])));grid.append(b)});view.append(grid);
  const at=rankIndex(),next=E.ranks[at+1];
  view.append(disclose('Grower’s ladder · '+rank()+(next?' · '+(next[0]-s.xp)+' XP to '+next[1]:''),...E.ranks.map(([xp,title,unlock],i)=>el('p',(i<=at?'✔ ':'○ ')+title+' · '+xp+' XP · '+unlock,i<=at?'':'dim'))));
  if(s.ribbons.length)view.append(disclose('Ribbon book · '+s.ribbons.length,...s.ribbons.slice(-15).reverse().map(x=>el('p',x))));
@@ -84,22 +98,24 @@ function begin(board,boss,practice=false){
  const date=today(),r=E.newRun(s,mode,stock(),date,Date.now(),myPerks());s.run=r;r.boss=boss;
  if(mode===5){r.subject=studyEvent;try{r.qs=questions(r,studyEvent,studySkill,5)}catch{r.qs=[]}if(!r.qs.length){s.run=null;note('Choose a different skill or study list.');return}r.phase='study';r.index=0;r.hits=0}
  else if(mode===4){r.practice=practice;if(!practice)s.daily[dayKey(date)]={score:0,won:false,open:true};r.reward=E.options(r,stock(),[]);r.phase='draft'}
- else if(mode!==2)E.begin(r,board,db,stock());
+ else if(mode!==2){if(mode===0)r.patron=['hosepipe','gale','purist'][Math.floor(E.random(r)*3)];E.begin(r,board,db,stock())}
  dlg.close();fx.cue('whoosh');update();window.scrollTo(0,0)}
 function setup(){
  if(studyEvent==='Review misses'&&!s.missed.some(q=>!q.id||pool().some(p=>p.id===q.id)))studyEvent='Floriculture';
  let board=mode===1?s.level%3:0,boss=0;const opts=[atlas(mode,3,2,'festival.webp','banner'),el('p',E.modes[mode][1]),el('small',pool().length+' study plants · '+s.settings.difficulty)];
  const probe={mode,step:1,difficulty:s.settings.difficulty,tier:rankIndex()>=2?1:0},lives=(s.settings.difficulty==='Middle school'?3:2)+(rankIndex()>=3?1:0);
- if(mode===0)opts.push(el('p','Each bed must reach the client’s target: '+[1,2,3].map(step=>E.brief({...probe,step})).join(', then ')+' across the three stops. You have '+lives+' lives; a missed brief costs one and earns no card.'),select('First client',E.boards.map((b,i)=>[i,b.name]),board,v=>board=+v));
- if(mode===1){const [sig,rule]=E.signatures[s.level%3];opts.push(atlas(12+s.level%3,4,4,'fieldkit.webp','portrait'),el('p','Best of three. Your opponent: '+E.rivals[s.level%3]+'. A tie stays with the defending grower. Two bed ribbons win the match.'),el('p','Signature · '+sig+': '+rule,'gift'))}
- if(mode===2)opts.push(el('p','Choose one of two venues at each stop, then face the Grand marquee. Rivals tend their beds more often at later stops. You have '+lives+' lives; a lost match costs one and earns no card.'));
- if(mode===3)opts.push(el('p','Each bench must score '+E.brief(probe)+'. Waves deal 2, 2, 3, then 3 stress to the threatened bench, plus 1 if it holds a tender plant in frost or a plant without the low-water trait in heat. Shelter or guard the bench before each wave.'),select('Challenge',[['0','Glasshouse Breakdown · frost'],['1','Summer Lockdown · heat']],boss,v=>boss=+v));
+ if(mode===0)opts.push(el('p','Three commissions. Each bed must reach the client’s target: '+[1,2,3].map(step=>E.brief({...probe,step})).join(', then ')+'. Commissions pay coins. Between clients you visit one yard stop: tea break, potting shed, compost heap, plant market or a lane event. The third client is a patron with a house rule. You have '+lives+' lives; a missed brief costs one and earns no card.'),select('First client',E.boards.map((b,i)=>[i,b.name]),board,v=>board=+v));
+ if(mode===1){const [sig,rule]=E.signatures[s.level%3],tier=Math.min(2,Math.floor(s.level/3)),beaten=s.level>=9?3:s.level%3,decks=['Bloom chain · showy flowers planted in bursts; presses any bed you contest','Canopy & shade · trees, extra tools and guards; hard to shift','Border cuttings · sees more of his bench and copies his own plants'];
+  const ladder=el('ol','','ladder');leagues.forEach((n,i)=>{const li=el('li','',i<tier?'done':i===tier?'now':'ahead');li.append(el('strong',(i<tier?'✔ ':'')+n),el('small',i===tier?E.rivals.map((x,k)=>(k<beaten?'✔ ':k===s.level%3?'▶ ':'○ ')+x.split(' ')[0]).join('  ')+(i<2?' · beat all three to be promoted':' · top tier'):i<tier?'Cleared':'Rivals take '+(i===1?'one':'two')+' extra turn'+(i===1?'':'s')+' a match'));ladder.append(li)});ladder.setAttribute('aria-label','League ladder');
+  opts.push(ladder,group('series',atlas(12+s.level%3,4,4,'fieldkit.webp','portrait'),el('strong','Next: '+E.rivals[s.level%3])),el('p','Deck · '+decks[s.level%3]+'.'),el('p','Signature · '+sig+': '+rule,'gift'),el('p','Best of three matches. Out-score the rival on two of three beds; a tie stays with the rival.'))}
+ if(mode===2)opts.push(el('p','Choose one of two venues at each stop, then face the Grand marquee under a house rule. Stalls change the stop: tool shed, potting bench, field exam, tea tent, keepsake tent (a passive item for the whole run) or a champion’s stand (a harder rival for an extra keepsake). Rivals tend their beds more often at later stops. You have '+lives+' lives; a lost match costs one and earns no card.'));
+ if(mode===3)opts.push(el('p','Endless nights. Each bench must score '+E.brief({...probe,night:1})+' on the first night, and the target climbs every second night. Waves deal 2, 2, 3, then 3 stress, plus 1 on a tender plant in frost or a plant without the low-water trait in heat. Every night you hold adds a hazard that stays for the rest of the run. One failed night ends it.'),el('p','Best streak · '+(s.best.conservatory||0)+' night'+(s.best.conservatory===1?'':'s')+'. Each night held pays 1 compost; every second night a seed packet.','gift'),select('Challenge',[['0','Glasshouse Breakdown · frost'],['1','Summer Lockdown · heat']],boss,v=>boss=+v));
  const played=s.daily[dayKey(today())];
- if(mode===4){opts.push(el('p','Draft six pairs. The date, plant pool, subject packs and difficulty set the seed, so everyone with your settings faces the same draft and rival.'));
+ if(mode===4){opts.push(el('p','Draft twelve cards, one of three at a time. The date, plant pool, subject packs and difficulty set the seed, so everyone with your settings sees the same picks, rival and house rule.'));
   if(played)opts.push(group('line',el('strong',played.open?'Today’s scored attempt was started':'Today’s result · '+played.score+' points'+(played.won?' · ribbon won':' · no ribbon')),el('small',played.open?'An abandoned attempt scores 0. ':''),...(played.beds||[]).map(([g,t,target,won])=>el('small',(won?'✿ ':'')+g+' '+t+' / '+target)),el('small','A new seed arrives tomorrow. Practice replays grant no card, XP or score.')));
   else opts.push(el('p','You get one scored attempt per calendar day. Ending the run early counts as the attempt.','gift'))}
  const start=()=>begin(board,boss,mode===4&&!!played);
- if(mode===5){
+ if(mode===5){opts.push(el('p','Each correct answer pays 5 XP and 1 compost for cultivating cards. Any correct answer also earns a seed packet from the matching collection.','gift'));
  const skills=el('div');const repaint=()=>{const e=events.find(x=>x.name===studyEvent);let found=[];try{found=e?eventSkills(e,pool()):[]}catch{}const list=e?['All event skills',...found]:studyEvent==='Plant identification'?['Field marks','Botanical names','Name that plant']:['Incorrect answers'];if(!list.includes(studySkill))studySkill=list[0];skills.replaceChildren(select('Skill',list,studySkill,v=>studySkill=v))};
  opts.push(select('Competition',['Plant identification',...events.filter(e=>e&&typeof e.name==='string'&&Array.isArray(e.skills)).map(e=>e.name),...(s.missed.some(q=>!q.id||pool().some(p=>p.id===q.id))?['Review misses']:[])],studyEvent,v=>{studyEvent=v;studySkill='All event skills';repaint()}),skills);repaint();
  }
@@ -129,29 +145,34 @@ function grade(q,v){return q.numeric?Number(v.replaceAll(',',''))===Number(q.ans
 function remember(q,ok){s.missed=s.missed.filter(x=>x.prompt!==q.prompt);if(!ok)s.missed.push(q);s.missed=s.missed.slice(-70)}
 function award(id){s.owned[id]=(s.owned[id]||0)+1}
 const hearts=r=>'♥'.repeat(Math.max(0,r.lives))+'♡'.repeat(Math.max(0,r.losses));
+const coins=n=>'◉ '+n;
 function runView(){
- const r=s.run,scored=r.mode===4&&!r.practice;view.append(group('bar',el('h1',E.modes[r.mode][0]+(r.practice?' · practice':'')),btn('Run menu',()=>dialog('Run menu',el('p','Your progress is saved after every move.'),btn('How to play',help),btn('End this run',()=>dialog('End this run?',el('p',scored?'This is today’s one scored attempt. Ending it now records a score of 0 and you can only practice until tomorrow.':'Keep banked cards and XP. The current board will close.'),btn('End run',()=>{if(scored&&s.daily[dayKey(r.date)]?.open)s.daily[dayKey(r.date)]={score:0,won:false};s.run=null;dlg.close();update()})))))));
+ const r=s.run,scored=r.mode===4&&!r.practice;view.append(group('bar',el('h1',E.modes[r.mode][0]+(r.practice?' · practice':'')),btn('Run menu',()=>dialog('Run menu',el('p','Your progress is saved after every move.'),...(r.relics?.length?[el('p','Keepsakes · '+r.relics.map(k=>E.keepsakes[k][0]+': '+E.keepsakes[k][1]).join(' '))]:[]),btn('How to play',help),btn('End this run',()=>dialog('End this run?',el('p',scored?'This is today’s one scored attempt. Ending it now records a score of 0 and you can only practice until tomorrow.':'Keep banked cards and XP. The current board will close.'),btn('End run',()=>{if(scored&&s.daily[dayKey(r.date)]?.open)s.daily[dayKey(r.date)]={score:0,won:false};if(r.mode===3)bank(r);s.run=null;dlg.close();update()})))))));
  if(r.phase==='match')match(r);else shown=[];
  if(r.phase==='draft'||r.phase==='reward')draft(r);
  if(r.phase==='path')path(r);
  if(r.phase==='study')study(r);
  if(r.phase==='result')result(r);
- if(r.phase==='end'){view.append(el('h2',r.ending),el('p',r.mode===5?r.hits+' / '+r.qs.length+' correct':'Run score · '+r.history.reduce((a,b)=>a+b,0)),...(r.mode===4&&!r.practice?[el('p','That was today’s scored attempt. Replays until tomorrow are practice.')]:[]),btn('Return to play',()=>{s.run=null;update()},'primary'))}
+ if(r.phase==='end'){const day=s.daily[dayKey(r.date)],line=r.mode===4&&!r.practice&&day?'Decked Out Garden · Daily '+r.date+' · '+day.score+' pts · '+(day.beds||[]).map(x=>x[3]?'✿':'·').join('')+(r.rules?.[0]?' · '+E.houseRules[r.rules[0]][0]:''):'';
+  view.append(group('finale',el('h2',r.ending),el('p',r.mode===5?r.hits+' / '+r.qs.length+' correct · +'+r.hits+' compost':r.mode===3?'Best streak · '+(s.best.conservatory||0)+' night'+(s.best.conservatory===1?'':'s'):'Run score · '+r.history.reduce((a,b)=>a+b,0)),...(line?[el('p','That was today’s scored attempt. Replays until tomorrow are practice.'),el('p',line,'share'),btn('Copy result',async()=>{try{await navigator.clipboard.writeText(line);note('Result copied.')}catch{note('Copy is unavailable here. Select the line above instead.')}})]:[]),btn('Return to play',()=>{s.run=null;update()},'primary')))}
 }
 function help(){dialog('How to play',
  el('p','Tap a hand card, then a glowing bed. You have two actions each round and four rounds. Win two of the three beds: beat the rival’s score, or reach the client’s target.'),
- el('p','Scoring · each plant +1, the printed role +2, the site +1, a different second species +1, shade lovers under a canopy or Shade Cloth +2, care up to +3, plant abilities up to +4, one rare prize specimen +1, minus stress.'),
+ el('p','Scoring · each plant +1, the printed role +2, the site +1, a different second species +1, shade lovers under a canopy or Shade Cloth +2, care up to +3, plant abilities up to +4, a Rare or Heirloom prize specimen +1, minus stress.'),
+ el('p','Guilds · every plant belongs to Bloom, Canopy & shade, Dryland or Border. Two of one guild in a bed score +1, three +2. Chain: a second Bloom planted in the same round scores +1. Build your deck around a guild.'),
+ el('p','Cards · the number on a card is its action cost; Quick cards cost nothing. Tools return to your hand next round. Rarity runs Common ●, Uncommon ◆ (arrives with 1 care), Rare ★ (prize specimen) and Heirloom ❖ (both). Cultivated cards (＋) are upgraded with compost: plants score +1 on arrival, other cards also draw a card.'),
+ el('p','House rules and keepsakes · some matches are judged under a house rule shown above the beds. Keepsakes are passive items that last for a run; check them in the Run menu.'),
  el('p','Forecast · each round one bed is threatened. At the end of the round it takes the stress shown on its ⚠ tag (1, 2, 2, then 3; Conservatory waves 2, 2, 3, 3 and 1 more on susceptible plants) unless it is guarded. Unused actions do not protect anything. Spend an action on Shelter, or play Shade Cloth (3 rounds), Mulch Ring (2 rounds) or Support Stake (1 round).'),
  el('p','Rivals · after you end the round your rival takes one or two announced turns (planting, pruning, draining or guarding), then the forecast strikes both of you. Each rival has a signature rule, shown before the match and in round one. Festival rivals also water a bed between turns at later stops.'),
- el('p','Runs · Nursery Contracts and the Festival Circuit give you lives (♥). A lost match costs one and earns no card; the run ends at zero. The Daily draft is one scored attempt per day.'),
+ el('p','Runs · Nursery Contracts and the Festival Circuit give you lives (♥). A lost match costs one and earns no card; the run ends at zero. Contracts pay coins to spend at yard stops. The Conservatory is endless: one failed night ends the streak. The Daily draft is one scored attempt per day.'),
  el('p','Chips on each bed show ♥ care, ⚡ stress and ⛨ guard rounds. Use Expert Call once per match (twice as a Master gardener): a correct answer earns an action and guards the threatened bed.'),
  btn('Replay the guided first match',()=>{s.guide=0;dlg.close();update()}))}
 const tips=[
- ['Step 1 of 5 · Pick a card','Tap a plant card in your hand. Its ability is printed under its name.'],
+ ['Step 1 of 5 · Pick a card','Tap a plant card in your hand. The corner number is its action cost, the mark beside it its rarity, and its ability is printed under its guild.'],
  ['Step 2 of 5 · Choose a bed','Tap a glowing bed. The Play tag shows the points you gain. The ⚠ tag marks the bed the forecast will hit when this round ends.'],
  ['Step 3 of 5 · Read the forecast','One action left. The ⚠ tag shows the stress the threatened bed will take when the round ends. Play another card, or spend the action on Shelter to guard a planted bed.'],
  ['Step 4 of 5 · End the round','Tap End round. Your rival takes a turn, then the forecast strikes the threatened bed unless it is guarded.'],
- ['Step 5 of 5 · Read the board','The round report under the beds lists what your rival and the forecast did. The small row in each bed is your rival’s planting. Chips show ♥ care, ⚡ stress and ⛨ guard. Hold two of three beds when round four ends to win the ribbon.']
+ ['Step 5 of 5 · Read the board','The round report under the beds lists what your rival and the forecast did. The small row in each bed is your rival’s planting. Chips show ♥ care, ⚡ stress and ⛨ guard; two plants of one guild in a bed score extra. Hold two of three beds when round four ends to win the ribbon.']
 ];
 function coach(r){
  if(s.guide)return null;
@@ -183,20 +204,22 @@ function match(r){
   if(q.caseCard){if(!r.caseAward&&(s.owned[q.caseCard]||0)<2){award(q.caseCard);r.caseAward=true;r.gift='Reference card added to your binder: '+name(q.caseCard)+'.'}else r.gift='The threatened bed is guarded. (Expert calls add at most one reference card per run, two copies each.)'}}r.feedback=ok;update()},r));return}
  const board=E.boards[r.board],project=E.tally(r,db),versus=E.versus(r),who=E.rivals[r.ref].split(' ')[0],hit=E.threat(r,db),cause=E.extra.get(r.caseId).n,tip=coach(r),step=tip?+tip.dataset.step:-1;
  if(tip)view.append(tip);
- view.append(...(r.mode===1?[]:[el('p',(versus?E.rivals[r.ref]:r.mode===3?(r.boss?'Summer Lockdown':'Glasshouse Breakdown'):board.name)+' · '+board.kind,'brief')]),group('status',el('b','Round '+r.round+'/4'),el('b',r.actions+' action'+(r.actions===1?'':'s')),el('span',(r.mode===0||r.mode===2)?'Stop '+r.step+'/3 · '+hearts(r):board.name)));
- if(r.mode===1)view.append(group('series',atlas(12+r.ref,4,4,'fieldkit.webp','portrait'),el('strong',E.rivals[r.ref].split(' · ')[0]),el('small','Series '+r.wins+' – '+(r.history.length-r.wins)+' · first to two')));
+ view.append(...(r.mode===1?[]:[el('p',(versus?E.rivals[r.ref]:r.mode===3?(r.boss?'Summer Lockdown':'Glasshouse Breakdown'):board.name)+' · '+board.kind,'brief')]),group('status',el('b','Round '+r.round+'/'+E.lastRound(r)),el('b',r.actions+' action'+(r.actions===1?'':'s')),el('span',(r.mode===0||r.mode===2)?'Stop '+r.step+'/3 · '+hearts(r)+(r.mode===0?' · '+coins(r.coins):''):r.mode===3?'Night '+r.night+' · best '+(s.best.conservatory||0):board.name)));
+ if(r.rules?.length)view.append(el('p','House rule'+(r.rules.length>1?'s':'')+' · '+[...new Set(r.rules)].map(k=>E.houseRules[k][0]+(E.ruled(r,k)>1?' ×'+E.ruled(r,k):'')+': '+E.houseRules[k][1]).join(' '),'signature rule'));
+ if(r.relics?.length)view.append(group('chips keeps',...r.relics.map(k=>chip('❦ ',E.keepsakes[k][0],E.keepsakes[k][1],'guard'))));
+ if(r.mode===1)view.append(group('series',atlas(12+r.ref,4,4,'fieldkit.webp','portrait'),el('strong',E.rivals[r.ref].split(' · ')[0]),el('small',leagues[Math.min(2,Math.floor(s.level/3))]+' · series '+r.wins+' – '+(r.history.length-r.wins)+' · bench '+(r.rivalPile?.length||0))));
  if(versus&&r.round===1)view.append(el('p','Signature · '+E.signatures[r.ref][0]+': '+E.signatures[r.ref][1],'signature'));
  const told=flash==='round'?r.report||[]:[],struck=told.filter(x=>x.k==='stress').map(x=>x.bed),landed=i=>told.filter(x=>x.planted&&x.bed===i).length,hurt=told.filter(x=>x.k==='rivalstress').map(x=>x.bed);
  const id=r.hand[r.selected];const grid=group('beds'+(step===1?' glow':''));
  project.forEach((v,i)=>{const own=r.beds[i],foe=r.foe[i],can=id&&E.canPlay(r,id,i,db),danger=i===r.target;
  const b=btn('',()=>{if(id&&E.canPlay(r,id,i,db)){const from=view.querySelector('.hand .chosen .plate')?.getBoundingClientRect();E.play(r,r.selected,i,db);fx.cue({plant:'plant',care:'water',guard:'pop',card:'card'}[r.did]||'tap');flash='play'+i;update();fly(id,from,i)}else showBed(r,i)},'bed '+(v.won?'leading ':'')+(can?'target ':'')+(danger&&hit&&!own.guard?'threat ':'')+(flash==='play'+i?'played '+(r.did==='care'||r.did==='guard'?'sparkle ':''):'')+(struck.includes(i)?'shake':''));b.dataset.k='bed'+i;
- const garden=group('planting terrain'+r.board+(own.shade||own.plants.some(x=>E.trait(db.get(x)).startsWith('Canopy'))?' shaded':''));for(const x of own.plants)garden.append(icon(db.get(x),false,42));if(!garden.childElementCount)garden.append(el('span','Open bed'));
+ const garden=group('planting terrain'+r.board+(own.shade||own.plants.some(x=>E.trait(db.get(x)).startsWith('Canopy'))?' shaded':''));for(const x of own.plants)garden.append(sprout(x,42));if(!garden.childElementCount)garden.append(el('span','Open bed'));
  const state=group('chips',chip('♥',own.care,'Care '+own.care,'care'+(own.care?'':' off')),chip('⚡',own.stress,'Stress '+own.stress,'stress'+(own.stress?'':' off')),chip('⛨',own.guard||0,own.guard?'Guarded for '+own.guard+' round'+(own.guard>1?'s':''):'No guard','guard'+(own.guard?'':' off')));
  const mark=el('b',v.total+(versus?' : ':' / ')+v.target,'tally');if(flash&&shown[i]!==undefined&&shown[i]!==v.total){fx.countUp(mark,shown[i],v.total,n=>Math.round(n)+(versus?' : ':' / ')+v.target,320);mark.classList.add(v.total>shown[i]?'up':'down')}shown[i]=v.total;
  b.append(el('strong',v.goal),el('small',board.sites[i]),garden,state,mark,el('small',versus?(v.won?'Ahead of '+who:v.total===v.target?'Tied · '+who+' keeps it':'Behind '+who):v.won?'Target met':'Target open'));
  let warn='';
  if(danger){warn=own.guard?'Guarded against '+cause:hit?cause+' will add '+hit+' stress at the end of this round unless guarded':own.plants.length?'Hardy against '+cause:cause+' threatens this bed; anything planted here is exposed';b.append(el('small',own.guard?'⛨ guarded':hit?'⚠ −'+hit+' this round':own.plants.length?'⚠ hardy · −0':'⚠ exposed','warn'+(own.guard||!hit&&own.plants.length?' safe':'')))}
- if(versus){const row=group('rivalrow'+(hurt.includes(i)?' shake':''));foe.plants.forEach((x,n)=>{const c=icon(db.get(x),false,20);if(n>=foe.plants.length-landed(i)){c.classList.add('arrive');c.style.animationDelay=(n-foe.plants.length+landed(i))*.15+'s'}row.append(c)});row.append(el('small',foe.plants.length?(foe.stress?'⚡'+foe.stress+' ':'')+(foe.guard?'⛨ ':'')+(foe.care?'♥'+foe.care:''):who+' · empty'));row.setAttribute('aria-hidden','true');b.append(row)}
+ if(versus){const row=group('rivalrow'+(hurt.includes(i)?' shake':''));foe.plants.forEach((x,n)=>{const c=sprout(x,20);if(n>=foe.plants.length-landed(i)){c.classList.add('arrive');c.style.animationDelay=(n-foe.plants.length+landed(i))*.15+'s'}row.append(c)});row.append(el('small',foe.plants.length?(foe.stress?'⚡'+foe.stress+' ':'')+(foe.guard?'⛨ ':'')+(foe.care?'♥'+foe.care:''):who+' · empty'));row.setAttribute('aria-hidden','true');b.append(row)}
  let gainText='';
  if(can){const trial=structuredClone(r);E.play(trial,trial.selected,i,db);const gain=E.tally(trial,db)[i].total-v.total;gainText=gain?'Play here for +'+gain:'Play here';b.append(el('small',gain?'Play · +'+gain:'Play here','delta'))}
  b.setAttribute('aria-label',[v.goal+' bed, '+board.sites[i],own.plants.length?own.plants.length+' planted: '+own.plants.map(name).join(', '):'empty','care '+own.care+', stress '+own.stress+(own.guard?', guarded for '+own.guard+' round'+(own.guard>1?'s':''):''),'score '+v.total+(versus?', '+who+' has '+v.target+(foe.plants.length?' with '+foe.plants.map(name).join(', '):''):', target '+v.target),warn,gainText||'Open details'].filter(Boolean).join('. '));
@@ -204,9 +227,9 @@ function match(r){
  const fc=el('p','','forecast'+(step===2?' glow':''));fc.append(el('b','Forecast · '+cause+' → '+board.beds[r.target]),el('span',r.beds[r.target].guard?' · guarded, no stress.':hit?' · +'+hit+' stress when the round ends unless you shelter or guard it.':r.beds[r.target].plants.length?' · this bed is hardy enough to shrug it off.':' · the bed is empty; plants placed there this round are exposed.'));
  view.append(grid,fc,report(r,flash==='round'));
  if(r.clue)view.append(el('p','Lens observation · '+E.extra.get(r.caseId).clue));
- if(id){const p=cards.get(id);view.append(group('selection',btn(name(id),()=>inspect(id),'cardlink'),el('small',db.has(id)?E.trait(p)+' · ✦ '+E.power(p)+(E.rarity(p)?' · ◆ '+E.rarity(p):''):p.clue)));if(!r.beds.some((_,i)=>E.canPlay(r,id,i,db)))view.append(el('small',r.actions?'No eligible target this turn. Choose another card or end the round.':'No actions left. End the round.'))}
+ if(id){const p=cards.get(id);view.append(group('selection',btn(name(id),()=>inspect(id),'cardlink'),el('small',db.has(id)?E.trait(p)+' · ✦ '+E.power(p)+(E.rarity(p)?' · ◆ '+E.rarity(p):''):p.clue)));if(!r.beds.some((_,i)=>E.canPlay(r,id,i,db)))view.append(el('small',r.actions>=E.cost(id)?'No eligible target this turn. Choose another card or end the round.':'No actions left. End the round.'))}
  view.append(el('small','Your hand · tap a card, then a highlighted bed'),group('hand'+(step===0?' glow':''),...r.hand.map((x,i)=>{const b=card(x,()=>{r.selected=r.selected===i?null:i;fx.cue('tap');update()},true);b.dataset.k='hand'+i;b.setAttribute('aria-pressed',String(i===r.selected));if(i===r.selected)b.classList.add('chosen');return b})));
- const end=btn(r.actions&&r.round<=4?'End round · '+r.actions+' unused':'End round',()=>{E.endRound(r,db);flash=r.phase==='result'?'result':'round';announce(r);update();window.scrollTo(0,0)},'primary'+(step===3?' glow':'')),sh=btn('Shelter '+board.beds[r.target]+' · 1 action',()=>{if(E.shelter(r)){fx.cue('pop');update()}},step===2&&E.canShelter(r)?'glow':'',!E.canShelter(r)||!hit);
+ const end=btn(r.actions?'End round · '+r.actions+' unused':'End round',()=>{E.endRound(r,db);if(r.phase==='result'&&r.mode===0)r.pay=10+5*r.result.filter(x=>x.won).length+(r.won?10:0);flash=r.phase==='result'?'result':'round';announce(r);update();window.scrollTo(0,0)},'primary'+(step===3?' glow':'')),sh=btn('Shelter '+board.beds[r.target]+' · 1 action',()=>{if(E.shelter(r)){fx.cue('pop');update()}},step===2&&E.canShelter(r)?'glow':'',!E.canShelter(r)||!hit);
  end.dataset.k='end';sh.dataset.k='shelter';
  view.append(group('actions',end,sh,btn('Expert call',()=>expert(r),'',r.expert),btn('Judging',()=>dialog('Judge’s sheet',...project.map((x,i)=>sheet(r,x,i))))),el('small',r.log));
 }
@@ -232,52 +255,97 @@ function expert(r){
  r.question=q;r.calls=(r.calls||0)+1;r.expert=r.calls>=((r.perks?.rank||0)>=4?2:1);fx.cue('card');update();
 }
 function result(r){
- const fresh=flash==='result',head=group('series',atlas(15,4,4,'fieldkit.webp','portrait'),el('h2',r.won?'Ribbon victory':'Judging complete · no ribbon'));
+ const fresh=flash==='result',head=group('series',atlas(15,4,4,'fieldkit.webp','portrait'),el('h2',r.won?'Ribbon victory':'Judging complete · no ribbon'));head.classList.add(r.won?'victory':'defeat');
  if(r.won){const rib=el('span','✿','rosette'+(fresh?' fresh':''));rib.setAttribute('aria-hidden','true');head.append(rib)}
- const run=r.mode===0||r.mode===2,after=run&&!r.won?(r.lives<=1?'That was your last life. The run ends here.':'A missed stop costs a life and earns no card. '+(r.lives-1)+' left.'):r.mode===4?(r.practice?'Practice replay · no card, XP or score is recorded.':'Today’s scored attempt · '+r.history.at(-1)+' points.'):'';
- view.append(head,...r.result.map((x,i)=>{const label=v=>x.foe?'You '+Math.round(v)+' · '+E.rivals[r.ref].split(' ')[0]+' '+x.target:Math.round(v)+' / '+x.target,n=el('span',label(x.total),'tally');if(fresh)fx.countUp(n,0,x.total,label,500+i*250);return group('line'+(x.won?' won':'')+(fresh?' fresh':''),el('strong',(x.won?'✿ ':'')+x.goal),n,el('small',rowsText(x.rows)),...(x.foe?[el('small',E.rivals[r.ref].split(' ')[0]+' · '+rowsText(x.foe))]:[]))}),report(r,fresh),...(after?[el('p',after,'gift')]:[]),btn('Collect result',()=>collect(r),'primary'));
+ const run=r.mode===0||r.mode===2,after=run&&!r.won?(r.lives<=1?'That was your last life. The run ends here.':'A missed stop costs a life and earns no card. '+(r.lives-1)+' left.'):r.mode===4?(r.practice?'Practice replay · no card, XP or score is recorded.':'Today’s scored attempt · '+r.history.at(-1)+' points.'):r.mode===3?(r.won?'Night '+r.night+' held. A new hazard arrives with the next night.':'The benches failed on night '+r.night+'.'):'',pay=r.mode===0&&r.pay?'Paid '+coins(r.pay)+' for the commission.':'';
+ view.append(head,...r.result.map((x,i)=>{const label=v=>x.foe?'You '+Math.round(v)+' · '+E.rivals[r.ref].split(' ')[0]+' '+x.target:Math.round(v)+' / '+x.target,n=el('span',label(x.total),'tally');if(fresh)fx.countUp(n,0,x.total,label,500+i*250);return group('line'+(x.won?' won':'')+(fresh?' fresh':''),el('strong',(x.won?'✿ ':'')+x.goal),n,el('small',rowsText(x.rows)),...(x.foe?[el('small',E.rivals[r.ref].split(' ')[0]+' · '+rowsText(x.foe))]:[]))}),report(r,fresh),...(after?[el('p',after,'gift')]:[]),...(pay?[el('p',pay,'gift')]:[]),btn('Collect result',()=>collect(r),'primary'));
 }
-const rewardPool=r=>{const all=stock(),node=r.node;if(r.mode!==2||!node)return all;const pick=node.stall==='judge'?all.filter(p=>nurseryTier(p)>0):all.filter(p=>p.ref.some(x=>x[0]==='NFT'[node.board]));return pick.length>=3?pick:all};
+const rewardPool=r=>{const all=stock(),node=r.node;if(r.mode!==2||!node)return all;const pick=node.stall==='judge'?all.filter(p=>E.tierOf(p)>0):all.filter(p=>p.ref.some(x=>x[0]==='NFT'[node.board]));return pick.length>=3?pick:all};
 const picks=(r,list=stock())=>E.options(r,list,tools(),rankIndex()>=2?4:3);
-function advance(r){if(r.step<3){r.step++;r.phase='path'}else complete(r)}
+const pack=(r,list)=>{r.reward=picks(r,list);r.opened=false;r.phase='reward'};
+function keepsake(r){const left=Object.keys(E.keepsakes).filter(k=>!r.relics.includes(k));if(!left.length)return '';const k=left[Math.floor(E.random(r)*left.length)];r.relics.push(k);return k}
+function bank(r){const held=Math.max(0,(r.night||1)-1);s.best.conservatory=Math.max(s.best.conservatory||0,held);return held}
+function advance(r){
+ if(r.mode===3){r.phase='path';return}
+ if(r.step<3){r.step++;r.phase='path';if(r.mode===0)r.yard=mix(['rest','grow','thin','shop','event'],()=>E.random(r)).slice(0,3)}else complete(r)}
 function collect(r){
  gain(r.practice?0:r.won?(r.master?60:30):8);if(r.mode===1&&r.wins<2&&r.history.length-r.wins<2){E.begin(r,(r.board+1)%3,db,stock());update();return}
  if(r.mode===1)r.won=r.wins===2;
- if(r.won&&!r.practice){s.ribbons.push(E.modes[r.mode][0]+' · '+E.boards[r.board].name);if(r.mode===1)s.level++;if(r.mode===2&&r.step===3){s.ribbons.push('Festival Circuit · Grand marquee champion');gain(20)}}
+ if(r.won&&!r.practice){s.ribbons.push(E.modes[r.mode][0]+' · '+(r.mode===3?'night '+r.night:E.boards[r.board].name));if(r.mode===1){s.level++;if(s.level%3===0&&s.level<=9)setTimeout(()=>{fx.cue('level');note('Promoted · '+leagues[Math.min(2,s.level/3)]+' unlocked.')},500)}if(r.mode===2&&r.step===3){s.ribbons.push('Festival Circuit · Grand marquee champion');gain(20)}if(r.mode===0&&r.step===3){s.ribbons.push('Nursery Contracts · patron satisfied');gain(20)}}
+ if(r.mode===0)r.coins+=r.pay||0;
  if(r.mode===4&&!r.practice)s.daily[dayKey(r.date)]={score:r.history[0],won:r.won,beds:r.result.map(x=>[x.goal,x.total,x.target,x.won])};
  if(r.practice)complete(r);
- else if(r.won){r.reward=picks(r,rewardPool(r));r.phase='reward'}
+ else if(r.mode===3){if(r.won){r.night++;s.compost++;bank(r);const pool=Object.keys(E.houseRules).filter(k=>!['bumper','short'].includes(k)&&(k==='gale'||!r.rules.includes(k)));r.rules.push(pool[Math.floor(E.random(r)*pool.length)]);if(r.night%2===1)pack(r);else r.phase='path'}else complete(r)}
+ else if(r.won){if(r.node?.stall==='elite'&&r.mode===2){const k=keepsake(r);if(k)setTimeout(()=>note('Keepsake won · '+E.keepsakes[k][0]),400)}pack(r,rewardPool(r))}
  else if(r.mode===0||r.mode===2){r.lives--;r.losses++;if(r.lives<=0)complete(r);else advance(r)}
  else complete(r);
  update()}
-function complete(r){const run=r.mode===0||r.mode===2;r.phase='end';r.ending=r.mode===5?'Study session complete':r.mode===4?(r.practice?'Practice complete · '+r.history.at(-1)+' points':'Daily result · '+s.daily[dayKey(r.date)]?.score+' points'):run&&r.lives<=0?'Run over · out of lives after '+r.wins+' win'+(r.wins===1?'':'s'):r.wins+' match'+(r.wins===1?'':'es')+' won';fx.cue(run&&r.lives<=0?'lose':'level')}
+function complete(r){const run=r.mode===0||r.mode===2;r.phase='end';r.ending=r.mode===5?'Study session complete':r.mode===4?(r.practice?'Practice complete · '+r.history.at(-1)+' points':'Daily result · '+s.daily[dayKey(r.date)]?.score+' points'):r.mode===3?'The conservatory held for '+bank(r)+' night'+(bank(r)===1?'':'s'):run&&r.lives<=0?'Run over · out of lives after '+r.wins+' win'+(r.wins===1?'':'s'):r.wins+' match'+(r.wins===1?'':'es')+' won';fx.cue(run&&r.lives<=0?'lose':'level')}
 function draft(r){
- const loan=r.phase==='draft',deal=r.phase+':'+r.deck.length+':'+r.reward.join(),turn=deal!==dealt;dealt=deal;view.append(el('h2',loan?'Draft pair '+(r.deck.length/2+1)+' of 6':'Choose a reward'),el('p',loan?'Take two copies for this run.':r.node?E.stock[r.node.stall==='judge'?-1:r.node.board]?'A permanent card from the '+r.node.name+' · '+E.stock[r.node.board]+'.':'A permanent rare-stock card from the Grand marquee.':'Add a permanent card to your binder.'),group('picks',...r.reward.map((id,n)=>{const pick=group('pick'+(turn?' flip':''),card(id,()=>{
- if(loan){r.deck.push(id,id);if(r.deck.length<12)r.reward=E.options(r,stock(),r.deck.length<6?[]:tools());else E.begin(r,Math.floor(E.random(r)*3),db,stock())}
- else{award(id);r.deck.push(id);if(r.mode===2||r.mode===0)advance(r);else complete(r)}
- fx.cue(loan?'card':'coin');update()}),btn('Details',()=>inspect(id),'detail'));pick.style.animationDelay=n*.07+'s';return pick})));
+ const loan=r.phase==='draft',deal=r.phase+':'+r.deck.length+':'+r.reward.join(),turn=deal!==dealt||flash==='pack';dealt=deal;
+ if(loan){
+  const tally=g=>r.deck.filter(x=>db.has(x)&&E.guild(db.get(x))===g).length,care=r.deck.filter(x=>!db.has(x)).length;
+  view.append(el('h2','Draft pick '+(r.deck.length+1)+' of 12'),el('p','Keep one card of three. Two plants of one guild in a bed score extra, so watch the hints.'),...(r.rules?.length?[el('p','Today’s house rule · '+E.houseRules[r.rules[0]].join(': '),'signature')]:[]),
+  group('summary',group('chips',...Object.keys(E.guilds).map(g=>chip(E.guilds[g][0]+' ',tally(g),E.guilds[g][1],'care'+(tally(g)?'':' off'))),chip('Care cards ',care,'Tools and techniques','guard'+(care?'':' off')))),
+  group('picks',...r.reward.map((id,n)=>{const plant=db.has(id),k=plant?tally(E.guild(db.get(id))):care,pick=group('pick'+(turn?' flip':''),card(id,()=>{r.deck.push(id);if(r.deck.length<12)r.reward=E.options(r,stock(),r.deck.length<4?[]:tools());else E.begin(r,Math.floor(E.random(r)*3),db,stock());fx.cue('card');update()},'full'),el('small',plant?(k?'Joins '+k+' '+E.guilds[E.guild(db.get(id))][0]+' in your draft':'First '+E.guilds[E.guild(db.get(id))][0]+' pick'):(k>=4?'You already hold '+k+' care cards':'Care card '+(k+1)),'hint'),btn('Details',()=>inspect(id),'detail'));pick.style.animationDelay=n*.07+'s';return pick})));return}
+ const from=r.mode===3?'Salvaged from the conservatory stores.':r.node?r.node.stall==='judge'?'Rare stock from the Grand marquee.':'From the '+r.node.name+' · '+E.stock[r.node.board]+'.':'Add one card to your binder for good.';
+ if(!r.opened){const p=btn('',()=>{r.opened=true;flash='pack';r.reward.forEach((id,i)=>{const t=E.tierOf(cards.get(id));setTimeout(()=>fx.cue(t>=3?'level':t===2?'good':'card',1+i*.06),i*170)});update()},'packet');p.append(el('span','✿','seal'),el('strong','Seed packet'),el('small',r.reward.length+' cards inside · tap to open'));p.dataset.k='packet';view.append(el('h2','You earned a seed packet'),el('p',from),p);return}
+ view.append(el('h2','Keep one card'),el('p',from),group('picks',...r.reward.map((id,n)=>{const t=E.tierOf(cards.get(id)),pick=group('pick'+(turn?' flip glow'+t:''),card(id,()=>{award(id);r.deck.push(id);delete r.opened;note(name(id)+' added to your binder and run deck.');if(r.mode===5)complete(r);else advance(r);fx.cue('coin');update()},'full'),btn('Details',()=>inspect(id),'detail'));pick.style.animationDelay=n*.17+'s';return pick})));
 }
 function enter(r,node,j){
- const go=()=>{r.route.push(j);r.node=node;r.ref=node.ref;E.begin(r,node.board,db,stock());fx.cue('whoosh');dlg.close();update();window.scrollTo(0,0)};
+ const go=()=>{r.route.push(j);r.node=node;r.ref=node.ref;r.elite=node.stall==='elite';r.rules=node.rule?[node.rule]:[];E.begin(r,node.board,db,stock());fx.cue('whoosh');dlg.close();update();window.scrollTo(0,0)};
  if(node.stall==='tool'){const t=tools();if(t.length){const id=t[Math.floor(E.random(r)*t.length)];r.deck.push(id);note(name(id)+' added to your run deck.')}go()}
  else if(node.stall==='rest'){if(r.losses>0){r.lives++;r.losses--;note('A life recovered at the tea tent.')}go()}
- else if(node.stall==='thin')dialog('Potting bench · thin your run deck',el('p','Remove one card for the rest of this run, or keep them all.'),...Array.from(new Set(r.deck)).map(id=>btn(name(id)+' ×'+r.deck.filter(x=>x===id).length,()=>{r.deck.splice(r.deck.indexOf(id),1);go()},'',db.has(id)&&r.deck.filter(x=>db.has(x)).length<=1)),btn('Keep every card',go,'primary'));
+ else if(node.stall==='treasure'){const k=keepsake(r);go();if(k)note('Keepsake · '+E.keepsakes[k][0]+': '+E.keepsakes[k][1])}
+ else if(node.stall==='thin')thin(r,'Potting bench · thin your run deck',go);
  else if(node.stall==='exam'){let qs=[];try{qs=questions(r,['Nursery/Landscape','Floriculture','Forestry'][node.board],'All event skills',1)}catch{}
   if(!qs.length){note('No exam question fits your packs, so the match begins.');go();return}
-  r.route.push(j);r.node=node;r.ref=node.ref;r.pending=node.board;r.qs=qs;r.index=0;r.hits=0;r.phase='study';update()}
+  r.route.push(j);r.node=node;r.ref=node.ref;r.elite=false;r.rules=[];r.pending=node.board;r.qs=qs;r.index=0;r.hits=0;r.phase='study';update()}
  else go();
 }
+function thin(r,title,then){dialog(title,el('p','Remove one card for the rest of this run, or keep them all.'),...Array.from(new Set(r.deck)).map(id=>btn(name(id)+' ×'+r.deck.filter(x=>x===id).length,()=>{r.deck.splice(r.deck.indexOf(id),1);then()},'',db.has(id)&&r.deck.filter(x=>db.has(x)).length<=1)),btn('Keep every card',then,'primary'))}
+function cultivate(r,title,then,random=false){const ids=Array.from(new Set(r.deck)).filter(id=>!r.grown.includes(id));if(random){const id=ids[Math.floor(E.random(r)*ids.length)];if(id){r.grown.push(id);note(name(id)+' is cultivated for this run.')}then();return}
+ dialog(title,el('p','Cultivated plants score +1 when planted; other cards also draw a card. This lasts for the run.'),...ids.map(id=>btn(name(id),()=>{r.grown.push(id);fx.cue('level');then()})),btn('Skip',then))}
+const yards={rest:['Tea break','Recover a life, or pocket 15 coins if none is missing.'],grow:['Potting shed','Cultivate one card for the rest of the run.'],thin:['Compost heap','Remove one card from the run deck.'],shop:['Plant market','Spend coins on cards, a keepsake or services.'],event:['Along the lane','Something unexpected. Two choices.']};
+const lanes=[
+ ['A neighbour leans over the wall with a tray of rooted cuttings.',['Take the cuttings · gain an uncommon plant, pay 10 coins',r=>{const list=stock().filter(p=>E.tierOf(p)===1),p=list[Math.floor(E.random(r)*list.length)];if(p){award(p.id);r.deck.push(p.id);r.coins=Math.max(0,r.coins-10);note(p.n+' joins your run deck and binder.')}}],['Sell her your spare pots · +15 coins',r=>{r.coins+=15}]],
+ ['An old greenhouse is being cleared before a storm.',['Carry off a keepsake · the next client is judged under a Gale warning',r=>{const k=keepsake(r);r.curse='gale';if(k)note('Keepsake · '+E.keepsakes[k][0])}],['Walk on · +10 coins',r=>{r.coins+=10}]],
+ ['A load of well-rotted compost has been left at the gate.',['Dig it in · cultivate a random card for this run',r=>cultivate(r,'',()=>{},true)],['Barrow it home · +2 compost for your binder',()=>{s.compost+=2}]]
+];
+const prices=[15,25,40,60];
+function nextClient(r){delete r.shop;delete r.event;delete r.yard;r.ref=(r.ref+1)%3;r.rules=[...(r.step===3&&r.patron?[r.patron]:[]),...(r.curse?[r.curse]:[])];delete r.curse;E.begin(r,(r.board+1)%3,db,stock());fx.cue('whoosh');dlg.close();update();window.scrollTo(0,0)}
+function market(r){
+ const m=r.shop,buy=(cost,fn)=>()=>{if(r.coins<cost)return;r.coins-=cost;fn();fx.cue('coin');dlg.close();update()};
+ view.append(el('h2','Plant market'),el('p','Coins '+coins(r.coins)+' · everything bought here is yours to keep.'),
+ group('picks',...m.cards.map((id,i)=>{const cost=prices[E.tierOf(cards.get(id))],sold=m.sold.includes(i);return group('pick',card(id,()=>inspect(id),'full'),btn(sold?'Sold':'Buy · '+coins(cost),buy(cost,()=>{m.sold.push(i);award(id);r.deck.push(id)}),'primary',sold||r.coins<cost))})),
+ ...(m.relic?[group('line',el('strong','Keepsake · '+E.keepsakes[m.relic][0]),el('small',E.keepsakes[m.relic][1]),btn('Buy · '+coins(45),buy(45,()=>{r.relics.push(m.relic);m.relic=''}),'',r.coins<45))]:[]),
+ group('actions',btn('Cultivate a card · '+coins(25),()=>{if(r.coins>=25)cultivate(r,'Market potting bench',()=>{r.coins-=25;dlg.close();update()})},'',r.coins<25),btn('Remove a card · '+coins(20),()=>{if(r.coins>=20){const n=r.deck.length;thin(r,'Market compost heap',()=>{if(r.deck.length<n)r.coins-=20;dlg.close();update()})}},'',r.coins<20)),
+ btn('Leave the market',()=>nextClient(r),'primary'));
+}
+const leagues=['Village show','County show','National show'];
 function path(r){
- if(r.examPicks){view.append(el('h2','Field exam reward'),el('p','Choose a card for your traveling deck.'),group('picks',...r.examPicks.map(id=>card(id,()=>{r.deck.push(id);delete r.examPicks;E.begin(r,r.pending??r.node?.board??2,db,stock());delete r.pending;fx.cue('coin');update()}))));return}
- view.append(el('h2',r.mode===0?'Choose your next client':'Festival map'),el('p','Stop '+r.step+' of 3 · lives '+hearts(r)));
- function next(i){r.ref=(r.ref+1)%3;E.begin(r,i,db,stock());fx.cue('whoosh');update()}
- if(r.mode===0){const target=m=>E.brief({...r,master:m});
- for(const [i,b] of E.boards.entries())view.append(btn(b.name+' · target '+target(false)+' per bed',()=>{r.master=false;next(i)}));
- if(rankIndex()>=1)view.append(btn('Master commission · target '+target(true)+', double XP',()=>{r.master=true;next((r.board+1)%3)}));else view.append(el('small','Master commissions open at 60 XP.'));return}
+ if(r.examPicks){view.append(el('h2','Field exam reward'),el('p','Choose a card for your traveling deck.'),group('picks',...r.examPicks.map(id=>group('pick',card(id,()=>{r.deck.push(id);delete r.examPicks;r.elite=false;r.rules=[];E.begin(r,r.pending??r.node?.board??2,db,stock());delete r.pending;fx.cue('coin');update()},'full')))));return}
+ if(r.mode===3){const next=E.brief(r);view.append(group('finale',el('h2','Night '+(r.night-1)+' held'),el('p','Best streak · '+(s.best.conservatory||0)+' · +1 compost for your binder')),el('h2','Night '+r.night+' · each bench must score '+next),el('p','A new hazard settles in and stays for the rest of the run.'),group('hazards',...r.rules.map((k,i)=>{const row=group('line'+(i===r.rules.length-1?' new':''),el('strong',(i===r.rules.length-1?'New · ':'')+E.houseRules[k][0]),el('small',E.houseRules[k][1]));return row})),
+  btn('Face night '+r.night,()=>{E.begin(r,(r.board+1)%3,db,stock());fx.cue('whoosh');update();window.scrollTo(0,0)},'primary'),btn('Bank the streak and leave',()=>{complete(r);update()}));return}
+ if(r.mode===0){
+  if(r.shop){market(r);return}
+  if(r.event!==undefined){const [text,...choices]=lanes[r.event]||lanes[0];view.append(el('h2','Along the lane'),el('p',text),...choices.map(([label,fn])=>btn(label,()=>{fn(r);nextClient(r)})));return}
+  r.yard??=['rest','shop','grow'];const boss=r.step===3&&r.patron;
+  view.append(el('h2','The nursery yard'),el('p','Before stop '+r.step+' of 3 · lives '+hearts(r)+' · coins '+coins(r.coins)),el('p',(boss?'Final client · the patron judges under ':'The patron at stop 3 judges under ')+E.houseRules[r.patron||'gale'].join(': ')+(r.curse?' Next client also: '+E.houseRules[r.curse][0]+'.':''),'signature'),el('p','Choose one stop, then the next client (target '+E.brief(r)+' per bed'+(r.master?', master +2':'')+').'));
+  const node=el('div','','yard');
+  for(const k of r.yard){const b=btn('',()=>{
+   if(k==='rest'){if(r.losses>0){r.lives++;r.losses--}else r.coins+=15;nextClient(r)}
+   else if(k==='grow')cultivate(r,'Potting shed',()=>nextClient(r));
+   else if(k==='thin')thin(r,'Compost heap · thin your run deck',()=>nextClient(r));
+   else if(k==='shop'){const left=Object.keys(E.keepsakes).filter(x=>!r.relics.includes(x));r.shop={cards:E.options(r,stock(),tools(),3),relic:left[Math.floor(E.random(r)*left.length)]||'',sold:[]};delete r.yard;update()}
+   else{r.event=Math.floor(E.random(r)*lanes.length);delete r.yard;update()}},'node');b.dataset.k='yard'+k;b.append(el('span',{rest:'☕',grow:'✚',thin:'♻',shop:'◉',event:'?'}[k],'glyph'),group('caption',el('strong',yards[k][0]),el('small',yards[k][1])));node.append(b)}
+  view.append(node);
+  if(rankIndex()>=1){const m=btn((r.master?'✔ ':'')+'Master commission · targets +2, double XP',()=>{r.master=!r.master;update()});m.setAttribute('aria-pressed',String(!!r.master));view.append(m)}else view.append(el('small','Master commissions open at 60 XP.'));return}
+ view.append(el('h2','Festival map'),el('p','Stop '+r.step+' of 3 · lives '+hearts(r)+(r.relics.length?' · keepsakes '+r.relics.map(k=>E.keepsakes[k][0]).join(', '):'')));
  const map=el('ol','','map');map.setAttribute('aria-label','Festival route');
  r.map.forEach((stop,k)=>{const li=el('li','',k<r.step-1?'done':k===r.step-1?'now':'ahead');li.append(el('small',k===2?'Final':'Stop '+(k+1)));
-  stop.forEach((node,j)=>{const taken=r.route[k]===j,open=k===r.step-1,b=btn('',()=>enter(r,node,j),'node'+(taken?' taken':''),!open);b.dataset.k='node'+k+j;
-   b.append(atlas(12+node.ref,4,4,'fieldkit.webp','portrait'),group('caption',el('strong',node.name),el('small',E.boards[node.board].name+' · vs '+E.rivals[node.ref].split(' · ')[0]),el('small',E.stalls[node.stall][0]+' · '+E.stalls[node.stall][1],'gift'),el('small','Reward · '+(node.stall==='judge'?'rare stock':E.stock[node.board]))));
+  stop.forEach((node,j)=>{const taken=r.route[k]===j,open=k===r.step-1,b=btn('',()=>enter(r,node,j),'node '+node.stall+(taken?' taken':''),!open);b.dataset.k='node'+k+j;
+   b.append(atlas(12+node.ref,4,4,'fieldkit.webp','portrait'),group('caption',el('strong',node.name),el('small',E.boards[node.board].name+' · vs '+E.rivals[node.ref].split(' · ')[0]),el('small',E.stalls[node.stall][0]+' · '+E.stalls[node.stall][1],'gift'),...(node.rule?[el('small','House rule · '+E.houseRules[node.rule].join(': '),'gift')]:[]),el('small','Reward · '+(node.stall==='judge'?'rare stock':E.stock[node.board])+(node.stall==='elite'?' + keepsake':''))));
    if(k<r.step-1)b.setAttribute('aria-label',node.name+(taken?', visited':', not taken'));li.append(b)});map.append(li)});
  view.append(map);
 }
@@ -288,18 +356,36 @@ function study(r){
  delete r.feedback;if(++r.index<r.qs.length){update();return}
  gain(r.hits*5);if(r.mode===2){if(r.hits){r.examPicks=picks(r,rewardPool(r));r.phase='path';}else{E.begin(r,r.pending??r.node?.board??2,db,stock());delete r.pending}}
  else if(r.hits){const track=events.find(e=>e.name===r.subject)?.track;
- const linked=stock().filter(p=>!track||p.ref.some(ref=>ref.startsWith(track)));r.reward=picks(r,linked.length?linked:stock());r.phase='reward'}else complete(r);
+ const linked=stock().filter(p=>!track||p.ref.some(ref=>ref.startsWith(track)));s.compost+=r.hits;pack(r,linked.length?linked:stock())}else complete(r);
  update()},'primary'));
 }
+let deckFilter='All',deckSort='Rarity';
+function bars(title,rows){const max=Math.max(1,...rows.map(x=>x[1])),box=group('bars');box.append(el('small',title));for(const [label,n] of rows){const row=group('barrow'),fill=el('i');fill.style.width=n/max*100+'%';row.append(el('span',label),group('track',fill),el('b',String(n)));box.append(row)}box.setAttribute('role','group');box.setAttribute('aria-label',title+': '+rows.map(x=>x[0]+' '+x[1]).join(', '));return box}
+function advice(ids){
+ const ps=ids.filter(id=>db.has(id)).map(id=>db.get(id)),count=g=>ps.filter(p=>E.guild(p)===g).length,top=Object.keys(E.guilds).sort((a,b)=>count(b)-count(a))[0],spare=Object.keys(s.owned).filter(id=>db.has(id)&&E.guild(db.get(id))===top&&!ids.includes(id)).length,out=[];
+ if(ps.length<6)out.push('Only '+ps.length+' plants: beds may sit empty. Aim for 7 to 9.');
+ if(ids.length-ps.length<2)out.push('Fewer than two care cards: you will have little answer to stress.');
+ out.push(count(top)>=4?'Leaning '+E.guilds[top][0]+' ('+count(top)+'). '+E.guilds[top][1]+(spare?' '+spare+' more in your binder.':' Open packets to find more.'):'No guild has four plants yet. Two of one guild in a bed score +1, three +2: pick a guild and swap towards it.');
+ return out}
 function deckView(){
- const effective=buildNow();view.append(group('bar',el('h1','Your deck'),btn('Recipes',recipes)),el('p',s.deck.length+' slots · tap a card to replace it. '+(effective.join()!==s.deck.join()?'Loaner substitutes fill slots outside your current packs.':'')));
- if(addSlot!==null){const ids=Object.keys(s.owned).filter(id=>s.deck.filter((x,i)=>i!==addSlot&&x===id).length<s.owned[id]);
- view.append(el('h2','Replace '+name(s.deck[addSlot])),btn('Cancel',()=>{addSlot=null;render()}),group('library',...ids.map(id=>card(id,()=>{s.deck[addSlot]=id;addSlot=null;fx.cue('card');update()}))));return}
- view.append(group('library',...s.deck.map((id,i)=>{const b=card(id,()=>{addSlot=i;render()});b.dataset.k='slot'+i;return b})));
+ const effective=buildNow(),ids=s.deck,ps=ids.filter(id=>db.has(id)).map(id=>db.get(id)),tier=t=>ids.filter(id=>E.tierOf(cards.get(id))===t).length;
+ view.append(group('bar',el('h1','Your deck'),btn('Recipes & codes',recipes)),
+ group('summary',el('p',ids.length+' cards · '+ps.length+' plants · '+(ids.length-ps.length)+' tools & care · '+ids.filter(id=>s.grown[id]).length+' cultivated · compost '+s.compost),
+  group('pair',bars('Guilds',Object.keys(E.guilds).map(g=>[E.guilds[g][0],ps.filter(p=>E.guild(p)===g).length])),bars('Layers',['Canopy','Middle','Front'].map(l=>[l,ps.filter(p=>E.trait(p).startsWith(l)).length]))),
+  group('chips',...E.tiers.map(([n,g],t)=>chip(g+' '+n+' ',tier(t),n,'tier t'+t+(tier(t)?'':' off')))),...advice(ids).map(t=>el('small',t,'hint'))));
+ if(effective.join()!==s.deck.join())view.append(el('small','Loaner substitutes fill slots outside your current packs.'));
+ if(addSlot!==null){
+  const fits=id=>{const p=cards.get(id),plant=db.has(id);return deckFilter==='All'||deckFilter==='Plants'&&plant||deckFilter==='Tools & care'&&!plant||plant&&E.guilds[E.guild(p)][0]===deckFilter||E.tiers[E.tierOf(p)][0]===deckFilter};
+  const order={Rarity:(a,b)=>E.tierOf(cards.get(b))-E.tierOf(cards.get(a))||name(a).localeCompare(name(b)),Name:(a,b)=>name(a).localeCompare(name(b)),Guild:(a,b)=>(db.has(a)?E.guild(db.get(a)):'~').localeCompare(db.has(b)?E.guild(db.get(b)):'~')||name(a).localeCompare(name(b))}[deckSort];
+  const list=Object.keys(s.owned).filter(id=>cards.has(id)&&s.deck.filter((x,i)=>i!==addSlot&&x===id).length<s.owned[id]),shown=list.filter(fits).sort(order);
+  view.append(group('bar',el('h2','Replace '+name(s.deck[addSlot])),btn('Cancel',()=>{addSlot=null;render()})),group('pair',select('Show',['All','Plants','Tools & care',...Object.values(E.guilds).map(g=>g[0]),...E.tiers.map(t=>t[0])],deckFilter,v=>{deckFilter=v;render()}),select('Sort',['Rarity','Name','Guild'],deckSort,v=>{deckSort=v;render()})),el('small',shown.length+' of '+list.length+' available cards'),group('library',...shown.map(id=>card(id,()=>{s.deck[addSlot]=id;addSlot=null;fx.cue('card');update()}))));return}
+ view.append(el('small','Tap a card to swap it. Open a card in the Binder to cultivate it with compost.'),group('library',...s.deck.map((id,i)=>{const b=card(id,()=>{addSlot=i;render();window.scrollTo(0,0)});b.dataset.k='slot'+i;return b})));
 }
 function buildNow(){return E.build(s,stock())}
-function recipes(){const field=el('input');field.placeholder='Name this deck';field.maxLength=50;field.setAttribute('aria-label','Recipe name');const names=Object.keys(s.recipes);
- dialog('Deck recipes',field,btn('Save recipe',()=>{const n=field.value.trim();if(!n||['__proto__','constructor','prototype'].includes(n))return;Object.defineProperty(s.recipes,n,{value:[...s.deck],configurable:true,enumerable:true,writable:true});save();recipes()}),...names.map(n=>btn('Equip '+n,()=>{s.deck=[...s.recipes[n]];dlg.close();update()})))}
+const deckCode=ids=>'DOG1-'+btoa(ids.join(','));
+function readCode(text){try{const ids=atob(text.trim().replace(/^DOG1-/,'')).split(',');if(ids.length!==12||!ids.every(id=>cards.has(id)))return 'That code does not describe a 12-card deck.';const short=[...new Set(ids)].filter(id=>ids.filter(x=>x===id).length>(s.owned[id]||0));if(short.length)return 'You do not own enough copies of '+short.slice(0,3).map(name).join(', ')+(short.length>3?' and others':'')+'.';s.deck=ids;return ''}catch{return 'That is not a deck code.'}}
+function recipes(){const field=el('input');field.placeholder='Name this deck';field.maxLength=50;field.setAttribute('aria-label','Recipe name');const names=Object.keys(s.recipes),code=el('input');code.value=deckCode(s.deck);code.setAttribute('aria-label','Deck code');
+ dialog('Deck recipes',field,btn('Save recipe',()=>{const n=field.value.trim();if(!n||['__proto__','constructor','prototype'].includes(n))return;Object.defineProperty(s.recipes,n,{value:[...s.deck],configurable:true,enumerable:true,writable:true});save();recipes()}),...names.map(n=>btn('Equip '+n,()=>{s.deck=[...s.recipes[n]];dlg.close();update()})),el('h3','Deck code'),el('small','Share this code, or paste a friend’s code and load it. You need to own the cards.'),code,group('actions',btn('Copy code',async()=>{try{await navigator.clipboard.writeText(deckCode(s.deck));note('Deck code copied.')}catch{code.select();note('Select and copy the code above.')}}),btn('Load pasted code',()=>{const err=readCode(code.value);if(err)note(err);else{dlg.close();update();note('Deck loaded from code.')}})))}
 // Copies beyond two (or beyond what the deck uses) are spares that can be traded at the swap table.
 const spares=()=>Object.entries(s.owned).map(([id,n])=>[id,n-Math.max(2,s.deck.filter(x=>x===id).length)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
 function swap(){
@@ -311,13 +397,15 @@ function swap(){
 function binder(){
  view.append(group('bar',el('h1','Card binder'),el('b',Object.keys(s.owned).length+' / '+cards.size)));
  const all=[...cards.values()],spare=spares().reduce((n,x)=>n+x[1],0);
+ const tierRow=t=>{const list=all.filter(p=>E.tierOf(p)===t),have=list.filter(p=>s.owned[p.id]).length,row=group('barrow'),fill=el('i','','t'+t);fill.style.width=(list.length?have/list.length*100:0)+'%';row.append(gem(t,true),group('track',fill),el('b',have+' / '+list.length));row.setAttribute('role','group');row.setAttribute('aria-label',E.tiers[t][0]+': '+have+' of '+list.length+' collected');return row};
+ view.append(group('summary',el('small','Collection by rarity · compost '+s.compost),group('bars',...E.tiers.map((_,t)=>tierRow(t)))));
  view.append(disclose('Collections · '+Object.keys(s.sets).length+' / '+E.collections.length+' complete',...E.collections.map(c=>{const n=all.filter(p=>s.owned[p.id]&&c.test(p)).length;return group('line'+(n>=c.need?' won':''),el('strong',(n>=c.need?'✿ ':'')+c.name),el('span',Math.min(n,c.need)+' / '+c.need),el('small',c.perk+' Completing it also pays 25 XP.'))})),
- disclose('Swap table · '+spare+' spare cop'+(spare===1?'y':'ies'),el('p','Copies beyond two of a card (or beyond what your deck uses) are spares. Trade two spares for a plant you have not discovered; every third swap looks for limited or rare stock.'),btn('Trade 2 spares for a new plant',swap,'primary',spare<2)));
+ disclose('Swap table · '+spare+' spare cop'+(spare===1?'y':'ies'),el('p','Copies beyond two of a card (or beyond what your deck uses) are spares. Trade two spares for a plant you have not discovered; every third swap looks for uncommon or better stock. Or compost one spare for 2 compost to cultivate cards.'),btn('Trade 2 spares for a new plant',swap,'primary',spare<2),btn('Compost 1 spare · +2 compost',()=>{const top=spares()[0];if(!top)return;s.owned[top[0]]--;s.compost+=2;fx.cue('water');update();note('One spare '+name(top[0])+' composted.')},'',spare<1)));
  const input=el('input');input.type='search';input.placeholder='Search name or field mark';input.setAttribute('aria-label','Search cards');input.value=binderTerm;const results=el('div');const redraw=()=>{
- const term=binderTerm.toLowerCase(),all=[...cards.values()].filter(p=>(binderKind!=='Collected'||s.owned[p.id])&&(binderKind!=='Cases'||p.type==='Case')&&(binderKind!=='Tools & care'||(p.type&&p.type!=='Case'))&&[p.n,p.s,p.clue,db.has(p.id)?E.power(p):''].some(v=>v?.toLowerCase().includes(term)));
+ const term=binderTerm.toLowerCase(),all=[...cards.values()].filter(p=>(binderKind!=='Collected'||s.owned[p.id])&&(binderKind!=='Cases'||p.type==='Case')&&(binderKind!=='Tools & care'||(p.type&&p.type!=='Case'))&&(!E.tiers.some(t=>t[0]===binderKind)||E.tiers[E.tierOf(p)][0]===binderKind)&&[p.n,p.s,p.clue,db.has(p.id)?E.power(p)+' '+E.guilds[E.guild(p)][0]:''].some(v=>v?.toLowerCase().includes(term)));
  const pages=Math.max(1,Math.ceil(all.length/18));binderPage=Math.min(binderPage,pages-1);
  results.replaceChildren(group('bar',btn('Previous',()=>{binderPage--;redraw()},'',binderPage===0),el('small',(binderPage+1)+' / '+pages+' · '+all.length+' cards'),btn('Next',()=>{binderPage++;redraw()},'',binderPage+1>=pages)),group('library',...all.slice(binderPage*18,binderPage*18+18).map(p=>{const b=card(p.id,()=>inspect(p.id));b.append(el('small',s.owned[p.id]?'Owned ×'+s.owned[p.id]:'Undiscovered'));b.setAttribute('aria-label',b.getAttribute('aria-label')+'. '+(s.owned[p.id]?'Owned, '+s.owned[p.id]+(s.owned[p.id]===1?' copy':' copies'):'Undiscovered'));return b})))};
- input.oninput=()=>{binderTerm=input.value;binderPage=0;redraw()};view.append(input,select('Pages',['Collected','All cards','Tools & care','Cases'],binderKind,v=>{binderKind=v;binderPage=0;redraw()}),results);redraw();
+ input.oninput=()=>{binderTerm=input.value;binderPage=0;redraw()};view.append(input,select('Pages',['Collected','All cards','Tools & care','Cases',...E.tiers.map(t=>t[0])],binderKind,v=>{binderKind=v;binderPage=0;redraw()}),results);redraw();
 }
 function settings(){
  const cfg=structuredClone(s.settings),locked=!!s.run;delete cfg.sound;
