@@ -242,7 +242,7 @@ export function shelter(r){if(!canShelter(r))return false;r.beds[r.target].guard
 export const versus=r=>[1,2,4].includes(r.mode);
 // Contracts and Conservatory judge against a brief that rises with each stop, the difficulty and the grower's rank.
 // Simulation showed a ranked-up grower fell under 45% at the last stop, so rank does not raise the final brief.
-export function brief(r){return (r.mode===3?7+Math.floor((r.night||1)/2):6+(r.step||1))+(r.difficulty==='Advanced'?1:r.difficulty==='Middle school'?-2:0)+(r.master?2:0)+(r.mode===0&&(r.step||1)>=3?0:r.tier||0)}
+export function brief(r){return (r.mode===3?8+Math.floor(((r.night||1)-1)/2):7+(r.step||1))+(r.difficulty==='Advanced'?1:r.difficulty==='Middle school'?-2:0)+(r.master?2:0)+(r.mode===0&&(r.step||1)>=3?0:r.tier||0)}
 export function tally(r,db){
  return r.beds.map((b,i)=>{const goal=boards[r.board].beds[i],site=boards[r.board].sites[i],mods={hosepipe:ruled(r,'hosepipe')},own=score(b,goal,db,site,-1,{...mods,skep:r.relics?.includes('skep'),purist:ruled(r,'purist')}),foe=versus(r)?score(r.foe[i],goal,db,site,r.ref,mods):null,target=foe?foe.total:brief(r);return {goal,...own,target,foe:foe?.rows,won:foe?own.total>target:own.total>=target}});
 }

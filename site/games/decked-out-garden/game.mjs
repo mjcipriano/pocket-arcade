@@ -47,13 +47,13 @@ function picture(id){const i=artIDs.indexOf(id);if(i>=0)return atlas(i,4,3,'spec
  const k=['mildew','aphids','wet','mites','rust','scorch','mulch','drain','wire','divide','scout','stake'].indexOf(id);return atlas(k<0?15:k,4,4,'fieldkit.webp','plate')}
 const name=id=>cards.get(id)?.n||id;
 const grownIn=id=>s.run&&s.run.mode!==4?!!s.run.grown?.includes(id):!s.run&&!!s.grown[id];
-function gem(t,label=false){const g=el('span',E.tiers[t][1]+(label?' '+E.tiers[t][0]:''),'gem t'+t);g.setAttribute('aria-hidden','true');return g}
+function gem(t,label=false){const g=el('span',E.tiers[t][1],'gem t'+t);if(label)g.append(el('em',' '+E.tiers[t][0]));g.setAttribute('aria-hidden','true');return g}
 // Card face: cost and rarity mark over the art, then name, type line and ability. Sizes: mini (hand), std (grids), full (packs and details).
 function card(id,action,size='std'){
  size=size===true?'mini':size||'std';
  const p=cards.get(id),plant=db.has(id),t=E.tierOf(p),grown=grownIn(id),g=plant?E.guild(p):'',b=btn('',action,'card t'+t+' '+size+(grown?' grown':'')),price=el('span',String(E.cost(id)),'cost');
- price.setAttribute('aria-hidden','true');
- b.append(group('art',picture(id),price,gem(t,size!=='mini')),el('strong',p.n+(grown?' ＋':'')),el('small',plant?E.guilds[g][0]+' · '+E.trait(p).split(' · ')[0]:p.type+(p.type==='Tool'?' · Returns':''),'kind'),el('small',plant?'✦ '+E.abilities[E.ability(p)][0]:E.cost(id)?'':'Quick · free to play','gift'));
+ price.setAttribute('aria-hidden','true');b.dataset.tier=E.tiers[t][0];
+ b.append(group('art',picture(id),price,gem(t,size!=='mini')),el('strong',p.n+(grown?' ＋':'')),el('small',plant?E.guilds[g][0]+(size==='mini'?'':' · '+E.trait(p).split(' · ')[0]):p.type+(p.type==='Tool'&&size!=='mini'?' · Returns':''),'kind'),el('small',plant?'✦ '+E.abilities[E.ability(p)][0]:E.cost(id)?'':'Quick · free to play','gift'));
  if(size==='full')b.append(el('small',plant?E.abilities[E.ability(p)][1]:p.clue,'rules'));
  b.setAttribute('aria-label',[p.n+(grown?', cultivated':''),E.tiers[t][0]+(plant?' plant card':' '+p.type.toLowerCase()+' card')+', costs '+E.cost(id)+' action'+(E.cost(id)===1?'':'s'),plant?E.guilds[g][0]+' guild, '+E.trait(p).replaceAll(' · ',', '):'',plant?E.power(p).replace(' · ',': '):p.clue,plant&&t?E.rarity(p):''].filter(Boolean).map(x=>x.replace(/\.$/,'')).join('. '));return b}
 function sprout(id,size){const p=db.get(id),t=E.tierOf(p),w=el('span','','sprout t'+t);w.append(icon(p,false,size));if(t>1)w.append(gem(t));return w}
@@ -290,7 +290,7 @@ function draft(r){
   group('picks',...r.reward.map((id,n)=>{const plant=db.has(id),k=plant?tally(E.guild(db.get(id))):care,pick=group('pick'+(turn?' flip':''),card(id,()=>{r.deck.push(id);if(r.deck.length<12)r.reward=E.options(r,stock(),r.deck.length<4?[]:tools());else E.begin(r,Math.floor(E.random(r)*3),db,stock());fx.cue('card');update()},'full'),el('small',plant?(k?'Joins '+k+' '+E.guilds[E.guild(db.get(id))][0]+' in your draft':'First '+E.guilds[E.guild(db.get(id))][0]+' pick'):(k>=4?'You already hold '+k+' care cards':'Care card '+(k+1)),'hint'),btn('Details',()=>inspect(id),'detail'));pick.style.animationDelay=n*.07+'s';return pick})));return}
  const from=r.mode===3?'Salvaged from the conservatory stores.':r.node?r.node.stall==='judge'?'Rare stock from the Grand marquee.':'From the '+r.node.name+' · '+E.stock[r.node.board]+'.':'Add one card to your binder for good.';
  if(!r.opened){const p=btn('',()=>{r.opened=true;flash='pack';r.reward.forEach((id,i)=>{const t=E.tierOf(cards.get(id));setTimeout(()=>fx.cue(t>=3?'level':t===2?'good':'card',1+i*.06),i*170)});update()},'packet');p.append(el('span','✿','seal'),el('strong','Seed packet'),el('small',r.reward.length+' cards inside · tap to open'));p.dataset.k='packet';view.append(el('h2','You earned a seed packet'),el('p',from),p);return}
- view.append(el('h2','Keep one card'),el('p',from),group('picks',...r.reward.map((id,n)=>{const t=E.tierOf(cards.get(id)),pick=group('pick'+(turn?' flip glow'+t:''),card(id,()=>{award(id);r.deck.push(id);delete r.opened;note(name(id)+' added to your binder and run deck.');if(r.mode===5)complete(r);else advance(r);fx.cue('coin');update()},'full'),btn('Details',()=>inspect(id),'detail'));pick.style.animationDelay=n*.17+'s';return pick})));
+ view.append(el('h2','Keep one card'),el('p',from),group('picks',...r.reward.map((id,n)=>{const t=E.tierOf(cards.get(id)),pick=group('pick'+(turn?' flip glow'+t:''),card(id,()=>{award(id);r.deck.push(id);delete r.opened;note(name(id)+' added to your binder and run deck.');if([0,2,3].includes(r.mode))advance(r);else complete(r);fx.cue('coin');update()},'full'),btn('Details',()=>inspect(id),'detail'));pick.style.animationDelay=n*.17+'s';return pick})));
 }
 function enter(r,node,j){
  const go=()=>{r.route.push(j);r.node=node;r.ref=node.ref;r.elite=node.stall==='elite';r.rules=node.rule?[node.rule]:[];E.begin(r,node.board,db,stock());fx.cue('whoosh');dlg.close();update();window.scrollTo(0,0)};
