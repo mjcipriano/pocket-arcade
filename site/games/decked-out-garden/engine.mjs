@@ -47,7 +47,7 @@ export const collections=[
 export function perks(s,all){const have=c=>all.filter(p=>s.owned[p.id]&&c.test(p)).length>=c.need,out={turf:[],rank:rankOf(s.xp)};for(const c of collections)if(have(c)){if(c.kind)out.turf.push(c.kind);else out[c.id]=true}return out}
 export function random(r){r.seed=(Math.imul(r.seed,1664525)+1013904223)>>>0;return r.seed/4294967296}
 const shuffled=(r,arr)=>mix(arr,()=>random(r));
-export function fresh(){return {version:1,xp:0,owned:{},deck:[],recipes:{},ribbons:[],daily:{},missed:[],level:0,settings:{lists:[],custom:[],packs:[...subjects],difficulty:'Standard',strict:true},run:null,guide:0,sets:{},swaps:0,grown:{},compost:0,best:{},packets:0}}
+export function fresh(){return {version:1,xp:0,owned:{},deck:[],recipes:{},ribbons:[],daily:{},missed:[],level:0,settings:{lists:[],custom:[],packs:[...subjects],difficulty:'Standard',strict:true},run:null,guide:0,sets:{},swaps:0,grown:{},compost:0,best:{},packets:0,petals:60,packs:{mixed:1},pity:0,setRewards:{},fresh:[],firstWin:'',opening:null}}
 export function allowed(s,db,sets){
  const cfg=s.settings,selected=sets.filter(a=>cfg.lists.includes(a.id)).flatMap(a=>a.ids);
  if(cfg.lists.includes('personal'))selected.push(...cfg.custom);
@@ -207,6 +207,8 @@ export function newRun(s,mode,pool,date,seed=Date.now(),own=null){
 // Fill fields added after v1.0 so older saves and in-progress runs keep loading.
 export function migrate(s){
  s.guide??=s.xp>0||s.ribbons.length||s.run?1:0;s.sets??={};s.swaps??=0;s.grown??={};s.compost??=0;s.best??={};s.packets??=0;
+ // The wallet arrived in v3: older collections get a fair opening balance for the play they already put in.
+ s.petals??=Math.min(600,40+Math.floor(s.xp/4)+3*Object.keys(s.owned).length);s.packs??={};s.pity??=0;s.setRewards??={};s.fresh??=[];s.firstWin??='';s.opening??=null;
  const r=s.run;if(!r)return s;
  r.grown??=[];r.relics??=[];r.rules??=[];r.coins??=0;r.night??=1;r.own??={bloomed:0,grown:r.grown};r.theirs??={bloomed:0};r.tier??=0;r.heat??=0;r.lives??=2;r.losses??=0;r.perks??={turf:[],rank:0};r.history??=[];r.reward??=[];
  if(r.mode===2&&!r.map){r.map=festivalMap(r);r.route=[]}
@@ -308,3 +310,46 @@ export function endRound(r,db){
  while(r.hand.length<handSize(r)&&(r.draw.length||r.discard.length))draw(r);
  forecast(r);r.selected=null;
 }
+// ---- Sets, packs and the petal economy -------------------------------------------------
+// Every card belongs to exactly one set, fixed by its id. [name, symbol, short label, blurb]
+export const sets={
+ studio:['Cut Flower Studio','✿','Studio','Show blooms and florist’s stems.'],
+ glass:['Glasshouse Collection','◈','Glasshouse','Houseplants and tender foliage.'],
+ nursery:['Nursery Row','▦','Nursery','Landscape trees, shrubs and groundcovers.'],
+ south:['Southern Gardens','☀','Southern','Warm-climate landscape and coastal plants.'],
+ wood:['Eastern Woodland','♣','Woodland','Forest trees of the eastern and northern woods.'],
+ west:['Western Forest','▲','Western','Conifers and understory of the Pacific forests.'],
+ shed:['Potting Shed','⚒','Shed','Tools, techniques and clinic cases.']
+};
+const homes={GD:'studio',GS:'studio',A:'glass',N:'nursery',NC:'nursery',NB:'nursery',UN:'nursery',UV:'nursery',L:'south',FN:'south',FM:'south',FP:'south',FQ:'south',FR:'south',FS:'south',FT:'south',T:'wood',GX:'wood',W:'wood',OR:'west',WA:'west'};
+const placed=new Map();
+export function setOf(p){
+ if(!p)return 'nursery';if(extra.has(p.id))return 'shed';if(placed.has(p.id))return placed.get(p.id);
+ const k=String(p.id).replace(/\d.*$/,'');let h={};try{h=profile(p)||{}}catch{}
+ // Floriculture lists mix cut flowers with houseplants; unknown prefixes from a growing catalog fall back on habit.
+ const v=k==='F'?(showy(p)&&!h.indoor?'studio':'glass'):homes[k]||(['tree','conifer'].includes(p.form)?'wood':showy(p)?'studio':'nursery');
+ placed.set(p.id,v);return v}
+export const pressed=[3,6,15,40];
+export const odds=[70,22,6.5,1.5];
+// kind: mixed | premium | shed | set:<id>. [name, price, cards, promise]
+export function packInfo(kind){
+ if(kind==='mixed')return {name:'Mixed Border Packet',price:30,n:3,set:'',promise:'3 cards from any plant set'};
+ if(kind==='premium')return {name:'Show Bench Selection',price:150,n:5,set:'',promise:'5 cards · 1 Rare or better guaranteed'};
+ if(kind==='shed')return {name:'Potting Shed Kit',price:40,n:3,set:'shed',promise:'3 tools, techniques or clinic cases'};
+ const id=kind.slice(4);return {name:(sets[id]||sets.nursery)[0]+' Packet',price:60,n:5,set:sets[id]?id:'nursery',promise:'5 cards from this set · 1 Uncommon or better guaranteed'}}
+export const packKinds=['mixed',...Object.keys(sets).filter(k=>k!=='shed').map(k=>'set:'+k),'shed','premium'];
+export const featured=date=>'set:'+Object.keys(sets).filter(k=>k!=='shed')[seedOf('featured/'+date)%6];
+export const pityAt=5;
+// Rolls a pack. ctx={owned,pity}; rng returns 0..1. Half the cards are drawn from cards not yet owned when the rarity allows it.
+export function rollPack(kind,ctx,all,rng=Math.random){
+ const info=packInfo(kind),pool=all.filter(p=>info.set?setOf(p)===info.set:setOf(p)!=='shed'),ids=[],taken=new Set();
+ const due=kind!=='shed'&&(ctx.pity||0)>=pityAt;
+ const pickTier=w=>{let x=rng()*w.reduce((a,b)=>a+b,0);for(let t=0;t<4;t++){x-=w[t];if(x<0)return t}return 0};
+ for(let i=0;i<info.n;i++){
+  let t=pickTier(i===0&&(kind==='premium'||due)?[0,0,80,20]:i===0&&kind.startsWith('set:')?[0,78,18,4]:odds),list=[];
+  for(;t>=0&&!list.length;t--)list=pool.filter(p=>tierOf(p)===t&&!taken.has(p.id));
+  if(!list.length)for(t=3;t>=0&&!list.length;t--)list=pool.filter(p=>tierOf(p)===t&&!taken.has(p.id));
+  if(!list.length)break;
+  const fresh=list.filter(p=>!ctx.owned[p.id]),from=fresh.length&&rng()<.5?fresh:list,p=from[Math.floor(rng()*from.length)];ids.push(p.id);taken.add(p.id)}
+ const best=Math.max(0,...ids.map(id=>tierOf(all.find(p=>p.id===id))));
+ return {ids:ids.sort((a,b)=>tierOf(all.find(p=>p.id===a))-tierOf(all.find(p=>p.id===b))),pity:kind==='shed'?ctx.pity||0:best>=2?0:(ctx.pity||0)+1}}
