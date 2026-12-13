@@ -5,7 +5,7 @@ import {backupText,readBackup} from './backup.mjs';
 import * as R from './rules.mjs';
 import * as H from './husbandry.mjs';
 import {icon,landscape,estate,mapLocations,trailMap,awardShelf,workbench,exhibit,lifeSprite} from './art.mjs';
-import {items as idItems,lists as idLists,itemById,categoryNames} from './ident.mjs';
+import {items as idItems,lists as idLists,itemById,categoryNames,uncheckedLabel} from './ident.mjs';
 import {itemIcon} from './identart.mjs';
 import {fx} from '../../shared/feedback.mjs';
 
@@ -659,6 +659,7 @@ function specimen(p){
 let guideView='Plants',idList='all',idTerm='',idPage=0;
 function itemCard(x){
  const rows=[itemIcon(x,112),el('p',x.clue)];
+ if(x.unchecked)rows.push(el('small',uncheckedLabel,'setNote'));
  if(x.latin)rows.push(el('i',x.latin));
  if(x.use)rows.push(el('p','Use · '+x.use));
  if(x.cause)rows.push(el('p',(x.category==='beneficial'?'Role · ':'Cause · ')+x.cause+'.'));

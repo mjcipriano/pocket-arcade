@@ -34,105 +34,105 @@ const sources={
 };
 const data={
 'FL|Floriculture|Equipment and supply identification|tool':`
-301|#100 ribbon (satin, sheer, wired)|floral:ribbon:20|The widest ribbon on the list, about 4 inches across. Ribbon numbers rise with width.||Large bows for wreaths, sprays and door pieces.
-302|#3 ribbon (satin, sheer, wired)|floral:ribbon:4|Narrow ribbon about 5/8 inch wide. Ribbon numbers rise with width.||Corsage and boutonniere bows.
-303|#40 ribbon (satin, sheer, wired)|floral:ribbon:14|Wide ribbon about 2 1/2 to 2 3/4 inches across. Ribbon numbers rise with width.||Bows for large potted plants and large arrangements.
-304|#9 ribbon (satin, sheer, wired)|floral:ribbon:8|Medium ribbon just under 1 1/2 inches wide. Ribbon numbers rise with width.||Everyday bows for potted plants and arrangements.
+301|#100 ribbon (satin, sheer, wired)|floral:ribbon:20|The widest ribbon on the list, about 4 inches across. Ribbon numbers rise with width.||Large bows on outdoor decorations such as lamp posts and railings.
+302|#3 ribbon (satin, sheer, wired)|floral:ribbon:4|Narrow ribbon about 5/8 inch wide. Ribbon numbers rise with width.||Bows and trim.
+303|#40 ribbon (satin, sheer, wired)|floral:ribbon:14|Wide ribbon about 2 1/2 inches across. Ribbon numbers rise with width.||Large bows on outdoor decorations such as lamp posts and railings.
+304|#9 ribbon (satin, sheer, wired)|floral:ribbon:8|Medium ribbon about 1 1/2 inches wide; makers vary slightly. Ribbon numbers rise with width.||Bows and trim.
 305|18-gauge floral wire|floral:wire:3|Thick, stiff straight wire. The lower the gauge number, the thicker the wire.||Supports heavy stems and blooms.
-306|28-gauge floral wire|floral:wire:1|Very fine, flexible wire. The higher the gauge number, the thinner the wire.||Delicate corsage work and securing bows.
+306|28-gauge floral wire|floral:wire:1|Very fine, flexible wire. The higher the gauge number, the thinner the wire.||Fine wiring and securing bows.
 307|Anvil-and-blade pruner|tool:anvil|Hand pruner with one straight blade that closes down onto a flat plate (the anvil).||Suited to dead or woody stems; it can crush soft green stems.
 308|Backflow preventer|irrig:backflow|Valve assembly in a water line that lets water flow one way only.||Keeps fertilizer or pesticide solution from being drawn back into the clean water supply.
-309|Bouquet sleeve|floral:sleeve|Cone-shaped clear plastic or paper wrap that slides over a bunch of flowers or a potted plant.||Protects blooms in handling and transport.
-310|Bulb planter|tool:bulbplanter|Hand tool with a tapered metal cylinder, often marked for depth, that lifts out a plug of soil.||Makes a planting hole for bulbs.
+309|Bouquet sleeve|floral:sleeve|Cone-shaped wrap that slides over a bunch of flowers or a potted plant.||
+310|Bulb planter|tool:bulbplanter|Hand tool with a cylinder, often marked for depth, that lifts out a plug of soil.||Makes a planting hole for bulbs.
 311|Cardette|floral:cardette|Plastic pick with a pronged head, pushed into an arrangement or pot.||Holds the enclosure card.
-312|Cell pack containers|pot:cellpack|Thin plastic packs of joined small cells that fit into a flat.||Bedding plants are grown and sold in them.
-313|Ceramic container|pot:ceramic|Glazed, fired clay container that holds water.||Used for arrangements and as a decorative pot.
+312|Cell pack containers|pot:cellpack|Thin plastic packs of joined small cells that fit into a flat.||Bedding plants are grown in them.
+313|Ceramic container|pot:ceramic|Glazed, fired clay container.||
 314|Chemical resistant gloves|gear:gloves|Unlined, long-cuffed gloves of nitrile, neoprene or similar material.||Worn when mixing and applying pesticides; the label names the type required.
-315|Chenille stem|floral:chenille|Wire covered in short fuzzy fibers, also called a pipe cleaner.||Used in corsage and craft work; the fibers can carry water to a stem.
+315|Chenille stem|floral:chenille|Wire covered in short fuzzy fibers, also called a pipe cleaner.||Used in corsage and craft work.
 316|Coconut coir|media:coir|Brown, fibrous material made from coconut husks, sold loose or as compressed bricks.||A growing-media component that holds water and air; an alternative to peat.
 317|Compressed air sprayer|irrig:pumpsprayer|Tank with a hand pump on top, a hose and a spray wand.||Pumping pressurizes the tank to spray pesticides or other liquids.
 318|Corsage box|floral:corsagebox|Small clear or windowed box.||Packages and protects a finished corsage or boutonniere.
 319|Corsage pin|floral:pin|Long straight pin with a pearl or teardrop head.||Fastens a corsage or boutonniere to clothing.
-320|Corsage snips|tool:snips|Small, light scissors-like cutters with short blades.||Used for fine cutting in corsage and detail work.
+320|Corsage snips|tool:snips|Small scissors-like cutters.||
 321|Drip emitter, irrigation|irrig:emitter|Small plastic device that plugs into irrigation tubing and releases water a drop at a time.||Delivers a measured flow to one pot or plant.
-322|Dry foam|media:dryfoam|Firm, dense foam, usually gray or brown, that does not absorb water.||Holds dried and artificial stems.
+322|Dry foam|media:dryfoam|Firm, dense foam, usually gray, that does not absorb water.||Holds dried and artificial stems.
 323|Dust mask|gear:dustmask|Light cup-shaped mask over the nose and mouth, held by elastic bands.||Filters nuisance dust such as peat and perlite; it does not protect against pesticide vapors.
-324|Duster|irrig:duster|Applicator with a hopper and a plunger or hand crank.||Blows dry pesticide dust onto plants.
+324|Duster|irrig:duster|Applicator worked by a plunger or a hand crank.||Blows dry pesticide dust onto plants.
 325|Ellepot propagation cubes|media:ellepot|Small plugs of growing mix wrapped in a thin paper sleeve, set in a tray.||Used to root cuttings and start seedlings; the paper breaks down after planting.
-326|Enclosure card|floral:card|Small card with a matching envelope.||Carries the sender's message with a floral order.
-327|Fern (greening) pins|floral:greeningpin|U-shaped wire pins shaped like hairpins.||Pin moss and foliage to foam or wreath forms.
+326|Enclosure card|floral:card|Small card with a matching envelope.||
+327|Fern (greening) pins|floral:greeningpin|U-shaped wire pins shaped like hairpins.||Pin foliage and other materials in place.
 328|Fertilizer injector|irrig:injector|Device plumbed into the water line with a suction tube running to a stock tank.||Meters concentrated fertilizer solution into irrigation water at a set ratio.
-329|Floral adhesive|floral:adhesive|Clear liquid glue in a tube that bonds to fresh, moist plant tissue.||Used for corsages and glued designs.
+329|Floral adhesive|floral:adhesive|Fast-drying, waterproof liquid glue in a tube, made for fresh flowers and often called cold glue; it bonds poorly to damp surfaces.||Used for corsages and glued designs.
 330|Floral foam|media:foam|Green, lightweight brick that soaks up water.||Holds fresh stems in place and supplies them with water.
 331|Floral knife|tool:knife|Small knife with a short, sharp, straight blade, often folding.||Makes clean angled cuts on flower stems.
 332|Floral preservative|floral:preservative|Powder in packets or liquid concentrate that is mixed into vase water.||Supplies sugar, lowers pH and slows microbial growth to extend vase life.
 333|Floral stem tape|floral:stemtape|Stretchy, waxy paper tape, often green, that sticks to itself when stretched.||Covers wires and binds corsage stems.
-334|Fogger|irrig:fogger|Machine that breaks liquid into a very fine mist that hangs in the air.||Applies pesticides or adds humidity throughout a greenhouse.
+334|Fogger|irrig:fogger|Machine that breaks liquid into a very fine mist that hangs in the air.||Applies pesticides throughout a greenhouse.
 335|Gas mask|gear:gasmask|Full-face mask with a clear lens and a filter canister.||Protects the eyes and lungs from toxic gases and vapors.
-336|Glass vase|pot:vase|Clear glass container.||Holds water for fresh cut arrangements.
-337|Glue gun|floral:gluegun|Pistol-shaped electric tool that melts glue sticks and releases glue through a nozzle.||Attaches dry and artificial materials.
+336|Glass vase|pot:vase|Clear glass container.||
+337|Glue gun|floral:gluegun|Electric tool that melts glue sticks.||Attaches dry and artificial materials; not used on fresh flowers.
 338|Glue pan|floral:gluepan|Small electric heated pan that keeps glue pellets melted.||Stems and materials are dipped into the glue.
-339|Glue sticks|floral:gluestick|Solid cylinders of hot-melt glue.||Loaded into a glue gun.
-340|Granular fertilizer|media:granular|Dry fertilizer in small uncoated granules.||Spread over or mixed into soil; nutrients become available as it dissolves.
+339|Glue sticks|floral:gluestick|Solid sticks of hot-melt glue.||
+340|Granular fertilizer|media:granular|Dry fertilizer in small granules.||Spread over or mixed into soil; nutrients become available as it dissolves.
 341|Greenhouse thermostat|meter:thermostat|Temperature-sensing control mounted at plant level, often in a shaded, aspirated box.||Switches heaters, fans and vents on and off.
-342|Hanging basket|pot:basket|Pot fitted with wire or plastic hangers and a hook.||Grows trailing plants overhead.
+342|Hanging basket|pot:basket|Plastic pot made to hang, commonly 8 to 10 inches across.||Grows plants overhead.
 343|Hearing protection|gear:earmuff|Padded ear muffs on a headband, or ear plugs.||Reduces noise from engines and machinery.
-344|Hook-and-blade pruners (bypass pruners)|tool:bypass|Hand pruner whose curved blade slides past a curved hook like scissors.||Makes clean, close cuts on live green stems.
+344|Hook-and-blade pruners (bypass pruners)|tool:bypass|Hand pruner whose blade slides past a hook like scissors.||Makes clean, close cuts on live green stems.
 345|Hose punch|irrig:punch|Hand tool with a sharp hollow tip.||Punches holes in polyethylene pipe for drip emitters and tubing.
 346|Hose repair coupling|irrig:coupling|Barbed or clamping fitting that joins two cut ends of hose.||Mends a hose after a damaged section is cut out.
 347|Hose-end repair fitting|irrig:endfitting|Replacement threaded male or female hose end that clamps onto cut hose.||Replaces a damaged hose end.
 348|Hose-end sprayer|irrig:hosesprayer|Spray head on a jar that screws onto a garden hose.||Water flow draws concentrate from the jar and sprays the mixture.
-349|Hose-end washer|irrig:washer|Flat rubber ring that seats inside the female hose coupling.||Seals the connection so it does not leak.
+349|Hose-end washer|irrig:washer|Washer that fits inside a hose coupling.||Seals the connection so it does not leak.
 350|Impulse sprinkler|irrig:impulse|Sprinkler whose spring-loaded arm strikes the water stream, turning the head in steps.||Waters a full or partial circle.
-351|Drip irrigation tape|irrig:driptape|Thin-walled flat tubing with emitters built in at regular spacing.||Laid along crop rows to water at the roots.
+351|Drip irrigation tape|irrig:driptape|Flat drip tubing laid along crop rows.||Waters row crops at the roots.
 352|Irrigation timer|irrig:timer|Clock or electronic controller connected to irrigation valves.||Turns watering on and off on a schedule.
 353|Mist nozzle (mist bed)|irrig:mist|Small nozzle that breaks water into a very fine spray.||Keeps cuttings moist in a propagation bed.
-354|Nosegay holder|floral:nosegay|Plastic handle topped with a cage of floral foam.||Holds the stems of a hand-held bouquet.
-355|Nursery container|pot:nursery|Sturdy plastic pot, usually black, with drain holes, sized by trade gallon.||Grows and sells woody plants and perennials.
+354|Nosegay holder|floral:nosegay|Holder for the stems of a hand-held bouquet.||
+355|Nursery container|pot:nursery|Sturdy plastic pot, usually black, sized by trade class numbers such as #1 and #3 rather than true gallons.||Grows and sells woody plants.
 356|Oscillating sprinkler|irrig:oscillating|Sprinkler with a curved bar of nozzles that rocks back and forth.||Waters a rectangular area.
 357|Peat moss|media:peat|Brown, fibrous, partly decomposed sphagnum from bogs; acidic.||A growing-media base that holds water well.
-358|Peat pots|pot:peat|Pots pressed from peat and wood fiber.||Planted pot and all; roots grow through the walls.
+358|Peat pots|pot:peat|Pots pressed from peat.||Planted pot and all.
 359|Pest strips|floral:peststrip|Strips hung among plants: sticky cards (usually yellow) that trap flying insects, or insecticide-impregnated strips.||Monitor or reduce flying insect pests.
-360|pH testing meter|meter:ph|Hand-held meter with a probe and a digital display.||Measures how acidic or alkaline a solution or medium is.
+360|pH testing meter|meter:ph|Hand-held meter with a probe.||Measures how acidic or alkaline a solution or medium is.
 361|Polyethylene film|floral:film|Clear, flexible plastic sheeting sold on large rolls.||Covers greenhouses, usually in two air-inflated layers.
-362|Polyethylene pipe|irrig:polypipe|Flexible black plastic pipe sold in coils.||Carries low-pressure irrigation water; emitters are punched into it.
-363|Pot covers|pot:cover|Decorative foil, paper or plastic wraps that slip over a pot.||Dress up a potted plant for sale.
-364|Propagation mat|floral:mat|Flat rubber or plastic mat with an electric heating element inside.||Gives bottom heat to speed germination and rooting.
+362|Polyethylene pipe|irrig:polypipe|Flexible black plastic pipe sold in coils.||Carries irrigation water; emitters are punched into it.
+363|Pot covers|pot:cover|Decorative wraps that slip over a pot.||
+364|Propagation mat|floral:mat|Flat mat with an electric heating element inside.||Gives bottom heat to speed germination and rooting.
 365|Propagation trays|pot:tray|Shallow plastic flats, plain or divided into many small plug cells.||Used to start seeds and root cuttings.
-366|PVC (polyvinyl chloride) pipe|irrig:pvc|Rigid white plastic pipe joined with primer and solvent cement.||Used for irrigation main and supply lines.
+366|PVC (polyvinyl chloride) pipe|irrig:pvc|Rigid plastic pipe joined with solvent cement.||Used for irrigation main and supply lines.
 367|PVC pipe cutter|tool:pvccutter|Ratcheting hand cutter with one wide blade closing into a curved cradle.||Makes clean square cuts on plastic pipe.
 368|Resin-coated fertilizer|media:resin|Small round beads (prills) with a hard coating.||Controlled-release fertilizer: nutrients pass slowly through the coating over months.
-369|Respirator|gear:respirator|Half-face mask with replaceable filter cartridges on each side.||Filters pesticide vapors and particles; the label names the cartridge type.
-370|Ribbon shears|tool:shears|Sharp scissors with long straight blades.||Reserved for cutting ribbon and fabric cleanly.
-371|Rice hulls|media:hulls|Light tan, boat-shaped seed husks.||Used in growing media for aeration, and as a top-dressing.
-372|Rockwool propagation cubes|media:rockwool|Cubes of spun mineral fiber, pale yellow-gray and spongy.||A sterile medium for seeds and cuttings, common in hydroponics.
-373|Rose and stem flower stripper|tool:stripper|Hand-held tool of metal or plastic that closes around a stem and is pulled downward.||Removes thorns and leaves from stems.
-374|Safety goggles|gear:goggles|Close-fitting eye protection with a flexible frame and strap.||Shields eyes from splashes and flying debris.
+369|Respirator|gear:respirator|Half-face mask with replaceable filter cartridges on each side.||Filters pesticide vapors and particles; some labels require one.
+370|Ribbon shears|tool:shears|Scissors kept for ribbon and fabric.||Cuts ribbon and fabric cleanly.
+371|Rice hulls|media:hulls|Seed husks of rice.||Used in growing media for aeration, in place of perlite.
+372|Rockwool propagation cubes|media:rockwool|Cubes of spun mineral fiber.||A sterile medium for seeds and cuttings, common in hydroponics.
+373|Rose and stem flower stripper|tool:stripper|Hand-held tool pulled down a stem.||Removes thorns and leaves from stems.
+374|Safety goggles|gear:goggles|Close-fitting eye protection with a flexible frame and strap.||Shields eyes from chemical splashes.
 375|Sand|media:sand|Coarse mineral grains.||Adds weight and drainage to growing media; used in propagation.
 376|Scoop shovel|tool:scoop|Shovel with a wide, deep, flat-bottomed blade.||Moves loose material such as media, mulch or grain.
 377|Shade fabric|floral:shade|Woven or knitted mesh, usually black, rated by the percent of light it blocks.||Reduces light and heat over a crop.
-378|Sharpening stone|tool:stone|Flat rectangular abrasive block.||Hones knife and pruner blades.
-379|Sheet moss|media:sheetmoss|Flat, green, carpet-like pieces of moss.||Covers soil or foam in dish gardens and designs.
+378|Sharpening stone|tool:stone|Flat abrasive block.||
+379|Sheet moss|media:sheetmoss|Moss sold in flat sheets.||A decorative covering in designs.
 380|Siphon injector|irrig:siphon|Small brass fitting between faucet and hose with a thin suction tube to a bucket.||Draws concentrated fertilizer into the hose water at a fixed ratio of about 1:16.
 381|Soil moisture meter|meter:moisture|Meter with a long metal probe and a dial or display.||Shows how wet the root zone is.
-382|Solenoid valve|irrig:solenoid|Irrigation valve topped with a cylinder that has two wires.||Opens and closes electrically on a signal from a timer or controller.
+382|Solenoid valve|irrig:solenoid|Irrigation valve operated by an electric coil.||Opens and closes electrically on a signal from a timer or controller.
 383|Spaghetti tubing (1/4 inch diameter or less)|irrig:spaghetti|Very thin, flexible tubing.||Carries water from a supply line to individual pots.
 384|Spanish moss|media:spanish|Gray, stringy, hanging strands; a rootless bromeliad (Tillandsia usneoides), not a true moss.||Covers mechanics and soil in designs.
-385|Sphagnum moss|media:sphagnum|Long, light tan, stringy fibers of dried bog moss.||Lines wire baskets and holds moisture in mossed designs.
-386|Spray suit|gear:suit|Hooded, chemical-resistant coverall.||Keeps pesticide off the skin and clothing during application.
-387|Square point (flat) shovel|tool:square|Shovel with a flat, straight-edged blade.||Scoops from hard flat surfaces and cuts straight edges.
+385|Sphagnum moss|media:sphagnum|Dried bog moss with long fibers.||Holds moisture.
+386|Spray suit|gear:suit|Chemical-resistant coverall.||Keeps pesticide off the skin and clothing during application.
+387|Square point (flat) shovel|tool:square|Shovel with a flat, straight-edged blade.||Levels and squares off soil and edges.
 388|Styrofoam|media:styrofoam|White, rigid, lightweight plastic foam in sheets, blocks and shapes.||A base for dried and artificial designs.
-389|Sure-Stik cling|floral:cling|Sticky, waterproof putty sold as a ribbon on a roll.||Anchors pin holders and anchor pins to a dry container.
-390|Tulle|floral:tulle|Fine, stiff netting fabric sold on rolls.||Adds a soft backing to corsages and bouquets.
+389|Sure-Stik cling|floral:cling|Sticky, waterproof, clay-like adhesive sold on a roll.||Fixes floral foam, candles and pin holders in place.
+390|Tulle|floral:tulle|Fine netting fabric.||
 391|Vermiculite|media:vermiculite|Light, gold-tan, shiny flakes of heat-expanded mica.||Holds water and nutrients in growing media and covers germinating seed.
 392|Water breaker|irrig:breaker|Round nozzle head with many small holes, fitted to a hose or wand.||Gives a soft, full flow that does not wash out the medium.
 393|Water picks|floral:waterpick|Pointed plastic tube with a rubber cap.||Filled with water and pushed into a design to supply a single stem.
-394|Water soluble fertilizer|media:soluble|Fine crystals, often dyed blue or green.||Dissolves completely in water for liquid feeding.
-395|Water tubes|floral:watertube|Round-bottomed plastic vial with a rubber cap.||Holds water for one stem, as in boxed flowers or corsages.
-396|Waterproof container tape|floral:tape|Narrow, strong, water-resistant tape, usually green, white or clear.||Straps floral foam into a container.
+394|Water soluble fertilizer|media:soluble|Dry fertilizer that dissolves completely in water.||Liquid feeding.
+395|Water tubes|floral:watertube|Plastic vial with a cap that grips a stem.||Holds water for one stem.
+396|Waterproof container tape|floral:tape|Narrow, strong, water-resistant tape, usually green.||Straps floral foam into a container.
 397|Wire cutter|tool:wirecutter|Pliers-like tool with short hardened jaws.||Cuts floral wire and wired stems without damaging scissors.
-398|Wooden pick|floral:woodpick|Short pointed wooden stick, usually green, with a fine wire attached at the top.||Lengthens or stiffens a stem for insertion into foam.
-399|Wrist corsage holder|floral:wristlet|Elastic or snap-on band with a small mounting plate.||Holds a corsage on the wrist.`,
+398|Wooden pick|floral:woodpick|Short pointed wooden stick, usually green, with a fine wire attached at the top.||Wires bows, cones and pods so they can be inserted into a design.
+399|Wrist corsage holder|floral:wristlet|Band with a small mounting plate.||Holds a corsage on the wrist.`,
 'FL|Floriculture|Disorder identification|disorder':`
 401|Cold temperature (freeze)|@frost
 402|Cold water damage|leaf:coldwater|Pale yellow or white rings and blotches on leaves that were wetted with cold water; classic on African violet.|Abiotic: water much colder than the leaf damages leaf cells|Water with room-temperature water and keep it off the foliage.
@@ -212,78 +212,78 @@ const data={
 261|Praying mantis|bug:mantis|Large, long-bodied insect with a triangular head and spined front legs folded as if in prayer.|Beneficial predator|An ambush predator that eats many kinds of insects.
 262|Spider|bug:spider|Eight legs and two body regions, with no wings or antennae; many spin webs.|Beneficial predator (an arachnid, not an insect)|Spiders eat large numbers of insects.`,
 'FO|Forestry|Equipment identification|tool':`
-1|Abney level|meter:abney|Hand-held sighting tube with a bubble level and a graduated arc.||Measures slope and, with distance, tree height.
+1|Abney level|meter:abney|Hand-held sighting tube with a bubble level and a scale.||Measures slope and, with distance, tree height.
 2|Altimeter|meter:altimeter|Pistol-grip instrument with a trigger and a rotating scale for several baseline distances (Haga type), or a dial that reads elevation.||Reads elevation; forestry models such as the Haga altimeter measure tree height.
 3|Angle gauge|meter:anglegauge|Small gauge with a fixed-width sight held a set distance from the eye.||Trees wider than the sight are counted to estimate basal area.
-4|Ascender|gear:ascender|Metal rope clamp with a handle and a toothed cam.||Slides up a climbing rope and locks under load.
-5|Axe|tool:axe|Wedge-shaped steel head on a long handle.||Chops, limbs and splits wood.
-6|Backpack fire pump|gear:backpackpump|Water tank worn on the back, with a hose and a hand-operated slide pump.||Sprays water on small fires and hot spots.
+4|Ascender|gear:ascender|Device that grips a fixed rope.||Used to climb a vertical rope.
+5|Axe|tool:axe|Wedge-shaped steel head on a long handle.||Chops and limbs wood.
+6|Backpack fire pump|gear:backpackpump|Water tank worn on the back with a hand-operated pump.||Sprays water on small fires and hot spots.
 7|Bark gauge|meter:barkgauge|Short steel probe with a sliding scale.||Pushed through the bark to the wood to measure bark thickness.
-8|Bulldozer|machine:dozer|Tracked tractor with a wide steel blade across the front.||Builds roads, fire lines and landings.
+8|Bulldozer|machine:dozer|Tracked tractor with a wide blade across the front.||
 9|Cant hook|tool:canthook|Stout handle with a hinged hook and a blunt, toothed tip.||Rolls and turns logs.
 10|Carabiner|gear:carabiner|Metal loop with a spring-loaded gate.||Connects ropes and climbing gear.
-11|Chainsaw|tool:chainsaw|Engine-driven saw with a cutting chain running around a guide bar.||Fells, limbs and bucks trees.
+11|Chainsaw|tool:chainsaw|Engine-driven saw with a cutting chain.||Fells, limbs and bucks trees.
 12|Chainsaw chaps|gear:chaps|Leg coverings of cut-resistant fibers that buckle over the trousers.||The fibers jam a moving chain on contact.
-13|Chipper|machine:chipper|Machine with a feed chute, a cutting drum or disc and a discharge spout.||Reduces limbs and small stems to chips.
-14|Climbing harness|gear:harness|Webbing belt with leg loops and attachment rings.||Supports a climber and connects to the rope.
+13|Chipper|machine:chipper|Machine that reduces whole trees or limbs to chips and blows them out.||Makes chips at the landing.
+14|Climbing harness|gear:harness|Saddle of webbing that supports a climber in a sitting position.||Connects the climber to the rope.
 15|Clinometer|meter:clinometer|Pocket-sized metal case with a single peephole; you sight a tree with both eyes open and read percent or degrees off a floating scale.||Measures slope angle, and tree height from a known distance.
-16|Cruising vest|gear:vest|Bright vest with many pockets, including a large back pouch.||Carries a timber cruiser's instruments and tally sheets.
+16|Cruising vest|gear:vest|Vest with many pockets.||Carries forestry equipment for field work.
 17|Data recorder|meter:recorder|Rugged hand-held field computer with a keypad or screen.||Records inventory data in the field.
 18|Densiometer|meter:densiometer|Small box holding a curved mirror etched with a grid.||Estimates how much of the sky the forest canopy covers.
-19|Delimber|machine:delimber|Logging machine with knives or a boom that strips branches from felled stems.||Removes limbs at the landing or in the woods.
+19|Delimber|machine:delimber|Logging machine that removes branches from felled stems.||Removes limbs.
 20|Diameter tape|meter:dtape|Tape graduated so that wrapping it around the trunk reads diameter directly.||Measures diameter at breast height (4.5 feet).
 21|Dot grid|meter:dotgrid|Clear sheet printed with evenly spaced dots.||Laid over a map or aerial photo; dots are counted to estimate area.
 22|Drip torch|tool:driptorch|Fuel canister with a looped spout and a wick at the tip.||Drips burning fuel to light prescribed burns and backfires.
-23|Ear protection|gear:earmuff|Padded ear muffs or plugs.||Protects hearing from saws and machinery.
+23|Ear protection|gear:earmuff|Hearing protection, often built into a logging helmet with eye protection.||Protects hearing from saws and machinery.
 24|Endloader|machine:loader|Wheeled machine with a bucket or forks on lift arms at the front.||Loads and moves logs and material at the landing.
 25|Feller buncher|machine:feller|Machine with a cutting head that grips a standing tree, severs it and gathers several stems.||Cuts trees and lays them down in bunches.
 26|Felling wedge|tool:wedge|Tapered plastic or metal wedge.||Driven into the back cut to keep the saw from pinching and to tip the tree.
-27|Fiberglass measuring tape|meter:reeltape|Long flexible tape on an open reel.||Measures plot radii and ground distances.
+27|Fiberglass measuring tape|meter:reeltape|Long flexible measuring tape.||Measures horizontal distances.
 28|Fire rake|tool:firerake|Long handle with a row of triangular cutting teeth.||Rakes and cuts a fire line down to mineral soil.
 29|Fire shelter|gear:shelter|Folded foil-like tent carried in a pouch.||A last-resort shield that reflects heat when a firefighter is trapped.
 30|Fire weather kit|meter:weatherkit|Belt pouch holding a sling psychrometer, wind meter, compass and tables.||Measures temperature, relative humidity and wind on a fire.
 31|Fire swatter|tool:swatter|Long handle with a wide flap of reinforced rubber.||Smothers flames in grass and light fuels.
-32|First aid kit|gear:firstaid|Case marked with a cross that holds bandages and supplies.||Treats injuries in the field.
-33|Flow/current meter|meter:flow|Rod-mounted propeller or cups linked to a counter.||Measures the velocity of water in a stream.
-34|Foot ascender|gear:footascender|Compact rope clamp strapped to the boot.||Grips the rope so a climber can step upward.
-35|Gas tank|tool:gascan|Portable container with a spout, marked for fuel.||Carries fuel for saws and equipment.
+32|First aid kit|gear:firstaid|Kit of bandages and supplies.||Treats injuries in the field; required at logging sites.
+33|Flow/current meter|meter:flow|Instrument with a propeller linked to a counter.||Measures the velocity of water in a stream.
+34|Foot ascender|gear:footascender|Rope-gripping device worn on the boot.||
+35|Gas tank|tool:gascan|Portable fuel container.||
 36|GPS receiver|meter:gps|Hand-held unit with a screen and antenna.||Uses satellite signals to fix position, navigate and map boundaries.
 37|Hand compass|meter:compass|Pocket compass with a magnetic needle and a degree dial.||Finds direction and bearings.
-38|Hand lens|meter:lens|Small folding magnifier.||Shows fine detail on buds, leaves, insects and wood.
-39|Harvester|machine:harvester|Machine with a boom-mounted head that fells, delimbs and cuts a tree to length.||Processes trees into logs at the stump.
+38|Hand lens|meter:lens|Small pocket magnifier.||Shows fine detail on buds, leaves, insects and wood.
+39|Harvester|machine:harvester|Machine that fells, delimbs and bucks a tree.||Processes trees into logs in cut-to-length logging.
 40|Hip chain|meter:hipchain|Belt-mounted box that pays out thread through a counter.||Measures the distance walked.
 41|Hypo-Hatchet|tool:hypohatchet|Hatchet connected by a tube to a container of herbicide.||Injects a measured dose into the tree with each strike.
 42|Increment borer|tool:borer|T-handled hollow auger with a thin extractor.||Removes a pencil-thin core to count rings and measure growth.
 43|Jacob staff|meter:jacobstaff|Single straight pole with a pointed foot and a mount on top.||Supports a compass or other instrument.
 44|Log rule|meter:logrule|Table or formula, often printed on a stick, such as Doyle, Scribner or International 1/4-inch.||Estimates the board feet in a log from its diameter and length.
-45|Logger's tape|meter:loggertape|Self-retracting steel tape in a round case with a hook or nail on the end.||Measures log length; many have a diameter scale on the back.
+45|Logger's tape|meter:loggertape|Self-rewinding steel tape marked for distance on one side and diameter on the other.||Measures log length and tree diameter.
 46|Lopper|tool:lopper|Long-handled pruning shears worked with two hands.||Cuts branches too thick for hand pruners.
-47|Maul|tool:maul|Heavy, blunt, wedge-shaped head on a long handle.||Splits wood and drives wedges.
+47|Maul|tool:maul|Heavy hammer-like tool on a long handle.||
 48|Peavy|tool:peavy|Stout handle with a hinged hook and a pointed steel spike at the tip.||Rolls and pries logs.
 49|pH meter|meter:ph|Hand-held meter with a probe and a display.||Measures the acidity of soil or water.
 50|Planimeter|meter:planimeter|Instrument with a tracing arm and a measuring wheel.||Traces a boundary on a map to measure its area.
-51|Plant press|tool:press|Wooden lattice frames with blotters and cardboard, pulled tight with straps.||Flattens and dries plant specimens.
+51|Plant press|tool:press|Two wooden frames with blotting paper, pulled tight with straps.||Flattens and dries plant specimens.
 52|Plastic flagging|floral:flagging|Roll of bright, non-adhesive plastic ribbon.||Marks boundaries, plot centers and trees.
-53|Pole saw|tool:polesaw|Saw blade or small chainsaw head on a long pole.||Prunes high branches from the ground.
-54|Pruning saw|tool:pruningsaw|Hand saw with a narrow, usually curved blade and coarse teeth.||Cuts live branches, mainly on the pull stroke.
-55|Pulley|gear:pulley|Grooved wheel in a frame, also called a block.||Redirects a rope and gains mechanical advantage.
-56|Relaskop|meter:relaskop|Heavier optical instrument with a brake button; its eyepiece shows black-and-white bands for basal area and upper-stem diameter.||Measures basal area, tree height and upper-stem diameter.
-57|Safety glasses|gear:glasses|Impact-resistant glasses with side shields.||Protects eyes from chips and debris.
-58|Safety hard hat|gear:hardhat|Rigid helmet with an inner suspension.||Protects the head from falling limbs.
+53|Pole saw|tool:polesaw|Saw blade on a long pole.||Prunes high branches from the ground.
+54|Pruning saw|tool:pruningsaw|Hand saw with a narrow, often curved blade.||Cuts limbs; many cut on the pull stroke.
+55|Pulley|gear:pulley|Grooved wheel in a frame.||Used with a haul line to raise and lower loads.
+56|Relaskop|meter:relaskop|Hand-held optical instrument that takes several tree measurements through one eyepiece.||Measures basal area, tree height and upper-stem diameter.
+57|Safety glasses|gear:glasses|Impact-resistant glasses.||Protects eyes from chips and debris.
+58|Safety hard hat|gear:hardhat|Rigid helmet.||Protects the head from falling or flying objects.
 59|Scale stick|meter:scalestick|Flat graduated stick printed with a log rule; combination sticks add Biltmore and Merritt hypsometer scales.||Reads the board-foot volume of a log from its end diameter and length; combination sticks also estimate tree diameter and height.
 60|Skidder|machine:skidder|Articulated four-wheel-drive machine with a grapple or winch cable at the rear.||Drags logs from the stump to the landing.
-61|Staff compass|meter:staffcompass|Large compass with folding sights, mounted on a staff or tripod.||Runs accurate bearings for boundary and survey lines.
+61|Staff compass|meter:staffcompass|Large compass mounted on a staff or tripod.||Runs accurate bearings for boundary and survey lines.
 62|Stereoscope|meter:stereoscope|Pair of lenses on folding legs.||Views overlapping aerial photographs in three dimensions.
-63|Stump grinder|machine:grinder|Machine with a toothed cutting wheel on an arm.||Grinds stumps to below ground level.
-64|Tally book|meter:tallybook|Hinged metal or plastic cover holding tally sheets.||Keeps field records for timber cruising.
-65|Tally meter|meter:tally|Hand-held counter with a thumb lever and number wheels.||Each click adds one to the count.
+63|Stump grinder|machine:grinder|Machine with a rotating cutter wheel set with teeth.||Grinds stumps away.
+64|Tally book|meter:tallybook|Book of tally sheets.||Keeps field records for timber cruising.
+65|Tally meter|meter:tally|Hand-held counting device worked by a button.||Each click adds one to the count.
 66|Timber tongs|tool:tongs|Two hinged, curved arms with pointed tips.||Grips a log so it can be lifted or dragged.
 67|Tree caliper|meter:caliper|Graduated beam with one fixed and one sliding arm.||Measures trunk or log diameter directly.
 68|Tree climbers|gear:spurs|Leg irons with a sharp spur (gaff) at the instep and straps.||Lets a climber ascend a trunk; the spurs wound the bark, so arborists use them only on removals.
-69|Tree marking gun|tool:paintgun|Hand-pumped gun that screws onto a can of paint.||Squirts paint to mark trees for harvest or boundaries.
+69|Tree marking gun|tool:paintgun|Gun that sprays paint.||Marks boundary and sale trees.
 70|Tree planting hoe or bar|tool:plantbar|Planting hoe (hoedad) or a dibble bar: a heavy steel blade on a handle.||Opens a slit in the soil for a seedling.
 71|Wedge prism|meter:prism|Small wedge of glass that shifts the image of a tree trunk sideways.||Trees whose shifted image still overlaps the trunk are counted for basal area.
-72|Yarder|machine:yarder|Machine with a tall tower, winches and cables.||Pulls logs up steep ground to the landing.`,
+72|Yarder|machine:yarder|Machine with a tall tower, winches and cables.||Moves logs to the landing by cable.`,
 'FO|Forestry|Tree disorders|disorder':`
 1|Aphid|@aphid
 2|Asian longhorned beetle|beetle:#1b1b1f:whitespots:#1b1b1f:long|Large glossy black beetle with white spots and very long black-and-white banded antennae; leaves round exit holes in maples and other hardwoods.|Insect: larvae tunnel deep in the wood|An invasive, regulated pest: report it; infested trees are removed and destroyed.
@@ -330,48 +330,48 @@ const data={
 6|Beech, American (Fagus grandifolia)|wood:#d8b890:fleck|Pale pinkish-tan, hard, heavy wood covered with tiny dark ray flecks.||Flooring, furniture and tool handles.
 7|Birch (Betula sp.)|wood:#e3cfa8:fine|Light-colored, fine and even-grained hardwood.||Plywood, veneer, cabinets and furniture.
 8|Cherry, black (Prunus serotina)|wood:#a65a3a:fine|Reddish-brown hardwood with a fine, smooth grain that darkens with age.||Fine furniture, cabinets and veneer.
-9|Elm (Ulmus sp.)|wood:#b8946a:wavy|Light brown hardwood with interlocked grain that resists splitting, and wavy bands in each growth ring.||Furniture, crates and pallets.
+9|Elm (Ulmus sp.)|wood:#b8946a:wavy|Light brown hardwood with interlocked grain that resists splitting, and wavy bands in each growth ring.||Furniture and crates.
 10|Fir, balsam (Abies balsamea)|wood:#eadfc4:soft|Pale, soft, light softwood.||Pulpwood and light framing lumber.
-11|Fir, Douglas (Pseudotsuga menziesii)|wood:#d19a66:bold|Reddish-tan softwood with strong contrast between the pale and dark bands of each ring; very strong.||Structural lumber, plywood and beams.
-12|Hackberry (Celtis occidentalis)|wood:#d6c9a3:wavy|Pale yellowish-gray hardwood with an elm-like grain.||Furniture, boxes and pallets.
+11|Fir, Douglas (Pseudotsuga menziesii)|wood:#d19a66:bold|Reddish-tan softwood with strong contrast between the pale and dark bands of each ring.||Structural lumber, plywood and beams.
+12|Hackberry (Celtis occidentalis)|wood:#d6c9a3:wavy|Pale yellowish-gray hardwood with an elm-like grain.||Furniture, boxes and crates.
 13|Hemlock (Tsuga sp.)|wood:#e2cfae:soft|Pale, light, non-resinous softwood.||Framing lumber, pulp and paper.
 14|Hickory/pecan (Carya spp.)|wood:#c49a6c:ringdark|Very hard, heavy and tough hardwood, pale sapwood with tan to reddish-brown heartwood.||Tool handles, flooring and smoking wood.
-15|Larch (Larix sp.)|wood:#bb7d4a:bold|Reddish-brown softwood with distinct growth rings; heavy and strong for a softwood.||Posts, poles and structural lumber.
+15|Larch (Larix sp.)|wood:#bb7d4a:bold|Yellowish- to reddish-brown softwood with distinct growth rings; moderately heavy and strong.||Posts, poles and structural lumber.
 16|Maple (Acer sp.)|wood:#ecdcb8:plain|Pale cream hardwood with a fine, tight grain; sugar maple is hard and heavy.||Flooring, cabinets, cutting boards and furniture.
 17|Oak, red|wood:#c98f6a:ray|Reddish-tinted hardwood with large open pores and short ray flecks.||Flooring, furniture and cabinets.
 18|Oak, white|wood:#bfa06a:raylong|Tan-brown hardwood whose pores are plugged, so the wood holds liquid; long ray flecks.||Barrels, flooring, furniture and boat building.
 19|Pine, white|wood:#eedfb5:softknot|Soft, light, creamy softwood with an even texture and faint rings.||Trim, millwork, paneling and patterns.
 20|Pine, red|wood:#e0b77c:knot|Pale softwood with reddish-tinted heartwood; moderately strong.||Poles, posts and treated lumber.
-21|Pine, southern yellow|wood:#e0aa4e:bold|Heavy, strong, yellowish softwood with bold dark bands in each ring.||Framing, treated decking, poles and pulp.
-22|Pine, western yellow (ponderosa or lodgepole)|wood:#e8cf9a:softknot|Light, soft, yellowish softwood with small knots.||Millwork, doors, windows, studs and posts.
-23|Poplar, yellow (Liriodendron tulipifera)|wood:#cfd0a0:green|Light, soft hardwood with pale sapwood and greenish heartwood.||Paint-grade trim, furniture frames and plywood cores.
+21|Pine, southern yellow|wood:#e0aa4e:bold|Heavy, strong, yellowish softwood with bold dark bands in each ring.||Framing, treated decking and poles.
+22|Pine, western yellow (ponderosa or lodgepole)|wood:#e8cf9a:softknot|Light, soft, yellowish softwood.||Millwork, doors, windows, studs and posts.
+23|Poplar, yellow (Liriodendron tulipifera)|wood:#cfd0a0:green|Light, soft hardwood with pale sapwood and greenish heartwood.||Interior molding, furniture frames and plywood.
 24|Redcedar, eastern (Juniperus virginiana)|wood:#a5485a:streak|Purplish-red heartwood streaked with white sapwood, knotty and strongly aromatic.||Closet linings, chests and fence posts.
 25|Redcedar, western (Thuja plicata)|wood:#a8643c:straight|Reddish-brown, very light, straight-grained softwood that is aromatic and resists decay.||Shingles, siding, decking and fencing.
 26|Sassafras (Sassafras albidum)|wood:#b89a72:ring|Light grayish-brown hardwood with an ash-like grain and a spicy scent.||Fence posts, furniture and boat parts.
 27|Spruce (Picea sp.)|wood:#f0e4c4:straight|Pale, light, straight-grained softwood that is strong for its weight.||Framing lumber, pulp and musical instrument soundboards.
 28|Sweetgum (Liquidambar styraciflua)|wood:#a8705a:plain|Hardwood with reddish-brown heartwood and interlocked grain.||Veneer, plywood, furniture parts and pulp.
-29|Sycamore (Platanus sp.)|wood:#dbb98e:lace|Pale hardwood with interlocked grain; quartersawn boards show a lacy ray-fleck pattern.||Butcher blocks, drawer sides and veneer.
+29|Sycamore (Platanus sp.)|wood:#dbb98e:lace|Pale hardwood with interlocked grain; quartersawn boards show a lacy ray-fleck pattern.||Butcher blocks and veneer.
 30|Walnut, black (Juglans nigra)|wood:#5a3b28:fine|Dark chocolate-brown heartwood with pale sapwood.||Fine furniture, gunstocks and veneer.
-31|Willow, black (Salix nigra)|wood:#cdb598:plain|Very light, soft hardwood with pale brown heartwood.||Boxes, crates and furniture cores.`,
+31|Willow, black (Salix nigra)|wood:#cdb598:plain|Very light, soft hardwood with grayish- to light reddish-brown heartwood.||Boxes, crates and furniture.`,
 'FO|Forestry|Forest products: engineered and processed|product':`
-32|Chips, shavings or mulch|prod:chips|Loose small pieces of wood.||Used for pulp, animal bedding, landscaping and fuel.
+32|Chips, shavings or mulch|prod:chips|Loose small pieces of wood.||Used for pulp, panels and fuel.
 33|Corrugated paper packaging|prod:corrugated|Paperboard with a wavy fluted layer glued between flat liners.||Shipping boxes.
 34|Crosstie|prod:crosstie|Heavy rectangular timber, usually preservative-treated.||Supports railroad rails.
 35|Finger joint material|prod:fingerjoint|Short pieces of wood joined end to end with interlocking, glued, finger-shaped cuts.||Makes long, straight stock from short pieces.
 36|Glued laminated timber|prod:glulam|Layers of dimension lumber glued face to face with the grain running the same way.||Large beams, arches and columns (glulam).
-37|Laminated veneer lumber|prod:lvl|Many thin veneers glued together with the grain all running lengthwise.||Beams, headers and rim boards (LVL).
-38|Medium density fiberboard|prod:mdf|Smooth, uniform panel pressed from fine wood fibers and resin, with no visible grain.||Cabinets, shelving and molding (MDF).
-39|Molding and millwork|prod:molding|Wood machined to a shaped profile.||Trim, casings, baseboards and door and window parts.
+37|Laminated veneer lumber|prod:lvl|Structural lumber made of thin veneers glued together.||Beams and headers (LVL).
+38|Medium density fiberboard|prod:mdf|Smooth, uniform panel pressed from fine wood fibers and resin, with no visible grain.||Furniture, molding and interior trim (MDF).
+39|Molding and millwork|prod:molding|Wood machined to a shaped profile.||Trim, sashes, doors and other millwork.
 40|Oriented strand board|prod:osb|Panel of large, thin wood strands arranged in cross-oriented layers and bonded with resin.||Wall and roof sheathing and subfloors (OSB).
-41|Paperboard packaging|prod:paperboard|Thick, stiff paper stock with no fluted layer.||Folding cartons such as cereal boxes.
+41|Paperboard packaging|prod:paperboard|Paper-based board used for cartons.||
 42|Particle board|prod:particle|Panel pressed from small wood particles and resin; coarser than fiberboard.||Furniture cores, shelving and underlayment.
-43|Pellets|prod:pellets|Small cylinders of compressed sawdust.||Fuel for pellet stoves and boilers.
-44|Pole or piling|prod:pole|Long, round, peeled and preservative-treated timber.||Utility poles, and pilings driven into the ground for foundations and docks.
-45|Primed boards|prod:primed|Boards coated at the mill with a base coat of primer.||Trim and siding sold ready for paint.
+43|Pellets|prod:pellets|Compressed sawdust, shavings and bark.||Fuel.
+44|Pole or piling|prod:pole|Long, round, peeled and preservative-treated timber.||Poles and piles.
+45|Primed boards|prod:primed|Boards coated with primer.||
 46|Plywood|prod:plywood|Panel made of an odd number of veneer layers glued with the grain of each at right angles to the next.||Sheathing, cabinets and concrete forms.
-47|Tongue and groove|prod:tg|Boards milled with a projecting tongue on one edge and a matching groove on the other.||Flooring, paneling and decking that lock edge to edge.
-48|Treated dimensional lumber|prod:treated|Lumber pressure-treated with preservative; often greenish or brown, sometimes with rows of small incisions.||Decks, sill plates and other outdoor or ground-contact uses.
-49|Untreated dimensional lumber|prod:lumber|Sawn and surfaced lumber in standard sizes such as 2x4, with no preservative.||Indoor framing.
+47|Tongue and groove|prod:tg|Boards milled with a projecting tongue on one edge and a matching groove on the other.||Boards that lock edge to edge.
+48|Treated dimensional lumber|prod:treated|Lumber pressure-treated with preservative, sometimes with rows of small incisions.||Decks, sill plates and other outdoor or ground-contact uses.
+49|Untreated dimensional lumber|prod:lumber|Sawn and surfaced lumber in standard sizes such as 2x4, with no preservative.||Framing.
 50|Veneer|prod:veneer|Very thin sheet of wood sliced or peeled from a log.||Faces of plywood and furniture.`,
 'AG|Agronomy|Weeds|weed':`
 101|Amaranth, Palmer|herb:upright:diamond:#7c9a4d:longspike|Smooth, hairless pigweed whose leaf stalks are as long as or longer than the blades, with very long seedhead spikes.|Amaranthus palmeri
@@ -442,64 +442,64 @@ const data={
 201|Alfalfa|herb:upright:tri:#7a5ac0:cluster|Perennial forage legume with three narrow leaflets toothed at the tip, purple flower clusters and coiled pods.|Medicago sativa
 202|Barley|grass:awned:#d9c06a::auricle|Cereal grain whose head carries very long awns; long clasping auricles wrap the stem.|Hordeum vulgare
 203|Bermudagrass|grass:finger:#8fa86a:low:stolon|Low, creeping warm-season grass spreading by stolons and rhizomes, with a seedhead of three to seven fingers.|Cynodon dactylon
-204|Black bean|seed:bean:#1c1a1e|Small, shiny black, oval dry bean with a white eye.|Phaseolus vulgaris
-205|Broccoli|veg:broccoli|Thick stalk topped with a dense green head of unopened flower buds.|Brassica oleracea var. italica
+204|Black bean|seed:bean:#1c1a1e|Small, shiny black dry bean.|Phaseolus vulgaris|
+205|Broccoli|veg:broccoli|Thick stalk branching into a large, dark green flower head.|Brassica oleracea var. italica|
 206|Buckwheat|herb:upright:heart:#ffffff:cluster|Broadleaf grain crop with heart-shaped leaves, white flowers and dark, three-sided seeds.|Fagopyrum sagittatum|Accepted name today: Fagopyrum esculentum.
-207|Cabbage|veg:cabbage|Broad, smooth, waxy leaves wrapped into a tight round head.|Brassica oleracea
+207|Cabbage|veg:cabbage|Smooth leaves wrapped into a dense, firm head.|Brassica oleracea|
 208|Canola|herb:upright:bluewaxy:#f2d21f:pods|Oilseed crop with waxy blue-green leaves, bright yellow four-petaled flowers and slender pods of small round black seeds.|Brassica napus
-209|Cantaloupe|veg:cantaloupe|Trailing vine bearing round melons with a tan, netted rind and orange flesh.|Cucumis melo var. cantalupensis
-210|Carrot|veg:carrot|Finely divided, ferny leaves above a tapered orange taproot.|Daucus carota var. sativus
-211|Cauliflower|veg:cauliflower|Large leaves surrounding a dense white head, called the curd.|Brassica oleracea var. botrytis
-212|Cereal rye|grass:awned:#8fa8a0:slim|Tall cereal with a long, slender, bearded head, bluish-green foliage and slim grayish kernels.|Secale cereale
+209|Cantaloupe|veg:cantaloupe|Melon with a strongly netted rind and orange flesh.|Cucumis melo var. cantalupensis|
+210|Carrot|veg:carrot|Tapered taproot, typically orange.|Daucus carota var. sativus|
+211|Cauliflower|veg:cauliflower|Dense, usually white head of undeveloped flower buds, called the curd.|Brassica oleracea var. botrytis|
+212|Cereal rye|grass:awned:#8fa8a0:slim|Tall cereal with blue-green leaves and a long, slender head.|Secale cereale|
 213|Chickpea|seed:chickpea:#e2c79a|Rounded, cream-colored seed with a pointed beak; also called garbanzo bean.|Cicer arietinum
-214|Chili pepper|veg:chili|Bushy plant with white flowers and hanging, tapered, glossy fruits that ripen to red.|Capsicum annuum
-215|Corn|grass:corn:#d9b84a|Tall grass with broad leaves, a tassel at the top and ears on the stalk.|Zea mays
-216|Cotton|veg:cotton|Lobed leaves and bolls that split open to release white lint.|Gossypium hirsutum
-217|Cranberry|veg:cranberry|Low, trailing evergreen vine with small leaves and tart red berries, grown in bogs.|Vaccinium macrocarpon
-218|Cucumber|veg:cucumber|Trailing vine with tendrils, yellow flowers and long green fruits.|Cucumis sativus
+214|Chili pepper|veg:chili|Plant bearing tapered pepper fruits.|Capsicum annuum|
+215|Corn|grass:corn:#d9b84a|Tall leafy stalk with a tassel at the top and ears on the stalk.|Zea mays|
+216|Cotton|veg:cotton|Plant whose seeds are wrapped in white fiber inside a boll.|Gossypium hirsutum|
+217|Cranberry|veg:cranberry|Low, trailing vine with tart red berries.|Vaccinium macrocarpon|
+218|Cucumber|veg:cucumber|Creeping vine with thin, spiraling tendrils and long, cylindrical fruits.|Cucumis sativus|
 219|Dent corn|seed:kernel:#e3b23c:dent|Corn kernel with a dimple in its crown.|Zea mays var. indentata
-220|Dry bean|herb:upright:tri:#f3ead8:pods|Bush or vining plant with leaves of three leaflets and pods harvested when mature and dry.|Phaseolus vulgaris
-221|Durum wheat|seed:grain:#d9a441:long|Large, long, hard, amber and glassy wheat kernel; the wheat used for pasta.|Triticum durum
+220|Dry bean|herb:upright:tri:#f3ead8:pods|Bush or climbing plant whose pods are harvested when mature and dry.|Phaseolus vulgaris|
+221|Durum wheat|seed:grain:#d9a441:long|Hard, glassy wheat kernel; the wheat used for pasta.|Triticum durum|Also treated as Triticum turgidum subsp. durum.
 222|Flax|herb:upright:narrow:#6a9ae0:five|Slender stems with narrow leaves, sky-blue five-petaled flowers and round capsules of flat, glossy brown seeds.|Linum usitatissimum
-223|Hops|veg:hops|Climbing bine with lobed leaves and papery green cones.|Humulus lupulus
-224|Kentucky bluegrass|grass:panicle:#9ab07a:low|Fine-leaved, sod-forming grass with boat-shaped leaf tips and an open pyramid-shaped seedhead.|Poa pratensis
+223|Hops|veg:hops|Climbing plant with deeply lobed leaves and green cones.|Humulus lupulus|
+224|Kentucky bluegrass|grass:panicle:#9ab07a:low|Fine-leaved, sod-forming grass with boat-shaped leaf tips and an open seedhead.|Poa pratensis|
 225|Lentil|seed:lens:#a8875a|Small, flat, lens-shaped seed.|Lens culinaris
-226|Lettuce|veg:lettuce|Rosette or loose head of broad, tender leaves with milky sap.|Lactuca sativa
-227|Lima bean|seed:bean:#efe9d8:flat|Large, flat, pale green to cream seed.|Phaseolus lunatus
-228|Oat|grass:oat:#d9c98a|Cereal with an open, drooping panicle of hanging spikelets.|Avena sativa
-229|Onion|veg:onion|Hollow, tubular leaves rising from a layered bulb.|Allium cepa
-230|Orchardgrass|grass:clump:#a8b07a|Bunchgrass with flattened shoots and a seedhead of dense one-sided clusters.|Dactylis glomerata
-231|Pea|herb:vine:pairs:#ffffff:pods|Vine with tendrils, large leaf-like stipules and pods of round seeds.|Pisum sativum
+226|Lettuce|veg:lettuce|Leafy plant with milky sap.|Lactuca sativa|
+227|Lima bean|seed:bean:#efe9d8:flat|Large pale green to cream seed.|Phaseolus lunatus|
+228|Oat|grass:oat:#d9c98a|Cereal with a loose, open panicle of spikelets.|Avena sativa|
+229|Onion|veg:onion|Hollow, tubular leaves rising from a bulb.|Allium cepa|
+230|Orchardgrass|grass:clump:#a8b07a|Cool-season bunchgrass with shoots flattened at the base.|Dactylis glomerata|
+231|Pea|herb:vine:pairs:#ffffff:pods|Vine with tendrils, large leaf-like stipules and pods.|Pisum sativum|
 232|Peanut|veg:peanut|Low legume with four leaflets and yellow flowers; its pegs grow down into the soil, where the pods form.|Arachis hypogaea
-233|Pinto bean|seed:bean:#d9b99a:speckle|Tan, oval dry bean mottled with brown.|Phaseolus vulgaris
-234|Popcorn|seed:kernel:#e3a52c:small|Small, hard, glossy corn kernel, pointed or rounded.|Zea mays var. everta
-235|Potato|veg:potato|Compound leaves with white to purple flowers above ground, and tubers on underground stems.|Solanum tuberosum
-236|Red bean|seed:bean:#8a2a2a|Small, oval, dark red dry bean.|Phaseolus vulgaris
+233|Pinto bean|seed:bean:#d9b99a:speckle|Tan dry bean mottled with brown.|Phaseolus vulgaris|
+234|Popcorn|seed:kernel:#e3a52c:small|Corn kernel with a hard, starchy shell.|Zea mays var. everta|
+235|Potato|veg:potato|Plant grown for the tubers on its underground stems.|Solanum tuberosum|
+236|Red bean|seed:bean:#8a2a2a|Small, dark red dry bean.|Phaseolus vulgaris|
 237|Red clover|herb:upright:tri:#c0508a:ball|Hairy legume with three leaflets, each marked with a pale V, and rounded rose-pink flower heads.|Trifolium pratense
-238|Red wheat|seed:grain:#a8643c|Reddish-brown wheat kernel with a crease down one side.|Triticum aestivum
-239|Rice|grass:droop:#e3b23c:rice:water|Grass of flooded fields with a drooping panicle of grains enclosed in rough hulls.|Oryza sativa
-240|Safflower|herb:upright:spiny:#f08a2a:bigthistle|Thistle-like oilseed crop with spiny leaves and yellow to orange-red flower heads; white, angular seeds.|Carthamus tinctorius
-241|Sorghum|grass:head:#a8552f|Corn-like plant topped with a compact head of small round grains.|Sorghum bicolor
+238|Red wheat|seed:grain:#a8643c|Reddish-brown wheat kernel.|Triticum aestivum|
+239|Rice|grass:droop:#e3b23c:rice:water|Grass of flooded fields that bears its grain in a panicle.|Oryza sativa|
+240|Safflower|herb:upright:spiny:#f08a2a:bigthistle|Thistle-like oilseed crop with spiny leaves and yellow to orange flower heads.|Carthamus tinctorius|
+241|Sorghum|grass:head:#a8552f|Grass topped with a head (panicle) of grain.|Sorghum bicolor|
 242|Soybean|herb:upright:tri:#c9b98a:hairypod|Bushy legume with leaves of three leaflets and hairy pods holding two to four round seeds.|Glycine max
-243|Spinach|veg:spinach|Rosette of dark green, smooth or crinkled leaves.|Spinacia oleracea
-244|Squash|veg:squash|Sprawling plant with large, rough, lobed leaves, big yellow flowers and fleshy fruits.|Cucurbita pepo
-245|Strawberry|veg:strawberry|Low plant with three toothed leaflets, white flowers, runners and red fruit dotted with seeds.|Fragaria spp.
-246|Sudangrass|seed:grain:#b9844a:hull|Small sorghum-type seed, often still enclosed in glossy hulls; the plant is a tall, fine-stemmed forage grass.|Sorghum bicolor|Sudangrass is now often treated as Sorghum × drummondii.
-247|Sugar beet|veg:sugarbeet|Rosette of glossy leaves above a large, white, cone-shaped root.|Beta vulgaris
-248|Sugarcane|grass:cane:#8fae6a|Very tall grass with thick, jointed, juicy stalks.|Saccharum spp.
-249|Sunflower|herb:upright:coarse:#f2b91f:sunflower|Tall, rough, hairy plant with one large yellow-rayed head; seeds are black or striped.|Helianthus annuus
-250|Sweet corn|seed:kernel:#e9cf6a:wrinkled|Corn kernel that is wrinkled, shrunken and translucent when dry.|Zea mays var. saccharata
-251|Sweet potato|veg:sweetpotato|Trailing vine with heart-shaped to lobed leaves and swollen, tapered storage roots.|Ipomoea batatas
-252|Sweetclover|herb:upright:tri:#ffffff:slimspike|Tall, sweet-smelling legume with three toothed leaflets and long, slender spikes of small white flowers.|Melilotus albus
+243|Spinach|veg:spinach|Leafy green vegetable.|Spinacia oleracea|
+244|Squash|veg:squash|Plant with yellow flowers and fleshy fruits.|Cucurbita pepo|
+245|Strawberry|veg:strawberry|Low plant whose red fruit is dotted with seed-like achenes.|Fragaria|The handbook prints “Fragaria L.”; the garden strawberry is Fragaria × ananassa.
+246|Sudangrass|seed:grain:#b9844a:hull|Sorghum-type forage grass; the entry is identified from seed.|Sorghum bicolor|Sudangrass is now often treated as Sorghum × drummondii.
+247|Sugar beet|veg:sugarbeet|Rosette of leaves above a large, white, cone-shaped root.|Beta vulgaris|
+248|Sugarcane|grass:cane:#8fae6a|Very tall perennial grass with thick, juicy stalks.|Saccharum spp.|
+249|Sunflower|herb:upright:coarse:#f2b91f:sunflower|Tall plant with one large yellow-rayed head.|Helianthus annuus|
+250|Sweet corn|seed:kernel:#e9cf6a:wrinkled|Corn kernel of the type eaten as a vegetable.|Zea mays var. saccharata|
+251|Sweet potato|veg:sweetpotato|Trailing vine with triangular or lobed leaves and swollen storage roots.|Ipomoea batatas|
+252|Sweetclover|herb:upright:tri:#ffffff:slimspike|Tall, sweet-smelling legume with three leaflets and narrow spikes of small white flowers.|Melilotus albus|
 253|Tall fescue|grass:panicle:#9ab07a:coarse:wide|Coarse bunchgrass whose dark green leaves are ribbed above and glossy beneath.|Festuca arundinacea|Also known as Schedonorus arundinaceus.
 254|Timothy|grass:cattail:#b9c08a|Bunchgrass with a dense, cylindrical, cattail-like head and a swollen bulb-like stem base.|Phleum pratense
-255|Tobacco|veg:tobacco|Tall plant with very large, sticky-hairy leaves and pink tubular flowers.|Nicotiana tabacum
-256|Tomato|veg:tomato|Strong-smelling, hairy plant with divided leaves, yellow flowers and fleshy fruits.|Lycopersicon esculentum|Accepted name today: Solanum lycopersicum.
-257|Watermelon|veg:watermelon|Trailing vine with deeply lobed leaves and large, smooth, green-striped melons.|Citrullus lanatus
+255|Tobacco|veg:tobacco|Tall plant with very large, sticky-hairy leaves and white, pink or red tubular flowers.|Nicotiana tabacum|
+256|Tomato|veg:tomato|Hairy plant with divided leaves and fleshy fruits.|Lycopersicon esculentum|Accepted name today: Solanum lycopersicum.
+257|Watermelon|veg:watermelon|Trailing vine with lobed leaves and large melons.|Citrullus lanatus|
 258|Wheat|grass:wheat:#d9b96a|Cereal grass with a compact spike, bearded or beardless, and short hairy auricles.|Triticum aestivum
-259|White bean|seed:bean:#f2efe6|Small, white, oval dry bean, such as navy bean.|Phaseolus vulgaris
-260|White clover|herb:mat:tri:#f3f0e6:ball|Low, creeping legume that roots along its stems, with three leaflets and white flower heads on long stalks.|Trifolium repens
-261|White wheat|seed:grain:#e6cf9a|Pale, cream to light tan wheat kernel.|Triticum aestivum`,
+259|White bean|seed:bean:#f2efe6|Dry bean with a white seed coat.|Phaseolus vulgaris|
+260|White clover|herb:mat:tri:#f3f0e6:ball|Low, creeping legume that roots along its stems, with three leaflets and white flower heads.|Trifolium repens|
+261|White wheat|seed:grain:#e6cf9a|Pale wheat kernel.|Triticum aestivum|`,
 'AG|Agronomy|Insects|insect':`
 11|Alfalfa weevil, adult or larva|beetle:#7a5a3a:snout:#5a4028|Small brown snout beetle with a dark stripe down its back; the larva is green with a white stripe and a black head.|Hypera postica · Coleoptera: Curculionidae|C|V
 12|Aphid|bug:aphid|Small, soft, pear-shaped insects clustered on new growth, with a pair of tube-like cornicles at the rear.|various species · Homoptera: Aphididae|PS|R
@@ -562,14 +562,14 @@ W|Wind damage|agent:wind|Caused by excessive wind.`,
 // A third field of =ID copies the picture and notes of an item defined above.
 'NL|Nursery/Landscape|Equipment and supplies identification (2022 list)|tool|NLE':`
 260|Anvil-and-blade pruner|=FL-tool-307
-261|Ball cart (B&B truck)|tool:ballcart|Two-wheeled hand truck with a curved cradle.||Moves balled-and-burlapped trees.
+261|Ball cart (B&B truck)|tool:ballcart|Hand truck built to carry a root ball.||Moves balled-and-burlapped trees.
 262|Bark mulch|media:mulch|Shredded or chipped tree bark.||Spread over the soil to hold moisture and suppress weeds.
-263|Bow saw|tool:bowsaw|Narrow blade stretched across a curved tubular metal frame.||Cuts limbs and small logs by hand.
+263|Bow saw|tool:bowsaw|Narrow blade stretched across a bow-shaped frame.||Cuts downed wood such as logs and firewood.
 264|Broadcast (cyclone) spreader|tool:broadcast|Hopper mounted above a spinning disc.||Throws seed or fertilizer in a wide swath.
 265|Bubbler head, irrigation|irrig:bubbler|Small irrigation head that releases a gentle flood of water instead of a spray.||Soaks the root zone of a single tree, shrub or planter.
 266|Bulb planter|=FL-tool-310
-267|Bunker rake|tool:bunkerrake|Wide, light rake with a long head of short teeth.||Smooths the sand in golf course bunkers.
-268|Burlap|media:burlap|Coarse, loosely woven brown fabric.||Wraps root balls of field-dug plants.
+267|Bunker rake|tool:bunkerrake|Wide-headed rake.||Smooths the sand in golf course bunkers.
+268|Burlap|media:burlap|Woven fabric.||Wraps root balls of field-dug plants.
 269|Compressed air sprayer tank, pressurized|irrig:pumpsprayer|Tank that is pumped full of air pressure with a plunger before spraying through a wand.||Sprays pesticides or other liquids under stored pressure.
 270|Core aerifier|machine:aerifier|Machine with hollow tines that pull plugs of soil out of turf.||Relieves compaction and lets air and water reach grass roots.
 271|Chain saw|=FO-tool-11
@@ -578,7 +578,7 @@ W|Wind damage|agent:wind|Caused by excessive wind.`,
 274|Dry-lock wall block|media:wallblock|Concrete block with a rear lip or pins so that courses lock together without mortar.||Builds segmental retaining walls.
 275|Edger (power or hand)|tool:edger|Half-moon blade on a handle, or a wheeled machine with a vertical blade.||Cuts a clean line between turf and a bed or pavement.
 276|Edging|media:edging|Strip of plastic, metal or similar material set on edge in the ground.||Separates beds from turf and keeps mulch in place.
-277|Erosion netting|floral:netting|Open mesh of jute, coir or plastic sold in rolls.||Holds soil and seed on a slope until plants establish.
+277|Erosion netting|floral:netting|Open mesh of jute or coir sold in rolls.||Holds soil and seed on a slope until plants establish.
 278|Fertilizer injector|=FL-tool-328
 279|Fertilizer tablet|media:tablet|Compressed tablet of slow-release fertilizer.||Placed in the planting hole or root zone to feed a plant over time.
 280|Garden (spading) fork|tool:fork|Four flat, sturdy tines on a short D-handle.||Loosens and turns soil and lifts plants.
@@ -587,9 +587,9 @@ W|Wind damage|agent:wind|Caused by excessive wind.`,
 283|Grafting knife|tool:graftknife|Knife with a straight blade beveled on one side only.||Makes flat, smooth cuts for grafting.
 284|Granular fertilizer|=FL-tool-340
 285|Gravity (drop) spreader|tool:dropspreader|Wheeled hopper that lets material fall straight down through openings between the wheels.||Applies seed or fertilizer in precise strips.
-286|Ground/pelleted limestone|media:lime|White to gray powder or pellets.||Raises soil pH.
+286|Ground/pelleted limestone|media:lime|Ground or pelleted limestone.||Raises soil pH.
 287|Hedge shears|tool:hedgeshears|Two long straight blades on long handles, worked with both hands.||Shears hedges into formal shapes by hand.
-288|Hoe|tool:hoe|Flat blade set at a right angle to a long handle.||Chops weeds and cultivates the soil surface.
+288|Hoe|tool:hoe|Flat blade set at an angle to a long handle.||Chops weeds and cultivates the soil surface.
 289|Hook-and-blade pruners|=FL-tool-344
 290|Hose-end repair fitting|=FL-tool-347
 291|Hose-end sprayer|=FL-tool-348
@@ -606,14 +606,14 @@ W|Wind damage|agent:wind|Caused by excessive wind.`,
 302|Nursery container|=FL-tool-355
 303|Oscillating sprinkler|=FL-tool-356
 304|Peat moss|=FL-tool-357
-305|Pick|tool:pick|Heavy steel head pointed at the ends, on a stout handle.||Breaks up hard, rocky ground.
+305|Pick|tool:pick|Heavy steel head with a point at one end and a narrow chisel at the other, on a stout handle.||Breaks up hard, rocky ground.
 306|Planting/earth/soil auger|tool:auger|Spiral steel bit turned by a drill or engine.||Bores planting holes.
 307|Pole pruner|tool:polepruner|Hooked cutting head worked by a rope, often paired with a saw blade, on a long pole.||Cuts high branches from the ground.
 308|Polyethylene pipe|=FL-tool-362
 309|Pop-up irrigation head|irrig:popup|Sprinkler whose riser lifts out of the ground under water pressure and drops back when the water stops.||Waters turf without getting in the way of mowing.
 310|Post-hole digger|tool:posthole|Two hinged, scoop-shaped blades on a pair of long handles.||Digs narrow, deep holes.
 311|Power blower|machine:blower|Engine or motor driving a fan that pushes air through a tube; hand-held or backpack.||Moves leaves and debris with a stream of air.
-312|Power hedge trimmer|tool:hedgetrimmer|Powered tool with a long bar of reciprocating teeth.||Shears hedges quickly.
+312|Power hedge trimmer|tool:hedgetrimmer|Powered tool with a long toothed cutting bar.||Shears hedges quickly.
 313|Pot-in-pot units|pot:potinpot|A growing container set inside a permanent socket pot sunk in the ground.||Field production of container trees: roots stay insulated and plants do not blow over.
 314|Pump sprayer tank, not pressurized|irrig:leversprayer|Sprayer whose hand lever or slide pump pushes liquid out as it is worked; the tank holds no stored air pressure.||Sprays liquids as the operator pumps.
 315|Propagation mat|=FL-tool-364
@@ -630,7 +630,7 @@ W|Wind damage|agent:wind|Caused by excessive wind.`,
 326|Soaker hose|irrig:soaker|Porous hose that weeps water along its whole length.||Waters a bed slowly at soil level.
 327|Soil sampling tube|tool:soiltube|Hollow metal tube with a cutaway side and a T-handle.||Pulls a core of soil for testing.
 328|Solenoid valve|=FL-tool-382
-329|Spade|tool:spade|Flat, nearly straight, square-edged blade on a short handle.||Cuts straight edges and digs and balls field-grown plants.
+329|Spade|tool:spade|Flat, nearly straight, square-edged blade on a short handle.||Cuts straight edges and digs.
 330|Sphagnum moss|=FL-tool-385
 331|Square point (flat) shovel|=FL-tool-387
 332|String trimmer|tool:stringtrimmer|Long shaft with an engine or motor at one end and a spinning nylon line at the other.||Trims grass where a mower cannot reach.
@@ -642,92 +642,92 @@ W|Wind damage|agent:wind|Caused by excessive wind.`,
 338|Water breaker|=FL-tool-392
 339|Wire tree basket|pot:wirebasket|Tapered basket of welded wire.||Supports a large balled-and-burlapped root ball.`,
 'AG|Agronomy|Machinery (2017–2021 list — not in the current handbook)|machinery|AGM':`
-600|Air compressor/hose|ag:compressor|Motor-driven pump on an air tank, with a coiled hose.||Supplies compressed air for tires, cleaning and air tools.
-601|Air seeder (tool and air cart together)|ag:airseeder|Wide tillage-type toolbar towed with a large tank cart; fans blow seed through hoses to the openers.||Seeds small grains and other crops over wide widths.
-602|Anemometer|ag:anemometer|Small instrument with spinning cups or a fan and a readout.||Measures wind speed, as before spraying.
-603|Anhydrous applicator with tank|ag:anhydrous|Toolbar with knives towing a white pressure tank.||Injects anhydrous ammonia fertilizer into the soil.
+600|Air compressor/hose|ag:compressor|Machine that compresses air into a storage tank.||Supplies compressed air.
+601|Air seeder (tool and air cart together)|ag:airseeder|Seeder that meters seed into a fan-driven air stream and carries it through hoses to openers across a wide toolbar.||Seeds small grains and other crops over wide widths.
+602|Anemometer|ag:anemometer|Instrument that measures wind speed and direction.||Measures wind.
+603|Anhydrous applicator with tank|ag:anhydrous|Toolbar with knives towing a pressure tank.||
 604|Articulated tractor|ag:tractor:articulated|Large four-wheel-drive tractor with equal-sized wheels that steers by bending in the middle.||Pulls wide, heavy implements.
-605|Auger platform head for combine|ag:head:auger|Combine header with a cutter bar, a reel and a cross auger that feeds the crop to the center.||Cuts and gathers small grains and soybeans.
-606|Back pack sprayer|irrig:leversprayer|Tank carried on the back with a hand pump lever and a spray wand.||Spot-sprays small areas.
-607|Bale wagon (kick or flat)|ag:balewagon|Wagon with a flat bed or tall sides for bales.||Collects and hauls hay or straw bales.
-608|Baler|ag:baler:small|Machine with a pickup at the front that compresses hay or straw into bales.||Packages hay and straw for handling and storage.
-609|Bean harvester head|ag:head:bean|Low header built to lift and gather bean plants close to the ground.||Harvests dry edible beans.
-610|Bed mulcher|ag:bedmulcher|Tillage implement with a rotor that crumbles soil on a raised bed.||Prepares a fine seedbed on beds.
-611|Bed shaper|ag:bedshaper|Implement with angled panels that press loose soil into a firm raised bed.||Forms raised beds for vegetables.
-612|Belt pickup head for combine|ag:head:belt|Combine header with rubber belts and fingers instead of a cutter bar.||Picks up a crop already cut and lying in a windrow.
-613|Broadcast spreader|tool:broadcast|Hopper above a spinning disc.||Throws seed or dry fertilizer in a wide swath.
-614|Chemigation unit for irrigation|ag:chemigation|Chemical tank and injection pump plumbed into an irrigation line.||Applies fertilizer or pesticide through irrigation water.
-615|Combine|ag:combine|Large self-propelled machine with a cab, a grain tank and an unloading auger.||Cuts, threshes and cleans grain in one pass.
-616|Conveyer/Elevator/Auger|ag:conveyor|Long inclined tube or belt on wheels.||Moves grain into bins and trucks.
-617|Corn head for combine|ag:head:corn|Combine header with a row of pointed snouts.||Snaps ears from corn stalks.
-618|Cotton picker|ag:cottonpicker|Self-propelled harvester with row units of rotating spindles and a large basket or round-module builder.||Pulls lint from open bolls and leaves the plant standing.
-619|Cotton stripper|ag:cottonstripper|Self-propelled harvester whose brushes or fingers pull whole bolls off the plant.||Harvests cotton once over, bolls and burs together.
+605|Auger platform head for combine|ag:head:auger|Combine header for small grains and beans, with augers that feed the crop to the center.||Cuts and gathers small grains and soybeans.
+606|Back pack sprayer|irrig:leversprayer|Tank carried on the back with a spray wand.||
+607|Bale wagon (kick or flat)|ag:balewagon|Wagon for bales.||
+608|Baler|ag:baler:small|Machine that compresses hay or straw into rectangular or cylindrical bales bound with twine, net or wire.||Packages hay and straw for handling and storage.
+609|Bean harvester head|ag:head:bean|Header for harvesting beans.||
+610|Bed mulcher|ag:bedmulcher|Implement that works the soil on a raised bed.||
+611|Bed shaper|ag:bedshaper|Implement that forms raised beds.||
+612|Belt pickup head for combine|ag:head:belt|Combine header with pickup belts.||Picks up a crop already cut and lying in a windrow.
+613|Broadcast spreader|tool:broadcast|Hopper above a spinning disc.||
+614|Chemigation unit for irrigation|ag:chemigation|Equipment that injects chemicals into an irrigation system.||Applies fertilizer or pesticide through irrigation water.
+615|Combine|ag:combine|Large self-propelled machine that reaps, threshes and cleans grain in one pass.||Harvests grain.
+616|Conveyer/Elevator/Auger|ag:conveyor|Rotating screw inside a tube, or a belt.||Moves grain and other granular material.
+617|Corn head for combine|ag:head:corn|Combine header with a row of pointed snouts.||Harvests corn ears.
+618|Cotton picker|ag:cottonpicker|Self-propelled harvester with rows of barbed spindles and a basket or onboard module builder.||Picks cotton from open bolls.
+619|Cotton stripper|ag:cottonstripper|Self-propelled harvester whose brushes and bats strip the bolls from the plant.||Harvests cotton bolls, lint and plant parts together.
 620|Cultipacker|ag:cultipacker|Heavy roller made of ridged iron wheels.||Firms the seedbed and crushes clods.
 621|Disk|ag:disk|Gangs of concave steel blades set at an angle.||Cuts residue and tills the soil.
 622|Disk chisel|ag:diskchisel|Implement with a gang of disks in front of rows of chisel shanks.||Cuts residue, then loosens soil deeper in one pass.
-623|Draper head for combine or swather|ag:head:draper|Header with a cutter bar and wide canvas or rubber belts that carry the crop sideways.||Cuts and feeds grain evenly.
-624|Drawn planter|ag:planter:drawn|Row planter with seed boxes that is pulled by the drawbar and rides on its own wheels.||Plants row crops at set spacing.
+623|Draper head for combine or swather|ag:head:draper|Header with a cutter bar and belts that carry the crop sideways.||Cuts small grains.
+624|Drawn planter|ag:planter:drawn|Row planter pulled by the tractor drawbar.||Plants row crops at set spacing.
 625|Fertilizer density scale (dry fertilizer)|ag:densityscale|Small measuring cup or tube with a scale.||Finds the weight per volume of dry fertilizer to calibrate a spreader.
 626|Field cultivator|ag:fieldcultivator|Wide frame with several rows of spring shanks and sweeps.||Shallow tillage that prepares a seedbed and kills small weeds.
-627|Field shovel|tool:roundshovel|Round-pointed shovel.||Digs to check soil, roots and seed depth.
+627|Field shovel|tool:roundshovel|Round-pointed shovel.||
 628|Forage harvester|ag:forageharvester|Machine that chops a crop and blows it through a tall spout.||Chops corn or hay crops for silage.
 629|Gauge wheel|ag:gaugewheel|Wheel mounted beside a planter opener or on an implement frame.||Sets and holds working depth.
-630|GPS receiver|ag:gpsdome|Dome-shaped antenna mounted on the cab roof.||Fixes position for guidance and mapping.
-631|Grain bin/leg|ag:grainbin|Round corrugated steel bin with a cone roof, beside a tall elevator leg.||Stores grain; the leg lifts it.
-632|Grain drill (includes no-till)|ag:planter:drill|Long seed box above many closely spaced openers.||Seeds small grains in narrow rows.
-633|Grain dryer|ag:graindryer|Tall or long perforated-wall unit with a fan and burner.||Removes moisture from harvested grain.
-634|Hand hoe|tool:hoe|Flat blade set at a right angle to a long handle.||Chops weeds by hand.
+630|GPS receiver|ag:gpsdome|Antenna unit mounted on the cab roof.||
+631|Grain bin/leg|ag:grainbin|Grain storage bin beside a bucket elevator (the leg).||Stores grain; the leg lifts it.
+632|Grain drill (includes no-till)|ag:planter:drill|Machine that sows seed in rows.||Seeds grain crops.
+633|Grain dryer|ag:graindryer|Machine that reduces the moisture content of harvested grain.||Dries grain for storage.
+634|Hand hoe|tool:hoe|Blade set on a long handle.||
 635|Hay merger|ag:haymerger|Machine with a pickup and a cross conveyor belt.||Gently moves several windrows into one.
 636|Hay mower conditioner|ag:mowercond|Mower with a cutter bar or disks followed by rollers that crimp the stems.||Cuts hay and speeds its drying.
-637|Hay rake (reel or wheel)|ag:hayrake|Row of spoked finger wheels, or a turning reel of tines.||Rolls cut hay into windrows.
-638|Hearing protection|gear:earmuff|Padded ear muffs or plugs.||Reduces noise from engines and machinery.
-639|Hitch pin|ag:hitchpin|Steel pin with a handle and a small clip.||Fastens an implement to the tractor drawbar.
-640|Hydraulic cylinder/hose|ag:cylinder|Steel barrel with a sliding polished rod and two hoses.||Uses oil pressure to lift and fold implements.
+637|Hay rake (reel or wheel)|ag:hayrake|Implement with wheels or a reel of tines.||Rolls cut hay into windrows.
+638|Hearing protection|gear:earmuff|Ear muffs or plugs.||
+639|Hitch pin|ag:hitchpin|Steel pin with a clip.||
+640|Hydraulic cylinder/hose|ag:cylinder|Steel barrel with a sliding polished rod and two hoses.||Converts oil pressure into linear force.
 641|In-line ripper|ag:ripper:inline|Heavy toolbar with a single straight row of tall shanks.||Shatters compacted layers deep in the soil.
-642|Integral planter|ag:planter:integral|Row planter carried on the tractor's three-point hitch.||Plants row crops; lifts clear of the ground for turning.
+642|Integral planter|ag:planter:integral|Row planter carried on the tractor's three-point hitch.||Plants row crops.
 643|Irrigation – lateral|ag:irrigation:lateral|Line of towers and pipe that travels straight across a field.||Waters rectangular fields.
-644|Irrigation – traveling gun|ag:irrigation:gun|Large sprinkler on a cart pulled in by a hose reel.||Waters a strip as the cart is drawn across the field.
+644|Irrigation – traveling gun|ag:irrigation:gun|Large sprinkler (gun) supplied by a hose that travels across the field.||Waters a strip as the cart is drawn across the field.
 645|Irrigation pivot|ag:irrigation:pivot|Line of towers and pipe that turns around a fixed center point.||Waters a circular field.
-646|Liquid manure tank/applicator|ag:manuretank|Large tank on wheels with a pump and a spreader plate or injection toolbar.||Hauls and applies liquid manure.
-647|Manure sampling kit|ag:samplekit|Bottles, a dipper or probe and a shipping container.||Collects manure for nutrient analysis.
+646|Liquid manure tank/applicator|ag:manuretank|Tank on wheels for liquid manure.||
+647|Manure sampling kit|ag:samplekit|Kit for collecting manure samples.||
 648|Manure spreader|ag:manurespreader|Box wagon with an apron chain and beaters at the rear.||Spreads solid manure.
-649|Module builder|ag:modulebuilder|Long open-topped steel box with a tramper running overhead.||Compacts harvested cotton into a module.
+649|Module builder|ag:modulebuilder|Machine that compresses harvested cotton into large modules.||Compacts harvested cotton into a module.
 650|Moldboard plow|ag:moldboard|Curved steel bottoms that turn the soil over.||Inverts the soil and buries residue.
-651|Nurse tank trailer|ag:nursetank|Tank or tanks on a trailer.||Carries water, fertilizer or anhydrous ammonia to refill applicators in the field.
-652|Pea harvester|ag:peaharvester|Self-propelled machine that strips pods and threshes them in a large drum.||Harvests and shells green peas.
+651|Nurse tank trailer|ag:nursetank|Tank or tanks on a trailer.||
+652|Pea harvester|ag:peaharvester|Machine that harvests peas.||
 653|Peanut digger|ag:peanutdigger|Low blades and a shaker conveyor.||Lifts peanut plants, shakes off soil and inverts them in a windrow.
 654|Plastic layer|ag:plasticlayer|Implement carrying a roll of plastic film, with wheels and disks that cover its edges.||Lays plastic mulch over a bed.
 655|Potato harvester|ag:potatoharvester|Machine with a digging blade and chain conveyors that carry tubers up into a truck.||Digs potatoes and separates them from soil and vines.
-656|PPE (all equipment)|gear:suit|Coveralls, gloves, goggles, respirator and boots.||Protects the applicator from pesticide exposure.
-657|Press wheel|ag:presswheel|Narrow wheel running behind a planter opener.||Firms soil over the seed.
-658|Pressure gauge|ag:pressuregauge|Round dial with a needle, read in psi.||Shows pressure in a sprayer or hydraulic line.
+656|PPE (all equipment)|gear:suit|Personal protective equipment.||
+657|Press wheel|ag:presswheel|Wheel running behind a planter opener.||Closes and firms the seed trench.
+658|Pressure gauge|ag:pressuregauge|Round dial with a needle, read in psi.||Shows pressure in a sprayer.
 659|Pressure regulator|ag:regulator|Valve with an adjusting knob or screw in the sprayer plumbing.||Holds spray pressure at a set level.
-660|PTO shaft|ag:pto|Telescoping drive shaft with a universal joint at each end, inside a plastic shield.||Carries power from the tractor to an implement.
+660|PTO shaft|ag:pto|Drive shaft between tractor and implement.||Carries power from the tractor to an implement.
 661|Rotary hoe|ag:rotaryhoe|Gangs of spiked wheels that roll over the soil.||Breaks crust and uproots tiny weeds.
 662|Round baler|ag:baler:round|Baler with a rounded chamber that rolls hay into a large cylinder.||Makes large round bales.
-663|Row crop cultivator|ag:rowcultivator|Toolbar with sets of shanks and sweeps spaced to run between crop rows.||Removes weeds between rows.
+663|Row crop cultivator|ag:rowcultivator|Toolbar with sets of shanks and sweeps spaced to run between crop rows.||Tills between crop rows without harming the crop.
 664|Row crop tractor|ag:tractor:row|Tractor with large rear wheels, smaller front wheels and adjustable wheel spacing.||General power for planting, spraying and cultivating.
-665|Row independent forage harvester head|ag:head:rowforage|Wide header with large rotating drums or disks.||Cuts corn for silage at any row spacing.
+665|Row independent forage harvester head|ag:head:rowforage|Forage harvester header that works at any row spacing.||
 666|Skid steer|ag:skidsteer|Compact loader with fixed wheels on each side and lift arms beside the cab.||Loads and moves material in tight spaces.
-667|Soil penetrometer|ag:penetrometer|Rod with a cone tip, a handle and a pressure dial.||Measures soil compaction.
-668|Soil probe|tool:soiltube|Hollow metal tube with a cutaway side and a T-handle.||Pulls a core of soil for testing.
-669|Soil sample bag|ag:bag:soil|Small labeled paper or lined bag.||Holds a soil sample for the testing lab.
-670|Soil thermometer|ag:thermometer|Dial or digital thermometer on a metal stem.||Measures soil temperature to time planting.
+667|Soil penetrometer|ag:penetrometer|Rod with a cone tip, a handle and a pressure dial.||Measures soil strength (resistance to penetration).
+668|Soil probe|tool:soiltube|Hollow metal tube with a handle.||
+669|Soil sample bag|ag:bag:soil|Bag for a soil sample.||
+670|Soil thermometer|ag:thermometer|Thermometer on a metal stem.||
 671|Specialty tractor (orchard, narrow, low profile)|ag:tractor:specialty|Narrow or low tractor, often with smooth fenders.||Works in orchards, vineyards and other tight plantings.
-672|Sprayer|ag:sprayer|Tank with a pump and wide folding booms carrying nozzles.||Applies pesticides and liquid fertilizer.
-673|Sprayer nozzle/nozzle body|ag:nozzle|Small tip, cap and body clamped to the spray boom.||Meters the spray and forms the pattern.
-674|Square baler (large or small)|ag:baler:square|Baler with a plunger chamber that ties rectangular bales with twine.||Makes rectangular bales.
-675|Strip tiller|ag:striptill|Toolbar of row units, each with a coulter, a shank and berm-building disks.||Tills narrow strips where the rows will be planted.
-676|Sugar beet harvester|ag:beetharvester|Machine with lifter wheels, cleaning rolls and an elevator.||Lifts beets from the soil and loads them.
-677|Swather|ag:swather|Self-propelled machine with a wide header at the front.||Cuts a crop and lays it in a windrow.
-678|Sweep net|ag:sweepnet|Cloth net on a hoop with a handle.||Swung through foliage to sample insects.
+672|Sprayer|ag:sprayer|Tank with a pump and wide folding booms carrying nozzles.||Applies liquids through boom nozzles.
+673|Sprayer nozzle/nozzle body|ag:nozzle|Small tip, cap and body clamped to the spray boom.||Forms the spray pattern.
+674|Square baler (large or small)|ag:baler:square|Baler that ties rectangular bales with twine.||Makes rectangular bales.
+675|Strip tiller|ag:striptill|Implement that tills only the narrow strips where the seed rows will go.||Tills narrow strips where the rows will be planted.
+676|Sugar beet harvester|ag:beetharvester|Machine with lifting shares, cleaning rollers and a discharge elevator.||Lifts beets from the soil and loads them.
+677|Swather|ag:swather|Self-propelled or tractor-drawn machine with a wide header.||Cuts a crop and lays it in a windrow.
+678|Sweep net|ag:sweepnet|Cloth net on a hoop with a handle.||
 679|Tensiometer|ag:tensiometer|Water-filled tube with a porous ceramic tip and a vacuum gauge.||Measures soil moisture tension to schedule irrigation.
-680|Tissue sample bag|ag:bag:tissue|Small labeled paper bag.||Holds plant tissue for nutrient analysis.
+680|Tissue sample bag|ag:bag:tissue|Bag for a plant tissue sample.||
 681|Tracked tractor (non-articulating)|ag:tractor:tracked|Tractor that runs on rubber tracks instead of wheels.||Pulls heavy loads with less soil compaction.
-682|Vegetable transplanter|ag:planter:transplanter|Implement with seats and a carousel or fingers that set plants.||Sets seedlings into the field.
-683|Virtual terminal/monitor/controller|ag:terminal|Display screen mounted in the cab.||Shows and controls planter, sprayer and guidance functions.
+682|Vegetable transplanter|ag:planter:transplanter|Machine that sets seedlings into the field.||Sets seedlings into the field.
+683|Virtual terminal/monitor/controller|ag:terminal|Display in the cab that serves as the operator interface for implements.||Shows and controls planter, sprayer and guidance functions.
 684|V-ripper|ag:ripper:v|Heavy frame with tall shanks arranged in a V.||Shatters compacted layers deep in the soil.
-685|Wheel loader|ag:tractor:loader|Articulated machine with a large front bucket.||Loads and moves bulk material.`
+685|Wheel loader|ag:tractor:loader|Machine with a wide front-mounted bucket.||Scoops and loads loose material.`
 };
 const mouthNames={C:'Chewing',CL:'Chewing-lapping',PS:'Piercing-sucking',RS:'Rasping-sucking',S:'Siphoning'};
 const impactNames={B:'Beneficial',F:'Fruit or flower destruction',V:'Vegetative part destruction',FV:'Fruit or flower and vegetative part destruction',IS:'Indicator species',R:'Removal of plant fluids'};
@@ -750,6 +750,10 @@ for(const [head,text] of Object.entries(data)){
  }
  lists.push(list);
 }
+// Notes no checker could source: pared to plain identity and labelled in the guide and in answer feedback.
+const unchecked=new Set(["FL-tool-309", "FL-tool-313", "FL-tool-320", "FL-tool-326", "FL-tool-336", "FL-tool-339", "FL-tool-354", "FL-tool-363", "FL-tool-378", "FL-tool-390", "NL-tool-292", "NL-tool-324", "FO-tool-8", "FO-tool-34", "FO-tool-35", "FO-tool-47", "FO-product-41", "FO-product-45", "AG-crop-214", "AG-crop-233", "AG-crop-238", "AG-crop-243", "AG-crop-259", "AG-crop-261", "AG-machinery-603", "AG-machinery-606", "AG-machinery-607", "AG-machinery-609", "AG-machinery-610", "AG-machinery-611", "AG-machinery-613", "AG-machinery-627", "AG-machinery-630", "AG-machinery-634", "AG-machinery-638", "AG-machinery-639", "AG-machinery-646", "AG-machinery-647", "AG-machinery-651", "AG-machinery-652", "AG-machinery-656", "AG-machinery-665", "AG-machinery-668", "AG-machinery-669", "AG-machinery-670", "AG-machinery-678", "AG-machinery-680"]);
+for(const item of items)if(unchecked.has(item.id))item.unchecked=true;
+export const uncheckedLabel='Study note not source-checked';
 export const itemById=new Map(items.map(item=>[item.id,item]));
 // Station name → the lists it draws from.
 export const identStations={
@@ -822,7 +826,7 @@ export function identCards(station,rng=Math.random,limit=14){
   const pick=(answer,choices)=>shuffle([answer,...shuffle([...new Set(choices)].filter(c=>c!==answer),rng).slice(0,3)],rng);
   const base={station,item:x.id,key:'id/'+x.id};
   const named=x.name+(x.latin&&!/various/.test(x.latin)&&x.category!=='insect'?' ('+x.latin+')':'');
-  const variants=[{...base,prompt:'Identify this '+nounFor(x)+': '+x.clue,answer:x.name,options:pick(x.name,others),why:named+' · '+x.clue}];
+  const variants=[{...base,prompt:'Identify this '+nounFor(x)+': '+x.clue,answer:x.name,options:pick(x.name,others),why:named+' · '+x.clue+(x.unchecked?' ('+uncheckedLabel+'.)':'')}];
   // Wood uses overlap too much to be diagnostic, so woods are identification-only.
   if(x.use&&x.category==='tool')variants.push({...base,key:base.key+'/use',prompt:x.name+': what is it used for?',answer:x.use,options:pick(x.use,pool.filter(p=>p.use&&p.category==='tool'&&!sameClass(x,p,'use')).map(p=>p.use)),why:x.name+' · '+x.clue+' '+x.use});
   if(x.cause&&kindOf(x.cause)){const kinds=['Fungal','Bacterial','Viral','Water mold (oomycete)','Abiotic (non-living cause)','Insect','Arachnid','Nematode'];variants.push({...base,key:base.key+'/cause',prompt:x.name+': what kind of cause is behind it?',answer:kindOf(x.cause),options:pick(kindOf(x.cause),kinds.filter(k=>!kindsIn(x.cause).includes(k))),why:x.name+' · '+x.cause+'.'})}
