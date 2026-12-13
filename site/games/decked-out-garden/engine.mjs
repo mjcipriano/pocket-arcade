@@ -100,9 +100,11 @@ export function ability(p){
 // Four rarity tiers. A plant's tier is fixed by its id (nursery stock tier, lifted to Heirloom for rare stock with a strong ability), so saves stay stable.
 export const tiers=[['Common','●'],['Uncommon','◆'],['Rare','★'],['Heirloom','❖']];
 const prized=['autumn','reserves','climb','dry','summer','spring'];
+// Plants with a painted plate in the art atlas. Rare-stock plants among them are always Heirlooms.
+export const painted=['F164','F160','N120','F168','N103','N114','F188','F162'];
 export function tierOf(p){
  if(!p)return 0;if(extra.has(p.id))return p.type==='Technique'?0:1;
- const t=nurseryTier(p);return t===2&&(prized.includes(ability(p))||seedOf('heirloom/'+p.id)%100<30)?3:t}
+ const t=nurseryTier(p);return t===2&&(painted.includes(p.id)||prized.includes(ability(p))||seedOf('heirloom/'+p.id)%100<30)?3:t}
 export const rarity=p=>['','Uncommon: arrives with 1 care.','Rare: a prize specimen scores +1 for its bed.','Heirloom: a prize specimen scores +1 for its bed and it arrives with 1 care.'][tierOf(p)];
 export const growCost=p=>[3,5,8,12][tierOf(p)];
 // Guilds are the deck archetypes: two of a guild in one bed score +1, three score +2.
@@ -242,9 +244,10 @@ export function shelter(r){if(!canShelter(r))return false;r.beds[r.target].guard
 export const versus=r=>[1,2,4].includes(r.mode);
 // Contracts and Conservatory judge against a brief that rises with each stop, the difficulty and the grower's rank.
 // Simulation showed a ranked-up grower fell under 45% at the last stop, so rank does not raise the final brief.
-export function brief(r){return (r.mode===3?8+Math.floor(((r.night||1)-1)/2):7+(r.step||1))+(r.difficulty==='Advanced'?1:r.difficulty==='Middle school'?-2:0)+(r.master?2:0)+(r.mode===0&&(r.step||1)>=3?0:r.tier||0)}
+// The first Contracts client asks a little more of two feature beds (bed index 0 and 1), which keeps stop 1 inside the target win band.
+export function brief(r,i=2){return (r.mode===0&&(r.step||1)===1&&i<2?1:0)+(r.mode===3?8+Math.floor(((r.night||1)-1)/2):7+(r.step||1))+(r.difficulty==='Advanced'?1:r.difficulty==='Middle school'?-2:0)+(r.master?2:0)+(r.mode===0&&(r.step||1)>=3?0:r.tier||0)}
 export function tally(r,db){
- return r.beds.map((b,i)=>{const goal=boards[r.board].beds[i],site=boards[r.board].sites[i],mods={hosepipe:ruled(r,'hosepipe')},own=score(b,goal,db,site,-1,{...mods,skep:r.relics?.includes('skep'),purist:ruled(r,'purist')}),foe=versus(r)?score(r.foe[i],goal,db,site,r.ref,mods):null,target=foe?foe.total:brief(r);return {goal,...own,target,foe:foe?.rows,won:foe?own.total>target:own.total>=target}});
+ return r.beds.map((b,i)=>{const goal=boards[r.board].beds[i],site=boards[r.board].sites[i],mods={hosepipe:ruled(r,'hosepipe')},own=score(b,goal,db,site,-1,{...mods,skep:r.relics?.includes('skep'),purist:ruled(r,'purist')}),foe=versus(r)?score(r.foe[i],goal,db,site,r.ref,mods):null,target=foe?foe.total:brief(r,i);return {goal,...own,target,foe:foe?.rows,won:foe?own.total>target:own.total>=target}});
 }
 const turns={'Middle school':[1,1,1,1],Standard:[1,1,1,2],Advanced:[1,2,1,2]};
 // Festival rivals escalate per stop: [turns per round, rounds with a free watering, extra cards in view].
@@ -252,7 +255,7 @@ const circuit={'Middle school':[[[1,1,1,1],[],0],[[1,1,1,1],[3],0],[[1,1,1,1],[1
 const stage=r=>{if(r.mode!==2)return null;const [t,w,x]=(circuit[r.difficulty]||circuit.Standard)[Math.min(3,r.step||1)-1];return r.elite?[t,[1,2,3,4],x+1]:[t,w,x]};
 export function rivalActions(r){
  if(r.mode===2)return stage(r)[0][r.round-1];
- const heat=r.heat||0;return (turns[r.difficulty]||turns.Standard)[r.round-1]-(r.mode===4&&r.round===4&&r.difficulty!=='Middle school'?1:0)+(heat>=1&&r.round===3?1:0)+(heat>=2&&r.round===1?1:0)}
+ const heat=r.heat||0;return (turns[r.difficulty]||turns.Standard)[r.round-1]+(heat>=1&&r.round===3?1:0)+(heat>=2&&r.round===1?1:0)}
 function rivalTurn(r,db,report){
  const who=rivals[r.ref].split(' · ')[0].split(' ')[0],B=boards[r.board],mods={hosepipe:ruled(r,'hosepipe')},total=i=>score(r.foe[i],B.beds[i],db,B.sites[i],r.ref,mods).total,mine=i=>score(r.beds[i],B.beds[i],db,B.sites[i],-1,mods).total;r.theirs??={bloomed:0};
  // Personalities: Iris presses contested beds, Rowan leans on tools and guards, Kit looks further through his bench.

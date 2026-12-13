@@ -41,9 +41,13 @@ function update(){claimSets();save();render()}
 function gain(n){if(!n)return;const before=rankIndex();s.xp+=n;if(rankIndex()>before){const [,title,unlock]=E.ranks[rankIndex()];setTimeout(()=>{fx.cue('level');note('Promoted to '+title+' · '+unlock)},600)}}
 function claimSets(){for(const c of E.collections)if(!s.sets[c.id]&&[...cards.values()].filter(p=>s.owned[p.id]&&c.test(p)).length>=c.need){s.sets[c.id]=1;s.xp+=25;setTimeout(()=>{fx.cue('good');note(c.name+' complete · +25 XP · '+c.perk)},300)}}
 const myPerks=()=>E.perks(s,[...cards.values()]);
-const artIDs=['F164','F160','N120','F168','N103','N114','F188','F162','lens','tray','shears','cloth'];
+// Field sketches: the pixel sprite is trimmed to its drawn area so CSS can scale it by whole numbers and keep every pixel square.
+function sketch(p){const src=icon(p,false,48);try{const d=src.getContext('2d').getImageData(0,0,src.width,src.height).data,W=src.width;let x0=W,y0=src.height,x1=-1,y1=-1;
+ for(let y=0;y<src.height;y++)for(let x=0;x<W;x++)if(d[(y*W+x)*4+3]>8){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+ if(x1<0)return src;const c=document.createElement('canvas');c.width=x1-x0+1;c.height=y1-y0+1;c.getContext('2d').drawImage(src,-x0,-y0);c.style.setProperty('--w',c.width);c.style.setProperty('--h',c.height);c.setAttribute('role','img');c.setAttribute('aria-label',p.n+' field sketch');return c}catch{return src}}
+const artIDs=[...E.painted,'lens','tray','shears','cloth'];
 function atlas(i,cols,rows,file,cls){const a=el('span','',cls);a.style.backgroundImage='url('+file+')';a.style.backgroundSize=cols*100+'% '+rows*100+'%';a.style.backgroundPosition=(i%cols)*100/(cols-1)+'% '+Math.floor(i/cols)*100/(rows-1)+'%';a.setAttribute('aria-hidden','true');return a}
-function picture(id){const i=artIDs.indexOf(id);if(i>=0)return atlas(i,4,3,'specimens.webp','plate');if(db.has(id)){const a=el('span','','plate pixel');a.append(icon(db.get(id),false,100));return a}
+function picture(id){const i=artIDs.indexOf(id);if(i>=0)return atlas(i,4,3,'specimens.webp','plate');if(db.has(id)){const a=el('span','','plate pixel t'+E.tierOf(db.get(id)));a.append(sketch(db.get(id)));return a}
  const k=['mildew','aphids','wet','mites','rust','scorch','mulch','drain','wire','divide','scout','stake'].indexOf(id);return atlas(k<0?15:k,4,4,'fieldkit.webp','plate')}
 const name=id=>cards.get(id)?.n||id;
 const grownIn=id=>s.run&&s.run.mode!==4?!!s.run.grown?.includes(id):!s.run&&!!s.grown[id];
@@ -53,7 +57,10 @@ function card(id,action,size='std'){
  size=size===true?'mini':size||'std';
  const p=cards.get(id),plant=db.has(id),t=E.tierOf(p),grown=grownIn(id),g=plant?E.guild(p):'',b=btn('',action,'card t'+t+' '+size+(grown?' grown':'')),price=el('span',String(E.cost(id)),'cost');
  price.setAttribute('aria-hidden','true');b.dataset.tier=E.tiers[t][0];
- b.append(group('art',picture(id),price,gem(t,size!=='mini')),el('strong',p.n+(grown?' ＋':'')),el('small',plant?E.guilds[g][0]+(size==='mini'?'':' · '+E.trait(p).split(' · ')[0]):p.type+(p.type==='Tool'&&size!=='mini'?' · Returns':''),'kind'),el('small',plant?'✦ '+E.abilities[E.ability(p)][0]:E.cost(id)?'':'Quick · free to play','gift'));
+ const art=group('art',picture(id),price,gem(t,size!=='mini'));
+ // A herbarium-style label ties painted plates and field sketches together as one set.
+ if(size!=='mini'){const tag=el('span','','label');tag.append(el('i',plant?p.s:p.pack),el('b',plant?(artIDs.includes(id)?'plate':'sketch'):'kit'));tag.setAttribute('aria-hidden','true');art.append(tag)}
+ b.append(art,el('strong',p.n+(grown?' ＋':'')),el('small',plant?E.guilds[g][0]+(size==='mini'?'':' · '+E.trait(p).split(' · ')[0]):p.type+(p.type==='Tool'&&size!=='mini'?' · Returns':''),'kind'),el('small',plant?'✦ '+E.abilities[E.ability(p)][0]:E.cost(id)?'':'Quick · free to play','gift'));
  if(size==='full')b.append(el('small',plant?E.abilities[E.ability(p)][1]:p.clue,'rules'));
  b.setAttribute('aria-label',[p.n+(grown?', cultivated':''),E.tiers[t][0]+(plant?' plant card':' '+p.type.toLowerCase()+' card')+', costs '+E.cost(id)+' action'+(E.cost(id)===1?'':'s'),plant?E.guilds[g][0]+' guild, '+E.trait(p).replaceAll(' · ',', '):'',plant?E.power(p).replace(' · ',': '):p.clue,plant&&t?E.rarity(p):''].filter(Boolean).map(x=>x.replace(/\.$/,'')).join('. '));return b}
 function sprout(id,size){const p=db.get(id),t=E.tierOf(p),w=el('span','','sprout t'+t);w.append(icon(p,false,size));if(t>1)w.append(gem(t));return w}
@@ -104,7 +111,7 @@ function setup(){
  if(studyEvent==='Review misses'&&!s.missed.some(q=>!q.id||pool().some(p=>p.id===q.id)))studyEvent='Floriculture';
  let board=mode===1?s.level%3:0,boss=0;const opts=[atlas(mode,3,2,'festival.webp','banner'),el('p',E.modes[mode][1]),el('small',pool().length+' study plants · '+s.settings.difficulty)];
  const probe={mode,step:1,difficulty:s.settings.difficulty,tier:rankIndex()>=2?1:0},lives=(s.settings.difficulty==='Middle school'?3:2)+(rankIndex()>=3?1:0);
- if(mode===0)opts.push(el('p','Three commissions. Each bed must reach the client’s target: '+[1,2,3].map(step=>E.brief({...probe,step})).join(', then ')+'. Commissions pay coins. Between clients you visit one yard stop: tea break, potting shed, compost heap, plant market or a lane event. The third client is a patron with a house rule. You have '+lives+' lives; a missed brief costs one and earns no card.'),select('First client',E.boards.map((b,i)=>[i,b.name]),board,v=>board=+v));
+ if(mode===0)opts.push(el('p','Three commissions. Each bed must reach the client’s target: '+[1,2,3].map(step=>E.brief({...probe,step})+(step===1?' (two feature beds '+E.brief({...probe,step},0)+')':'')).join(', then ')+'. Commissions pay coins. Between clients you visit one yard stop: tea break, potting shed, compost heap, plant market or a lane event. The third client is a patron with a house rule. You have '+lives+' lives; a missed brief costs one and earns no card.'),select('First client',E.boards.map((b,i)=>[i,b.name]),board,v=>board=+v));
  if(mode===1){const [sig,rule]=E.signatures[s.level%3],tier=Math.min(2,Math.floor(s.level/3)),beaten=s.level>=9?3:s.level%3,decks=['Bloom chain · showy flowers planted in bursts; presses any bed you contest','Canopy & shade · trees, extra tools and guards; hard to shift','Border cuttings · sees more of his bench and copies his own plants'];
   const ladder=el('ol','','ladder');leagues.forEach((n,i)=>{const li=el('li','',i<tier?'done':i===tier?'now':'ahead');li.append(el('strong',(i<tier?'✔ ':'')+n),el('small',i===tier?E.rivals.map((x,k)=>(k<beaten?'✔ ':k===s.level%3?'▶ ':'○ ')+x.split(' ')[0]).join('  ')+(i<2?' · beat all three to be promoted':' · top tier'):i<tier?'Cleared':'Rivals take '+(i===1?'one':'two')+' extra turn'+(i===1?'':'s')+' a match'));ladder.append(li)});ladder.setAttribute('aria-label','League ladder');
   opts.push(ladder,group('series',atlas(12+s.level%3,4,4,'fieldkit.webp','portrait'),el('strong','Next: '+E.rivals[s.level%3])),el('p','Deck · '+decks[s.level%3]+'.'),el('p','Signature · '+sig+': '+rule,'gift'),el('p','Best of three matches. Out-score the rival on two of three beds; a tie stays with the rival.'))}

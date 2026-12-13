@@ -59,3 +59,21 @@ h3{font-size:1rem}
 @media(prefers-reduced-motion:no-preference){#view.enter>*{animation:screen .2s ease-out both}@keyframes screen{from{opacity:0;transform:translateY(6px)}}.card.t2 .art::after{animation:sheen 5.5s ease-in-out infinite}.card.t3 .art::after{animation:sheen 3.8s ease-in-out infinite}@keyframes sheen{0%,55%{background-position:120% 0}85%,100%{background-position:-60% 0}}.pick.glow2 .card{animation:halo2 .9s ease-out .2s both}.pick.glow3 .card{animation:halo3 1.2s ease-out .2s both}@keyframes halo2{30%{box-shadow:0 0 0 4px #f3cf6a,0 0 26px 6px #e2b23aaa}}@keyframes halo3{30%{box-shadow:0 0 0 4px #c79be0,0 0 32px 10px #a55fd0bb}60%{box-shadow:0 0 0 3px #f3cf6a,0 0 24px 6px #e2b23a99}}.packet{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-4px) rotate(-1deg)}}.finale{animation:screen .3s ease-out both}}
 .gem em{font-style:normal}@media(max-width:699px){.library .card .gem em{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.library .card::after{content:attr(data-tier);align-self:flex-end;margin:auto 3px 0;font:700 .6rem system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#5d5a48}.library .card.t1::after{color:#1f6654}.library .card.t2::after{color:#8a6200}.library .card.t3::after{color:#6a2c92}}
 html{background:#efe6d0}body{min-height:100dvh}
+/* botanical plates: painted art and pixel field sketches share one frame, label and proportions */
+.card .art{aspect-ratio:1}.card .art .plate{height:100%}
+.plate.pixel{container-type:inline-size;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse 46% 9% at 50% 80%,#6b5a3340 0,transparent 100%),repeating-linear-gradient(0deg,transparent 0 11px,#b9a77022 11px 12px),radial-gradient(circle at 50% 38%,#fffdf0 0,#f3ead0 58%,#e3d6ae 100%)}
+.plate.pixel canvas{width:calc(var(--w,48)*var(--k,1)*1px)!important;height:calc(var(--h,48)*var(--k,1)*1px)!important;max-width:none;image-rendering:pixelated;margin-bottom:8%;filter:drop-shadow(0 1px 0 #4a3d2033)}
+@container (min-width:70px){.plate.pixel canvas{--k:2}}
+@container (min-width:150px){.plate.pixel canvas{--k:3}}
+@container (min-width:200px){.plate.pixel canvas{--k:4}}
+@container (min-width:250px){.plate.pixel canvas{--k:5}}
+.plate.pixel.t1{background:radial-gradient(ellipse 46% 9% at 50% 80%,#2f5a4a40 0,transparent 100%),repeating-linear-gradient(0deg,transparent 0 11px,#7fa89022 11px 12px),radial-gradient(circle at 50% 38%,#fbfff4 0,#e9f1d8 60%,#cfdfc0 100%)}
+.plate.pixel.t2{background:radial-gradient(ellipse 46% 9% at 50% 80%,#7a5a1255 0,transparent 100%),repeating-conic-gradient(from 0deg at 50% 42%,#fff6cf55 0 9deg,transparent 9deg 18deg),radial-gradient(circle at 50% 40%,#fffbe2 0,#f6e2a0 62%,#dcb95a 100%)}
+.plate.pixel.t3{background:radial-gradient(ellipse 46% 9% at 50% 80%,#0d0a1a88 0,transparent 100%),repeating-conic-gradient(from 0deg at 50% 42%,#f3cf6a2e 0 7deg,transparent 7deg 14deg),radial-gradient(circle at 50% 40%,#fff3d0 0,#e9c7ef 26%,#7a3fa0 66%,#2d1b4d 100%)}
+.plate.pixel.t3 canvas{filter:drop-shadow(0 0 3px #fff6d0) drop-shadow(0 1px 0 #1b102e88)}
+.card .art::before{content:'';position:absolute;inset:3px;border:1px solid #fffdf2b0;outline:1px solid #8a7a5250;border-radius:4px;pointer-events:none;z-index:1}.card.t2 .art::before{outline-color:#b8860b99}.card.t3 .art::before{border-color:#f3cf6acc;outline-color:#f3cf6a66}
+.card .cost,.card .gem{z-index:2}.card .art::after{z-index:1}
+.card .label{position:absolute;left:3px;right:3px;bottom:3px;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:4px;padding:1px 5px;background:#fffaf0e8;border-top:1px solid #8a7a5266;border-radius:0 0 4px 4px;font-size:.56rem;line-height:1.5;color:#4d4a3a}.card .label i{font-family:Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.card .label b{font:700 .5rem system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#7a6a3f;flex:none}
+.card.t3 .label{background:#2d1b4de0;color:#fbeed0;border-top-color:#f3cf6a88}.card.t3 .label b{color:#f3cf6a}
+.card:not(.mini) .plate.pixel canvas{margin-bottom:16%}
+.specimen .plate.pixel{aspect-ratio:1}
