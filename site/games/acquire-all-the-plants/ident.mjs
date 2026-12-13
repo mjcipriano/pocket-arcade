@@ -826,7 +826,9 @@ export function identCards(station,rng=Math.random,limit=14){
   const pick=(answer,choices)=>shuffle([answer,...shuffle([...new Set(choices)].filter(c=>c!==answer),rng).slice(0,3)],rng);
   const base={station,item:x.id,key:'id/'+x.id};
   const named=x.name+(x.latin&&!/various/.test(x.latin)&&x.category!=='insect'?' ('+x.latin+')':'');
-  const variants=[{...base,prompt:'Identify this '+nounFor(x)+': '+x.clue,answer:x.name,options:pick(x.name,others),why:named+' · '+x.clue+(x.unchecked?' ('+uncheckedLabel+'.)':'')}];
+  // The prompt must not spell out its own answer, so the item's name is masked where a note mentions it.
+  const esc=w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),first=x.name.split(/[ ,(]/)[0],shown=x.clue.replace(new RegExp(esc(x.name)+(first.length>4&&!/^(white|black|green|field|sweet|water|sugar|grain|round|square|plant|power|sheet|glass|floral|hose-end|irrigation|forage|pressure|safety|tree)$/i.test(first)?'|\\b'+esc(first)+'\\w*':''),'gi'),'this item');
+  const variants=[{...base,prompt:'Identify this '+nounFor(x)+': '+shown,answer:x.name,options:pick(x.name,others),why:named+' · '+x.clue+(x.unchecked?' ('+uncheckedLabel+'.)':'')}];
   // Wood uses overlap too much to be diagnostic, so woods are identification-only.
   if(x.use&&x.category==='tool')variants.push({...base,key:base.key+'/use',prompt:x.name+': what is it used for?',answer:x.use,options:pick(x.use,pool.filter(p=>p.use&&p.category==='tool'&&!sameClass(x,p,'use')).map(p=>p.use)),why:x.name+' · '+x.clue+' '+x.use});
   if(x.cause&&kindOf(x.cause)){const kinds=['Fungal','Bacterial','Viral','Water mold (oomycete)','Abiotic (non-living cause)','Insect','Arachnid','Nematode'];variants.push({...base,key:base.key+'/cause',prompt:x.name+': what kind of cause is behind it?',answer:kindOf(x.cause),options:pick(kindOf(x.cause),kinds.filter(k=>!kindsIn(x.cause).includes(k))),why:x.name+' · '+x.cause+'.'})}
