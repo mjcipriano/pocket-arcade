@@ -98,7 +98,7 @@ GS22:'paw|basal:sword|hairy tubular flowers split into paw-like lobes;sword leav
 GS25:'sprig,fl=stamen|opp:la:e|white flowers with a puff of fine stamens;small aromatic leaves in pairs',
 GS28:'kale|none|ruffled leaf rosette;contrasting centre colour',
 GS30:'radial,n=4,shape=crinkle,center=pod,big|alt:la:C|crinkled tissue-thin petals;nodding buds;capsule seed head;lobed toothed leaves',
-GS32:'umbel,flat,lacy,bracts|alt:la:s|lacy flat compound umbels of tiny white flowers;divided bracts under the umbel;toothed leaflets',
+GS32:'umbel,flat,lacy,bracts|tern|lacy flat compound umbels of tiny white flowers;divided bracts under the umbel;toothed leaflets',
 GS33:'double,layers=4,eye|feather|layered flower with a green eye;finely divided leaves;claw-like storage roots;the same garden plant as Buttercups',
 GS34:'palm|none|fine arching feather-shaped frond',
 GS35:'globe,type=pin|opp:la:C|domed head with stamens standing out like pins;frilled outer florets;opposite leaves, the stem leaves lobed',
@@ -143,10 +143,10 @@ F169:'trail,leaf=el,fl=star5,balls||paired fleshy leaves;rounded clusters of wax
 F172:'clump,leaf=ov,pat=spots,opp,small||leaves in pairs, freckled with small contrasting spots',
 F174:'trail,leaf=ivy,lf=#a8c850||thin heart-shaped or lobed ornamental leaves (lobed form shown);trailing stems from tuberous roots',
 F177:'clump,leaf=ob,m=c,low,n=6,fl=four||clusters of small four-petalled flowers;fleshy scalloped leaves',
-F183:'climb,leaf=el,head=funnel||large trumpet flowers;twining vine;glossy opposite leaves',
+F183:'climb,leaf=el,head=funnel,opp||large trumpet flowers;twining vine;glossy opposite leaves',
 F184:'clump,leaf=el,pat=prayer,n=4||red veins (the red-veined form);dark marks beside the midrib;leaves fold upward at night',
 F186:'clump,leaf=split,n=2,big,lf=#2f6a3f||mature leaves split and pierced with holes',
-F189:'bush,leaf=ov,lf=#5fa84a||opposite aromatic leaves;square young stems',
+F189:'bush,leaf=ov,lf=#5fa84a,opp||opposite aromatic leaves;square young stems',
 F190:'cactus,type=pads||flat jointed pads;clusters of tiny barbed glochids',
 F192:'clump,leaf=strap,n=3,low,wide,head=slipper||lower petal forms a slipper-like pouch;broad dorsal sepal',
 F193:'trail,leaf=ro,m=c,pat=peltate,fl=five||fleshy ivy-shaped leaves with the stalk attached inside the blade;trailing brittle stems;clusters of flowers',
@@ -166,13 +166,13 @@ F214:'clump,leaf=la,m=C,lf=#b9c8c4,n=6||pinnately lobed leaves silvered by dense
 F215:'trail,beads||bead-shaped leaves on threadlike hanging stems',
 F216:'clump,leaf=ov,pat=zone,m=c,opp,lf=#6f9a3a||scalloped leaves in pairs on square stems;striking multicolour pattern',
 F218:'clump,leaf=la,n=4,head=hood||white hood-like spathe behind a pale spadix;glossy basal leaves',
-F219:'climb,leaf=el,fl=tube||waxy white tubular flowers;thick opposite leaves;twining stem',
+F219:'climb,leaf=el,fl=tube,opp||waxy white tubular flowers;thick opposite leaves;twining stem',
 F221:'clump,leaf=ar,n=5||arrow-shaped young leaves on long stalks',
 F223:'rosette,type=air||many species: slender silvery scaly leaves;the gray kinds grow without soil',
 F224:'trail,leaf=ov,pat=stripes2,lf=#6a4a7a||pointed leaves with silvery lengthwise stripes;purple stems;trailing',
 A01:'tree,type=weep,wavy||named selection of weeping fig: slender hanging branches, pointed glossy leaves',
 A02:'clump,leaf=ob,n=5,lf=#3f7f4a,spikes||thick blunt-tipped leaves;upright compact plant;thin flower spikes',
-A03:'trail,leaf=ro,m=c||rounded scalloped leaves in pairs;trailing square stems',
+A03:'trail,leaf=ro,m=c,opp||rounded scalloped leaves in pairs;trailing square stems',
 A04:'cactus,type=chain,teeth||flattened stem segments with pointed teeth on the sides;flowers held out sideways',
 A05:'clump,leaf=el,pat=mid,opp,fl=five,eye=dark||flat five-petalled pinwheel flowers with a darker eye;glossy leaves in pairs with a pale midrib',
 A06:'rosette,type=ech||fleshy overlapping leaves in a compact rosette;flowers on a separate stalk',
@@ -213,32 +213,32 @@ N105:'clump,leaf=la,pat=blotch,n=5||broad leaves with silvery patches beside the
 N106:'T:mat|1|bl=spike,fl=lip,dense|o|lf=s:ob:c|-||ground-hugging rosettes linked by runners;short spikes of blue two-lipped flowers',
 N107:'T:oval|0|s:ov:s|a|pome:purple|sm|orange|white flower clusters in early spring;small berry-like pomes;finely toothed leaves;smooth gray bark',
 N108:'radial,n=5,spurs,center=stamens|divided|backward-pointing spurs behind the petals;lobed compound leaves',
-N111:'T:mound|0|s:ob:y:small|at|bl=cluster,fl=five,small,c=#f0c030|-||clustered leathery leaves on short shoots;sharp spines;small yellow flowers',
+N111:'T:mound|0|s:ob:e:small|at|bl=cluster,fl=six,small,c=#f0c030|-||clustered leathery leaves on short shoots, smooth-edged or with a few tiny teeth;sharp three-parted spines on the stems;small yellow flowers',
 N112:'T:multi|0|s:de:d|a|catkin|ye:#d9a07a|gold|peeling cinnamon and salmon bark in papery curls;doubly toothed wedge-based leaves',
 N113:'T:arch|0|bl=spike,fl=four,dense,taper|o|lf=s:la:s:pale|-||long tapered flower panicles at the stem tips;opposite lance leaves, pale beneath',
-N115:'T:upright|1|bl=double,layers=4|a|lf=s:el:s|sm||large layered flowers;glossy evergreen finely toothed leaves',
+N115:'T:upright|1|bl=double,layers=4|a|lf=s:el:s|sm||large flowers, layered on many cultivars (double form shown);glossy evergreen finely toothed leaves',
 N116:'T:pyr|1|lar:blue|-|cone:3:u|fu||stiff blue needles in tufts on short spurs;evergreen;upright barrel-shaped cones',
 N117:'T:wide|0|s:he:e|a|pod:s|sc|pink|heart-shaped leaves with smooth edges;pink pea flowers on bare branches and trunk;flat pods',
 N118:'T:mound|0|bl=radial,n=5,center=stamens|at|pome:yellow|-||early flowers on thorny woody stems;firm fragrant yellow-green fruits',
 N121:'T:mat|1|s:el:e:small|a|pome:red|-||low arching evergreen shoots;small oval leaves;red pomes',
-UV20:'T:arch|0|s:ov:e:small|a|pome:red|-|red|arching herringbone sprays;small glossy leaves;bright red fruits;deciduous',
+UV20:'T:arch|0|s:ov:e:small|a|pome:red|-|red|arching sprays;small glossy leaves;bright red fruits;deciduous',
 N122:'T:round|0|pal:haw|at|pome:red|sc|orange|thorny twigs;small lobed toothed leaves;white flower clusters;persistent red pomes',
 N123:'T:turf|0|strap:fine|-|sd:finger|-||creeping stolons and rhizomes;seed head of several finger-like spikes',
 N124:'cane,leaf=el,pat=cream,big||large pale-mottled leaves;thick cane-like stems',
-N125:'cane,leaf=la,pat=stripe,c=#f1ecd0||cream stripes running lengthwise on pointed leaves;upright canes',
+N125:'cane,leaf=la,pat=stripe2,c=#f1ecd0||narrow stiff pointed leaves with cream stripes running lengthwise;upright canes',
 N126:'cane,leaf=la,pat=stripe,wide,c=#e8d44a||broad arching leaves with a yellow central stripe;stout cane',
 N127:'daisy,n=13,droop,disc=#8a4a2a|alt:la:s|drooping rays round a stiff raised cone;rough lance leaves',
 N128:'trail,leaf=ov||simple heart-shaped juvenile leaves;climbing stems with aerial roots',
-N129:'T:mound|0|s:el:s|ow|drupe:red:s|-|red|corky wings along the twigs;opposite leaves;brilliant red autumn colour',
-N130:'T:mat|1|s:ov:c|o|drupe:orange:s|-||evergreen opposite scalloped leaves;creeping or climbing stems',
-NC19:'T:upright|1|s:ob:c|o|drupe:orange:s|-||glossy opposite evergreen leaves, finely toothed;upright shrub',
+N129:'T:mound|0|s:el:s|ow|ecap:#a8405a|-|red|corky wings along the twigs;opposite leaves;brilliant red autumn colour;capsules split to show orange-coated seeds',
+N130:'T:mat|1|s:ov:c|o|ecap:#f0dcdc|-||evergreen opposite scalloped leaves;creeping or climbing stems;pale capsules split to show orange-coated seeds',
+NC19:'T:upright|1|s:ob:c|o|ecap:#e8a0b0|-||thick glossy opposite evergreen leaves, finely toothed;stiff upright shrub;pink capsules split to show orange-coated seeds',
 N131:'T:oval|0|pin:7:ov:e|o|keys|di|purple|opposite pinnate leaves, usually seven stalked leaflets, pale beneath;single-winged keys;diamond-ridged bark',
 N132:'T:tuft|1|strap:fine|-|sd:panicle|-||tufted grass;fine or coarse blades by species;branched seed panicle',
 N134:'tree,type=stem,leaf=el,lf=#2f5a3a,sheath||very broad glossy leathery leaves;reddish sheath over the new leaf',
 N135:'T:arch|0|bl=sprig,fl=four,c=#f0c030|o|lf=s:la:s|-||four-lobed yellow flowers along bare arching stems before the leaves;opposite leaves',
-N136:'daisy,n=16,ray=b,dr=.3,disc=#7a2a1a,c=#d8402a,tips|alt:la:C|red rays tipped with yellow round a raised dark disc',
+N136:'daisy,n=16,ray=b,dr=.3,disc=#7a2a1a,c=#f0c030,base|alt:la:C|yellow rays, often red toward the base, round a raised dark disc',
 N138:'T:pyr|0|ginkgo|a|drupe:yellow:s|fu|gold|fan-shaped leaf with forking veins, often notched;clear yellow in autumn',
-N139:'T:open|0|bip:h|a|pod:t|fu|gold|fine once- or twice-compound leaves with small leaflets;no trunk thorns on this selection;long twisted pods',
+N139:'T:open|0|bip:h|a|-|fu|gold|fine once- or twice-compound leaves with small leaflets;no trunk thorns on this selection;most thornless selections set few or no pods',
 N141:'radial,n=5,center=stamens|divided|nodding flowers of five persistent sepals;leathery leaves divided like fingers',
 N143:'tree,type=stem,leaf=palmc||long leaflets radiating from one point like an umbrella',
 NC9:'tree,type=stem,leaf=palmn,lf=#3a5a3a||narrow toothed dark leaflets radiating from the tip of a long stalk',
@@ -247,32 +247,32 @@ N146:'T:upright|0|bl=radial,n=5,center=column,big|a|lf=pal:vib3|-||upright woody
 N147:'T:low|0|s:he:e:par|-|bl=spike,fl=funnel|-||mound of broad leaves with arching parallel veins;funnel flowers on stalks above the leaves',
 N149:'T:mound|0|pal:oakleaf|o|bl=spike,fl=four,cone,dense,c=#fbf6e2|st||oak-like lobed leaves;cone-shaped flower clusters;peeling cinnamon bark',
 N150:'T:mound|1|horn|a|drupe:red:c|sm||glossy rectangular leaf with stiff horn-like spines at the corners and tip;red berries',
-N151:'T:mound|1|s:el:c:small|a|drupe:black:s|-||small alternate scalloped leaves;black fruits;boxwood looks similar but is opposite',
+N151:'T:mound|1|s:el:ct:small:greentwig|a|drupe:black:s|-||small alternate leaves scalloped toward the tip;black fruits;boxwood looks similar but is opposite',
 N152:'T:upright|1|s:el:y:blue|a|drupe:red:c|-||blue-green glossy leaves with spiny margins;purplish stems;red berries',
 NC113:'T:pyr|1|s:la:y:narrow|a|drupe:red:c|sm||narrow evergreen leaves with a few small spines;pyramidal crown;red winter berries',
-NC116:'T:pyr|1|s:ov:y|a|drupe:red:c|sm||broad glossy leaves with a few conspicuous spines on each edge;dense pyramid;red berries',
-N153:'radial,n=5,shape=heart,center=eye,spur1,k=3|alt:ov:s|flat five-petalled flowers with a slender spur behind;fleshy stems;ripe capsules spring open',
+NC116:'T:pyr|1|s:ov:y:net|a|drupe:red:c|sm||broad glossy puckered leaves with a few conspicuous spines on each edge;dense pyramid;red berries',
+N153:'radial,n=5,shape=heart,center=eye,spur1,k=3|alt:ov:s|flat five-petalled flowers with a slender spur behind;fleshy stems;leaves alternate or whorled by type;ripe capsules spring open',
 N154:'T:arch|0|bl=tassel,c=#fbf6e2|a|lf=s:el:s|-|red|long drooping racemes of small white flowers;finely toothed leaves;red-purple autumn colour',
-N155:'T:pyr|1|sca:c:mix|-|jber|fi||foliage mixes prickly awl-shaped juvenile leaves with scale-like adult leaves;blue berry-like cones',
+N155:'T:pyr|1|sca:c:mix|-|jber|fi||foliage mixes prickly awl-shaped juvenile leaves with scale-like adult leaves;blue berry-like cones on female plants;many nursery selections are low and spreading',
 N156:'T:mat|1|sca:c:blue|-|jber|-||long trailing branches forming a low carpet;blue-green scale-like foliage',
-N157:'T:vase|0|bl=cluster,fl=fringe,big|a|lf=s:el:e|mo:#c9a07a|orange|crinkled-petal flowers in large summer panicles;smooth mottled bark shedding in flakes;multi-stemmed vase shape',
+N157:'T:vase|0|bl=cluster,fl=fringe,big|-|lf=s:el:e|mo:#c9a07a|orange|crinkled-petal flowers in large summer panicles;smooth mottled bark shedding in flakes;multi-stemmed vase shape',
 N158:'spike,fl=dot,thin|opp:li:e:g|upright violet flower spikes on bare stalks;narrow silvery aromatic leaves',
 N160:'T:pyr|0|pal:star|a|ball:k|fu|red|star-shaped leaf with five to seven pointed toothed lobes;prickly woody fruit balls',
 N161:'T:oval|0|tulip|a|bl=tulip,c=#c9d46a|fu|gold|four-lobed leaf with the tip cut straight across;green-orange tulip-like flowers;tall straight trunk',
 N162:'T:tuft|1|strap|-|bl=spike,fl=dot,dense,thin|-||clump of dark strap leaves;upright spikes of small purple or white flowers',
 N163:'T:vine|1|bl=cluster,fl=funnel,k=3,c=#f6efb0|o|lf=s:ov:e|-||paired tubular flowers turning from white to yellow;twining stems;opposite leaves',
-N164:'T:pyr|1|s:el:e:rust|a|fl:mag|fu||large thick glossy evergreen leaves, often rusty-felted beneath;huge creamy cup-shaped flowers',
+N164:'T:pyr|1|s:el:e:rust|a|fl:mag|sm||large thick glossy evergreen leaves, often rusty-felted beneath;huge creamy cup-shaped flowers',
 N165:'T:round|0|bl=tulip,c=#e8a0c0|a|lf=s:ob:e|sm||large pink-and-white goblet flowers on bare branches before the leaves;smooth gray bark',
 N166:'T:upright|1|pin:7:ov:y|a|drupe:blue:r|-||compound leaves of glossy holly-like spiny leaflets;yellow flower clusters;blue grape-like fruits',
-N167:'T:round|0|bl=cluster,fl=five,big|a|pome:red|sc||clusters of five-petalled spring flowers;small apple-like pomes;toothed leaves',
+N167:'T:round|0|bl=cluster,fl=five,big|a|pome:red|sc||clusters of five-petalled spring flowers;small apple-like pomes;toothed leaves;flower and fruit colour vary by cultivar',
 N168:'T:tuftp|0|strap:mid|-|sd:plume|-||arching blades with a pale silver midrib;feathery fan-shaped plumes;tall clump',
 N169:'T:mound|0|s:ob:e|a|drupe:gray:c|-||aromatic leaves widest above the middle;small fruits coated in gray wax, clustered on the stems',
-N170:'T:canes|1|bip:t|a|drupe:red:u|-||unbranched cane-like stems;leaves divided two or three times into pointed leaflets;large clusters of red berries',
+N170:'T:canes|1|bip:e|a|drupe:red:u|-||unbranched cane-like stems;leaves divided two or three times into pointed smooth-edged leaflets;large clusters of red berries',
 N171:'T:pyr|0|s:ob:e|a|drupe:blue:s|bk|red|glossy smooth-edged leaves widest above the middle;brilliant scarlet in autumn;dark oval fruits;blocky bark',
 N172:'T:mat|1|s:ob:C|a|bl=spike,fl=dot,dense,thin|-||leaves toothed toward the tip, clustered at the shoot ends;short white flower spikes',
 N174:'T:vine|0|pal:ivy3|a|drupe:blue:c|-|red|three-lobed glossy leaves;tendrils tipped with adhesive pads;scarlet in autumn',
-N176:'T:tuftp|0|strap:fine|-|sd:bottle|-||arching clump of narrow blades;bottlebrush plumes, often purplish-pink',
-NB10:'T:tuftp|0|strap:fine|-|sd:bottle2|-|gold|fountain of fine leaves;arching buff bottlebrush seed heads',
+N176:'T:tuftp|0|strap:fine|-|sd:bottle|-||arching clump of narrow blades;long slender nodding bottlebrush plumes, often purplish-pink',
+NB10:'T:tuftp|0|strap:fine|-|sd:bottle2|-|gold|fountain of fine leaves;short dense buff bottlebrush seed heads held upright;yellow in autumn',
 N179:'cluster,fl=five,eye,big|opp:la:e|rounded clusters of five-lobed flowers;opposite lance leaves on upright stems',
 N180:'T:mat|1|bl=cluster,fl=five,flat|o|lf=s:li:e|-||dense mat of narrow pointed leaves;covered in low five-petalled flowers in spring',
 N181:'T:droop|1|spr:g|-|cone:4:th|sc:#8a5a44||very long hanging cones;secondary branchlets droop like curtains;dark green four-sided needles',
@@ -283,9 +283,9 @@ N185:'T:pyr|1|pine:5:2:slender|-|cone:3:nh|fu||soft slender needles in bundles o
 N186:'T:pineI|1|pine:2:2|-|cone:1|pl||stiff dark green needles in pairs;pale silvery terminal buds;irregular crown',
 UV78:'T:pineT|1|pine:2:1:t|-|cone:1|or||short twisted blue-green needles in pairs;orange flaking bark on the upper trunk',
 N187:'T:round|0|pal:syc|a|ball:s:2|mo||maple-like lobed leaves;patchy exfoliating bark;fruit balls usually in pairs',
-N188:'T:turf|1|strap:boat|-|sd:panicle|-||blade tip folded like the bow of a boat;spreads by rhizomes;open seed panicle',
+N188:'T:turf|1|strap:boat:tram|-|sd:panicle|-||blade tip folded like the bow of a boat;two pale lines beside the midrib;spreads by rhizomes;open seed panicle',
 N189:'T:col|1|flat:3:a|-|-|-||long flat leathery evergreen leaves all round the shoots;upright dense habit',
-N190:'T:mound|0|bl=radial,n=5,center=yellow,c=#f0c030|a|lf=palc:5|sh||five rounded yellow petals;small compound leaves of narrow leaflets;fine twiggy shrub',
+N190:'T:mound|0|bl=radial,n=5,center=yellow,c=#f0c030|a|lf=pin:5:li:e|sh||five rounded yellow petals;small pinnate leaves of about five narrow leaflets;fine twiggy shrub',
 N191:'T:upright|1|s:el:s|a|bl=spike,fl=dot,dense,thin,c=#fbf8ea|-||large glossy evergreen leaves;upright racemes of small white flowers',
 NB22:'T:spread|1|s:la:e|a|bl=spike,fl=dot,dense,thin,c=#fbf8ea|-||low spreading laurel;narrow glossy leaves;upright white flower racemes',
 N192:'T:vase|0|bl=double,layers=3,k=3,small|a|lf=s:ov:s|le||hanging clusters of double pink blossoms;vase-shaped crown;glossy bark with horizontal lenticels',
@@ -296,15 +296,15 @@ N196:'T:round|0|oak:red|a|acorn:1:s:l|fu|red|broad bristle-tipped lobes cut less
 N197:'T:upright|0|bl=radial,n=5,center=stamens,blotch,k=3|a|lf=s:ob:e|-||deciduous azalea;showy clusters of funnel-shaped flowers with long stamens',
 N198:'T:mound|1|s:el:e|a|fl:truss|-||large leathery evergreen leaves clustered below rounded trusses of flowers',
 N199:'T:mound|0|bl=double,layers=3,open|a|lf=pin:5:ov:s|-||compound leaves of toothed leaflets;prickly stems;clusters of flowers',
-N200:'daisy,n=13,ray=b,dr=.3,disc=#3a2418|alt:la:e|golden rays round a prominent dark central disc;rough hairy leaves',
+N200:'daisy,n=13,ray=b,dr=.3,disc=#3a2418|alt:la:s|golden rays round a prominent dark central disc;rough hairy leaves, the lower ones toothed',
 N201:'spike,fl=lip,dense|opp:la:c|dense upright spikes of small two-lipped flowers;wrinkled opposite leaves',
-N202:'cluster,fl=star5,flat,dense|opp:ob:e:g|genus card: thick water-storing leaves;clusters of small star-shaped flowers',
+N202:'cluster,fl=star5,flat,dense|opp:ob:e:g|genus card: thick water-storing leaves, alternate, opposite or whorled by species;clusters of small star-shaped flowers',
 NC99:'T:mat|1|s:ob:c:small|o|bl=cluster,fl=star5,flat|-||creeping stems;opposite fleshy leaves toothed near the tip;starry flower clusters',
 N203:'T:mound|0|bl=cluster,fl=five,flat,dense|a|lf=s:la:d|-||flat-topped clusters of tiny pink flowers;toothed lance leaves;low twiggy mound',
 N204:'T:upright|0|bl=spike,fl=four,cone,dense|o|lf=s:he:e|-||cone-shaped clusters of fragrant four-lobed tubular flowers;opposite heart-shaped leaves',
 N205:'T:cyp|0|flat:1:2|-|cone:1:r|fi|orange|soft flat needles in two ranks on deciduous twigs;round cones;buttressed base, knees in wet sites',
 N206:'T:spread|1|flat:1:2|-|aril|sc:#8a4a52||genus card: flat dark needles;red fleshy cup round each seed',
-NC103:'T:upright|1|flat:1:c|-|aril|sc:#8a4a52||flat needles ending in an abrupt point, raised in a V along the twig;red fleshy cups on female plants',
+NC103:'T:upright|1|flat:1:v|-|aril|sc:#8a4a52||flat needles ending in an abrupt point, raised in a V along the twig;red fleshy cups on female plants',
 N207:'T:col|1|sca:f|-|cone:1:eu|fi||flattened fans of scale-like leaves;small oblong upright cones',
 N208:'T:pyr|0|s:he:S|a|bract|fu||small heart-shaped leaves with an uneven base;fruit clusters hanging from a strap-shaped bract',
 N209:'T:droop|1|flat:1:2p|-|cone:1:th|fu:#7a5238||short flat needles with two pale bands beneath;small hanging cones;nodding leader',
@@ -313,15 +313,15 @@ N211:'T:upright|0|pal:vib3|o|drupe:red:c|-|red|opposite three-lobed maple-like l
 N212:'T:upright|0|bl=cluster,fl=five,ball,c=#fbf6e2|o|lf=s:ov:s|-||pink buds opening to fragrant rounded white clusters;opposite glossy leaves',
 N213:'T:mat|1|bl=radial,n=5|o|lf=s:el:e|-||small glossy opposite evergreen leaves on trailing stems;blue pinwheel flowers',
 N215:'T:arch|0|bl=cluster,fl=funnel,k=3|o|lf=s:el:s|-||pink trumpet-shaped flowers along arching stems;opposite toothed leaves',
-N216:'T:vine|0|bl=tassel|a|lf=pin:11:ov:e|fu||long hanging clusters of pea flowers;twining woody stems;pinnate leaves',
+N216:'T:vine|0|bl=tassel|a|lf=pin:11:ov:e|sm||long hanging clusters of pea flowers;twining woody stems;pinnate leaves',
 N217:'T:rosy|1|yucca|-|bl=bell,c=#fbf6e2|-||stiff sword leaves with curly white threads peeling from the edges;tall stalk of nodding white bells',
 NC1:'T:vase|0|s:el:e:arc|o|agg:red|mo|red|four pointed bracts round the flower cluster;round raspberry-like fruit;veins curve to the leaf tip',
 NC5:'radial,n=6,center=stigma|basal:narrow|lilac autumn flowers;three long red stigmas;grassy leaves;corm',
 NC15:'T:mound|1|s:el:e:pale|at|drupe:red:s|-||leathery leaves, silvery-scaly beneath;thorny shoots',
 NC23:'clump,leaf=ov,pat=veinc,low,n=7,small2,lf=#3f7a4a||net of contrasting pale or pink veins over every leaf;low creeping plant',
 NC26:'trail,fl=fuchsia||pendant flowers with flared sepals and contrasting inner petals;protruding stamens',
-NC46:'T:mound|1|s:ob:e:small|o|-|-||small opposite leaves, widest above the middle;tightly packed evergreen shoots',
-NC47:'T:upright|1|s:el:e:small|o|-|-||small opposite leathery leaves with rounded ends;dense billowing evergreen shrub',
+NC46:'T:mound|1|s:ob:e:small:notch:sq:greentwig|o|-|-||small opposite leaves, widest above the middle and often notched;tightly packed evergreen shoots',
+NC47:'T:upright|1|s:el:e:small:sq:greentwig|o|-|-||small opposite leathery leaves with rounded ends, about twice as long as broad;dense billowing evergreen shrub',
 NC68:'trail,leaf=la,fl=three,c=#fbf8ea,lf=#4a6a4a||fine trailing stems;small pointed leaves;sprays of tiny three-petalled white flowers',
 NC72:'clump,leaf=ov,m=C,pat=fuzz,n=6,lf=#4a6a3a,c=#8a4ac0||pointed coarsely toothed leaves covered in dense purple hairs',
 NC83:'T:oval|0|s:ov:c|a|bl=cluster,fl=five,c=#fbf6e2|sc|red|clusters of white spring flowers before the glossy leaves;tight upright crown',
@@ -335,55 +335,55 @@ UV30:'T:oval|0|s:ov:e|a|bur:2|sm|gold|wavy-edged leaf;long slender pointed buds;
 UV96:'T:oval|0|pin:13:la:s|a|drupe:orange:c|sm|orange|pinnate leaves with toothed leaflets;clusters of orange-red pomes',
 // ---- Southern Gardens: warm light on a brick terrace ----
 L01:'T:upright|1|s:el:e|a|star8|-||glossy aromatic evergreen leaves clustered near the branch tips;star-shaped fruit of many pointed segments',
-FP8:'T:upright|1|s:el:e|a|bl=radial,n=8,shape=point,small,c=#d8d46a|-||aromatic evergreen leaves held upright;small yellow-green flowers',
+FP8:'T:upright|1|s:el:e:olive|a|bl=radial,n=8,shape=point,small,c=#d8d46a|-||olive-green aromatic evergreen leaves held upright;small yellow-green flowers',
 FP9:'T:upright|1|s:la:e|a|bl=radial,n=14,shape=point,c=#8a1f2a|-||dark red flowers with many narrow strap-like segments;aromatic evergreen leaves',
 L02:'T:mound|1|s:el:C:spots|o|drupe:red:s|gn||opposite leathery leaves toothed toward the tip;often spotted with gold;green stems',
 L03:'T:mound|0|s:ob:e:small|at|drupe:red:s|-|red|small smooth-edged leaves in clusters;single spine at each node;red berries',
 L04:'T:upright|1|bl=radial,n=6,center=stamens|a|lf=s:el:c|-||small glossy leaves;open flowers in autumn round a boss of yellow stamens',
 L05:'T:peren|1|s:la:e|-|-|-||single leathery upright blades on long stalks straight from the rhizome',
-L06:'T:turf|0|strap:blunt|-|sd:spike|-||low surface stolons like a centipede;short blades alternate along flattened runners;single slender seed spike',
+L06:'T:turf|0|strap:boat:crease:cilia:runner|-|sd:spike|-||low surface stolons like a centipede;short creased blades, hairy along the edge near the base, alternate along flattened runners;single slender seed spike',
 L07:'T:upright|1|s:ob:e|a|drupe:red:s|-||glossy leathery leaves clustered toward the shoot tips;bronze new growth',
 L08:'T:pyr|1|awl|-|cone:1:r|fi||awl-shaped leaves curving inward round the shoots;small round cones;reddish fibrous bark',
 L09:'T:mound|1|sca:d:gold|-|-|-||threadlike golden branchlets hanging from a low rounded plant',
 L10:'T:mound|1|bl=cluster,fl=five|a|lf=s:ob:C|-||leathery toothed leaves clustered beneath terminal sprays of five-petalled flowers',
-L11:'T:mound|1|s:el:b|a|-|-||glossy leaf with a single strong spine at the tip and smooth sides;compact mound',
-L13:'T:mound|1|s:ob:b|a|drupe:red:c|-||glossy leaf, usually with one tip spine;heavy crops of red berries;compact',
-L12:'T:mound|1|s:el:c:small|a|drupe:black:s|-||small alternate scalloped leaves;dense rounded crown;black fruits',
-L15:'T:spread|1|s:el:c:small|a|-|-||tiny alternate evergreen leaves;very low spreading mound',
-L16:'T:col|1|s:el:c:small|a|drupe:black:s|-||strongly upright branches forming a narrow column;small rounded leaves',
-L14:'T:low|1|s:el:c:small|a|-|sm:#cfcabb||small scalloped leaves on very short shoots;dense mound;pale gray twigs',
-L18:'T:weep|1|s:el:c:small|a|drupe:red:c|sm:#cfcabb||slender drooping twigs;small rounded scalloped leaves;red berries',
-L17:'T:pyr|1|s:el:y|a|drupe:red:c|sm||lightly spined leaves;upright evergreen crown;clusters of red berries',
-FP7:'T:col|1|s:el:b|a|drupe:red:c|sm||mostly smooth leaf edges with a single tip spine;narrow crown;red berries',
+L11:'T:spread|1|s:ov:b|a|-|-||glossy flat leaf with a single strong spine at the tip and smooth sides;compact mound wider than tall;rarely fruits',
+L13:'T:mound|1|s:ob:b:net|a|drupe:red:c|-||glossy puckered leaf, usually with one tip spine;heavy crops of red berries;compact',
+L12:'T:mound|1|s:el:ct:small:greentwig|a|-|-||small alternate leaves scalloped toward the tip;dense rounded crown;a male clone, so it bears no fruit',
+L15:'T:spread|1|s:el:ct:small:tiny:greentwig|a|-|-||tiny alternate evergreen leaves, about half an inch long;very low spreading mound',
+L16:'T:col|1|s:el:ct:small:greentwig|a|drupe:black:s|-||strongly upright branches forming a narrow column;small rounded leaves;black fruits',
+L14:'T:low|1|s:el:c:small:graytwig:newpurple|a|-|-||small leaves scalloped all round, on very short shoots;dense mound;pale gray twigs and purplish new growth',
+L18:'T:weep|1|s:el:c:small:graytwig:newpurple|a|drupe:red:c|-||slender drooping pale gray twigs;small rounded leaves scalloped all round;red berries',
+L17:'T:pyr|1|s:el:y:light|a|drupe:red:c|sm||light green leaves with several small spines;upright evergreen crown;clusters of red berries',
+FP7:'T:pyr|1|s:el:b|a|drupe:red:c|sm||dull dark leaves with mostly smooth edges and a single tip spine;narrow pyramidal crown;red berries',
 L19:'T:vine|1|bl=radial,n=5,c=#fbf8ea|o|lf=s:el:e|-||fragrant white pinwheel-shaped flowers;glossy opposite leaves;twining stems',
-FR30:'T:mat|1|s:el:e:small|o|-|-||small opposite evergreen leaves on wiry trailing stems;dense groundcover',
+FR30:'T:mat|1|s:el:e:small:wiry:pv|o|-|-||small opposite evergreen leaves with paler veins, on wiry trailing stems;dense groundcover',
 L20:'T:mat|1|sca:c:blue|-|jber|-||flat trailing sprays of blue-green foliage hugging the soil',
-L22:'T:spread|1|sca:c:fine|-|jber|-||ascending feather-like branchlets;low mounded habit',
-L21:'T:mat|1|awl|-|jber|-||prickly needle leaves in threes;sprawling coastal branches',
+L22:'T:spread|1|awl:plume|-|jber|-||ascending feather-like branchlets of short soft awl-shaped leaves;low mounded habit;purplish in winter',
+L21:'T:mat|1|awl:band|-|jber|-||prickly needle leaves in threes, each with a white band;sprawling coastal branches',
 FP10:'T:pineI|1|sca:c|-|jber|fi||irregular twisting upright branches;rich green scale foliage;sculptural habit',
 FP12:'T:spread|1|sca:c:mix:blue|-|jber|-||low spreading shoots;blue-green foliage mixing juvenile needles and adult scales',
 FT28:'T:pyr|1|sca:c:fine|-|jber|fi||fine evergreen sprays;small blue fleshy seed cones;southern coastal form of eastern redcedar',
 L23:'T:mound|1|bl=cluster,fl=four,ball|o|lf=s:ov:C|-||rounded heads of small tubular flowers that change colour with age;rough toothed opposite leaves',
 L24:'T:tuft|1|strap|-|bl=spike,fl=dot,dense|-||clump of strap leaves;upright spikes of purple bead-like flowers',
 L27:'T:tuft|1|strap:fine|-|drupe:blue:s|-||very narrow dark arching blades in dense clumps;flowers hidden among the leaves',
-L25:'T:arch|1|bl=daisy,n=8,dr=0,k=3|a|lf=s:ov:e|-||flowers of four narrow ribbon-like petals in fringed clusters;small oval leaves',
+L25:'T:arch|1|bl=cluster,fl=strap4,big|a|lf=s:ov:e|-||flowers of four narrow ribbon-like petals, several together in fringed clusters;small oval leaves',
 L26:'T:upright|1|pin:11:ov:y|a|drupe:blue:r|-||stiff pinnate leaves of broad spiny leaflets;yellow flower racemes;blue fruits',
-L28:'T:upright|1|s:el:s|o|bl=cluster,fl=four,small,c=#fbf8ea|-||glossy opposite leaves;tiny intensely fragrant flowers in the leaf axils',
+L28:'T:upright|1|s:el:s|o|bl=sprig,fl=four,c=#fbf8ea|-||glossy opposite leaves;tiny intensely fragrant four-lobed flowers in the leaf axils',
 L29:'T:mound|1|s:sp:r|a|bl=cluster,fl=five,small,c=#fbf8ea|-||spoon-shaped leathery leaves crowded at the shoot tips;fragrant white flowers',
 L30:'T:arch|1|s:el:e:edge|o|bl=spike,fl=four,cone,c=#fbf8ea|-||small opposite leaves with irregular white edges;white flower clusters',
 L31:'T:round|1|s:ov:e|o|drupe:blue:u|sm||large glossy opposite leaves;wide terminal flower panicles;clusters of blue-black fruits',
 L32:'T:upright|1|flat:1:2p|-|bl=spike,fl=lip,c=#8fa8e0|-||narrow aromatic leaves with pale rolled-under edges;small pale blue two-lipped flowers',
-L33:'T:upright|0|bl=cluster,fl=four,ball,big,c=#fbf8ea|o|lf=s:ov:s|-||very large rounded heads of showy sterile white flowers;opposite leaves',
+L33:'T:upright|0|bl=cluster,fl=five,ball,big,c=#fbf8ea|o|lf=s:ov:s|-||very large rounded heads of showy sterile white flowers;opposite leaves',
 L34:'T:weep|0|s:li:s|a|catkin|fu||long pendulous branches hanging in curtains;narrow finely toothed leaves',
 L35:'T:spread|1|flat:3:2|-|drupe:olive:s|-||long flat needles in two ranks;olive-like fruit;shade-tolerant spreading shrub',
-L36:'T:turf|1|strap:fine|-|sd:spike|-||very fine stiff blades;dense turf spreading by stolons and rhizomes',
-FR42:'T:turf|1|strap|-|sd:spike|-||genus card: dense turf spreading by runners;narrow spike-like seed heads',
+L36:'T:turf|0|strap:fine:hairs|-|sd:spike|-||a fine-bladed hybrid zoysia: very fine stiff blades with long hairs near the base;dense turf spreading by stolons and rhizomes',
+FR42:'T:turf|0|strap:hairs|-|sd:spike|-||genus card: dense turf spreading by runners;stiff blades with long hairs near the base;narrow spike-like seed heads',
 L37:'T:turf|0|strap:fine|-|sd:finger|-||fine-textured blades;stolons;sterile finger-like seed heads, so it is planted from sprigs or sod',
 FR3:'T:turf|0|strap|-|sd:vee|-||seed head usually split into two branches like a V;coarse blades',
-FR24:'T:turf|0|strap:boat|-|sd:spike|-||broad flat blades with blunt rounded tips;thick flattened runners',
-L38:'T:mound|1|s:el:e:small|o|-|-||genus card: small opposite evergreen leaves;dense fine-textured foliage',
-L39:'T:low|1|bip:t|a|-|-||compact cane-like stems;divided leaves;often bronze new growth',
-FR1:'T:low|0|bip:t|a|-|-|red|compact nandina;foliage turning brilliant red in cool weather (shown in winter colour)',
+FR24:'T:turf|0|strap:blunt:runnerT|-|sd:spike|-||broad flat blades with blunt rounded tips;thick flattened runners',
+L38:'T:mound|1|s:el:e:small:notch:sq:greentwig|o|-|-||genus card: small opposite evergreen leaves with smooth edges, often notched at the tip;squarish green twigs;dense fine-textured foliage',
+L39:'T:low|1|bip:e|a|-|-||compact cane-like stems;divided leaves with smooth-edged leaflets;often bronze new growth',
+FR1:'T:low|1|bip:E|a|-|-|red!|compact nandina with broad cupped leaflets;foliage turning brilliant red in cool weather (shown in winter colour);rarely flowers or fruits',
 L40:'T:mound|1|s:el:e|a|fl:truss|-||broad leathery evergreen leaves;rounded terminal trusses of flowers',
 L41:'T:mound|1|s:ob:e|a|drupe:gray:c|-||genus card: aromatic foliage;wax-coated fruits;evergreen or deciduous by species',
 FT37:'T:multi|1|s:ob:C:narrow|a|drupe:gray:c|sm||narrow evergreen leaves toothed toward the tip;aromatic when crushed;small waxy fruits on female plants',
@@ -395,7 +395,7 @@ FT24:'T:round|0|oak:shumard|a|acorn:1:s:l|fu|red|deeply cut leaf with pointed br
 FT30:'T:cyp|0|s:la:e|a|drupe:blue:c|fu|red|swollen trunk base;narrow smooth-edged leaves;dark fruits;wetland tree',
 FT35:'T:oval|0|pin:11:la:s|a|nut:ht|sh||many narrow curved leaflets;flattened thin-husked nut;bottomland tree',
 FS2:'T:oval|1|s:la:e|a|drupe:black:r|sm||glossy evergreen leaves;narrow upright clusters of small white flowers;black fruits',
-FS4:'T:round|0|pal:florida|o|sam2:n|sm|gold|small leaf with three to five blunt shallow lobes;opposite;paired keys',
+FS4:'T:round|0|pal:florida|o|sam2:n|fu:#a9a59a|gold|small leaf with three to five blunt shallow lobes;opposite;paired keys',
 FS5:'T:open|0|s:ob:e:small|at|drupe:black:s|fu||small leaves clustered on short spurs, hairy beneath;thorny twigs',
 FS6:'T:wide|0|pin:7:ov:e|a|drupe:red:s|rd||peeling copper-red papery bark over smooth green;pinnate leaves',
 FS7:'T:round|0|s:ov:e|a|drupe:yellow:s|fu||glossy pointed leaves;large smooth green-to-yellow fruit;wetland tree',
@@ -403,22 +403,22 @@ FS8:'T:round|1|s:la:e:pale|a|drupe:blue:s|fu||aromatic leathery leaves, pale ben
 FS9:'T:wide|1|s:ro:e:redvein|a|drupe:purple:r|mo||round leathery leaves with prominent reddish veins;grape-like hanging fruit clusters',
 FN2:'T:upright|1|s:ov:s:copper|a|catkin|-||broad toothed leaves patched with copper, pink and green;slender hanging flower tassels',
 FN3:'T:mound|1|bl=radial,n=4,center=redst,c=#f6e0e0|o|lf=s:el:e:pale|-||flowers with a brush of conspicuous red stamens;opposite leaves, silvery beneath',
-FN6:'T:vine|1|bl=funnel,c=#f0c030|o|lf=s:la:e|-||large yellow trumpets;glossy narrow leaves in whorls;milky sap',
-FN10:'T:palmF|1|fanleaf:silver|-|-|fu||huge stiff fan leaves with a silver-blue cast;stout single trunk',
-FN17:'T:palmC|1|fanleaf|-|-|fi||cluster of stems;stiff fan leaves;spiny leaf stalks',
-FR20:'T:palmF|1|fanleaf:costa|-|drupe:black:u|fu||fan leaf bent along a pronounced curved midrib;smooth leaf stalks',
-FR21:'T:palmL|1|fanleaf|-|drupe:black:c|-||low creeping trunks;fan leaves;saw-toothed leaf stalks',
-FR40:'T:palmT|1|fanleaf|-|-|fu||very tall slender trunk;small crown of fan leaves',
-FR8:'T:palmP|1|pin:25:li:e|-|drupe:orange:u|bk||thick trunk patterned with leaf scars;dense crown of large feather leaves',
-FR26:'T:palmQ|1|pin:25:li:e|-|drupe:orange:c|sm||smooth ringed gray trunk;arching feathery fronds;large hanging clusters of orange fruits',
-FM6:'T:cycad|1|pin:25:li:e|-|-|-||genus card: stiff feather leaves in a crown on a stout stem;a cycad, not a palm',
-FR41:'T:low|1|pin:15:li:e|-|cone:2:u|-||low crown from a stem at ground level;stiff pinnate leaves;upright cones',
+FN6:'T:vine|1|bl=funnel,c=#f0c030|w|lf=s:la:e|-||large yellow trumpets;glossy narrow leaves in whorls;milky sap',
+FN10:'T:palmF|1|fanleaf:silver:costa|-|-|rg||huge stiff fan leaves with a silver-blue cast, the stalk running on into the blade as a short midrib;stout single trunk ringed with old leaf scars',
+FN17:'T:palmC|1|fanleaf:spines|-|-|fi||cluster of stems;stiff fan leaves;needle-like spines on the leaf stalks',
+FR20:'T:palmF|1|fanleaf:costa|-|drupe:black:u|-||fan leaf bent along a pronounced curved midrib;smooth leaf stalks',
+FR21:'T:palmL|1|fanleaf:saw|-|drupe:black:c|-||low creeping trunks;fan leaves;fine saw teeth along the leaf stalks',
+FR40:'T:palmT|1|fanleaf:hooks|-|-|rg||very tall slender trunk ringed with leaf scars;small crown of fan leaves;hooked teeth on the leaf stalks',
+FR8:'T:palmP|1|feather:date|-|drupe:orange:u|bk||thick trunk patterned with leaf scars;dense crown of large feather leaves, the lowest leaflets reduced to sharp spines',
+FR26:'T:palmQ|1|feather:queen|-|drupe:orange:c|sm||smooth ringed gray trunk;arching plume-like fronds with leaflets held in several planes;large hanging clusters of orange fruits',
+FM6:'T:cycad|1|feather:cycad|-|-|-||genus card: stiff feather leaves in a crown on a stout stem, each narrow leaflet with a single midrib;a cycad, not a palm',
+FR41:'T:low|1|feather:coontie|-|cone:2:u:rust|-||low crown from a stem at ground level;stiff pinnate leaves, the leaflets with parallel veins and no midrib;upright rusty-brown cones',
 FN11:'T:vine|1|bl=radial,n=3,shape=point,center=tubes|at|lf=s:ov:e|-||three thin papery coloured bracts round small pale tubular flowers;thorny stems',
 FN12:'T:mound|1|s:ro:e:small:pale|a|-|-||slender zigzag stems;small leaves often marbled cream and pink',
-FN18:'T:mound|1|s:ro:e|a|drupe:purple:s|-||rounded leathery leaves;plum-like fruit',
+FN18:'T:mound|1|s:ro:e|a|drupe:purple:s|-||rounded leathery leaves;plum-like fruit, purple or white by form (purple shown)',
 FN19:'T:oval|1|s:el:e:rust|a|drupe:purple:s|-||glossy leaf with a silky copper-coloured underside',
-FM2:'T:multi|1|s:la:e:silverleaf|a|conelet|fu||silky silver leaves;small button-like fruit heads',
-FM4:'T:low|1|bl=sprig,fl=five,c=#a060c0|o|lf=s:li:e|-||tiny purple flowers in the leaf axils;narrow opposite leaves on a finely branched mound',
+FM2:'T:multi|1|s:la:e:silverleaf|a|buttons|fu||silky silver leaves;small button-like fruit heads',
+FM4:'T:low|1|bl=sprig,fl=six,c=#a060c0|o|lf=s:li:e|-||tiny six-petalled purple flowers in the leaf axils;narrow opposite leaves on a finely branched mound',
 FM8:'T:fern|1|frond:sword|-|-|-||glossy leathery sickle-shaped leaflets lining each frond',
 FM10:'T:round|1|s:ob:S:par:rust|a|pome:yellow|-||large deeply veined toothed leaves, fuzzy beneath;clusters of yellow fruits',
 FM15:'T:vine|1|bl=funnel,k=3,c=#f0c030|o|lf=s:la:e|-||yellow funnel-shaped flowers along slender twining stems;opposite lance leaves',
@@ -427,15 +427,15 @@ FQ4:'T:round|1|s:la:e|a|drupe:orange:s|fu||long leathery leaves, reddish when th
 FQ5:'T:weep|1|bl=brush,c=#c8322e|a|lf=s:li:e|fu||cylindrical brushes of long red stamens;drooping branches;narrow leaves',
 FQ6:'T:tuftp|0|strap:fine|-|sd:haze|-||airy pink clouds of flower panicles above a mound of thin blades',
 FR32:'T:tuft|1|strap|-|sd:spike|-||arching clump of blades;upright jointed flower spikes',
-FR2:'T:upright|1|bl=cluster,fl=five,big|o|lf=s:li:e|-||narrow leathery leaves, often in threes;clusters of funnel-shaped flowers',
+FR2:'T:upright|1|bl=cluster,fl=five,big|w|lf=s:li:e|-||narrow leathery leaves, often in whorls of three;clusters of funnel-shaped flowers',
 FR12:'T:arch|1|bl=cluster,fl=five,c=#a8c8f0|a|lf=s:ob:e|-||pale blue five-lobed flowers in loose terminal clusters;sprawling stems',
 FR13:'T:open|0|bl=radial,n=5,center=throat,c=#f6d0d8|a|lf=s:el:e:par|sm||thick blunt branches;pinwheel-like flowers with a yellow throat;leaves at the branch tips',
 FR23:'T:arch|0|bl=cluster,fl=five,small,k=3,c=#fbf8ea|a|lf=s:la:C|-||clusters of white flowers lining arching woody stems',
 FR25:'T:round|0|pin:8:ov:e|a|caps|fu||pinnate leaves of lopsided leaflets;upright woody capsules that split to release winged seeds',
-FR29:'T:upright|1|bl=radial,n=5,center=stamens,big|o|lf=s:ov:e:par|-||large purple flowers;velvety leaves with prominent lengthwise veins',
+FR29:'T:upright|1|bl=radial,n=5,center=stamens,stc=#5a2a7a,big|o|lf=s:ov:e:3v|-||large purple flowers with purple stamens;velvety leaves with prominent lengthwise veins',
 FR33:'umbel,round,fl=star|basal:narrow|umbels of lavender stars on leafless stalks;narrow garlic-scented leaves',
 FR34:'T:wide|0|s:el:s:small|a|disc|mo:#b9a58a||small serrated leaves;mottled exfoliating bark',
-FR36:'T:upright|1|s:el:e|o|bl=cluster,fl=five,small,c=#fbf8ea|-||large glossy opposite leaves;clusters of small fragrant white flowers',
+FR36:'T:upright|1|s:el:e|o|bl=cluster,fl=five,small,c=#fbf8ea|-||large glossy opposite leaves;clusters of small fragrant white five-lobed flowers at the shoot tips',
 FR37:'T:mound|1|s:ov:c:par|o|drupe:red:s|-||opposite coarse-textured leaves with toothed margins and impressed veins',
 FR38:'T:mat|1|bl=radial,n=5,big|o|lf=s:he:e|-||broad opposite leaves on trailing stems;blue pinwheel flowers'
 };
@@ -455,7 +455,7 @@ function bloom(o,c,R){
  if(k==='daisy'){const L=o.layers||1,dr=o.dr??.26;let s=o.tips?ring(o.n,R*1.02,R*.27,'#f3cf3a',0,.95):'';if(o.tips)R*=.72;for(let l=0;l<L;l++){const len=R*(1-l*(.62/L)),w=o.ray==='b'?len*.26:o.ray==='f'?len*.3:len*.13;
    if(o.ray==='f')for(let i=0;i<o.n;i++)s+=rot('<path d="M0 0L'+f(-w)+' '+f(-len*.8)+'L'+f(-w*.5)+' '+f(-len)+'L0 '+f(-len*.82)+'L'+f(w*.5)+' '+f(-len)+'L'+f(w)+' '+f(-len*.8)+'Z" fill="'+c+'" '+S+'/>',i*360/o.n);
    else s+=ring(o.n,len,w,l%2?lt:c,l*(180/o.n),o.ray==='b'?.95:.8)}
-  if(o.tips)R/=.72;
+  if(o.tips)R/=.72;if(o.base)s+=ring(o.n,R*.52,R*.2,'#b23a26',0,.9);
   return s+(dr?dot(0,0,R*dr,o.disc||'#e3b62a')+'<circle r="'+f(R*dr*.6)+'" fill="none" stroke="'+INK+'" stroke-width=".5" stroke-dasharray=".6 1" opacity=".6"/>':dot(0,0,R*.1,lt))}
  if(k==='double'){const L=o.layers||4;let s=o.bud?(o.ruffle?'<path d="M'+f(R*.9)+' '+f(R*.9)+'L'+f(R*1.1)+' '+f(-R*.2)+'" stroke="'+GD+'" stroke-width="1.4"/>'+dot(R*1.1,-R*.36,R*.26,shade(c,.9))+'<path d="M'+f(R*.9)+' '+f(-R*.3)+'q'+f(R*.2)+' '+f(-R*.2)+' '+f(R*.4)+' 0" fill="none" stroke="'+GD+'" stroke-width="1.6"/>':'<path d="M'+f(R*.8)+' '+f(R)+'L'+f(R*1.15)+' '+f(-R*.1)+'" stroke="'+GD+'" stroke-width="1.2"/>'+rot('<path d="M0 0C'+f(R*.2)+' '+f(-R*.2)+' '+f(R*.16)+' '+f(-R*.6)+' 0 '+f(-R*.8)+'C'+f(-R*.16)+' '+f(-R*.6)+' '+f(-R*.2)+' '+f(-R*.2)+' 0 0Z" fill="'+c+'" '+S+'/><path d="M'+f(-R*.1)+' '+f(-R*.2)+'Q'+f(R*.14)+' '+f(-R*.4)+' '+f(-R*.04)+' '+f(-R*.66)+'" stroke="'+dk+'" stroke-width=".5" fill="none"/>',8,R*1.15,-R*.1)):'';for(let l=0;l<L;l++){const r=R*(1-l/(L+.6)),n=Math.max(3,(o.tight?9:7)-l),w=r*(o.high?.62:.7);for(let i=0;i<n;i++){const a=i*360/n+l*37;
     s+=rot(o.fringe?'<path d="M0 0C'+f(w)+' '+f(-r*.3)+' '+f(w)+' '+f(-r*.8)+' '+f(w*.7)+' '+f(-r)+'l'+f(-w*.23)+' '+f(r*.09)+'l'+f(-w*.23)+' '+f(-r*.09)+'l'+f(-w*.24)+' '+f(r*.09)+'l'+f(-w*.24)+' '+f(-r*.09)+'l'+f(-w*.23)+' '+f(r*.09)+'l'+f(-w*.23)+' '+f(-r*.09)+'C'+f(-w)+' '+f(-r*.8)+' '+f(-w)+' '+f(-r*.3)+' 0 0Z" fill="'+(l%2?lt:c)+'" '+S+'/>':petal(r,w,l%2?lt:c,o.ruffle?1.15:1),a)}}
@@ -464,7 +464,7 @@ function bloom(o,c,R){
   for(let i=0;i<n;i++)s+=rot(o.shape==='heart'?'<path d="M0 0C'+f(w)+' '+f(-R*.3)+' '+f(w*1.1)+' '+f(-R)+' '+f(w*.3)+' '+f(-R)+'L0 '+f(-R*.86)+'L'+f(-w*.3)+' '+f(-R)+'C'+f(-w*1.1)+' '+f(-R)+' '+f(-w)+' '+f(-R*.3)+' 0 0Z" fill="'+c+'" '+S+'/>':o.shape==='crinkle'?'<path d="M0 0C'+f(w*1.2)+' '+f(-R*.2)+' '+f(w*1.3)+' '+f(-R*.8)+' '+f(w*.8)+' '+f(-R*.96)+'q'+f(-w*.2)+' '+f(R*.08)+' '+f(-w*.4)+' 0q'+f(-w*.2)+' '+f(-R*.08)+' '+f(-w*.4)+' 0q'+f(-w*.2)+' '+f(R*.08)+' '+f(-w*.4)+' 0q'+f(-w*.2)+' '+f(-R*.08)+' '+f(-w*.4)+' 0C'+f(-w*1.3)+' '+f(-R*.8)+' '+f(-w*1.2)+' '+f(-R*.2)+' 0 0Z" fill="'+c+'" '+S+'/><path d="M0 0L'+f(w*.4)+' '+f(-R*.8)+'M0 0L'+f(-w*.4)+' '+f(-R*.8)+'" stroke="'+dk+'" stroke-width=".4" fill="none"/>':petal(R,w,c,o.shape==='point'?.5:1.05)+(o.blotch&&i===0?[[-2,-R*.5],[2,-R*.6],[0,-R*.4],[-3,-R*.7],[3,-R*.45]].map(([x,y])=>dot(x,y,.9,dk,false)).join(''):''),i*360/n+(n%2?0:180/n));
   const ce=o.center;if(ce==='dark')s+=dot(0,0,R*.26,'#2a2238')+'<circle r="'+f(R*.34)+'" fill="none" stroke="#2a2238" stroke-width="1.2" stroke-dasharray=".8 1.4"/>';
   else if(ce==='column')s+='<path d="M0 0L'+f(R*.2)+' '+f(-R*.9)+'" stroke="#f3d24a" stroke-width="2.4" stroke-linecap="round"/>'+[.5,.62,.74,.86].map(u=>dot(R*.2*u+1.4,-R*.9*u,1.1,'#f6e27a')).join('')+dot(R*.2,-R*.92,1.7,'#b8322e')+dot(0,0,R*.16,dk);
-  else if(ce==='stamens'){for(let i=0;i<(o.blotch?o.st||5:14);i++){const a=(o.blotch?-40+i*80/((o.st||5)-1):i*360/14)*Math.PI/180,l=R*(o.blotch?.7:.3);s+='<path d="M0 0Q'+f(l*.6*Math.sin(a))+' '+f(-l*.5*Math.cos(a)-2)+' '+f(l*Math.sin(a))+' '+f(-l*Math.cos(a))+'" stroke="'+(o.blotch?dk:'#f6e9b0')+'" stroke-width=".7" fill="none"/>'+dot(l*Math.sin(a),-l*Math.cos(a),.9,o.blotch?'#5a3020':'#e3c040',false)}}
+  else if(ce==='stamens'){for(let i=0;i<(o.blotch?o.st||5:14);i++){const a=(o.blotch?-40+i*80/((o.st||5)-1):i*360/14)*Math.PI/180,l=R*(o.blotch?.7:.3);s+='<path d="M0 0Q'+f(l*.6*Math.sin(a))+' '+f(-l*.5*Math.cos(a)-2)+' '+f(l*Math.sin(a))+' '+f(-l*Math.cos(a))+'" stroke="'+(o.blotch?dk:o.stc||'#f6e9b0')+'" stroke-width=".7" fill="none"/>'+dot(l*Math.sin(a),-l*Math.cos(a),.9,o.blotch?'#5a3020':o.stc||'#e3c040',false)}}
   else if(ce==='stigma')s+=dot(0,0,R*.12,'#f1d24a')+[-30,0,30].map(a=>rot('<path d="M0 0V'+f(-R*.6)+'" stroke="#d0301e" stroke-width="'+f(R*.07)+'" stroke-linecap="round"/>',a)).join('');
   else if(ce==='tubes')s+=[-1,0,1].map(q=>dot(q*R*.14,-Math.abs(q)*R*.06,R*.09,'#fbf8ea')).join('');
   else if(ce==='throat')s+=dot(0,0,R*.3,'#f6d84a',false)+dot(0,0,R*.1,'#e8a82a',false);
@@ -476,7 +476,7 @@ function bloom(o,c,R){
  if(k==='funnel'){let s='<path d="'+Array.from({length:41},(_,i)=>{const a=i/40*6.283,r=R*(.92+.08*Math.cos(a*5));return (i?'L':'M')+f(r*Math.sin(a))+' '+f(-r*Math.cos(a))}).join('')+'Z" fill="'+c+'" '+S+'/>';for(let i=0;i<5;i++)s+=rot('<path d="M0 0V'+f(-R*.86)+'M0 0L'+f(R*.12)+' '+f(-R*.6)+'M0 0L'+f(-R*.12)+' '+f(-R*.6)+'" stroke="'+dk+'" stroke-width=".6" fill="none"/>',i*72);return s+dot(0,0,R*.2,shade(c,.5))+dot(0,0,R*.08,'#f1e08a',false)}
  if(k==='pansy'){const p=(a,x,y,r,col)=>rot('<ellipse cx="0" cy="'+f(-r*.8)+'" rx="'+f(r*.8)+'" ry="'+f(r)+'" fill="'+col+'" '+S+'/>',a,x,y);let s=p(-28,0,0,R*.55,dk)+p(28,0,0,R*.55,dk)+p(-100,0,0,R*.5,c)+p(100,0,0,R*.5,c)+p(180,0,-R*.05,R*.56,c);
   s+=[-100,100,180].map(a=>rot('<path d="M0 0V'+f(-R*.5)+'M0 0L'+f(R*.14)+' '+f(-R*.42)+'M0 0L'+f(-R*.14)+' '+f(-R*.42)+'" stroke="#241a3a" stroke-width="1.2" stroke-linecap="round"/><ellipse cy="'+f(-R*.22)+'" rx="'+f(R*.16)+'" ry="'+f(R*.2)+'" fill="#2a1e44"/>',a)).join('');return s+dot(0,0,R*.1,'#f3d24a')}
- if(k==='tulip')return '<path d="M'+f(-R*.6)+' '+f(R*.5)+'C'+f(-R*.8)+' '+f(-R*.2)+' '+f(-R*.5)+' '+f(-R*.9)+' '+f(-R*.34)+' '+f(-R)+'C'+f(-R*.2)+' '+f(-R*.7)+' '+f(-R*.1)+' '+f(-R*.5)+' 0 '+f(-R*1.02)+'C'+f(R*.1)+' '+f(-R*.5)+' '+f(R*.2)+' '+f(-R*.7)+' '+f(R*.34)+' '+f(-R)+'C'+f(R*.5)+' '+f(-R*.9)+' '+f(R*.8)+' '+f(-R*.2)+' '+f(R*.6)+' '+f(R*.5)+'Q0 '+f(R*.8)+' '+f(-R*.6)+' '+f(R*.5)+'Z" fill="'+c+'" '+S+'/><path d="M0 '+f(-R*1.02)+'C'+f(-R*.36)+' '+f(-R*.4)+' '+f(-R*.3)+' '+f(R*.3)+' 0 '+f(R*.62)+'C'+f(R*.3)+' '+f(R*.3)+' '+f(R*.36)+' '+f(-R*.4)+' 0 '+f(-R*1.02)+'Z" fill="'+lt+'" '+S+'/>';
+ if(k==='tulip')return [-.2,.2].map(q=>'<path d="M'+f(R*(q-.2))+' '+f(-R*.5)+'Q'+f(R*q)+' '+f(-R*1.16)+' '+f(R*(q+.2))+' '+f(-R*.5)+'Z" fill="'+dk+'" '+S+'/>').join('')+'<path d="M'+f(-R*.6)+' '+f(R*.5)+'C'+f(-R*.8)+' '+f(-R*.2)+' '+f(-R*.5)+' '+f(-R*.9)+' '+f(-R*.34)+' '+f(-R)+'C'+f(-R*.2)+' '+f(-R*.7)+' '+f(-R*.1)+' '+f(-R*.5)+' 0 '+f(-R*1.02)+'C'+f(R*.1)+' '+f(-R*.5)+' '+f(R*.2)+' '+f(-R*.7)+' '+f(R*.34)+' '+f(-R)+'C'+f(R*.5)+' '+f(-R*.9)+' '+f(R*.8)+' '+f(-R*.2)+' '+f(R*.6)+' '+f(R*.5)+'Q0 '+f(R*.8)+' '+f(-R*.6)+' '+f(R*.5)+'Z" fill="'+c+'" '+S+'/><path d="M0 '+f(-R*1.02)+'C'+f(-R*.36)+' '+f(-R*.4)+' '+f(-R*.3)+' '+f(R*.3)+' 0 '+f(R*.62)+'C'+f(R*.3)+' '+f(R*.3)+' '+f(R*.36)+' '+f(-R*.4)+' 0 '+f(-R*1.02)+'Z" fill="'+lt+'" '+S+'/>';
  if(k==='bell')return '<path d="M'+f(-R*.3)+' '+f(-R*.7)+'C'+f(-R*.6)+' '+f(-R*.3)+' '+f(-R*.6)+' '+f(R*.3)+' '+f(-R*.84)+' '+f(R*.7)+'L'+f(-R*.6)+' '+f(R*.52)+'L'+f(-R*.42)+' '+f(R*.82)+'L'+f(-R*.2)+' '+f(R*.54)+'L0 '+f(R*.86)+'L'+f(R*.2)+' '+f(R*.54)+'L'+f(R*.42)+' '+f(R*.82)+'L'+f(R*.6)+' '+f(R*.52)+'L'+f(R*.84)+' '+f(R*.7)+'C'+f(R*.6)+' '+f(R*.3)+' '+f(R*.6)+' '+f(-R*.3)+' '+f(R*.3)+' '+f(-R*.7)+'Z" fill="'+c+'" '+S+'/><path d="M'+f(-R*.3)+' '+f(-R*.7)+'l'+f(R*.1)+' '+f(-R*.22)+'h'+f(R*.4)+'l'+f(R*.1)+' '+f(R*.22)+'Z" fill="'+G+'" '+S+'/><path d="M0 '+f(R*.2)+'V'+f(R*.78)+'" stroke="#f1e08a" stroke-width="1.2"/>';
  if(k==='cyclamen')return [-52,-26,0,26,52].map((a,i)=>rot('<path d="M0 0C'+f(R*.34)+' '+f(-R*.3)+' '+f(R*.42)+' '+f(-R*.86)+' '+f(R*.1)+' '+f(-R*1.1)+'C'+f(-R*.2)+' '+f(-R*.8)+' '+f(-R*.24)+' '+f(-R*.3)+' 0 0Z" fill="'+(i%2?lt:c)+'" '+S+'/>',a,0,R*.1)).join('')+'<ellipse cx="0" cy="'+f(R*.22)+'" rx="'+f(R*.3)+'" ry="'+f(R*.2)+'" fill="'+shade(c,.55)+'" '+S+'/><ellipse cx="0" cy="'+f(R*.3)+'" rx="'+f(R*.14)+'" ry="'+f(R*.07)+'" fill="#3a1a2a"/>';
  if(k==='iris'){const fall=a=>rot('<path d="M0 0C'+f(R*.5)+' '+f(R*.1)+' '+f(R*.5)+' '+f(R*.8)+' 0 '+f(R*.95)+'C'+f(-R*.5)+' '+f(R*.8)+' '+f(-R*.5)+' '+f(R*.1)+' 0 0Z" fill="'+c+'" '+S+'/><path d="M0 '+f(R*.1)+'V'+f(R*.56)+'" stroke="#f3d24a" stroke-width="'+f(R*.14)+'" stroke-linecap="round"'+(o.beard?' stroke-dasharray=".8 1"':'')+'/>',a);
@@ -514,6 +514,8 @@ function leaves(spec,x,top,bot,col=G){
  if(k==='spiny'){const b=blade('ov','y',{n:40});return place(leafSvg(b.d,'M50 99V8','#8fa8b0'),x,bot-4,60,.24)+place(leafSvg(b.d,'M50 99V8','#8fa8b0'),x,bot-18,-60,.22)}
  return s}
 const floret=(type,x,y,r,c,a=0)=>{const dk=shade(c,.7);
+ if(type==='six')return rot(ring(6,r,r*.44,c,0,1)+dot(0,0,r*.2,'#f6e9b0',false),a,x,y);
+ if(type==='strap4')return rot(ring(4,r*1.5,r*.2,c,45,.95)+dot(0,0,r*.2,dk,false),a,x,y);
  if(type==='star5'||type==='five'||type==='four'||type==='star'||type==='fringe'){const n=type==='four'?4:type==='star'?6:5;return rot(ring(n,r,r*(type==='star5'||type==='star'?.3:.52),c,0,type==='star5'||type==='star'?.4:1)+dot(0,0,r*.24,type==='star'?'#9ab05a':'#f6e9b0',false),a,x,y)}
  if(type==='three')return rot(ring(3,r,r*.6,c,0,1)+dot(0,0,r*.2,'#f6e27a',false),a,x,y);
  if(type==='fuchsia')return '<g transform="translate('+f(x)+' '+f(y)+')"><path d="M0 '+f(-r*1.6)+'V'+f(-r*.6)+'" stroke="#c8322e" stroke-width="1"/>'+[-70,-25,25,70].map(q=>rot(petal(r*1.3,r*.34,c,.5),180+q,0,-r*.5)).join('')+'<path d="M'+f(-r*.6)+' '+f(-r*.3)+'Q'+f(-r*.8)+' '+f(r*.9)+' 0 '+f(r)+'Q'+f(r*.8)+' '+f(r*.9)+' '+f(r*.6)+' '+f(-r*.3)+'Z" fill="#7a4ac0" '+S+'/><path d="M0 '+f(r)+'V'+f(r*1.9)+'M'+f(-r*.3)+' '+f(r)+'L'+f(-r*.5)+' '+f(r*1.7)+'M'+f(r*.3)+' '+f(r)+'L'+f(r*.5)+' '+f(r*1.7)+'" stroke="#e889ac" stroke-width=".6"/></g>';
@@ -551,7 +553,7 @@ function hero(o,c,leafSpec){
  else if(k==='cloud'||k==='panicle'||k==='plume'||k==='sprig'){s=stem(50,97,50,o.arch?30:14,1.6);const br=[];
   if(k==='plume'){for(let i=0;i<9;i++){const y=14+i*5.4,l=6+i*2.2;br.push([50,y+6,50-l,y],[50,y+6,50+l,y])}for(const [x1,y1,x2,y2] of br){s+='<path d="M'+x1+' '+f(y1)+'L'+f(x2)+' '+f(y2)+'" stroke="'+dk+'" stroke-width=".7"/>';for(let j=1;j<=5;j++){const u=j/5;s+=dot(x1+(x2-x1)*u,y1+(y2-y1)*u-1,1.9,j%2?c:lt,false)}}s+=dot(50,12,2.4,c,false);top=66}
   else if(k==='panicle'){for(const [dx,dy] of [[-34,-6],[-22,-16],[22,-18],[36,-6],[4,-22]]){const x2=50+dx,y2=34+dy;s+='<path d="M50 34Q'+f(50+dx*.5)+' '+f(34+dy*1.6)+' '+f(x2)+' '+f(y2)+'" stroke="'+GD+'" stroke-width=".9" fill="none"/>';for(let j=1;j<=8;j++){const u=j/8,x=50+dx*u,y=34+dy*(1.6*u*(1-u)*2+u*u)-2;s+=dot(x,y-1.4,2,c,false)+dot(x+1.5,y-3.2,1.3,lt,false)}}top=44}
-  else if(k==='sprig'){for(let i=0;i<7;i++){const y=18+i*8,sg=i%2?1:-1,x=50+sg*(9+(i%3)*3);s+=stem(50,y+5,x,y,.8)+(o.fl==='stamen'?floret('five',x,y,5,c)+Array.from({length:10},(_,j)=>'<path d="M'+x+' '+y+'l'+f(5*Math.cos(j*.63))+' '+f(-5*Math.sin(j*.63)-1)+'" stroke="#f6f0d0" stroke-width=".5"/>').join(''):floret(o.fl==='five'?'five':'star5',x,y,5.4,c)+dot(x,y,1.7,shade(c,.5),false))}top=18}
+  else if(k==='sprig'){for(let i=0;i<7;i++){const y=18+i*8,sg=i%2?1:-1,x=50+sg*(9+(i%3)*3);s+=stem(50,y+5,x,y,.8)+(o.fl==='stamen'?floret('five',x,y,5,c)+Array.from({length:10},(_,j)=>'<path d="M'+x+' '+y+'l'+f(5*Math.cos(j*.63))+' '+f(-5*Math.sin(j*.63)-1)+'" stroke="#f6f0d0" stroke-width=".5"/>').join(''):floret(o.fl||'star5',x,y,5.4,c)+dot(x,y,1.7,shade(c,.5),false))}top=18}
   else{const m=o.dense?70:o.haze?60:o.fl==='daisy'?26:44;for(let i=0;i<7;i++){const a=(-80+i*27)*Math.PI/180,l=24+((i*5)%9);s+='<path d="M50 '+(o.haze?60:56)+'Q'+f(50+l*.4*Math.sin(a))+' '+f(46-l*.5)+' '+f(50+l*1.3*Math.sin(a))+' '+f(52-l*1.4*Math.cos(a)*.9)+'" stroke="'+GD+'" stroke-width=".6" fill="none"/>'}
    for(let j=0;j<m;j++){const a=j*2.39996,rr=30*Math.sqrt((j+.5)/m),x=50+rr*Math.cos(a)*1.15,y=32+rr*Math.sin(a)*.8;s+=o.fl==='daisy'?floret('daisy',x,y,3.6,c,j*50):dot(x,y,o.haze?1.2:o.dense?1.7:1.5,j%3?c:lt,!o.haze)}top=62}}
  else if(k==='globe'){const t=o.type,cy=30,R=t==='ball'?17:t==='moss'?19:16;s=stem(50,97,50,cy+10,1.8);
@@ -633,12 +635,12 @@ function potted(o,c){
   if(o.fruit==='straw')for(const [x,y] of [[30,74],[68,70]])s+='<path d="M50 78Q'+x+' 60 '+x+' '+(y-6)+'" stroke="#6a9a5a" stroke-width=".8" fill="none"/><path d="M'+(x-5)+' '+(y-5)+'Q'+x+' '+(y-9)+' '+(x+5)+' '+(y-5)+'Q'+(x+4)+' '+(y+4)+' '+x+' '+(y+7)+'Q'+(x-4)+' '+(y+4)+' '+(x-5)+' '+(y-5)+'Z" fill="#d23b2e" '+S+'/>'+[[-2,-2],[2,-1],[0,2],[-2,1],[2,3]].map(([a,b])=>dot(x+a,y+b,.5,'#f6e27a',false)).join('')+'<path d="M'+(x-4)+' '+(y-5)+'l4 -3l4 3" fill="#5a8a4a" '+S+'/>'+(x<50?floret('five',42,52,4.4,'#fbf8ea')+dot(42,52,1.4,'#f6e27a',false):'');
   if(o.bulb)pot='<ellipse cx="50" cy="80" rx="9" ry="6" fill="#b08a52" '+S+'/>'+pot}
  else if(k==='cane'){const art=o.leaf==='la'||o.leaf==='li'?null:leafArt(o.leaf,o.pat,lf,c);for(const [x,top,w] of o.tuft?[[44,40,2.4],[58,28,2.2]]:[[50,30,3.4]]){s+='<path d="M'+(50+(x-50)*.3)+' 80Q'+x+' 60 '+x+' '+top+'" stroke="#8a7a5a" stroke-width="'+w+'" fill="none"/>';
-   if(!art)for(let i=0;i<11;i++){const a=(i-5)*17,len=(o.leaf==='li'?26:24)-Math.abs(a)*.06,wd=o.leaf==='li'?2:5.4;s+=o.pat==='edge'?strap(x,top+2,Math.sin(a*Math.PI/180)*len,len*Math.cos(a*Math.PI/180)*.9+4,wd+1.2,c)+strap(x,top+2,Math.sin(a*Math.PI/180)*len,len*Math.cos(a*Math.PI/180)*.9+4,wd-.4,lf):strap(x,top+2,Math.sin(a*Math.PI/180)*len,len*Math.cos(a*Math.PI/180)*.9+4,wd+(o.wide?2.4:0),i%2?lf:shade(lf,.8))+(o.pat==='stripe'?'<path d="M'+x+' '+(top+2)+'Q'+f(x+Math.sin(a*Math.PI/180)*len*.4)+' '+f(top+2-(len*Math.cos(a*Math.PI/180)*.9+4)*.55)+' '+f(x+Math.sin(a*Math.PI/180)*len)+' '+f(top+2-(len*Math.cos(a*Math.PI/180)*.9+4))+'" stroke="'+c+'" stroke-width="1.6" fill="none"/>':'')}
+   if(!art)for(let i=0;i<11;i++){const a=(i-5)*17,len=(o.leaf==='li'?26:24)-Math.abs(a)*.06,wd=o.leaf==='li'?2:5.4;s+=o.pat==='edge'?strap(x,top+2,Math.sin(a*Math.PI/180)*len,len*Math.cos(a*Math.PI/180)*.9+4,wd+1.2,c)+strap(x,top+2,Math.sin(a*Math.PI/180)*len,len*Math.cos(a*Math.PI/180)*.9+4,wd-.4,lf):strap(x,top+2,Math.sin(a*Math.PI/180)*len,len*Math.cos(a*Math.PI/180)*.9+4,wd+(o.wide?2.4:0),i%2?lf:shade(lf,.8))+(o.pat==='stripe2'?['3.2',c,'1.1',lf].map((v,q,A)=>q%2?'':'<path d="M'+x+' '+(top+2)+'Q'+f(x+Math.sin(a*Math.PI/180)*len*.4)+' '+f(top+2-(len*Math.cos(a*Math.PI/180)*.9+4)*.55)+' '+f(x+Math.sin(a*Math.PI/180)*len)+' '+f(top+2-(len*Math.cos(a*Math.PI/180)*.9+4))+'" stroke="'+A[q+1]+'" stroke-width="'+v+'" fill="none"/>').join(''):'')+(o.pat==='stripe'?'<path d="M'+x+' '+(top+2)+'Q'+f(x+Math.sin(a*Math.PI/180)*len*.4)+' '+f(top+2-(len*Math.cos(a*Math.PI/180)*.9+4)*.55)+' '+f(x+Math.sin(a*Math.PI/180)*len)+' '+f(top+2-(len*Math.cos(a*Math.PI/180)*.9+4))+'" stroke="'+c+'" stroke-width="1.6" fill="none"/>':'')}
    else for(let i=0;i<6;i++){const y=top+38-i*8,a=(i%2?-1:1)*(62-i*8);s+=place(art,x,Math.min(76,y),a,(o.big?.4:.34)-i*.012)}}}
  else if(k==='trail'){pot='<path d="M50 6L34 42M50 6L66 42M50 6V42" stroke="#8a7a5a" stroke-width=".7"/><path d="M33 42h34l-4 13H37Z" fill="#b85c38" '+S+'/><path d="M31.5 40h37v3.4h-37Z" fill="#c8693f" '+S+'/>';
   const art=o.beads||!o.leaf?null:leafArt(o.leaf,o.pat,lf,c,o.m),sc=o.large?.26:o.leaf==='tri'?.2:.17;
   for(let i=0;i<6;i++){const x0=36+i*5.6,dx=(i-2.5)*7,len=38+((i*13)%16);let d='M'+x0+' 42Q'+f(x0+dx*.8)+' 50 '+f(x0+dx)+' '+(54+len);s+='<path d="'+d+'" stroke="'+(o.pat==='stripes2'?'#6a4a7a':'#5a8a4a')+'" stroke-width="1" fill="none"/>';
-   const m=o.beads?9:art?5:6;for(let j=1;j<=m;j++){const u=j/m,x=x0+dx*(1.6*u-.6*u*u),y=42+12*u+(len)*u*u*.999+(1-u)*u*8;if(o.beads)s+=dot(x+(j%2?1.6:-1.6),y,2.2,'#7fb06a')+dot(x+(j%2?1:-2.2),y-.6,.6,'#dff0c8',false);else if(art)s+=place(art,x,y,(j%2?1:-1)*(100+u*40)+dx,sc);else s+=dot(x+(j%2?2:-2),y,1.6,lf,false)}
+   const m=o.beads?9:art?5:6;for(let j=1;j<=m;j++){const u=j/m,x=x0+dx*(1.6*u-.6*u*u),y=42+12*u+(len)*u*u*.999+(1-u)*u*8;if(o.beads)s+=dot(x+(j%2?1.6:-1.6),y,2.2,'#7fb06a')+dot(x+(j%2?1:-2.2),y-.6,.6,'#dff0c8',false);else if(art)s+=o.opp?(j%2?place(art,x,y,100+u*30+dx,sc)+place(art,x,y,-100-u*30+dx,sc):''):place(art,x,y,(j%2?1:-1)*(100+u*40)+dx,sc);else s+=dot(x+(j%2?2:-2),y,1.6,lf,false)}
    if(o.fl&&!o.balls)for(const u of [.35,.7])s+=floret(o.fl,x0+dx*(1.6*u-.6*u*u)+2,42+12*u+len*u*u,o.fl==='funnel'?4.6:4,c,dx*2)}
   if(art)for(let i=0;i<5;i++)s+=place(art,38+i*6,42,(i-2)*26,sc);
   if(o.fl){for(let i=0;i<(o.balls?1:6);i++)s+=o.balls?'':floret(o.fl,36+i*5.6,36-(i%2)*4,o.fl==='funnel'?5:4.4,i%2?c:lt,(i-2.5)*20);if(o.balls)for(const [bx,by] of [[26,66],[72,74]]){for(let j=0;j<10;j++){const a=j*2.4,rr=6.4*Math.sqrt((j+.5)/10);s+=floret('star5',bx+rr*Math.cos(a),by+rr*Math.sin(a),2.8,j%2?c:lt)+dot(bx+rr*Math.cos(a),by+rr*Math.sin(a),.7,'#b8322e',false)}}}
@@ -672,11 +674,11 @@ function potted(o,c){
   else if(t==='thorn'){for(const [dx,top] of [[-12,26],[8,16]]){const x=50+dx;s+='<path d="M'+(50+dx*.3)+' 80Q'+x+' 60 '+x+' '+top+'" stroke="#8a8a7a" stroke-width="3" fill="none"/>';for(let j=0;j<7;j++)s+='<path d="M'+f(50+dx*.3+(x-50-dx*.3)*(j/7))+' '+(76-j*7)+'l'+(j%2?4:-4)+' -2" stroke="#5a5a4a" stroke-width=".8"/>';for(const a of [-70,-30,30,70])s+=place(leafSvg(blade('ob','e',{n:14}).d,'M50 99V8','#4f9a55'),x,top+4,a,.16);for(const sg of [1,-1])s+='<ellipse cx="'+(x+sg*4)+'" cy="'+(top-6)+'" rx="4.4" ry="3.6" fill="'+c+'" '+S+'/>';s+=dot(x,top-6,1.2,'#f6e27a',false)+stem(x,top,x,top-4,.8)}}
   else{s=stem(50,80,50,14,2.4,'#7a6a4a');const art=leafArt(o.leaf,o.pat,lf,c);for(let i=0;i<(o.leaf==='palmc'?5:6);i++){const y=72-i*(o.leaf==='palmc'?13:10.5),sg=i%2?1:-1;s+=o.leaf==='palmc'?'<path d="M50 '+y+'L'+(50+sg*14)+' '+(y-8)+'" stroke="#5a8a4a" stroke-width="1"/>'+place(art,50+sg*14,y+2,sg*30,.3):place(art,50,y,sg*(64-i*7),o.leaf==='fid'?.34:.36)}if(o.sheath)s+='<path d="M50 14Q52 6 49 0Q47 6 50 14Z" fill="#c8504a" '+S+'/>'}}
  else if(k==='bush'){if(o.type==='heath'){for(let i=0;i<9;i++){const dx=(i-4)*8,len=44-Math.abs(dx)*.4;s+='<path d="M50 80Q'+f(50+dx*.5)+' '+f(80-len*.6)+' '+f(50+dx)+' '+f(80-len)+'" stroke="#5a7a4a" stroke-width=".9" fill="none"/>';for(let j=1;j<=9;j++){const u=j/9,x=50+dx*(.5*2*u*(1-u)+u*u),y=80-len*(.6*2*u*(1-u)+u*u);s+='<path d="M'+f(x)+' '+f(y)+'l-2.4 -1.6M'+f(x)+' '+f(y)+'l2.4 -1.6" stroke="#3f7a4a" stroke-width=".8"/>'+(j>4?'<ellipse cx="'+f(x+(j%2?2.2:-2.2))+'" cy="'+f(y+1)+'" rx="1.3" ry="1.9" fill="'+c+'" stroke="'+INK+'" stroke-width=".3"/>':'')}}}
-  else{const art=leafArt(o.leaf||'ov',o.pat,lf,c,o.leaf==='divided'?'e':'e');for(let j=0;j<16;j++){const a=j*2.39996,rr=20*Math.sqrt((j+.5)/16),x=50+rr*Math.cos(a)*1.1,y=54+rr*Math.sin(a)*.9;s+=stem(50,80,x,y+6,.7,'#6a9a5a')+place(art,x,y+7,(x-50)*2.4,o.leaf==='divided'?.2:.19)}
+  else{const art=leafArt(o.leaf||'ov',o.pat,lf,c,o.leaf==='divided'?'e':'e');for(let j=0;j<16;j++){const a=j*2.39996,rr=20*Math.sqrt((j+.5)/16),x=50+rr*Math.cos(a)*1.1,y=54+rr*Math.sin(a)*.9;s+=stem(50,80,x,y+6,.7,'#6a9a5a')+(o.opp?place(art,x,y+7,(x-50)*1.2+52,.15)+place(art,x,y+7,(x-50)*1.2-52,.15):place(art,x,y+7,(x-50)*2.4,o.leaf==='divided'?.2:.19))}
    if(o.fruit==='pepper')for(const [x,y,col] of [[38,36,c],[50,30,'#f0a030'],[62,36,c],[44,46,'#7a3a8a'],[57,44,c]])s+='<path d="M'+(x-2.6)+' '+y+'Q'+x+' '+(y-13)+' '+(x+2.6)+' '+y+'Q'+x+' '+(y+3)+' '+(x-2.6)+' '+y+'Z" fill="'+col+'" '+S+'/><path d="M'+x+' '+(y+1.6)+'v3" stroke="#4a7a3a" stroke-width="1.2"/>'}}
  else if(k==='mat'){for(let i=0;i<11;i++){const dx=(i-5)*8.4,y=78-Math.cos(i*1.3)*4-(5-Math.abs(i-5))*1.6;s+='<path d="M50 80Q'+f(50+dx*.6)+' '+f(y-6)+' '+f(50+dx)+' '+f(y+(Math.abs(dx)>30?8:0))+'" stroke="#8a9a5a" stroke-width="1.6" fill="none"/>';for(let j=1;j<5;j++){const u=j/5;s+='<ellipse cx="'+f(50+dx*u)+'" cy="'+f(80+(y-80)*u-3)+'" rx="1.5" ry="3.4" fill="#6fa868" stroke="'+INK+'" stroke-width=".3" transform="rotate('+(j%2?40:-40)+' '+f(50+dx*u)+' '+f(80+(y-80)*u-3)+')"/>'}}
   for(const [x,y] of [[30,66],[44,58],[58,62],[72,68],[50,70],[36,76],[66,76]])s+=o.fl==='daisy'?'<g transform="translate('+x+' '+y+')">'+ring(14,7.4,1.5,c,0,.9)+dot(0,0,2.2,'#f6e27a',false)+'</g>':floret('five',x,y,6,c)+dot(x,y,1.6,'#f6e9b0',false)}
- else if(k==='climb'){s='<path d="M38 80V22Q50 4 62 22V80M38 44H62M38 62H62" stroke="#b09a6a" stroke-width="1.2" fill="none"/><path d="M50 80C30 70 70 60 44 48C28 40 66 34 50 16" stroke="#5a8a4a" stroke-width="1.4" fill="none"/>';const art=leafArt(o.leaf||'el',o.pat,lf,c);for(const [x,y,a] of [[40,72,-60],[60,64,60],[46,52,-70],[58,40,64],[44,30,-56],[54,20,40]])s+=place(art,x,y,a,.2);
+ else if(k==='climb'){s='<path d="M38 80V22Q50 4 62 22V80M38 44H62M38 62H62" stroke="#b09a6a" stroke-width="1.2" fill="none"/><path d="M50 80C30 70 70 60 44 48C28 40 66 34 50 16" stroke="#5a8a4a" stroke-width="1.4" fill="none"/>';const art=leafArt(o.leaf||'el',o.pat,lf,c);for(const [x,y,a] of o.opp?[[45,72,-64],[45,72,64],[55,56,-64],[55,56,64],[46,40,-64],[46,40,64],[52,24,-60],[52,24,60]]:[[40,72,-60],[60,64,60],[46,52,-70],[58,40,64],[44,30,-56],[54,20,40]])s+=place(art,x,y,a,o.opp?.18:.2);
   if(o.head)for(const [x,y,R] of [[30,50,11],[70,36,12],[36,22,9]])s+='<g transform="translate('+x+' '+y+')">'+bloom({kind:'funnel'},c,R)+'</g>';else for(const [x,y] of [[30,56],[70,44]])for(let j=0;j<5;j++){const a=-90+(j-2)*34;s+=rot('<path d="M-1 0V-7" stroke="'+c+'" stroke-width="2.2"/>'+ring(5,3.4,1.3,c,0,.5).replace('<g','<g transform="translate(0 -8)"><g')+'</g>',a+90,x,y)}}
  return s+pot}
 const cache=new Map();
@@ -691,9 +693,9 @@ export function plateSvg(id,color='pink',set='studio'){
   const back='<path d="M0 0H100V70H0Z" fill="#dcebe6" opacity=".55"/><path d="M33 0V70M67 0V70M0 34H100" stroke="#fff" stroke-width="1.6" opacity=".8"/><path d="M0 70H100" stroke="#a9c0b4" stroke-width="1"/><ellipse cx="50" cy="40" rx="32" ry="28" fill="'+tint+'" opacity=".14" filter="url(#b)"/><path d="M0 97H100V100H0Z" fill="#c9b79a" opacity=".8"/>';
   const body=POTTED.includes(o.kind)||o.kind==='euc'?(o.kind==='euc'?hero(o,c,lf)+POT():potted(o,c)):hero(o,c,lf)+POT();
   return shell(seed,'#f3f8f1','#e3efe3',back,'<use href="#H" transform="translate(1.4 1.6)" filter="url(#w)" opacity=".3"/><g id="H">'+body+'</g>')}
- if(set==='nursery'||set==='south'){const nu=set==='nursery',pot=nu?POT().replace('#c8693f','#3a3a38').replace('#b85c38','#2c2c2a').replace('#e8a07a','#6a6a66'):POT();
+ if(set==='nursery'||set==='south'){const nu=set==='nursery',pot=nu?POT().replace('#c8693f','#3a3a38').replace('#b85c38','#2c2c2a').replace('#e8a07a','#6a6a66'):'<path d="M30 87Q50 76 70 87Z" fill="#a8643f" '+S+'/><path d="M36 85q6 -3 12 -1M54 83q6 -1 10 2" stroke="#7a4a2c" stroke-width=".6" fill="none"/>';
   const back=(nu?'<path d="M0 84H100V100H0Z" fill="#cfd2cc"/>'+Array.from({length:26},(_,i)=>'<circle cx="'+((i*37+seed)%100)+'" cy="'+(86+(i*13)%13)+'" r="'+(1+(i%3)*.4)+'" fill="#a9aca6"/>').join('')+'<path d="M0 30H100M0 31.4H100" stroke="#c9d2c6" stroke-width=".5"/><path d="M8 30V84M92 30V84" stroke="#c9d2c6" stroke-width="1"/>':'<circle cx="84" cy="14" r="26" fill="#ffd97a" opacity=".5" filter="url(#b)"/><path d="M0 86H100V100H0Z" fill="#d9966a" opacity=".85"/><path d="M0 86H100M0 92H100M10 86V92M34 86V92M58 86V92M82 86V92M22 92V100M46 92V100M70 92V100M94 92V100" stroke="#a8643f" stroke-width=".6"/>')+'<ellipse cx="50" cy="38" rx="32" ry="28" fill="'+tint+'" opacity=".16" filter="url(#b)"/>';
-  const body=POTTED.includes(o.kind)?(o.kind==='trail'?potted(o,c):potted(o,c).replace(POT(),pot)):hero(o,c,lf)+pot;
+  const body=POTTED.includes(o.kind)?(o.kind==='trail'?potted(o,c):potted(o,c).split(POT()).join(pot)):hero(o,c,lf)+pot;
   return shell(seed,nu?'#f6f8f4':'#fff7e0',nu?'#e6eae4':'#fbe6bd',back,'<use href="#H" transform="translate(1.4 1.6)" filter="url(#w)" opacity=".3"/><g id="H">'+body+'</g>')}
  const back='<ellipse cx="50" cy="36" rx="34" ry="30" fill="'+tint+'" opacity=".2" filter="url(#b)"/><ellipse cx="'+(30+seed%40)+'" cy="70" rx="26" ry="16" fill="#f3c6d2" opacity=".35" filter="url(#b)"/><path d="M0 92H100V100H0Z" fill="#e9cfd6" opacity=".7"/>';
  const glass='<path d="M40 76Q38 90 41 97H59Q62 90 60 76Z" fill="#cfe6ee" opacity=".55" stroke="#6f97a8" stroke-width=".7"/><path d="M40.6 82H59.4" stroke="#6f97a8" stroke-width=".5" opacity=".7"/><path d="M43 79V94" stroke="#fff" stroke-width="1.2" opacity=".7"/>';
