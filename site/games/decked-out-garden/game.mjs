@@ -6,7 +6,7 @@ import {fx} from '../../shared/feedback.mjs';
 import * as TA from './treeart.mjs';
 import * as PA from './plantart.mjs';
 // One front door for drawn plates: forest cards come from treeart, the other converted sets from plantart.
-const ART={has:id=>TA.hasTree(id)||PA.hasArt(id),url:id=>TA.hasTree(id)?TA.plateURL(id):PA.plateURL(id,db.get(id)?.color),marks:id=>TA.hasTree(id)?TA.marks(id):PA.features(id),describe:id=>TA.hasTree(id)?TA.describe(id):PA.describe(id)};
+const ART={has:id=>TA.hasTree(id)||PA.hasArt(id),url:id=>TA.hasTree(id)?TA.plateURL(id):PA.plateURL(id,db.get(id)?.color,E.setOf(db.get(id))),marks:id=>TA.hasTree(id)?TA.marks(id):PA.features(id),describe:id=>TA.hasTree(id)?TA.describe(id):PA.describe(id)};
 // New catalog entries may have no sprite for their form: show a lettered tile instead of breaking the view.
 function icon(p,top=false,size=64){try{const c=draw(p,top,size);if(c)return c}catch{}const t=document.createElement('span');t.className='tile';t.textContent=(p?.n||'?').slice(0,1);t.style.width=t.style.height=size+'px';t.style.fontSize=size*.5+'px';t.setAttribute('aria-label',(p?.n||'Plant')+' illustration unavailable');return t}
 const folder='../acquire-all-the-plants/';
