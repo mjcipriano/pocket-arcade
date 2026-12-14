@@ -13,7 +13,7 @@ T18:'round|0|s:la:b:blue|a|acorn:1:s|bk|',T19:'open|0|pin:5:ov:C|o|sam2:n|fu|',T
 T22:'oval|0|oak:pagoda|a|acorn:2:s|sc|',T23:'round|0|s:ob:c|a|acorn:3:s:l|fu|',T24:'wide|0|bip:t|a|drupe:yellow:c|-|',T25:'oval|0|s:el:e|a|cuke|sc|',
 T26:'open|0|s:de:C|a|cotton|fu|gold',T28:'oval|0|s:ov:d|a|hops|st|',T30:'col|1|sca:c|-|jber|fi|',T33:'multi|0|s:ob:s|a|conelet|sm|',
 T34:'open|0|bip:h|a|pod:t|th|gold',T35:'round|0|s:el:e:narrow|a|acorn:1:s|-|',T36:'col|1|sca:f|-|cone:1:r|-|',T37:'wide|1|s:el:r|a|acorn:2:s:l|bk|',
-T38:'pineT|1|pine:3:3|-|cone:3:p|pl|',T39:'pineT|1|pine:3:4|-|cone:4:ps|pl|',T40:'wide|0|bip|a|fl:puff|sm|',T41:'oval|0|pin:7:ov:s|a|nut:h4|di|gold',
+T38:'pineT|1|pine:3:3|-|cone:3:ps|pl|',T39:'pineT|1|pine:3:4|-|cone:4:ps|pl|',T40:'wide|0|bip|a|fl:puff|sm|',T41:'oval|0|pin:9:ov:s|a|nut:h4|di|gold',
 T42:'round|0|mitten:s|a|agg:purple|-|',T44:'round|0|oak:overcup|a|acorn:4:s|lg|',T45:'round|0|s:he:e|o|caps|sm|',T46:'oval|0|pin:13:la:s|a|nut:ht|-|',
 T47:'oval|0|s:ov:e|a|pers|bk|',T48:'oval|0|pin:5:la:s|a|nut:hp|di|gold',T49:'pineS|1|pine:3:2|-|cone:2:p|pl|',T50:'pineS|1|pine:3:3|-|cone:2:rc|pl|',
 T51:'cyp|0|awl:up|-|cone:1:r|fi|orange',T52:'round|0|oak:post|a|acorn:2:s|fu|',T55:'oval|0|mitten|a|drupe:blue:st|fu|orange',T56:'round|0|s:la:bt|a|acorn:3:g|fu|',
@@ -92,6 +92,7 @@ const palms={
  bigleaf:{a:[-100,-50,0,50,100],l:[.72,.95,1,.95,.72],w:25,floor:.2,sharp:.8,teeth:.05},silver:{a:[-95,-48,0,48,95],l:[.6,.9,1,.9,.6],w:20,floor:.2,sharp:1.5,teeth:.12},
  vine:{a:[-126,-94,-62,-31,0,31,62,94,126],l:[.8,.88,.94,.98,1,.98,.94,.88,.8],w:20,floor:.66,sharp:1.2,teeth:.06,size:.8},syc:{a:[-88,-44,0,44,88],l:[.72,.9,1,.9,.72],w:36,floor:.66,sharp:1.1,teeth:.09},
  thimble:{a:[-92,-46,0,46,92],l:[.74,.92,1,.92,.74],w:34,floor:.7,sharp:1,teeth:.05,fine:1},nine:{a:[-58,0,58],l:[.8,1,.8],w:40,floor:.7,sharp:.9,teeth:.07,size:.8},
+ fatsia:{a:[-128,-96,-64,-32,0,32,64,96,128],l:[.74,.86,.94,.98,1,.98,.94,.86,.74],w:17,floor:.3,sharp:.9,teeth:.05},
  tri:{a:[-42,0,42],l:[.82,1,.82],w:30,floor:.42,sharp:.55,teeth:0},mit:{a:[0,50],l:[1,.72],w:32,floor:.44,sharp:.55,teeth:0}
 };
 function palmLeaf(kind,toothed=false){
