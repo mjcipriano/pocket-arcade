@@ -136,3 +136,4 @@ header>b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.
 .study{display:grid;grid-template-columns:minmax(0,46%) 1fr;gap:9px;align-items:start}.study .plate{width:100%;aspect-ratio:1;border-radius:8px;border:1px solid #cdbd94}.marks{margin:0;padding:0;list-style:none;display:grid;gap:3px}.marks li{font-size:.74rem;line-height:1.25;padding:2px 7px;border-radius:8px;background:#f1ead2;border-left:3px solid var(--set,#8a6d2f)}
 .detail .dhead .plate.tree{width:50px;height:50px}
 .setrow.active{background:linear-gradient(90deg,var(--set2),#fffdf4 70%);color:inherit}
+.sprout .habit.plate{border-radius:4px;border:1px solid #cdbd94}.rivalrow .sprout .habit.plate{width:20px!important;height:20px!important}

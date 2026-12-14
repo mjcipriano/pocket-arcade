@@ -55,8 +55,8 @@ const saw=x=>x-Math.floor(x);
 function edge(m,t){return m==='s'?.018*saw(t*24):m==='d'?.032*saw(t*8)+.013*saw(t*24):m==='c'?.026*Math.abs(Math.sin(t*Math.PI*10)):m==='C'?.05*Math.pow(Math.abs(Math.sin(t*Math.PI*6)),.6):m==='y'?.085*Math.pow(Math.abs(Math.sin(t*Math.PI*4.5)),7)-.02:m==='bt'?.03*saw(t*11):0}
 // A simple leaf as a path in a 100x100 box, tip up, petiole at the bottom.
 function blade(shape,m,o={}){
- let [W,p,e]=shapes[shape]||shapes.el;if(o.narrow)W*=.72;const k=Math.log(.5)/Math.log(p),heart=shape==='he',R=[],L=[];
- for(let i=0;i<=64;i++){const t=i/64,u=heart?t*.87+.13:shape==='de'?t*.93+.07:t,w=W*Math.pow(Math.max(0,Math.sin(Math.PI*Math.pow(u,k))),e)*(1+(t>.04&&t<.97?edge(m,t)/W:0))+(t>.05&&t<.96?edge(m,t)*.5:0),y=92-88*t+(heart?9*Math.exp(-t*13):0);
+ let [W,p,e]=shapes[shape]||shapes.el;if(o.narrow)W*=.72;const k=Math.log(.5)/Math.log(p),heart=shape==='he',R=[],L=[],N=o.n||64;
+ for(let i=0;i<=N;i++){const t=i/N,u=heart?t*.87+.13:shape==='de'?t*.93+.07:t,w=W*Math.pow(Math.max(0,Math.sin(Math.PI*Math.pow(u,k))),e)*(1+(t>.04&&t<.97?edge(m,t)/W:0))+(t>.05&&t<.96?edge(m,t)*.5:0),y=92-88*t+(heart?9*Math.exp(-t*13):0);
   R.push([50+w*100,y]);L.push([50-w*100,y])}
  const d='M50 '+(heart?86:92)+' '+R.map(q=>'L'+f(q[0])+' '+f(q[1])).join(' ')+' '+L.reverse().map(q=>'L'+f(q[0])+' '+f(q[1])).join(' ')+'Z';
  return {d,W,p,k,e,heart}}
@@ -66,7 +66,7 @@ function veins(b,kind){
  for(let i=1;i<=n;i++){const t=i/(n+1.4)+.04,y=92-88*t,x=w(t)*.86,rise=kind==='arc'?20+t*10:kind==='par'?9:11;
   out.push('M50 '+f(y)+'Q'+f(50+x*.6)+' '+f(y-rise*.3)+' '+f(50+x)+' '+f(y-rise),'M50 '+f(y)+'Q'+f(50-x*.6)+' '+f(y-rise*.3)+' '+f(50-x)+' '+f(y-rise))}
  return out.join('')}
-function leafSvg(d,vein,fill,o={}){return '<path d="'+d+'" fill="'+fill+'" stroke="'+INK+'" stroke-width="1.5" stroke-linejoin="round"/>'+(o.pale?'<path d="'+d+'" fill="#eef2e2" opacity=".55" clip-path="inset(0 0 0 50%)"/>':'')+(o.gold?'<path d="'+d+'" fill="#d9b24a" opacity=".5" clip-path="inset(0 0 0 50%)"/>':'')+'<path d="'+vein+'" fill="none" stroke="'+INK+'" stroke-width=".9" opacity=".55" stroke-linecap="round"/>'}
+function leafSvg(d,vein,fill,o={}){return '<path d="'+d+'" fill="'+fill+'" stroke="'+INK+'" stroke-width="1.7" stroke-linejoin="round"/><path d="'+d+'" fill="url(#sh)"/><path d="'+d+'" fill="none" stroke="#fffbe6" stroke-width=".7" opacity=".5" transform="translate(1.4 1.2)" clip-path="inset(0 50% 0 0)"/>'+(o.pale?'<path d="'+d+'" fill="#eef2e2" opacity=".55" clip-path="inset(0 0 0 50%)"/>':'')+(o.gold?'<path d="'+d+'" fill="#d9b24a" opacity=".5" clip-path="inset(0 0 0 50%)"/>':'')+'<path d="'+vein+'" fill="none" stroke="'+INK+'" stroke-width=".9" opacity=".55" stroke-linecap="round"/>'}
 // Pinnately lobed leaves (oaks) as a half-width profile sampled along the midrib.
 const oaks={
  black:{n:3,depth:.55,sharp:1.3,W:.37,p:.52,teeth:1,bristle:1},scarlet:{n:3,depth:.84,sharp:2.3,W:.4,p:.5,teeth:1,bristle:1},kellogg:{n:3,depth:.72,sharp:1.6,W:.4,p:.5,teeth:1,bristle:1},
@@ -103,12 +103,15 @@ function palmLeaf(kind,toothed=false){
  return {d,vein}}
 const place=(inner,x,y,rot,s)=>'<g transform="translate('+f(x)+' '+f(y)+') rotate('+f(rot)+') scale('+f(s*100)/100+') translate(-50 -100)">'+inner+'</g>';
 function compound(n,shape,m,fill,o={}){
- const b=blade(shape,m),leaf=leafSvg(b.d,'M50 99V8',fill),pairs=Math.floor((n-1)/2),s=pairs>8?.2:pairs>5?.25:pairs>2?.33:.42;let out='<path d="M50 100V'+f(100*s*1.08+3)+'" stroke="'+INK+'" stroke-width="1.6" fill="none"/>';
- for(let i=0;i<pairs;i++){const top=100*s*1.08+8,y=88-i*((88-top)/Math.max(1,pairs));out+=place(leaf,50,y,62,s)+place(leaf,50,y,-62,s)}
+ const b=blade(shape,m,{n:n>9?16:26}),leaf=leafSvg(b.d,'M50 99V8',fill),pairs=Math.floor((n-1)/2),s=(pairs>8?.2:pairs>5?.25:pairs>2?.33:.42)*(shape==='ro'?.8:1);let out='<path d="M50 100V'+f(100*s*1.08+3)+'" stroke="'+INK+'" stroke-width="1.6" fill="none"/>';
+ for(let i=0;i<pairs;i++){const top=100*s*1.08+8,y=88-i*((88-top)/Math.max(1,pairs));out+=place(leaf,50,y,shape==='ro'?70:62,s)+place(leaf,50,y,shape==='ro'?-70:-62,s)}
  if(n%2)out+=place(leaf,50,100*s*1.08+3,0,s*1.08);return out}
 function bipinnate(fill,toothed){let out='<path d="M50 100V8" stroke="'+INK+'" stroke-width="1.5" fill="none"/>';
+ if(toothed){const b=blade('la','s',{n:14}),leaf=leafSvg(b.d,'M50 99V8',fill);for(let i=0;i<4;i++){const y=90-i*22;for(const sgn of [1,-1]){const a=sgn*58,q=a*Math.PI/180;out+='<path d="M50 '+y+'L'+f(50+38*Math.sin(q))+' '+f(y-38*Math.cos(q))+'" stroke="'+INK+'" stroke-width="1" fill="none"/>';
+   for(let j=1;j<=3;j++){const u=j/3.2,x=50+38*u*Math.sin(q),yy=y-38*u*Math.cos(q);out+=place(leaf,x,yy,a+(j<3?56:0),.2)+(j<3?place(leaf,x,yy,a-56,.2):'')}}}
+  return out+place(leaf,50,10,0,.22)}
  for(let i=0;i<5;i++){const y=86-i*16;for(const sgn of [1,-1]){const x2=50+sgn*40,y2=y-14;out+='<path d="M50 '+y+'L'+x2+' '+y2+'" stroke="'+INK+'" stroke-width="1" fill="none"/>';
-  for(let j=1;j<=(toothed?4:9);j++){const u=j/(toothed?4.6:9.6),x=50+sgn*40*u,yy=y-14*u,len=toothed?9:4.6,wd=toothed?3.4:1.5;out+='<ellipse cx="'+f(x+sgn*1)+'" cy="'+f(yy-len*.55)+'" rx="'+wd+'" ry="'+len*.55+'" fill="'+fill+'" stroke="'+INK+'" stroke-width=".5" transform="rotate('+(sgn*18)+' '+f(x)+' '+f(yy)+')"/><ellipse cx="'+f(x)+'" cy="'+f(yy+len*.55)+'" rx="'+wd+'" ry="'+len*.55+'" fill="'+fill+'" stroke="'+INK+'" stroke-width=".5" transform="rotate('+(sgn*18)+' '+f(x)+' '+f(yy)+')"/>'}}}
+  for(let j=1;j<=9;j++){const u=j/9.6,x=50+sgn*40*u,yy=y-14*u;out+='<ellipse cx="'+f(x+sgn*1)+'" cy="'+f(yy-2.6)+'" rx="1.5" ry="2.6" fill="'+fill+'" stroke="'+INK+'" stroke-width=".5" transform="rotate('+(sgn*18)+' '+f(x)+' '+f(yy)+')"/><ellipse cx="'+f(x)+'" cy="'+f(yy+2.6)+'" rx="1.5" ry="2.6" fill="'+fill+'" stroke="'+INK+'" stroke-width=".5" transform="rotate('+(sgn*18)+' '+f(x)+' '+f(yy)+')"/>'}}}
  return out}
 function needles(spec,col){
  const [type,a,b,c]=spec;let out='';const line=(d,w,color=col)=>'<path d="'+d+'" stroke="'+color+'" stroke-width="'+w+'" fill="none" stroke-linecap="round"/>';
@@ -128,10 +131,12 @@ function needles(spec,col){
  if(type==='spr'){out=twig;for(let i=0;i<16;i++){const y=95-i*5.6;for(const ang of [48,-48,112,-112,80,-80].slice(0,b==='flat'?4:6)){const q=ang*Math.PI/180,len=ang>90||ang<-90?9:15;out+=line('M50 '+f(y)+'L'+f(50+len*Math.sin(q))+' '+f(y-len*Math.cos(q)),1.5)}out+='<circle cx="50" cy="'+f(y)+'" r="1" fill="#5a4630"/>'}return out}
  if(type==='lar'){out='<path d="M50 100V10" stroke="#8a6a44" stroke-width="2.6" stroke-linecap="round" fill="none"/>';[[50,84,1],[50,62,-1],[50,40,1],[50,20,-1]].forEach(([x,y,s])=>{const cx=x+s*9,cy=y-5;out+='<path d="M'+x+' '+y+'L'+cx+' '+cy+'" stroke="#7a5a3a" stroke-width="3.4" stroke-linecap="round"/>';
    for(let k=0;k<14;k++){const q=(k/14*300-150+s*30)*Math.PI/180;out+=line('M'+cx+' '+cy+'L'+f(cx+17*Math.sin(q))+' '+f(cy-17*Math.cos(q)),1.3)}});return out}
- if(type==='sca'){const droop=a==='d',cord=a==='c',fine=b==='fine',w=cord?(fine?2.2:3):fine?2.6:3.6,seg=[];
-  const branch=(x,y,ang,len,depth)=>{const q=ang*Math.PI/180,x2=x+len*Math.sin(q),y2=y-len*Math.cos(q);seg.push('M'+f(x)+' '+f(y)+'L'+f(x2)+' '+f(y2));if(depth<=0)return;const n=3;
-   for(let i=1;i<=n;i++){const u=i/(n+.6),bx=x+(x2-x)*u,by=y+(y2-y)*u,side=(i%2?1:-1),turn=droop?side*100:cord?side*(30+depth*5):side*46;branch(bx,by,ang+turn,len*(cord?.6:.5),depth-1);if(!cord)branch(bx,by,ang-turn,len*.42,depth-1)}};
-  branch(50,98,0,droop?40:84,cord?3:2);if(droop){branch(50,60,-70,30,1);branch(50,60,70,30,1)}
+ if(type==='sca'){const droop=a==='d',cord=a==='c',fine=b==='fine',w=cord?(fine?2.4:3.2):fine?2.6:3.6,seg=[];
+  const L=(x,y,x2,y2)=>seg.push('M'+f(x)+' '+f(y)+'L'+f(x2)+' '+f(y2));
+  if(droop){seg.push('M14 34Q50 2 88 30');for(let i=0;i<7;i++){const x=20+i*10.5,y=30-Math.sin(i/6*Math.PI)*14,len=44-(i%2)*10;L(x,y,x-2,y+len);for(let j=1;j<4;j++){const yy=y+len*j/4;L(x-1,yy,x-1+(j%2?6:-6),yy+7)}}}
+  else{const n=cord?5:7,top=cord?20:14;L(50,98,50,top);for(let i=0;i<n;i++){const y=88-i*(88-top-8)/n,side=i%2?1:-1,len=(cord?26:34)*(1-i/(n+2.5)),ang=(cord?32:52)*Math.PI/180,x2=50+side*len*Math.sin(ang),y2=y-len*Math.cos(ang);L(50,y,x2,y2);
+    for(let j=1;j<=(cord?3:2);j++){const u=j/(cord?3.4:2.6),bx=50+(x2-50)*u,by=y+(y2-y)*u,l2=len*(cord?.42:.38),a2=(cord?(j%2?10:60):(j%2?12:92))*Math.PI/180;L(bx,by,bx+side*l2*Math.sin(a2),by-l2*Math.cos(a2))}
+    if(cord){const y3=y-6,len3=len*.8;L(50,y3,50-side*len3*Math.sin(ang),y3-len3*Math.cos(ang))}}}
   const d=seg.join('');return line(d,w)+'<path d="'+d+'" stroke="'+INK+'" stroke-width="'+(w*.42)+'" stroke-dasharray=".6 '+(fine?2:2.6)+'" fill="none" opacity=".55"/>'}
  if(type==='awl'){if(a==='up'){for(let k=0;k<5;k++){const x=30+k*10,h=70+((k*37)%20);out+=line('M'+x+' 98Q'+(x+3)+' '+(98-h/2)+' '+x+' '+(98-h),1.6,'#8a6a44');for(let j=0;j<12;j++){const y=96-j*h/12.5;out+=line('M'+x+' '+f(y)+'l'+(j%2?3:-3)+' -6',1.5)}}return out}
   const seg=[];const br=(x,y,ang,len,depth)=>{const q=ang*Math.PI/180,x2=x+len*Math.sin(q),y2=y-len*Math.cos(q);seg.push([x,y,x2,y2]);if(depth>0)for(const t of [-34,30])br(x+(x2-x)*.45,y+(y2-y)*.45,ang+t,len*.62,depth-1)};br(50,98,0,82,2);
@@ -231,7 +236,7 @@ function bark(spec,x,y,w,h){
  return s}
 // ---------- habit silhouettes: local box 0..32 wide, baseline y=80 ----------
 function habit(code,fill,tw='#6a5038'){
- const T=(x,y1,w=2.4)=>'<path d="M'+(x-w/2)+' 80L'+(x-w/3)+' '+y1+'h'+f(w*.66)+'L'+(x+w/2)+' 80Z" fill="'+tw+'"/>',C=d=>'<path d="'+d+'" fill="'+fill+'" stroke="'+INK+'" stroke-width=".7" stroke-linejoin="round"/>';
+ const T=(x,y1,w=2.4)=>'<path d="M'+(x-w/2)+' 80L'+(x-w/3)+' '+y1+'h'+f(w*.66)+'L'+(x+w/2)+' 80Z" fill="'+tw+'"/>',C=d=>'<path d="'+d+'" fill="'+fill+'" stroke="'+INK+'" stroke-width=".8" stroke-linejoin="round"/><path d="'+d+'" fill="url(#sh)"/>';
  switch(code){
   case 'pyr':return T(16,66)+C('M16 10L9 28h4L6 46h5L3 68H29L21 46h5L19 28h4Z');
   case 'spire':return T(16,70,2)+C('M16 4L12 24h2L10 44h3L9 72H23L19 44h3L18 24h2Z');
@@ -265,13 +270,14 @@ export function plateSvg(id){
  const t=parts(id),w=west(id),seed=hash(id)%97,leafCol=t.ever?'#4f8358':'#74a653',conifer=/^(pine|flat|spr|lar|sca|awl)/.test(t.leaf),hero=foliage(t.leaf,t.leaf.startsWith('lar')&&t.acc?'#c9a53a':leafCol,t.ever);
  const arr=t.arr[0]==='o'?'<path d="M4 96H26" stroke="#7a5a3a" stroke-width="2"/><path d="M11 96l-6 -8m6 8l6 -8M21 96l-6 -8m6 8l6 -8" stroke="'+leafCol+'" stroke-width="2.6" stroke-linecap="round"/>':t.arr[0]==='a'?'<path d="M4 96H26" stroke="#7a5a3a" stroke-width="'+(t.arr==='aw'?4.4:2)+'"/>'+(t.arr==='aw'?'<path d="M4 96H26" stroke="#c9b48a" stroke-width="1.2" stroke-dasharray="3 2"/>':'')+'<path d="M9 96l-5 -8M16 96l5 -8M23 96l-5 -8" stroke="'+leafCol+'" stroke-width="2.6" stroke-linecap="round"/>'+(t.arr==='at'?'<path d="M12 96l2 7M20 96l-2 7" stroke="'+INK+'" stroke-width="1"/>':''):'';
  const ground=w?'<path d="M0 62L14 44L24 54L36 38L50 56L62 46L78 60L100 50V100H0Z" fill="#c9d6dc" opacity=".55"/><path d="M36 38l4 6l-8 0Z" fill="#fff" opacity=".7"/>':'<path d="M0 70Q30 60 60 68T100 62V100H0Z" fill="#e6d9b4" opacity=".6"/>';
- return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><filter id="h" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="'+seed+'" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter><filter id="b"><feGaussianBlur stdDeviation="5"/></filter>'
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><filter id="h" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="'+seed+'" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter><filter id="b"><feGaussianBlur stdDeviation="5"/></filter>'
+ +'<linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#1d2a14" stop-opacity=".3"/></linearGradient><radialGradient id="fr" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#2a1d10" stop-opacity=".28"/></radialGradient><filter id="g" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="'+seed+'"/><feColorMatrix values="0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .9 -.42"/></filter><filter id="w" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.5"/></filter>'
  +'<linearGradient id="p" x2="0" y2="1"><stop offset="0" stop-color="'+(w?'#eef3f1':'#fbf5e2')+'"/><stop offset="1" stop-color="'+(w?'#dfe7e2':'#f1e4c2')+'"/></linearGradient></defs>'
- +'<rect width="100" height="100" fill="url(#p)"/>'+ground+'<ellipse cx="60" cy="38" rx="30" ry="30" fill="'+(conifer?'#9fc0b4':t.acc&&!t.ever?FALL[t.acc]:'#b9d49a')+'" opacity=".32" filter="url(#b)"/>'
+ +'<rect width="100" height="100" fill="url(#p)"/>'+ground+'<ellipse cx="60" cy="38" rx="30" ry="30" fill="'+(conifer?'#9fc0b4':t.acc&&!t.ever?FALL[t.acc]:'#b9d49a')+'" opacity=".32" filter="url(#b)"/><ellipse cx="'+(40+seed%30)+'" cy="'+(20+seed%25)+'" rx="22" ry="14" fill="'+(w?'#b9cfd6':'#ecd9a0')+'" opacity=".4" filter="url(#b)"/><ellipse cx="18" cy="44" rx="16" ry="30" fill="'+crownOf(t)+'" opacity=".16" filter="url(#b)"/>'
  +'<g filter="url(#h)"><path d="M1 84.6H34" stroke="'+(w?'#7a8a8a':'#9a8a5a')+'" stroke-width="1" stroke-linecap="round"/><g transform="translate(1.5 4.6)">'+habit(t.h,crownOf(t))+'</g>'
- +'<g transform="translate(31 3) scale(.585)">'+hero+arr+'</g>'
- +(t.fr&&t.fr!=='-'?'<circle cx="77" cy="71" r="15" fill="'+(w?'#f4f8f6':'#fffaea')+'" stroke="'+(w?'#5f7f8a':'#b08a52')+'" stroke-width=".9"/><g transform="translate(77 71)">'+fruit(t.fr)+'</g>':'')
- +bark(t.bk,91,4,7,54)+'</g></svg>'}
+ +'<use href="#H" transform="translate(32.4 4.6) scale(.585)" filter="url(#w)" opacity=".4"/><g transform="translate(31 3) scale(.585)"><g id="H">'+hero+'</g>'+arr+'</g>'
+ +(t.fr&&t.fr!=='-'?'<circle cx="77" cy="71" r="15" fill="'+(w?'#f4f8f6':'#fffaea')+'" stroke="'+(w?'#5f7f8a':'#b08a52')+'" stroke-width=".9"/><g transform="translate(77 71)">'+fruit(t.fr)+'</g><circle cx="77" cy="71" r="14.4" fill="url(#fr)" opacity=".55"/>':'')
+ +bark(t.bk,91,4,7,54)+'</g><rect width="100" height="100" filter="url(#g)" opacity=".5"/><rect x=".8" y=".8" width="98.4" height="98.4" fill="none" stroke="#6a5a3a" stroke-width=".5" opacity=".5"/></svg>'}
 export function plateURL(id){if(!cache.has(id))cache.set(id,uri(plateSvg(id)));return cache.get(id)}
 // Habit only, for the small icons on beds.
 const small=new Map();
@@ -299,3 +305,8 @@ export function features(id){
 export const describe=id=>features(id).join('; ');
 // Tiling motifs for the two forest sets' card backs and packet wrappers.
 export const motif=set=>uri('<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44">'+(set==='west'?'<rect width="44" height="44" fill="#dfe8f3"/><path d="M0 40L12 22L20 32L30 14L44 40Z" fill="#b4c7de"/><path d="M30 14l4 7h-7Z" fill="#fff"/><path d="M8 44V34M8 34l-5 6h10ZM8 28l-4 6h8Z" fill="#2f4f7a"/>':'<rect width="44" height="44" fill="#e9dfc9"/><g transform="translate(6 2) scale(.32)">'+leafSvg(oakLeaf('garry').d,'M50 99V6','#b98a4e')+'</g><g transform="translate(26 24) scale(.18) rotate(30 50 50)">'+leafSvg(oakLeaf('black').d,'M50 99V6','#8a9a5a')+'</g>')+'</svg>');
+export const shell=(seed,p1,p2,back,body)=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><filter id="h" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="'+seed+'" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/></filter><filter id="b"><feGaussianBlur stdDeviation="5"/></filter>'
+ +'<linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#1d2a14" stop-opacity=".3"/></linearGradient><radialGradient id="fr" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#2a1d10" stop-opacity=".28"/></radialGradient><filter id="g" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="'+seed+'"/><feColorMatrix values="0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .9 -.42"/></filter><filter id="w" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.5"/></filter>'
+ +'<linearGradient id="p" x2="0" y2="1"><stop offset="0" stop-color="'+p1+'"/><stop offset="1" stop-color="'+p2+'"/></linearGradient></defs>'
+ +'<rect width="100" height="100" fill="url(#p)"/>'+back+'<g filter="url(#h)">'+body+'</g><rect width="100" height="100" filter="url(#g)" opacity=".5"/><rect x=".8" y=".8" width="98.4" height="98.4" fill="none" stroke="#6a5a3a" stroke-width=".5" opacity=".5"/></svg>';
+export {blade,veins,leafSvg,place,f,INK,uri,hash,fruit,palmLeaf,compound,needles};

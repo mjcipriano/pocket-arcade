@@ -6,7 +6,7 @@ const release=revision==='development'?'':'releases/'+revision+'/';
 const files=['catalog.json','sets.json','rules.mjs','bowl.mjs','competitions.mjs','expeditions.mjs','backup.mjs','art.mjs','husbandry.mjs','game.mjs','garden.css','ident.mjs','identart.mjs'];
 const paths=['','index.html','app.js','style.css','catalog.json',folder+'index.html',...files.map(f=>release+folder+f)];
 const deckFolder='games/decked-out-garden/';
-paths.push(deckFolder+'index.html',...['game.mjs','engine.mjs','treeart.mjs','deck.css','festival.webp','specimens.webp','fieldkit.webp'].map(file=>release+deckFolder+file));
+paths.push(deckFolder+'index.html',...['game.mjs','engine.mjs','treeart.mjs','plantart.mjs','deck.css','festival.webp','specimens.webp','fieldkit.webp'].map(file=>release+deckFolder+file));
 paths.push(release+'shared/feedback.mjs');
 const urls=paths.map(path=>new URL(path,root).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
