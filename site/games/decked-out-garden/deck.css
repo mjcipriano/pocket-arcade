@@ -130,3 +130,10 @@ header>b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.
 @media(max-width:379px){header>b{font-size:16px}#xp{display:none}}
 .coach{grid-template-columns:1fr auto;align-items:center}.coach p{grid-column:1/-1}.coach button{grid-row:1;grid-column:2;padding:4px 10px;font-size:.84rem}
 @media(max-height:780px){main{padding-top:8px}main>*+*{margin-top:10px}}
+/* drawn forest plates */
+.plate.tree{display:block;overflow:hidden;background:#f6efd9}.plate.tree img{display:block;width:100%;height:100%}.sprout .habit{width:auto;max-width:100%}.rivalrow .sprout .habit{height:20px}
+.set-wood,.wrap.w-wood{--motif:var(--wood-motif) 0 0/44px 44px}.set-west,.wrap.w-west{--motif:var(--west-motif) 0 0/44px 44px}
+.study{display:grid;grid-template-columns:minmax(0,46%) 1fr;gap:9px;align-items:start}.study .plate{width:100%;aspect-ratio:1;border-radius:8px;border:1px solid #cdbd94}.marks{margin:0;padding:0;list-style:none;display:grid;gap:3px}.marks li{font-size:.74rem;line-height:1.25;padding:2px 7px;border-radius:8px;background:#f1ead2;border-left:3px solid var(--set,#8a6d2f)}
+.detail .dhead .plate.tree{width:50px;height:50px}
+.setrow.active{background:linear-gradient(90deg,var(--set2),#fffdf4 70%);color:inherit}
+.sprout .habit.plate{border-radius:4px;border:1px solid #cdbd94}.rivalrow .sprout .habit.plate{width:20px!important;height:20px!important}

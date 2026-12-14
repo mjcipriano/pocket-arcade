@@ -3,6 +3,10 @@ import {icon as draw} from '../acquire-all-the-plants/art.mjs';
 import {mix,nurseryTier,quiz} from '../acquire-all-the-plants/rules.mjs';
 import {events,eventRound,eventSkills} from '../acquire-all-the-plants/competitions.mjs';
 import {fx} from '../../shared/feedback.mjs';
+import * as TA from './treeart.mjs';
+import * as PA from './plantart.mjs';
+// One front door for drawn plates: forest cards come from treeart, the other converted sets from plantart.
+const ART={has:id=>TA.hasTree(id)||PA.hasArt(id),url:id=>TA.hasTree(id)?TA.plateURL(id):PA.plateURL(id,db.get(id)?.color,E.setOf(db.get(id))),marks:id=>TA.hasTree(id)?TA.marks(id):PA.features(id),describe:id=>TA.hasTree(id)?TA.describe(id):PA.describe(id)};
 // New catalog entries may have no sprite for their form: show a lettered tile instead of breaking the view.
 function icon(p,top=false,size=64){try{const c=draw(p,top,size);if(c)return c}catch{}const t=document.createElement('span');t.className='tile';t.textContent=(p?.n||'?').slice(0,1);t.style.width=t.style.height=size+'px';t.style.fontSize=size*.5+'px';t.setAttribute('aria-label',(p?.n||'Plant')+' illustration unavailable');return t}
 const folder='../acquire-all-the-plants/';
@@ -10,6 +14,7 @@ const [catalog,lists]=await Promise.all(['catalog','sets'].map(async n=>{const r
 // The shared catalog keeps growing: tolerate entries with missing fields rather than failing to open.
 const plants=(Array.isArray(catalog)?catalog:[]).filter(p=>p&&typeof p.id==='string'&&p.n&&!E.extra.has(p.id)&&(!p.type||/plant/i.test(p.type))).map(p=>typeof p.s==='string'&&Array.isArray(p.ref)&&p.form&&typeof p.clue==='string'?p:{...p,s:typeof p.s==='string'&&p.s?p.s:String(p.n),ref:Array.isArray(p.ref)&&p.ref.length?p.ref:[p.id],form:p.form||'leaf',clue:typeof p.clue==='string'?p.clue:''}),sets=(Array.isArray(lists)?lists:[]).filter(a=>a&&a.id&&Array.isArray(a.ids));
 const db=new Map(plants.map(p=>[p.id,p])),cards=new Map([...db,...E.extra]);
+document.documentElement.style.setProperty('--wood-motif','url("'+TA.motif('wood')+'")');document.documentElement.style.setProperty('--west-motif','url("'+TA.motif('west')+'")');
 const key='pocket-arcade:decked-out-garden:v1',el=(tag,text='',cls='')=>Object.assign(document.createElement(tag),{textContent:text,className:cls});
 const $=id=>document.getElementById(id),view=$('view'),dlg=$('dialog');
 function group(cls,...children){const c=el('div','',cls);c.append(...children);return c}
@@ -52,7 +57,9 @@ function sketch(p){const src=icon(p,false,48);try{const d=src.getContext('2d').g
  if(x1<0)return src;const c=document.createElement('canvas');c.width=x1-x0+1;c.height=y1-y0+1;c.getContext('2d').drawImage(src,-x0,-y0);c.style.setProperty('--w',c.width);c.style.setProperty('--h',c.height);c.setAttribute('role','img');c.setAttribute('aria-label',p.n+' field sketch');return c}catch{return src}}
 const artIDs=[...E.painted,'lens','tray','shears','cloth'];
 function atlas(i,cols,rows,file,cls){const a=el('span','',cls);a.style.backgroundImage='url('+file+')';a.style.backgroundSize=cols*100+'% '+rows*100+'%';a.style.backgroundPosition=(i%cols)*100/(cols-1)+'% '+Math.floor(i/cols)*100/(rows-1)+'%';a.setAttribute('aria-hidden','true');return a}
-function picture(id){const i=artIDs.indexOf(id);if(i>=0)return atlas(i,4,3,'specimens.webp','plate');if(db.has(id)){const a=el('span','','plate pixel t'+E.tierOf(db.get(id)));a.append(sketch(db.get(id)));return a}
+function picture(id){const i=artIDs.indexOf(id);if(i>=0)return atlas(i,4,3,'specimens.webp','plate');
+ // Forest cards carry a drawn botanical plate built from their identification traits.
+ if(db.has(id)&&ART.has(id)){const a=el('span','','plate tree'),img=new Image();img.src=ART.url(id);img.alt='';img.decoding='async';img.draggable=false;a.append(img);a.setAttribute('role','img');a.setAttribute('aria-label',db.get(id).n+': '+ART.describe(id));return a}if(db.has(id)){const a=el('span','','plate pixel t'+E.tierOf(db.get(id)));a.append(sketch(db.get(id)));return a}
  const k=['mildew','aphids','wet','mites','rust','scorch','mulch','drain','wire','divide','scout','stake'].indexOf(id);return atlas(k<0?15:k,4,4,'fieldkit.webp','plate')}
 const name=id=>cards.get(id)?.n||id;
 const grownIn=id=>s.run&&s.run.mode!==4?!!s.run.grown?.includes(id):!s.run&&!!s.grown[id];
@@ -94,6 +101,7 @@ function facts(id,ctx={}){
  const p=cards.get(id),plant=db.has(id),t=E.tierOf(p),grown=grownIn(id),r=s.run,out=[];
  const head=group('dhead',picture(id),group('dname',el('strong',p.n+(grown?' ＋':'')),el('small',plant?E.guilds[E.guild(p)][0]+' guild · '+E.trait(p).split(' · ').slice(0,2).join(' · '):p.type+' · '+p.pack),group('chips',chip('Cost ',E.cost(id),'Action cost','cost'),gem(t,true),setMark(id))));
  out.push(head,el('p',plant?'✦ '+E.power(p).replace(' · ',' — '):p.clue,'power'));
+ if(ART.has(id)&&!artIDs.includes(id)){const big=picture(id),marks=el('ul','','marks');for(const x of ART.marks(id))marks.append(el('li',x));out.push(group('study',big,marks),el('small',p.clue,'edge'))}
  if(plant&&t)out.push(el('small',E.tiers[t][1]+' '+E.rarity(p),'edge'));
  const words=[...(plant?['Guild',...(E.guild(p)==='bloom'?['Chain']:[])]:[...(E.cost(id)?[]:['Quick']),...(p.type==='Tool'?['Returns']:[]),...(['cloth','mulch','stake'].includes(id)?['Guard']:[])]),...(grown?['Cultivated']:[])];
  {const box=el('small','','words');words.forEach((w,n)=>box.append(el('b',w),' — '+E.keywords[w]+(n<words.length-1?' ':'')));out.push(box)}
@@ -117,12 +125,12 @@ function card(id,acts,size='std',ctx={},raw=null){
  price.setAttribute('aria-hidden','true');b.dataset.tier=E.tiers[t][0];b.dataset.k=ctx.k||'card:'+id+':'+size;b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-expanded','false');
  const art=group('art',picture(id),price,gem(t,size!=='mini'));
  // A herbarium-style label ties painted plates and field sketches together as one set.
- if(size!=='mini'){const tag=el('span','','label');tag.append(el('i',plant?p.s:p.pack),el('b',plant?(artIDs.includes(id)?'plate':'sketch'):'kit'));tag.setAttribute('aria-hidden','true');art.append(tag)}
+ if(size!=='mini'){const tag=el('span','','label');tag.append(el('i',plant?p.s:p.pack),el('b',plant?(artIDs.includes(id)||ART.has(id)?'plate':'sketch'):'kit'));tag.setAttribute('aria-hidden','true');art.append(tag)}
  const band=group('band',setMark(id,size!=='mini'));
  b.append(band,art,el('strong',p.n+(grown?' ＋':'')),el('small',plant?E.guilds[g][0]+(size==='mini'?'':' · '+E.trait(p).split(' · ')[0]):p.type+(p.type==='Tool'&&size!=='mini'?' · Returns':''),'kind'),el('small',plant?'✦ '+E.abilities[E.ability(p)][0]:E.cost(id)?'':'Quick · free to play','gift'));
  if(size==='full')b.append(el('small',plant?E.abilities[E.ability(p)][1]:p.clue,'rules'));
- b.setAttribute('aria-label',[p.n+(grown?', cultivated':''),E.tiers[t][0]+(plant?' plant card':' '+p.type.toLowerCase()+' card')+', '+E.sets[st][0]+' set, costs '+E.cost(id)+' action'+(E.cost(id)===1?'':'s'),plant?E.guilds[g][0]+' guild, '+E.trait(p).replaceAll(' · ',', '):'',plant?E.power(p).replace(' · ',': '):p.clue,plant&&t?E.rarity(p):''].filter(Boolean).map(x=>x.replace(/\.$/,'')).join('. '));return b}
-function sprout(id,size){const p=db.get(id),t=E.tierOf(p),w=el('span','','sprout t'+t);w.append(icon(p,false,size));if(t>1)w.append(gem(t));return w}
+ b.setAttribute('aria-label',[p.n+(grown?', cultivated':''),E.tiers[t][0]+(plant?' plant card':' '+p.type.toLowerCase()+' card')+', '+E.sets[st][0]+' set, costs '+E.cost(id)+' action'+(E.cost(id)===1?'':'s'),plant?E.guilds[g][0]+' guild, '+E.trait(p).replaceAll(' · ',', '):'',plant?E.power(p).replace(' · ',': '):p.clue,plant&&t?E.rarity(p):'',ART.has(id)&&!artIDs.includes(id)?'Field marks: '+ART.describe(id):''].filter(Boolean).map(x=>x.replace(/\.$/,'')).join('. '));return b}
+function sprout(id,size){const p=db.get(id),t=E.tierOf(p),w=el('span','','sprout t'+t);if(TA.hasTree(id)){const img=new Image();img.src=TA.habitURL(id);img.alt=p.n;img.style.height=size+'px';img.className='habit';w.append(img)}else if(PA.hasArt(id)){const img=new Image();img.src=ART.url(id);img.alt=p.n;img.style.height=img.style.width=size+'px';img.className='habit plate';w.append(img)}else w.append(icon(p,false,size));if(t>1)w.append(gem(t));return w}
 // ---- Wallet ----
 let gains=[];
 function earn(n,why){if(!n||n<0)return;s.petals+=n;gains.push([n,why])}
