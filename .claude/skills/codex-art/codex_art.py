@@ -56,10 +56,12 @@ def finish(source, target, width, height, transparent, pad):
     image = source if isinstance(source, Image.Image) else Image.open(source).convert('RGBA')
     alpha = image.getchannel('A')
     if transparent:
-        if alpha.getextrema()[0] > 0:
+        if alpha.getextrema()[0] > 24:
             raise RuntimeError('asked for transparency but the image is opaque: %s' % source)
-        # Ignore the near-invisible haze that would otherwise defeat trimming.
-        image = image.crop(alpha.point(lambda a: 255 if a > 24 else 0).getbbox())
+        # Clear the near-invisible haze models leave behind; it defeats trimming and dirties the edges.
+        alpha = alpha.point(lambda a: max(0, a - 24) * 255 // 231)
+        image.putalpha(alpha)
+        image = image.crop(alpha.getbbox())
         room = (round(width * (1 - 2 * pad)), round(height * (1 - 2 * pad)))
         scale = min(room[0] / image.width, room[1] / image.height)
         image = image.resize((max(1, round(image.width * scale)), max(1, round(image.height * scale))), Image.LANCZOS)
@@ -113,10 +115,11 @@ def recut(log, manifest):
         if line.startswith('made ') and 'original: ' in line:
             left, source = line.split('  original: ')
             names = [n for n in left.split()[1:] if n in spec['images']]
-            if len(names) == 4:
-                for name, panel in zip(names, cells(source.strip())):
+            grid, clear = spec.get('grid', 2), spec['defaults'].get('transparent', True)
+            if len(names) == grid * grid:
+                for name, panel in zip(names, cells(source.strip(), grid, clear)):
                     target = Path(manifest).resolve().parent / spec['out'] / (name + '.webp')
-                    finish(panel, target, *spec['defaults']['size'], False, 0)
+                    finish(panel, target, *spec['defaults']['size'], clear, .03 if clear else 0)
 
 
 def main():
