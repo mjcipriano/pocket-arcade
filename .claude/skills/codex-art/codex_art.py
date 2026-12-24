@@ -91,9 +91,13 @@ def seam(sheet, axis):
     return best if edge(best) > .6 else middle
 
 
-def cells(source):
-    """Cut a 2x2 sheet into its four panels, trimming a little so neighbours never bleed in."""
+def cells(source, grid=2, clear=False):
+    """Cut a sheet into its panels, trimming a little so neighbours never bleed in."""
     sheet = Image.open(source).convert('RGBA')
+    if clear or grid != 2:
+        w, h = sheet.width / grid, sheet.height / grid
+        return [sheet.crop((round(x * w), round(y * h), round((x + 1) * w), round((y + 1) * h)))
+                for y in range(grid) for x in range(grid)]
     x, y, trim = seam(sheet, 'x'), seam(sheet, 'y'), round(sheet.width * .006)
     out = []
     for top, bottom in ((0, y), (y, sheet.height)):
@@ -159,12 +163,17 @@ def main():
         return 'made   %s  %.0fs  %d KB  original: %s' % (name, time.time() - began, target.stat().st_size // 1024, source)
 
     def make_sheet(names):
-        """Four opaque same-size images from one request: a quarter of the usage."""
+        """A grid of same-size images from one request, to use less of the allowance."""
         jobs = [{**spec.get('defaults', {}), **wanted[n]} for n in names]
         width, height = jobs[0].get('size', [256, 256])
-        spots = ('Top left', 'Top right', 'Bottom left', 'Bottom right')
+        clear = jobs[0].get('transparent', True)
+        spots = ('Top left', 'Top right', 'Bottom left', 'Bottom right') if grid == 2 else [
+            'Row %d column %d' % (y + 1, x + 1) for y in range(grid) for x in range(grid)]
         prompt = '\n'.join([
             'Call the built-in image_gen tool exactly once, then reply DONE. Do not run commands or copy files.',
+            'Image: one square image on a genuinely transparent background holding %d separate objects in an exact %d by %d grid of '
+            'equal invisible cells. Every object is the same size, centred in its cell, with wide empty space around it and '
+            'nothing touching a neighbour. No backdrop, grid lines or cast shadows.' % (grid * grid, grid, grid) if clear else
             'Image: one square image divided into an exact 2 by 2 grid of four equal square panels that meet edge to edge at the '
             'exact centre lines, with no gutters, borders or frames. Each panel is a separate, complete illustration in the same '
             'style. Nothing crosses from one panel into another, and each subject is centred and fully inside its own panel.',
@@ -173,17 +182,18 @@ def main():
             'No text, letters, labels, logos or watermark.'])
         began = time.time()
         source = request(codex, prompt, [], args.timeout)
-        for name, job, panel in zip(names, jobs, cells(source)):
+        for name, job, panel in zip(names, jobs, cells(source, grid, clear)):
             target = (base / spec['out'] / (name + '.' + job.get('format', 'webp'))).resolve()
-            finish(panel, target, width, height, False, 0)
+            finish(panel, target, width, height, clear, job.get('pad', .03) if clear else 0)
         return 'made   %s  %.0fs  original: %s' % (' '.join(names), time.time() - began, source)
 
-    names, sheets = list(args.only or wanted), []
+    names, sheets, grid = list(args.only or wanted), [], spec.get('grid', 2)
+    per = grid * grid
     if spec.get('sheet') and not args.single:
         todo = [n for n in names if args.force or not (base / spec['out'] / (n + '.webp')).exists()]
-        full = len(todo) - len(todo) % 4
-        sheets, names = [todo[i:i + 4] for i in range(0, full, 4)], todo[full:]
-        print('%d sheets of four, %d single' % (len(sheets), len(names)), flush=True)
+        full = len(todo) - len(todo) % per
+        sheets, names = [todo[i:i + per] for i in range(0, full, per)], todo[full:]
+        print('%d sheets of %d, %d single' % (len(sheets), per, len(names)), flush=True)
 
     failed = 0
     with cf.ThreadPoolExecutor(max(1, args.jobs)) as pool:
