@@ -2,7 +2,7 @@ import {routes,relayValue,scanLane} from './relay.mjs';
 import {cue,enableAudio} from './sound.js';
 import {phenomena} from './sector.mjs';
 import {animateField} from './effects.js';
-import {art} from './art.js';
+import {art,scenes,scout} from './art.js';
 import {allyPerk,bets,contact,lines,names,newGame,openPod,pays,species,spin} from './engine.mjs';
 import {allyLevel,career,fuelLeft,fuelPerFlight,missions,sectorOf,sectors,settle} from './career.mjs';
 import {fx} from '../../shared/feedback.mjs';
@@ -26,6 +26,24 @@ function save(){
   if(c.bestFlight)fx.badge('xeno-vault','Best flight · '+c.bestFlight.toLocaleString());
 }
 const haptic={dock:15,contact:[20,40,20],chain:12,scan:10,stop:5,launch:8};
+// The viewport keeps its drawn planet until the sector's painting has loaded.
+const view=document.querySelector('.viewport');
+let sceneShown=-1;
+function showScene(i){
+  if(i===sceneShown)return;
+  sceneShown=i;
+  const img=new Image();
+  img.onload=()=>{
+    if(sceneShown!==i)return;
+    const layer=document.createElement('div');layer.className='scene';layer.style.backgroundImage='url("'+img.src+'")';
+    const old=view.querySelectorAll('.scene');view.prepend(layer);view.classList.add('painted');
+    old.forEach(el=>{el.classList.add('gone');setTimeout(()=>el.remove(),900);});
+  };
+  img.src=scenes[i];
+}
+const ship=new Image();
+ship.onload=()=>{const el=document.querySelector('.scout');el.textContent='';el.classList.add('ship');el.append(ship);};
+ship.alt='';ship.src=scout;
 function wakeAudio(){enableAudio(sound);}
 function play(name,pitch=1){fx.buzz(haptic[name]??0);if(sound)cue(name,pitch);}
 function sprite(id){const img=new Image();img.src=art[id];img.alt=names[id];return img;}
@@ -101,7 +119,7 @@ function render(){
   const event=state.event && phenomena[state.event.kind];
   const step=state.sectorStep??0;
   const until=Math.max(1,(state.nextEvent??2)-step),here=sectors[sectorOf(state)],fuel=fuelLeft(state);
-  document.body.style.setProperty('--sector-color',here.color);
+  document.body.style.setProperty('--sector-color',here.color);showScene(sectorOf(state));
   $('fuel').textContent=fuel;
   $('sectorTitle').textContent=state.mode || event?.name || here.name;
   $('sectorNote').textContent=state.free?'Bonus flight':('Next anomaly in '+until+(until===1?' spin':' spins'));
@@ -293,6 +311,7 @@ $('log').onclick=()=>{
   const c=career(state),here=sectorOf(state);
   $('logSectors').replaceChildren();$('logAllies').replaceChildren();$('logMissions').replaceChildren();$('logStats').replaceChildren();
   sectors.forEach((sector,i)=>row($('logSectors'),(i<=here?'':'🔒 ')+sector.name,i<=here?sector.perk:'Unlocks after '+sector.at+' paid spins ('+c.spins+' flown)',i<=here));
+  Array.from($('logSectors').children).forEach((item,i)=>{item.classList.add('sector');item.classList.toggle('locked',i>here);item.style.setProperty('--scene','url("'+scenes[i]+'")');});
   for(const alien of species){const level=allyLevel(state,alien),left=3-c.allies[alien]%3;row($('logAllies'),alien+' · bond '+level,allyPerk(alien,level)+(level<5?' · next bond in '+left+' contact'+(left===1?'':'s'):' · max bond'),level>1);}
   for(const m of missions)row($('logMissions'),(c.done[m.id]?'✓ ':'')+m.name+' · +'+m.reward,m.goal+(m.progress&&!c.done[m.id]?' · '+m.progress(c):''),c.done[m.id]);
   const paid=c.wagered?Math.round(c.won/c.wagered*100)+'%':'—';

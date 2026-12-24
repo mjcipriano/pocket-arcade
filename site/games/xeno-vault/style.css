@@ -22,3 +22,13 @@ dialog h3{margin:12px 0 4px;font-size:14px;color:#ffd79a}
 @media(prefers-reduced-motion:reduce){#spin.nudge{animation:none}}
 /* Definite tracks make symbols scale to the cell, not to their own resolution. */
 .cell,.strip div{grid-template:minmax(0,1fr)/minmax(0,1fr)}.cell img,.strip img{max-width:100%;min-height:0;object-fit:contain}
+
+/* Painted sector panoramas */
+.viewport{height:clamp(84px,20vw,136px)}
+.scene{position:absolute;inset:0 -4%;z-index:-1;background:50%/cover no-repeat;animation:sceneIn .9s ease-out,pan 26s ease-in-out infinite alternate}.scene.gone{z-index:-2}
+.viewport.painted .planet,.viewport.painted .orbit,.viewport.painted .mountains{display:none}.viewport.painted:before{opacity:.35}
+.viewport.painted:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent 35%,#0a0b1bb0);pointer-events:none}
+.scout.ship{left:40%;top:44%;width:clamp(40px,9vw,60px);text-shadow:none}.scout.ship img{display:block;width:100%;height:auto;filter:drop-shadow(0 0 7px #7ff4ff88)}
+.log li.sector{padding:9px 10px;margin-bottom:6px;border:1px solid #57527a;border-radius:9px;background:linear-gradient(90deg,#0d0e22 56%,#0d0e2200 88%),var(--scene) right -290px top 50%/auto 110px no-repeat,#0d0e22}.log li.sector small{color:#dfe5f5;text-shadow:0 1px 3px #000}.log li.locked{background:linear-gradient(90deg,#0d0e22 56%,#0d0e22a0),var(--scene) right -290px top 50%/auto 110px no-repeat,#0d0e22}
+@keyframes sceneIn{from{opacity:0}}@keyframes pan{to{transform:translateX(3%)}}
+@media(prefers-reduced-motion:reduce){.scene{animation:none}}
