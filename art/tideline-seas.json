@@ -1,0 +1,51 @@
+{
+ "out": "../site/games/tideline/art",
+ "style": "premium cosy board-game map art, hand-painted storybook gouache, rich but soft detail, no people, no text",
+ "defaults": {
+  "transparent": false
+ },
+ "images": {
+  "sea0": {
+   "prompt": "open sea water filling the entire picture edge to edge, seen straight down from above, deep teal evening water with gentle painted ripples and faint warm lantern glints. Even all-over texture, low contrast, dark enough for bright game pieces on top. No land, no boats, no objects, no border",
+   "size": [
+    720,
+    600
+   ]
+  },
+  "sea1": {
+   "prompt": "open sea water filling the entire picture edge to edge, seen straight down from above, clear turquoise shallow water with soft pale sand ripples and light caustics showing through. Even all-over texture, low contrast, dark enough for bright game pieces on top. No land, no boats, no objects, no border",
+   "size": [
+    720,
+    600
+   ]
+  },
+  "sea2": {
+   "prompt": "open sea water filling the entire picture edge to edge, seen straight down from above, dark midnight-blue northern water with faint green and violet aurora reflections. Even all-over texture, low contrast, dark enough for bright game pieces on top. No land, no boats, no objects, no border",
+   "size": [
+    720,
+    600
+   ]
+  },
+  "cove0": {
+   "prompt": "Lantern Cove at dusk: a sheltered fishing cove with stone cottages, strings of glowing lanterns, a small pier and a lighthouse. Wide panorama that will be cropped to a 3:1 strip: keep everything important in the middle half of the height, focal subject on the right, calm darker area on the left for a white title",
+   "size": [
+    1200,
+    400
+   ]
+  },
+  "cove1": {
+   "prompt": "the Shallows in bright late morning: turquoise lagoon with pale sandbars, wooden stilt huts, a red and white buoy and gulls. Wide panorama that will be cropped to a 3:1 strip: keep everything important in the middle half of the height, focal subject on the right, calm darker area on the left for a white title",
+   "size": [
+    1200,
+    400
+   ]
+  },
+  "cove2": {
+   "prompt": "Northlight Sound at night: steep dark fjord cliffs, a lone lit lighthouse and a green and violet aurora over still water. Wide panorama that will be cropped to a 3:1 strip: keep everything important in the middle half of the height, focal subject on the right, calm darker area on the left for a white title",
+   "size": [
+    1200,
+    400
+   ]
+  }
+ }
+}

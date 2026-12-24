@@ -1,0 +1,63 @@
+{
+ "out": "../site/games/tideline/art",
+ "sheet": true,
+ "grid": 4,
+ "style": "premium cosy board-game piece, polished hand-painted storybook 3D render seen from a high three-quarter view, brass, wood, pearl and coral materials, warm light from the upper left, simple bold silhouette that stays readable at 48 pixels",
+ "defaults": {
+  "size": [
+   144,
+   144
+  ],
+  "transparent": true
+ },
+ "images": {
+  "boat": {
+   "prompt": "a small wooden pearl-fishing sailboat with one full cream sail with a coral stripe"
+  },
+  "harbor": {
+   "prompt": "a tiny stone harbor pier with a lit red and white lighthouse and a big brass anchor in front"
+  },
+  "pearl2": {
+   "prompt": "an open oyster shell holding two small white pearls"
+  },
+  "pearl3": {
+   "prompt": "an open oyster shell holding three white pearls"
+  },
+  "pearl4": {
+   "prompt": "a wide open scallop shell holding four glowing pearls"
+  },
+  "pearl5": {
+   "prompt": "a grand golden open clam shell heaped with five large lustrous pearls, one of them pink"
+  },
+  "empty": {
+   "prompt": "a small closed plain grey-brown oyster shell"
+  },
+  "reef": {
+   "prompt": "a cluster of three sharp dark wet rocks with coral and a ring of white foam"
+  },
+  "reef2": {
+   "prompt": "one broad jagged dark sea stack with green moss and white foam at its base"
+  },
+  "shallows": {
+   "prompt": "a low pale golden sandbar with a starfish, ripples and thin foam edges"
+  },
+  "buoy": {
+   "prompt": "a red and white striped supply buoy with a small brass lantern and a wooden crate tied on"
+  },
+  "whirl": {
+   "prompt": "a round violet and teal spiral whirlpool of water with foam, seen from above"
+  },
+  "current": {
+   "prompt": "a bold arrow pointing right made of rushing bright aqua water with white foam streaks"
+  },
+  "fog": {
+   "prompt": "a soft rounded bank of thick pale grey-blue sea fog"
+  },
+  "chest": {
+   "prompt": "an open wooden treasure chest with brass bands overflowing with shining pearls"
+  },
+  "wreck": {
+   "prompt": "a small wooden sailboat stranded and tilted on wet sand with a sagging sail"
+  }
+ }
+}
