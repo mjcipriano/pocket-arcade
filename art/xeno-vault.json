@@ -1,0 +1,15 @@
+{
+  "out": "../site/games/xeno-vault/symbols",
+  "style": "premium mobile slot-machine symbol, polished 3D cartoon render, glossy materials, crisp rim light, rich saturated colour, one bold simple silhouette that stays readable at 60 pixels on a dark navy reel",
+  "defaults": {"size": [256, 256], "transparent": true},
+  "images": {
+    "oracle": {"prompt": "the Oracle, a wise mystical purple alien with a large domed head, big glowing cream eyes, a small third eye gem and short curling tentacles"},
+    "warden": {"prompt": "the Warden, a sturdy teal armoured crab-like alien guardian with two tall horns, stern pale-gold eyes and big shield-like claws"},
+    "salvager": {"prompt": "the Salvager, a cheeky burnt-orange alien scrap collector with two antennae, brass goggles and a toothy grin, holding a wrench"},
+    "moon": {"prompt": "a thick luminous blue crescent moon with small craters and one tiny bright star beside its inner curve, no face"},
+    "crystal": {"prompt": "a single chunky faceted hot-pink crystal gem standing upright, glowing from within"},
+    "beacon": {"prompt": "a compact copper and orange sci-fi beacon tower with a wide base and a brilliant cream-yellow light at the top"},
+    "wild": {"prompt": "a thick five-pointed solid gold star with bevelled edges and a bright polished shine, no face"},
+    "portal": {"prompt": "a round violet alien portal ring of carved metal with a swirling bright cyan energy vortex inside, seen straight on"}
+  }
+}
