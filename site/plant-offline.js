@@ -6,8 +6,10 @@ const release=revision==='development'?'':'releases/'+revision+'/';
 const files=['catalog.json','sets.json','rules.mjs','bowl.mjs','competitions.mjs','expeditions.mjs','backup.mjs','art.mjs','husbandry.mjs','game.mjs','garden.css','ident.mjs','identart.mjs'];
 const paths=['','index.html','app.js','style.css','catalog.json',folder+'index.html',...files.map(f=>release+folder+f)];
 const deckFolder='games/decked-out-garden/';
-paths.push(deckFolder+'index.html',...['game.mjs','engine.mjs','treeart.mjs','plantart.mjs','deck.css','festival.webp','specimens.webp','fieldkit.webp'].map(file=>release+deckFolder+file));
+paths.push(deckFolder+'index.html',...['game.mjs','engine.mjs','treeart.mjs','plantart.mjs','deck.css','festival.webp','specimens.webp','fieldkit.webp','plates/index.mjs','ui.mjs','premium.css',...'scene0 scene1 scene2 rival0 rival1 rival2 win lose set rank i-care i-stress i-guard i-petal i-studio i-glass i-nursery i-wood i-south i-west i-shed i-play i-deck i-binder i-shop i-action pack-studio pack-glass pack-nursery pack-wood pack-south pack-west pack-shed back-studio back-glass back-nursery back-wood back-south back-west back-shed pack-mixed pack-premium'.split(' ').map(n=>'ui/'+n+'.webp')].map(file=>release+deckFolder+file));
 paths.push(release+'shared/feedback.mjs');
+// Menu card covers, so the offline menu looks the same.
+paths.push(...['acquire-all-the-plants','decked-out-garden','night-signal','spending-all-my-money','tideline','xeno-vault'].map(id=>'games/'+id+'/cover.webp'));
 const urls=paths.map(path=>new URL(path,root).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(cacheName);

@@ -1,0 +1,62 @@
+{
+ "out": "../../site/games/decked-out-garden/plates",
+ "style": "Technically accurate and clearly recognisable. Vintage horticultural trade-catalogue plate: precise sepia ink line with rich watercolour wash on brown kraft paper, one large centred subject, soft contact shadow, brass, oiled wood and steel rendered with care.",
+ "sheet": true,
+ "defaults": {
+  "size": [
+   480,
+   480
+  ],
+  "transparent": false
+ },
+ "images": {
+  "lens": {
+   "prompt": "a folding brass botanist hand lens (loupe), swung open, with a round glass lens magnifying the veins of a small green leaf beneath it."
+  },
+  "shears": {
+   "prompt": "a pair of bypass pruning shears with one curved steel cutting blade passing a hooked counter blade, a coiled volute spring and red-brown oiled wooden handles, beside one cleanly cut green twig."
+  },
+  "divide": {
+   "prompt": "plant division: a clump-forming hosta lifted from the soil and separated into three pieces, each with its own green leaves, crown and fibrous roots, with a hand fork beside them."
+  },
+  "mites": {
+   "prompt": "spider mite damage: the underside of one green leaf with fine pale yellow stippling, delicate silky webbing between the leaf veins and several tiny eight-legged reddish mites."
+  },
+  "tray": {
+   "prompt": "a wooden nursery propagation flat with a grid of dark soil cells holding small rooted cuttings with two to four leaves each; one cutting lifted out in front to show its fresh white roots."
+  },
+  "cloth": {
+   "prompt": "green woven shade cloth stretched over a low row of curved metal hoops above young leafy plants, with sunlight and dappled shadow beneath, one corner clipped to the frame."
+  },
+  "mulch": {
+   "prompt": "the base of a young tree trunk with a wide flat ring of brown shredded bark mulch, kept clear of the trunk with a visible gap so the root flare shows, on green grass."
+  },
+  "drain": {
+   "prompt": "a cutaway of a terracotta pot showing layered root zone: gritty potting mix with white perlite and bark chunks, healthy white roots, a drainage hole at the bottom with water dripping freely out."
+  },
+  "wire": {
+   "prompt": "a wooden spool of dark green floral wire with small wire snips, beside one pink gerbera daisy whose stem is neatly wrapped in a spiral of the green wire."
+  },
+  "scout": {
+   "prompt": "a wooden clipboard with a blank paper sheet, a pencil, a yellow sticky insect trap card with a few tiny insects, and a hand lens over a spotted leaf, on a greenhouse bench."
+  },
+  "stake": {
+   "prompt": "a young tomato-like plant with a straight stem tied to a vertical bamboo stake with soft green tie tape in a loose figure-of-eight loop."
+  },
+  "mildew": {
+   "prompt": "one green squash or lilac leaf and shoot tip with irregular powdery white talcum-like patches spreading over the upper surface, some patches merging."
+  },
+  "aphids": {
+   "prompt": "a tender green shoot tip crowded with tiny pear-shaped pale green aphids with thin legs, two short tubes at the rear and long antennae, with curled young leaves and shiny sticky honeydew drops."
+  },
+  "wet": {
+   "prompt": "a wilted, yellowing drooping plant lifted from its waterlogged pot, showing soggy dripping dark soil and brown mushy rotten roots, with water standing in the saucer."
+  },
+  "rust": {
+   "prompt": "the underside of one green bean or rose leaf covered in many small, raised, round, orange-brown powdery pustules with loose orange spore dust, pale yellow spots around them."
+  },
+  "scorch": {
+   "prompt": "one drooping maple leaf with crisp, dry, brown margins and tips, a thin yellow band between the brown edge and the still-green centre along the veins."
+  }
+ }
+}

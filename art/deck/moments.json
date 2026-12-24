@@ -1,0 +1,26 @@
+{
+ "out": "../../site/games/decked-out-garden/ui",
+ "sheet": true,
+ "style": "premium game award art, polished painterly 3D render, warm gold light, rich colour, one bold object",
+ "defaults": {
+  "size": [
+   420,
+   420
+  ],
+  "transparent": true
+ },
+ "images": {
+  "win": {
+   "prompt": "a gleaming golden garden-show trophy cup wreathed in blooming peonies and laurel with a large crimson ribbon rosette, no letters on it"
+  },
+  "lose": {
+   "prompt": "a modest wicker basket of slightly drooping garden flowers with a plain green ribbon, gentle and hopeful"
+  },
+  "set": {
+   "prompt": "a sumptuous open botanical album with pressed flowers and a gold wax seal, light rising from its pages"
+  },
+  "rank": {
+   "prompt": "a golden medal shaped like a sunflower hanging from a deep green striped ribbon"
+  }
+ }
+}

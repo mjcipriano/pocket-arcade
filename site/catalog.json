@@ -5,6 +5,7 @@
     "description": "Raise a living plant collection, sell seeds and cuttings at the farmers’ market, and stage your own flower and landscape exhibits.",
     "mark": "❧",
     "color": "#396b54",
+    "cover": "cover.webp",
     "id": "acquire-all-the-plants"
   },
   {
@@ -13,6 +14,7 @@
     "description": "Draft a botanical deck, challenge rival growers, and collect plants through six garden competitions.",
     "mark": "♧",
     "color": "#214e42",
+    "cover": "cover.webp",
     "id": "decked-out-garden"
   },
   {
@@ -21,6 +23,7 @@
     "description": "Watch the constellation flash, then echo its signal.",
     "mark": "✧",
     "color": "#805299",
+    "cover": "cover.webp",
     "id": "night-signal"
   },
   {
@@ -29,6 +32,7 @@
     "description": "Hunt for bargains, fill your suitcase and trade up to a garage.",
     "mark": "$",
     "color": "#af462a",
+    "cover": "cover.webp",
     "id": "spending-all-my-money"
   },
   {
@@ -37,6 +41,7 @@
     "description": "Plot a pearl run across three coves. Fill the hold and reach harbor before the tide runs out.",
     "mark": "≋",
     "color": "#177e81",
+    "cover": "cover.webp",
     "id": "tideline"
   },
   {
@@ -45,6 +50,7 @@
     "description": "Spin the orbital reels, make first contact, and raid the alien vault.",
     "mark": "✺",
     "color": "#9547a8",
+    "cover": "cover.webp",
     "id": "xeno-vault"
   }
 ]

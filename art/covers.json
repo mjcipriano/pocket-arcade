@@ -1,0 +1,13 @@
+{
+  "out": "../site/games",
+  "style": "premium mobile game key art, polished 3D cartoon render, glossy materials, dramatic rim light, rich saturated colour, one bold focal subject with a simple uncluttered background. Wide banner that will be cropped to about 2.3:1, so keep the whole subject inside the middle 60 percent of the height and leave the top right corner calm",
+  "defaults": {"size": [960, 480], "transparent": false},
+  "images": {
+    "acquire-all-the-plants/cover": {"prompt": "a cosy sunlit greenhouse bench crowded with thriving potted plants: a big monstera, a trailing pothos, a small cactus and red tulips, with a brass watering can; deep green palette"},
+    "decked-out-garden/cover": {"prompt": "a fanned hand of five blank-bordered illustrated playing cards, each showing a different simple flower or leaf, with living vines and blossoms growing out of the cards; dark emerald and gold palette"},
+    "night-signal/cover": {"prompt": "a glowing constellation of large jewel-coloured stars joined by thin beams of light above a small silhouetted observatory on a hill; deep violet night sky"},
+    "spending-all-my-money/cover": {"prompt": "an open vintage suitcase overflowing with flea-market bargains: a brass lamp, a camera, a teapot, sneakers and a small radio, with gold coins tumbling around it; warm terracotta red and orange palette"},
+    "tideline/cover": {"prompt": "a small wooden sailing boat with a cream sail riding a curling turquoise wave, a giant open oyster shell holding a luminous pearl in the foreground, and a harbour lighthouse in the distance; teal and gold palette"},
+    "xeno-vault/cover": {"prompt": "the purple Oracle, teal Warden and orange Salvager aliens bursting out of a glowing open round space vault door with cyan light and gold coins; violet and navy palette", "refs_note": "The attached images are the Oracle, Warden and Salvager. Keep these exact character designs.", "refs": ["../site/games/xeno-vault/symbols/oracle.webp", "../site/games/xeno-vault/symbols/warden.webp", "../site/games/xeno-vault/symbols/salvager.webp"]}
+  }
+}

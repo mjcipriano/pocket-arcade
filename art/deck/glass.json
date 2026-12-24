@@ -1,0 +1,317 @@
+{
+ "out": "../../site/games/decked-out-garden/plates",
+ "style": "Botanically accurate, clearly identifiable to a horticulture student, true proportions and correct leaf arrangement. Contemporary botanical gouache: a potted plant in a simple terracotta pot on a white shelf, clean flat pale-aqua background with faint greenhouse window panes, fresh cool daylight, crisp matte shapes with fine leaf detail.",
+ "sheet": true,
+ "defaults": {
+  "size": [
+   480,
+   480
+  ],
+  "transparent": false
+ },
+ "images": {
+  "F186": {
+   "prompt": "Swiss cheese plant (Monstera deliciosa): large glossy heart-shaped leaves with deep splits from the margin and enclosed oval holes near the midrib, on long stalks."
+  },
+  "F199": {
+   "prompt": "Moth orchid (Phalaenopsis): one long arching leafless spray of flat pink flowers, each with two broad rounded side petals, three narrower sepals and a small darker three-lobed lip; a few broad, thick, strap-shaped basal leaves."
+  },
+  "F184": {
+   "prompt": "Red-veined prayer plant (Maranta leuconeura): low spreading oval leaves, velvety dark green with a bright red midrib and arching red side veins, a jagged light-green band along the midrib and dark blotches between veins."
+  },
+  "F215": {
+   "prompt": "String of pearls (Curio rowleyanus): many threadlike stems trailing over the pot rim, strung with small round pea-like green leaves, each with a tiny point and one thin translucent stripe."
+  },
+  "F101": {
+   "prompt": "Bromeliad (Aechmea fasciata): wide vase-shaped rosette of gray-green leaves with silver crossbands; one spiky pink bract head with small violet flowers rising from the cup. Field marks: silver-banded strap leaves forming a cup; long-lasting pink bracted flower head."
+  },
+  "F103": {
+   "prompt": "Amazon elephant ear (Alocasia × amazonica): shield-shaped nearly black-green glossy leaves with bold white veins and wavy white edge, pointing downward. Field marks: arrow-shaped dark leaf with a deeply cut base; bold pale veins."
+  },
+  "F104": {
+   "prompt": "Aloe plant (Aloe vera): upright rosette of thick, pointed, pale gray-green succulent leaves with small white teeth along the edges. Field marks: thick tapering leaves; small teeth along the margins."
+  },
+  "F109": {
+   "prompt": "Flamingo Plant (Anthurium × andraeanum): glossy red heart-shaped spathe with a cream-yellow straight spadix; glossy green heart-shaped leaves. Field marks: glossy heart-shaped spathe; projecting finger-like spadix; heart-shaped leaves."
+  },
+  "F111": {
+   "prompt": "Zebra Plant (Aphelandra squarrosa): large dark green oval leaves with crisp white veins, topped by a four-sided pyramid of golden yellow bracts. Field marks: dark leaves in pairs striped with white veins; yellow bract spike at the stem tip."
+  },
+  "F112": {
+   "prompt": "Norfolk Island Pine (Araucaria heterophylla): small symmetrical evergreen tree with well-spaced flat tiers of horizontal branches, covered in short soft curved bright green needles. Field marks: horizontal branches in regular tiers; soft awl-shaped needles."
+  },
+  "F113": {
+   "prompt": "Fox Tail Fern (Asparagus densiflorus): several stiff upright bottlebrush-like fluffy green plumes, thickest in the middle and tapering to the tip. Field marks: dense cylindrical plumes of fine branchlets; an asparagus relative, not a true fern."
+  },
+  "F118": {
+   "prompt": "Caladium (Caladium × hortulanum): thin arrow-heart-shaped leaves, pink in the middle with red veins and a green border, on slender stalks rising straight from the soil. Field marks: papery heart-shaped leaves; coloured centre and veins."
+  },
+  "F119": {
+   "prompt": "Rattlesnake plant (Calathea insignis): stiff upright lance-shaped wavy pale green leaves with dark green oval blotches alternating large and small beside the midrib; maroon undersides. Field marks: long narrow upright wavy-edged leaves; alternating large and small dark marks; purple beneath."
+  },
+  "F120": {
+   "prompt": "Million Bells (Calibrachoa hybrid): mound of many small purple petunia-like trumpets with yellow throats spilling over the pot; tiny leaves. Field marks: small petunia-like trumpets; trailing mound."
+  },
+  "F124": {
+   "prompt": "Ornamental Pepper (Capsicum annuum): bushy plant with upright glossy cone-shaped peppers in yellow, orange, red and purple standing above small dark leaves. Field marks: pointed or rounded fruits held above compact leaves."
+  },
+  "F127": {
+   "prompt": "Parlor Palm (Chamaedorea elegans): clump of slim green stems with arching feathery palm fronds of narrow, evenly spaced leaflets. Field marks: arching feather leaves; many narrow leaflets."
+  },
+  "F129": {
+   "prompt": "Spider Plant (Chlorophytum comosum): fountain of narrow arching green leaves with one white central stripe; long pale runners carrying baby plantlets. Field marks: arching strap leaves, often striped white (centre stripe shown, as in ‘Vittatum’); plantlets on long runners."
+  },
+  "F132": {
+   "prompt": "Croton (Codiaeum variegatum var. pictum): thick glossy leaves splashed with yellow, orange, red and green, with coloured midribs and veins. Field marks: leathery leaves; yellow, red and orange variegation."
+  },
+  "F133": {
+   "prompt": "Taro (Colocasia esculenta): large matte heart-shaped green leaves hanging downward, the stalk attached to the underside inside the edge, on tall upright stalks. Field marks: large heart-shaped leaf; stalk joins inside the blade, not at the edge."
+  },
+  "F134": {
+   "prompt": "Ti Plant (Cordyline fruticosa): upright cane topped with a spiral tuft of long broad lance leaves striped hot pink and burgundy. Field marks: long colourful leaves tufted at the tips of upright stems."
+  },
+  "F135": {
+   "prompt": "Jade Plant (Crassula argentea): small tree-like succulent with thick brown-gray trunk and plump, glossy, oval jade-green leaves with thin red edges. Field marks: thick oval leaves in pairs; branching fleshy stems."
+  },
+  "F136": {
+   "prompt": "Sago Palm (Cycas revoluta): short shaggy trunk with a rosette of stiff, dark, glossy feather fronds with very narrow, sharp, downward-curled leaflets. Field marks: a cycad, not a palm."
+  },
+  "F138": {
+   "prompt": "Cymbidium Orchid (Cymbidium): arching spray of ivory orchids with a red-spotted lip; long narrow grassy leaves rising from egg-shaped pseudobulbs. Field marks: arching spray of flowers; narrow strap leaves; pseudobulbs."
+  },
+  "F139": {
+   "prompt": "Lemongrass (herb) (Cymbopogon): dense fountain of long, narrow, gray-green grass blades with drooping tips and pale swollen bases; no flowers. Field marks: long blades in a dense clump; pale swollen stem bases; lemon scent."
+  },
+  "F141": {
+   "prompt": "Ice Plant (Delosperma): mat of small finger-like succulent leaves covered in shiny magenta daisy-like flowers with very many narrow petals and pale centres. Field marks: low mat of fleshy leaves; flowers with many narrow shimmering petals."
+  },
+  "F145": {
+   "prompt": "Red Edge Dracaena (Dracaena marginata): two or three thin bare gray canes each topped with a spiky tuft of very narrow green leaves with dark red edges. Field marks: long narrow leaves edged in red; tufts on slender canes."
+  },
+  "F146": {
+   "prompt": "Barrel Cactus (Echinocactus): round, ribbed green globe with rows of strong golden-yellow spines and a woolly yellowish crown. Field marks: ribbed barrel; rows of spines from evenly spaced areoles; golden spines shown, as in the golden barrel."
+  },
+  "F147": {
+   "prompt": "Golden Pothos (Epipremnum aureum): trailing vine with glossy heart-shaped green leaves irregularly marbled with golden yellow. Field marks: thick waxy heart-shaped leaves streaked with yellow; trailing or climbing stems."
+  },
+  "F148": {
+   "prompt": "Winter Heath (Erica carnea): low bushy plant with short needle leaves in whorls and dense one-sided spikes of tiny pink urn-shaped flowers with protruding dark brown anthers. Field marks: tiny urn-shaped flowers along low shoots; narrow needle-like evergreen leaves."
+  },
+  "F149": {
+   "prompt": "Silver Dollar Eucalyptus (Eucalyptus polyanthemos): young plant with slender branches of round coin-like silvery gray-green leaves, each on a distinct stalk and alternating. Field marks: rounded silvery blue-green leaves, each on its own stalk, alternate on juvenile shoots."
+  },
+  "F152": {
+   "prompt": "Persian violet (Exacum affine): small rounded bush with many lavender-blue five-petalled flowers and a cluster of bright yellow anthers; small shiny oval leaves. Field marks: bushy plant of small glossy leaves in pairs; violet flowers with prominent yellow anthers."
+  },
+  "F153": {
+   "prompt": "Benjamin Fig (Ficus benjamina): small indoor tree with a slim gray trunk and dense arching twigs of small glossy oval leaves with long pointed tips; upright leafy crown. Field marks: pointed glossy leaves; slender drooping branchlets."
+  },
+  "F154": {
+   "prompt": "Rubber Plant (Ficus elastica): single upright stem with large, thick, very glossy, dark green oval leaves with a strong midrib; one pointed red sheath at the tip. Field marks: large thick glossy leaves; new leaf in a narrow sheath."
+  },
+  "F155": {
+   "prompt": "Fiddle Leaf Fig (Ficus lyrata): upright stem with very large, leathery, wavy, violin-shaped leaves with bold pale yellow-green veins. Field marks: large leaf broad near the tip and narrowed at the waist like a violin."
+  },
+  "F156": {
+   "prompt": "Strawberry Plant (Fragaria × ananassa): leaves of three toothed leaflets, white five-petalled flowers with yellow centres, ripe red strawberries hanging over the rim, one runner. Field marks: three toothed leaflets; red fruit with seeds on the surface; runners."
+  },
+  "F163": {
+   "prompt": "English Ivy (Hedera helix): trailing stems with dark green leaves of three to five pointed lobes and pale veins. Field marks: lobed leaves on juvenile stems; clinging aerial rootlets."
+  },
+  "F165": {
+   "prompt": "Daylily (Hemerocallis): clump of long narrow arching leaves with tall branched stalks of peach six-parted trumpet flowers and several buds. Field marks: funnel-shaped flowers that last a day, on branched stalks with many buds; arching fans of leaves."
+  },
+  "F167": {
+   "prompt": "Amaryllis (Hippeastrum hybrid): thick bare stalk with three or four huge red trumpet flowers facing outward; big bulb half above the soil; strap leaves. Field marks: two to six large trumpet flowers in an umbel on one stout hollow stalk; bulb."
+  },
+  "F168": {
+   "prompt": "Hosta (Hosta): mound of broad heart-shaped blue-green leaves with deep parallel curved veins; tall stalk of pale lavender bell flowers. Field marks: Strongly ribbed blades grow in a basal mound; flower stalks rise above it.."
+  },
+  "F169": {
+   "prompt": "Wax Plant (Hoya carnosa): trailing vine with thick waxy oval leaves and a ball-shaped umbel of pale pink star flowers, each with a small red-centred star on top. Field marks: paired fleshy leaves; rounded clusters of waxy star flowers."
+  },
+  "F172": {
+   "prompt": "Polka-dot plant (Hypoestes phyllostachya): bushy plant with thin oval pointed green leaves covered in pink splashes and spots. Field marks: leaves in pairs, freckled with small contrasting spots."
+  },
+  "F174": {
+   "prompt": "Sweet potato vine (Ipomoea batatas): trailing vines with chartreuse lime-green leaves shaped like a maple with three to five pointed lobes. Field marks: thin heart-shaped or lobed ornamental leaves (lobed form shown); trailing stems from tuberous roots."
+  },
+  "F177": {
+   "prompt": "Florist kalanchoe (Kalanchoe blossfeldiana): compact plant with domed clusters of small red four-petalled flowers above thick, glossy, scalloped green leaves. Field marks: clusters of small four-petalled flowers; fleshy scalloped leaves."
+  },
+  "F183": {
+   "prompt": "Rock Trumpet (Mandevilla spp.): twining vine on a small wooden support with large pink five-lobed trumpets with a yellow throat; oval glossy leaves. Field marks: large trumpet flowers; twining vine; glossy opposite leaves."
+  },
+  "F188": {
+   "prompt": "Boston Fern (Nephrolepis exaltata): full fountain of long, narrow, arching bright green fronds, each with many small closely set leaflets on both sides. Field marks: Long arching fronds are divided into rows of small pinnae.."
+  },
+  "F189": {
+   "prompt": "Basil (Ocimum basilicum): bushy herb with bright green, glossy, cupped oval leaves in opposite pairs, each pair at right angles to the next; no flowers. Field marks: opposite aromatic leaves; square young stems."
+  },
+  "F190": {
+   "prompt": "Cactus (prickly pear) (Opuntia): upright stack of flat oval blue-green pads with evenly spaced spots of spines, one yellow flower and red fruits on the pad edge. Field marks: flat jointed pads; clusters of tiny barbed glochids."
+  },
+  "F192": {
+   "prompt": "Ladyslipper Orchid (Paphiopedilum hybrid): single flower with a yellow glossy pouch, two spotted side petals and one large striped upright sepal; mottled strap leaves at the base. Field marks: lower petal forms a slipper-like pouch; broad dorsal sepal."
+  },
+  "F193": {
+   "prompt": "Ivy Geranium (Pelargonium peltatum): trailing plant with shiny five-pointed ivy-like leaves and loose clusters of pink five-petalled flowers. Field marks: fleshy ivy-shaped leaves with the stalk attached inside the blade; trailing brittle stems; clusters of flowers."
+  },
+  "F196": {
+   "prompt": "Peperomia (Peperomia sp.): compact plant with thick rounded green leaves and several slender upright cream rat-tail flower spikes. Field marks: fleshy leaves; thin tail-like flower spikes."
+  },
+  "F197": {
+   "prompt": "Parsley (Petroselinum crispum): dense mound of bright green tightly curled and divided leaves on green stalks. Field marks: leaves divided into toothed triangular leaflets; leafy rosette."
+  },
+  "F200": {
+   "prompt": "Heartleaf philodendron (Philodendron hederaceum): trailing vine with thin, matte-glossy, solid deep green heart-shaped leaves with long slender pointed tips; no yellow marks. Field marks: thin smooth heart-shaped leaves with a deep base and a long drawn-out tip; slender stems."
+  },
+  "F201": {
+   "prompt": "Aluminum Plant (Pilea cadierei): bushy plant with oval pointed dark green leaves with raised metallic silver patches in rows between the veins. Field marks: small toothed leaves in pairs; raised silver patches between three main veins."
+  },
+  "F202": {
+   "prompt": "Portulaca / Moss rose (Portulaca oleracea): spreading reddish succulent stems with small flat spoon-shaped leaves and bright yellow five-petalled flowers. Field marks: low fleshy stems; flat paddle-shaped leaves (this entry is ornamental purslane;  true moss rose has narrow cylindrical leaves); bright open flowers."
+  },
+  "F207": {
+   "prompt": "Leatherleaf Fern (Rumohra adiantiformis): wide, triangular, glossy, dark green fronds divided two to three times into leathery blunt-toothed segments; stiff brown stalks. Field marks: tough triangular divided fronds."
+  },
+  "F208": {
+   "prompt": "African Violet (Saintpaulia ionantha): flat rosette of round fuzzy dark green leaves with a central cluster of violet flowers with yellow anthers. Field marks: stemless rosette of thick fuzzy long-stalked leaves; flowers on short stalks."
+  },
+  "F210": {
+   "prompt": "Snake Plant (Sansevieria trifasciata): stiff, upright, thick sword leaves with dark and light gray-green zigzag cross-bands and yellow edges. Field marks: rigid sword-like leaves; horizontal bands."
+  },
+  "F211": {
+   "prompt": "Dwarf Schefflera (Heptapleurum arboricola): bushy plant whose long stalks end in umbrella-like circles of seven to nine glossy oval leaflets. Field marks: leaflets radiate like spokes from the tip of each stalk."
+  },
+  "F212": {
+   "prompt": "Christmas Cactus (Schlumbergera bridgesii): arching flat segmented green stems with gently rounded scalloped edges, no sharp points, with hanging magenta tiered flowers at the tips. Field marks: flattened jointed stems with scalloped edges; flowers hang down from the tips."
+  },
+  "F213": {
+   "prompt": "Hens and Chicks (Sempervivum hybrid): shallow pot crowded with one large, symmetrical, pointed-leaf green rosette with red tips and many small rosettes around it. Field marks: parent rosette ringed by smaller offset rosettes."
+  },
+  "F214": {
+   "prompt": "Dusty Miller (Senecio cineraria): mounded plant with felted, silvery-white, deeply lobed lacy leaves; no flowers. Field marks: pinnately lobed leaves silvered by dense pale hairs."
+  },
+  "F216": {
+   "prompt": "Coleus (Solenostemon scutellarioides): upright plant with toothed oval leaves, burgundy-red centres, a pink vein pattern and a lime-green edge. Field marks: scalloped leaves in pairs on square stems; striking multicolour pattern."
+  },
+  "F218": {
+   "prompt": "Peace Lily (Spathiphyllum): arching glossy dark green lance leaves with several white hooded spathes on tall stalks, each behind a bumpy cream spadix. Field marks: white hood-like spathe behind a pale spadix; glossy basal leaves."
+  },
+  "F219": {
+   "prompt": "Stephanotis (Stephanotis floribunda): twining vine on a hoop with thick glossy oval leaves and clusters of waxy white tubular star flowers. Field marks: waxy white tubular flowers; thick opposite leaves; twining stem."
+  },
+  "F221": {
+   "prompt": "Arrowhead plant (Syngonium podophyllum): climbing plant with arrowhead-shaped leaves with pale whitish-green centres on long slender stalks. Field marks: arrow-shaped young leaves on long stalks."
+  },
+  "F223": {
+   "prompt": "Air Plant (Tillandsia spp.): rosette of thin, curling, silvery-gray leaves with a small violet and red flower spike, sitting on a small piece of driftwood on the shelf, no pot and no soil. Field marks: many species: slender silvery scaly leaves; the gray kinds grow without soil."
+  },
+  "F224": {
+   "prompt": "Inch Plant (Tradescantia zebrina): trailing stems with pointed oval leaves striped silver, green and purple, glossy purple beneath. Field marks: pointed leaves with silvery lengthwise stripes; purple stems; trailing."
+  },
+  "A01": {
+   "prompt": "Weeping fig ‘Exotica’ (Ficus benjamina ‘Exotica’): hanging basket-like weeping form: long slender branches drooping well below the pot rim, with narrow glossy long-pointed wavy leaves. Field marks: named selection of weeping fig: slender hanging branches, pointed glossy leaves."
+  },
+  "A02": {
+   "prompt": "Baby rubber plant (Peperomia obtusifolia): upright bushy plant with thick, cupped, plain dark green spoon-shaped rounded leaves on reddish stems; two thin greenish flower spikes. Field marks: thick blunt-tipped leaves; upright compact plant; thin flower spikes."
+  },
+  "A03": {
+   "prompt": "Swedish ivy (Plectranthus verticillatus): trailing plant with round, glossy, bright green scalloped leaves like coins in pairs, and a small pale lilac-white flower spike. Field marks: rounded scalloped leaves in pairs; trailing square stems."
+  },
+  "A04": {
+   "prompt": "Thanksgiving cactus (Schlumbergera truncata): arching flat segmented stems with two to four sharp claw-like teeth on each segment edge; pink flowers with swept-back petals held horizontally. Field marks: flattened stem segments with pointed teeth on the sides; flowers held out sideways."
+  },
+  "A05": {
+   "prompt": "Madagascar periwinkle (Catharanthus roseus): bushy upright plant with glossy oval leaves with a white midrib and flat rose-pink five-petalled flowers with a deep red eye. Field marks: flat five-petalled pinwheel flowers with a darker eye; glossy leaves in pairs with a pale midrib."
+  },
+  "A06": {
+   "prompt": "Echeveria (Echeveria spp.): tight symmetrical rosette of plump blue-gray spoon-shaped leaves with small pointed pink tips; arching stalk of coral bell flowers. Field marks: fleshy overlapping leaves in a compact rosette; flowers on a separate stalk."
+  },
+  "A07": {
+   "prompt": "Hybrid tea rose (Rosa Hybrid Tea Group): pot rose with one long upright stem and one large, elegant, high-centred red bloom; leaflets toothed; prickles. Field marks: prominent high-centred bloom on a long stem; toothed compound leaves."
+  },
+  "A08": {
+   "prompt": "Common daffodil (Narcissus pseudonarcissus): several yellow daffodils with long flared trumpets in a pot with blue-green strap leaves. Field marks: long yellow trumpet projecting beyond six spreading tepals."
+  },
+  "A09": {
+   "prompt": "Florist gloxinia (Sinningia speciosa): large purple velvety upright bell flowers with white rims above a rosette of big fuzzy oval leaves. Field marks: large velvety bell flowers; hairy leaves; tuber."
+  },
+  "A10": {
+   "prompt": "Grape ivy (Cissus alata): trailing vine with toothed glossy leaves of three diamond-shaped leaflets and thin forked curling tendrils. Field marks: glossy leaves of three leaflets; climbing tendrils."
+  },
+  "A11": {
+   "prompt": "Cattleya orchid (Cattleya hybrids): one or two large lavender orchids with frilled broad petals and a ruffled purple lip with a yellow throat; stout pseudobulbs each with one thick upright leaf; slatted basket or pot. Field marks: large bloom with a showy ruffled lip; thick leaf on a pseudobulb."
+  },
+  "A12": {
+   "prompt": "Macho fern (Nephrolepis biserrata): huge arching bold fronds with large, broad, well-separated sword-shaped leaflets, clearly larger and coarser than a Boston fern. Field marks: long arching fronds; conspicuously large pinnae."
+  },
+  "A13": {
+   "prompt": "Asparagus lace fern (Asparagus setaceus): wiry stems with flat, horizontal, triangular, cloud-like layers of extremely fine lacy bright green branchlets. Field marks: flat triangular sprays of threadlike branchlets."
+  },
+  "A14": {
+   "prompt": "Polyanthus primrose (Primula × polyantha): rosette of crinkled oblong green leaves with a stout stalk holding a cluster of pink primroses with yellow star eyes. Field marks: cluster of primrose flowers on one stalk; rosette of wrinkled leaves."
+  },
+  "A15": {
+   "prompt": "Crown of thorns (Euphorbia milii): thick gray stems covered in long sharp spines, with bright green oval leaves near the tips and pairs of round red bracts. Field marks: thorny stems; oval leaves; pairs of colourful bracts."
+  },
+  "A16": {
+   "prompt": "Emerald ripple peperomia (Peperomia caperata): mound of small heart-shaped dark green leaves with very deep corrugated ridges, on pinkish stalks; slender cream upright spikes. Field marks: deeply corrugated heart-shaped leaves; low mound."
+  },
+  "A17": {
+   "prompt": "Sprengeri asparagus (Asparagus aethiopicus ‘Sprengeri’): loose cascading arching stems with flat, glossy, bright green needles in small clusters and a few red berries. Field marks: arching sprays of needle-like cladodes; cascading habit."
+  },
+  "A18": {
+   "prompt": "Cape jasmine ‘Fortuniana’ (Gardenia jasminoides ‘Fortuniana’): glossy bush with large, pure white, fully double rose-like flowers and dark shiny opposite leaves. Field marks: fragrant double white flowers; leathery opposite leaves."
+  },
+  "A19": {
+   "prompt": "Golden Peruvian lily (Alstroemeria aurea): upright leafy stems with clusters of golden-orange lily-like flowers, upper inner tepals streaked with dark red. Field marks: orange or yellow two-sided flowers; fine dark streaks on the narrower inner tepals."
+  },
+  "A20": {
+   "prompt": "Jackman clematis (Clematis Jackmanii Group): vine on a small trellis with large flat velvety deep violet flowers, mostly with four broad sepals and a pale greenish stamen tuft. Field marks: large violet flowers, usually four broad sepals; leaf stalks clasp supports."
+  },
+  "A21": {
+   "prompt": "Watermelon peperomia (Peperomia argyreia): round leaves with alternating silver and dark green curved stripes like a watermelon rind, on red stalks attached inside the leaf. Field marks: silver bands curving from stalk to tip on rounded leaves; reddish leaf stalks."
+  },
+  "A22": {
+   "prompt": "Easter lily (Lilium longiflorum): upright leafy stem with several long, pure white, horizontal trumpet flowers with yellow anthers. Field marks: long white trumpet flowers facing outward; leafy stem."
+  },
+  "A23": {
+   "prompt": "Monte Casino aster (Symphyotrichum pilosum var. pringlei): upright airy plant with many slim branches covered in tiny white daisies with yellow centres; small narrow leaves. Field marks: numerous small white daisy heads on slender branched stems."
+  },
+  "A24": {
+   "prompt": "Pincushion protea (Leucospermum hybrids): woody stems with rounded orange heads made of many long curved pin-like styles; short stiff leaves with toothed tips. Field marks: long projecting styles make the head look like a pincushion."
+  },
+  "A25": {
+   "prompt": "Variegated baby rubber plant (Peperomia obtusifolia ‘Variegata’): thick rounded spoon-shaped leaves with green-gray centres and broad irregular cream-yellow edges. Field marks: rounded fleshy leaves; irregular cream margins."
+  },
+  "A26": {
+   "prompt": "Mandaiana grape ivy (Cissus alata ‘Mandaiana’): trailing vine with large, thick, very glossy dark leaves of three broad leaflets, upright young shoots and few tendrils. Field marks: selection of grape ivy with large glossy three-part leaves."
+  },
+  "A27": {
+   "prompt": "Florist cineraria (Pericallis × hybrida): dome of many daisy flowers, purple with a white inner ring and dark centre, over large soft toothed heart-shaped leaves. Field marks: clusters of bright daisy-like heads; broad soft leaves."
+  },
+  "A28": {
+   "prompt": "Bearded iris (Iris Germanica Group): purple iris with three ruffled upright standards and three drooping falls, each with a fuzzy orange-yellow beard; flat fan of sword leaves. Field marks: fuzzy beard along each spreading fall; fans of sword-like leaves."
+  },
+  "A29": {
+   "prompt": "Azalea group (Rhododendron spp. (azaleas)): depict an evergreen florist azalea: compact shrub covered in ruffled pink funnel flowers with long stamens; small oval leaves."
+  },
+  "A30": {
+   "prompt": "Dumb cane group (Dieffenbachia spp.): depict Dieffenbachia seguine: thick cane with large oval pointed leaves, creamy-white centre blotches and green edges."
+  },
+  "A31": {
+   "prompt": "Chinese evergreen group (Aglaonema spp.): depict Aglaonema 'Silver Queen': short-stemmed clump of lance-shaped leaves heavily patterned with silver-gray and green edges."
+  },
+  "A32": {
+   "prompt": "Anthurium group (Anthurium spp.): depict Anthurium scherzerianum: scarlet oval spathe with a curly orange spiral spadix; narrow lance-shaped leathery leaves."
+  },
+  "A33": {
+   "prompt": "Rabbits-foot prayer plant (Maranta leuconeura var. kerchoveana): low spreading plant with oval pale gray-green leaves with a row of dark brown-green rabbit-track blotches on each side of the midrib and green veins. Field marks: short broad leaves on a low spreading plant; one row of dark blotches each side of the midrib; no red veins."
+  },
+  "A34": {
+   "prompt": "Annual garden zinnia (Zinnia elegans): upright pink zinnia plant with several solitary heads of flat rounded layered petals; rough oval leaves in clasping pairs. Field marks: solitary long-stemmed heads; opposite stalkless leaves."
+  }
+ }
+}

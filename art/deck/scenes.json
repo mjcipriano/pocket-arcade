@@ -1,0 +1,22 @@
+{
+ "out": "../../site/games/decked-out-garden/ui",
+ "style": "warm painterly storybook gouache, golden-hour light, rich but soft detail. Wide panorama seen from slightly above. It is an empty stage: three clearly separate, equal, freshly prepared empty planting beds sit side by side in the lower half, one in each third of the width, with nothing growing in them. The upper part is calm and low in contrast. No people, no animals, no text",
+ "defaults": {
+  "size": [
+   1500,
+   560
+  ],
+  "transparent": false
+ },
+ "images": {
+  "scene0": {
+   "prompt": "the entrance of a woodland estate: mossy stone path, old brick gate piers, dappled light through tall oaks and beeches behind; the three beds are dark soil edged with stone and leaf mould"
+  },
+  "scene1": {
+   "prompt": "a florist's show hall inside a Victorian glass conservatory: cream ironwork, hanging lamps, soft drapes in dusty rose; the three beds are empty wooden display troughs with dark soil on a long marble-topped bench"
+  },
+  "scene2": {
+   "prompt": "a misty forest restoration clearing at dawn: distant blue conifers, a fallen log, ferns at the far edges, a wooden ranger fence; the three beds are cleared earth plots marked with small plain wooden stakes"
+  }
+ }
+}

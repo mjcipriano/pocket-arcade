@@ -12,6 +12,10 @@ for (const entry of await readdir(new URL('games/',root),{withFileTypes:true})) 
   }
   if (!/^#[0-9a-f]{6}$/i.test(meta.color)) throw Error(id + ': use a six-digit hex color');
   await access(new URL('index.html',base));
+  if (meta.cover !== undefined) {
+    if (typeof meta.cover !== 'string' || !/^[a-z0-9-]+\.(webp|png|jpg)$/.test(meta.cover)) throw Error(id + ': cover must be an image file name in the game folder');
+    await access(new URL(meta.cover,base)).catch(() => { throw Error(id + ': cover image not found: ' + meta.cover); });
+  }
   games.push({...meta,id});
 }
 games.sort((a,b) => a.title.localeCompare(b.title,'en') || a.id.localeCompare(b.id,'en'));

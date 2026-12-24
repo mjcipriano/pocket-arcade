@@ -1,0 +1,269 @@
+{
+ "out": "../../site/games/decked-out-garden/plates",
+ "style": "Botanically accurate, clearly identifiable to a horticulture student, true proportions and correct leaf arrangement. Hand-coloured copperplate engraving from an early forestry folio: fine engraved cross-hatching and ink line with restrained watercolour, on aged tan parchment. A large leafy branch with its fruit fills most of the panel, with a small separate study of the bark at the lower right.",
+ "sheet": true,
+ "defaults": {
+  "size": [
+   480,
+   480
+  ],
+  "transparent": false
+ },
+ "images": {
+  "T2": {
+   "prompt": "American beech (Fagus grandifolia): alternate elliptic leaves with straight parallel side veins, each vein ending in one small coarse tooth; long slender cigar-shaped pointed buds; small prickly four-part burs, one open showing three-sided nuts. Bark study: perfectly smooth pale gray."
+  },
+  "T14": {
+   "prompt": "Black walnut (Juglans nigra): alternate pinnately compound leaves, each with about seventeen narrow, pointed, finely toothed leaflets and a small or missing end leaflet; round smooth green husked fruits, one cut open to show a dark deeply grooved nut. Bark study: dark brown interlacing diamond ridges."
+  },
+  "T55": {
+   "prompt": "Sassafras (Sassafras albidum): one twig bearing all three leaf shapes, unlobed oval, two-lobed mitten and three-lobed, all with smooth untoothed edges, turning yellow to orange; small dark-blue oval fruits on bright red club-shaped stalks. Bark study: reddish-brown and deeply furrowed."
+  },
+  "T39": {
+   "prompt": "Longleaf pine (Pinus palustris): branch tip with a big fountain-like tuft of extremely long flexible green needles in bundles of three, one thick silvery-white bud, and one very large brown cone with a small prickle on each scale. Bark study: broad flat orange-brown scaly plates."
+  },
+  "T1": {
+   "prompt": "Allegheny Chinkapin (Castanea pumila): shrub twig with narrow, coarsely toothed leaves woolly-white beneath, and small prickly burs in a row, one open with a single round brown nut. Field marks: lance-shaped leaf, bristle-tipped teeth; alternate; spiny bur."
+  },
+  "T3": {
+   "prompt": "American Elm (Ulmus americana): leaves with strongly lopsided bases and saw-edged double teeth; clusters of small flat oval papery seeds fringed with hairs, notched at the tip, on long stalks. Bark study: gray interlacing flat ridges. Field marks: ovate leaf, doubly toothed; alternate; round papery winged seed; furrowed bark; gold in autumn."
+  },
+  "T4": {
+   "prompt": "American Holly (Ilex opaca): stiff, dull green leaves with several sharp spines on wavy edges, and bright red berries. Bark study: smooth light gray. Field marks: elliptic leaf, spiny margin; alternate; red berry-like fruit; smooth gray bark."
+  },
+  "T5": {
+   "prompt": "American Hornbeam (Carpinus caroliniana): thin oval double-toothed leaves; hanging clusters of small nuts each on a three-lobed leafy green bract. Bark study: smooth blue-gray, sinewy and rippled like muscle. Field marks: ovate leaf, doubly toothed; alternate; nutlets on three-lobed leafy bracts; smooth fluted \"muscle\" bark; orange in autumn."
+  },
+  "T6": {
+   "prompt": "American Sycamore (Platanus occidentalis): very broad maple-like leaves with three to five shallow lobes wider than long; one single round brown ball hanging on a long stalk. Bark study: brown plates flaking to reveal white and olive patches. Field marks: broad shallow lobes, coarse teeth; alternate; ball-shaped fruit head on a long stalk; mottled flaking bark."
+  },
+  "T7": {
+   "prompt": "Ash (Fraxinus spp.): depict green ash (Fraxinus pennsylvanica): opposite leaves of seven leaflets; hanging clusters of narrow single-winged paddle seeds. Bark study: tight diamond-patterned ridges."
+  },
+  "T9": {
+   "prompt": "Basswood (Tilia spp.): depict white basswood (Tilia heterophylla): large lopsided heart-shaped leaves with whitish undersides; small round nutlets hanging from a long papery strap-like bract. Bark study: long gray flat-topped ridges."
+  },
+  "T10": {
+   "prompt": "Black Birch (Betula lenta): finely sharp-toothed oval leaves with heart-shaped bases, golden, two per spur; upright oval catkins. Bark study: dark, almost black, smooth, with horizontal lines, not peeling. Field marks: ovate leaf, doubly toothed; alternate; catkins; dark bark with horizontal lenticels; gold in autumn."
+  },
+  "T11": {
+   "prompt": "Black Cherry (Prunus serotina): glossy narrow leaves with tiny incurved teeth and rusty hairs beside the midrib below; drooping string of small dark red to black cherries. Bark study: black broken \"burnt cornflake\" scales. Field marks: lance-shaped leaf, finely toothed; alternate; black berry-like fruit in hanging rows; scaly bark."
+  },
+  "T12": {
+   "prompt": "Black Locust (Robinia pseudoacacia): leaves of about eleven to fifteen smooth oval leaflets with rounded tips; pair of short thorns at each leaf base; hanging clusters of white pea flowers; flat brown pods. Bark study: deep, rope-like, furrowed. Field marks: pinnate leaf, about 11 leaflets; alternate; flat pods; furrowed bark."
+  },
+  "T13": {
+   "prompt": "Black Oak (Quercus velutina): glossy leaves with five to seven bristle-tipped lobes and medium-deep gaps; acorn with a deep bowl-shaped cap whose loose scales form a fringe at the rim. Bark study: nearly black, blocky, with an orange inner layer in the cracks. Field marks: bristle-tipped lobes; alternate; acorn, cup covers half, cup scales loose at the rim; dark blocky bark."
+  },
+  "T15": {
+   "prompt": "Black Willow (Salix nigra): long, very narrow, finely toothed leaves with tapering, slightly curved tips, green on both sides, small leafy stipules; slender catkins. Bark study: dark brown, deeply furrowed, shaggy. Field marks: narrow willow-like leaf, finely toothed; alternate; catkins; furrowed bark."
+  },
+  "T17": {
+   "prompt": "Blackjack Oak (Quercus marilandica): thick, leathery, dark leaves very wide at the end with three shallow lobes, like a duck foot or bell, narrow rounded base, rusty beneath; acorn half enclosed. Bark study: black, small square blocks. Field marks: club-shaped, three shallow lobes at the tip; alternate; acorn, cup covers half; dark blocky bark."
+  },
+  "T18": {
+   "prompt": "Bluejack Oak (Quercus incana): narrow, oval, unlobed, untoothed blue-gray-green leaves with one tiny bristle at the tip, woolly-white beneath; small round acorns in shallow caps. Bark study: dark gray-black, square blocks. Field marks: lance-shaped leaf, bristle at the tip; alternate; acorn, cup covers a quarter; dark blocky bark."
+  },
+  "T19": {
+   "prompt": "Boxelder (Acer negundo): opposite leaves of three to five coarsely toothed, maple-like leaflets on a green twig; long hanging chains of paired winged seeds in narrow V shapes. Bark study: light gray-brown shallow furrows. Field marks: pinnate leaf, about 5 leaflets; opposite; paired winged keys, at a narrow angle; furrowed bark."
+  },
+  "T20": {
+   "prompt": "Buckeye (Aesculus spp.): depict yellow or Ohio buckeye: opposite leaves with five toothed leaflets fanned from one point; leathery round tan husk split open to show shiny brown nuts with a pale eye spot. Bark study: gray, scaly plates."
+  },
+  "T21": {
+   "prompt": "Catalpa (Catalpa bignonioides): very large, heart-shaped, untoothed leaves in opposite pairs or threes; frilly white bell flowers with yellow and purple spots; long thin hanging bean-like pods. Bark study: thin brown scales. Field marks: heart-shaped leaf, smooth margin; opposite; long bean-like capsules."
+  },
+  "T22": {
+   "prompt": "Cherrybark Oak (Quercus pagoda): leaves with five to eleven shallow, evenly spaced, bristle-tipped lobes pointing outward at right angles like a pagoda, pale beneath; small round acorns. Bark study: dark, scaly, like black cherry. Field marks: many short bristle-tipped lobes; alternate; acorn, cup covers a third; scaly bark."
+  },
+  "T23": {
+   "prompt": "Chestnut Oak (Quercus montana): leaves widest above the middle with many regular, shallow, rounded teeth and no bristles; large glossy oval acorn in a thin deep cap. Bark study: dark gray-brown with deep V-shaped hard ridges. Field marks: widest above the middle leaf, rounded teeth; alternate; acorn, cup covers half; furrowed bark."
+  },
+  "T24": {
+   "prompt": "Chinaberry (Melia azedarach): large lacy leaves divided twice into pointed toothed leaflets; loose clusters of small fragrant lilac flowers with dark purple tubes; hanging bunches of round yellow marble-like fruits. Bark study: reddish-brown, shallow furrows. Field marks: twice-compound feathery leaf; alternate; yellow berry-like fruit."
+  },
+  "T25": {
+   "prompt": "Cucumbertree (Magnolia acuminata): large, oval, pointed, untoothed thin leaves; small greenish-yellow upright flower; knobby, cucumber-like fruit, green turning dark red with orange-red seeds. Bark study: gray-brown, narrow flaky ridges. Field marks: elliptic leaf, smooth margin; alternate; small cucumber-like fruit; scaly bark."
+  },
+  "T26": {
+   "prompt": "Eastern Cottonwood (Populus deltoides): triangular golden leaves with flat bases, coarse curved teeth and long flattened stalks; hanging string of green capsules bursting with white cottony fluff. Bark study: ash-gray, very deep furrows. Field marks: triangular leaf, coarse teeth; alternate; capsules releasing cottony seed; furrowed bark; gold in autumn."
+  },
+  "T28": {
+   "prompt": "Eastern Hophornbeam (Ostrya virginiana): thin oval double-toothed leaves; hanging clusters of flattened papery cream-green sacs that look like hops. Bark study: gray-brown, narrow loose shreddy vertical strips. Field marks: ovate leaf, doubly toothed; alternate; papery hop-like fruit clusters; shreddy bark in thin strips."
+  },
+  "T30": {
+   "prompt": "Eastern Redcedar (Juniperus virginiana): branchlets of tiny dark scale leaves pressed flat into thin four-sided cords, with some prickly needle shoots; small round frosted blue berry-like cones. Bark study: red-brown, thin fibrous peeling strips. Field marks: scale leaves on cord-like twigs; blue berry-like cones; fibrous reddish bark; scale leaves in opposite pairs; prickly awl leaves on young growth."
+  },
+  "T33": {
+   "prompt": "Hazel Alder (Alnus serrulata): oval leaves widest above the middle, finely toothed, with straight veins; small dark egg-shaped woody cones standing upright and short catkins. Bark study: smooth gray-brown. Field marks: widest above the middle leaf, finely toothed; alternate; small woody cone-like fruits; smooth gray bark."
+  },
+  "T34": {
+   "prompt": "Honeylocust (Gleditsia triacanthos): zigzag twig with leaves of many small oval leaflets, some divided once and some twice; long, flat, twisted, leathery red-brown pods. Bark study: gray-brown with clusters of long branched reddish thorns. Field marks: small oval leaflets on once- or twice-divided leaves; alternate; long twisted flat pods; thorns on the trunk; gold in autumn; pinnate and twice-compound leaves on the same tree."
+  },
+  "T35": {
+   "prompt": "Laurel Oak (Quercus laurifolia): narrow, diamond-shaped to oval, shiny leaves, widest in the middle, untoothed and unlobed; small nearly round acorn with a thin saucer cap. Bark study: dark brown, moderately smooth with flat ridges. Field marks: elliptic leaf, smooth margin; alternate; acorn, cup covers a quarter."
+  },
+  "T36": {
+   "prompt": "Leyland Cypress (× Cuprocyparis leylandii): flat, feathery, gray-green sprays of tiny scale leaves; a few small, round, shiny brown cones with about eight scales each with a small point. Bark study: thin red-brown stringy strips. Field marks: flat sprays of scale leaves; small cone."
+  },
+  "T37": {
+   "prompt": "Live Oak (Quercus virginiana): thick, stiff, shiny, dark oval leaves with smooth rolled-under edges and pale fuzzy undersides; long narrow dark acorns on long stalks. Bark study: dark red-brown, deeply grooved small blocks. Field marks: elliptic leaf, edges rolled under; alternate; acorn, cup covers a third; dark blocky bark."
+  },
+  "T38": {
+   "prompt": "Loblolly Pine (Pinus taeda): yellow-green needles about 15 cm long in bundles of three; oval cone sitting directly on the branch with no stalk, dull brown, a sharp prickle on every scale. Bark study: large flat red-brown scaly plates. Field marks: needles in 3s, long; large stalkless cone, prickly; bark in broad plates; dull stalkless cone."
+  },
+  "T40": {
+   "prompt": "Mimosa (Albizia julibrissin): fern-like leaves divided twice into hundreds of tiny leaflets; round, fluffy pink powder-puff flowers of silky threads; flat straw-coloured pods. Bark study: smooth light gray-brown. Field marks: twice-compound feathery leaf; alternate; pink powder-puff flowers; smooth gray bark."
+  },
+  "T41": {
+   "prompt": "Mockernut Hickory (Carya tomentosa): leaves of seven to nine broad toothed leaflets on a hairy stalk, golden; very large blunt bud; round nut in a thick husk splitting to the base in four. Bark study: gray, tight, shallow interlacing ridges. Field marks: pinnate leaf, about 9 leaflets; alternate; nut in a thick four-part husk; interlacing ridged bark; gold in autumn; seven to nine leaflets on a stout hairy stalk; very large buds."
+  },
+  "T42": {
+   "prompt": "Mulberry (Morus spp.): depict white mulberry (Morus alba): shiny leaves, some unlobed and heart-shaped, some with two to five lobes, blunt teeth, on one twig; purple, blackberry-like fruits. Bark study: orange-brown furrowed."
+  },
+  "T44": {
+   "prompt": "Overcup Oak (Quercus lyrata): leaves with irregular rounded lobes, the middle pair wide and squared, narrow base, whitish beneath; acorn almost completely enclosed by its rough cap. Bark study: light gray-brown, thick shaggy plates. Field marks: rounded lobes, deep irregular sinuses; alternate; acorn, cup covers most; pale gray scaly bark."
+  },
+  "T45": {
+   "prompt": "Paulownia (Paulownia tomentosa): huge, soft, hairy, heart-shaped opposite leaves; upright cone of pale violet foxglove-like trumpet flowers and pointed egg-shaped woody capsules. Bark study: smooth gray-brown with pale cracks. Field marks: heart-shaped leaf, smooth margin; opposite; upright woody capsules; smooth gray bark."
+  },
+  "T46": {
+   "prompt": "Pecan (Carya illinoinensis): leaves of eleven to fifteen narrow, sickle-shaped, toothed leaflets; long oblong nuts in thin four-winged green husks, one open showing a smooth brown striped nut. Bark study: gray-brown flat scaly ridges. Field marks: pinnate leaf, about 13 leaflets; alternate; long nut in a thin husk."
+  },
+  "T47": {
+   "prompt": "Persimmon (Diospyros virginiana): glossy oval untoothed leaves with dark spots; round orange plum-like fruits with a stiff four-lobed cap. Bark study: nearly black, thick small square blocks like alligator skin. Field marks: ovate leaf, smooth margin; alternate; orange fruit with a four-lobed cap; dark blocky bark."
+  },
+  "T48": {
+   "prompt": "Pignut Hickory (Carya glabra): leaves of five smooth, narrow toothed leaflets, golden, on a hairless stalk; small pear-shaped nut in a thin husk only partly split. Bark study: gray, tight interlacing ridges. Field marks: pinnate leaf, about 5 leaflets; alternate; nut in a thin pear-shaped husk; interlacing ridged bark; gold in autumn."
+  },
+  "T49": {
+   "prompt": "Pitch Pine (Pinus rigida): stiff, twisted yellow-green needles, 7 to 12 cm, in bundles of three, some tufts growing straight from the trunk; egg-shaped cone with short stiff prickles, broad flat base. Bark study: thick red-brown plates with a needle tuft sprouting from it. Field marks: sprouts on the trunk; needles in 3s, medium; medium cone, prickly; bark in broad plates."
+  },
+  "T50": {
+   "prompt": "Pond Pine (Pinus serotina): long flexible needles in bundles of three; round, top-shaped, tightly closed shiny yellow-brown cones held on the branch in clusters. Bark study: dark red-gray irregular plates with a small needle tuft. Field marks: sprouts on the trunk; needles in 3s, long; medium cone, stays closed; bark in broad plates."
+  },
+  "T51": {
+   "prompt": "Pondcypress (Taxodium ascendens): upright, thin, string-like green-to-orange twigs with tiny awl-shaped needles pressed close to the shoot, not spread; small round wrinkled cones. Bark study: brown-gray, fibrous, vertical ridges. Field marks: short needles pressed upward; small cone; fibrous reddish bark; orange in autumn."
+  },
+  "T52": {
+   "prompt": "Post Oak (Quercus stellata): leathery leaves with five rounded lobes, the middle two large, square and opposite like a cross; rough above and hairy beneath; small acorn with a bowl-shaped cap. Bark study: gray-brown scaly ridges. Field marks: rounded lobes in a cross; alternate; acorn, cup covers a third; furrowed bark."
+  },
+  "T56": {
+   "prompt": "Sawtooth Oak (Quercus acutissima): narrow, shiny, chestnut-like leaves with straight parallel veins each ending in a hair-like bristle; acorn in a cap covered in long, curly, shaggy scales. Bark study: ash-gray, deep furrows. Field marks: lance-shaped leaf, bristle-tipped teeth; alternate; acorn, cup covers half, shaggy cup scales; furrowed bark."
+  },
+  "T57": {
+   "prompt": "Scarlet Oak (Quercus coccinea): shiny scarlet leaves with seven narrow, bristle-tipped lobes and very deep, almost circular C-shaped gaps; acorn half covered by a smooth shiny cap, with fine rings round its tip. Bark study: dark gray, shallow ridges. Field marks: bristle-tipped lobes, deep C-shaped sinuses; alternate; acorn, cup covers half; red in autumn."
+  },
+  "T58": {
+   "prompt": "Shortleaf Pine (Pinus echinata): slender, flexible dark blue-green needles 7 to 12 cm, in bundles of two and three; many small egg-shaped cones with tiny prickles. Bark study: red-brown flat plates dotted with tiny resin holes. Field marks: needles in 2s and 3s, medium; small cone, prickly; bark plates with resin pits."
+  },
+  "T59": {
+   "prompt": "Silver Maple (Acer saccharinum): opposite leaves with five deeply cut, narrow, sharply toothed lobes, bright silvery-white beneath; large pairs of widely spread curved winged seeds. Bark study: gray, long thin peeling flakes. Field marks: five lobes, deep narrow sinuses; opposite; paired winged keys, spread at about a right angle; pale gray scaly bark."
+  },
+  "T60": {
+   "prompt": "Slash Pine (Pinus elliottii): long, stiff, shiny dark green needles in bundles of two and three; glossy chocolate-brown cone on a distinct short stalk, small prickles. Bark study: large, flat, orange-brown papery plates. Field marks: needles in 2s and 3s, long; large cone, prickly; bark in broad plates; glossy stalked cone."
+  },
+  "T61": {
+   "prompt": "Sourwood (Oxydendrum arboreum): shiny, finely toothed, narrow oval scarlet leaves; one-sided drooping sprays of tiny white urn-shaped flowers like lily-of-the-valley. Bark study: gray, thick, deeply furrowed blocky ridges. Field marks: lance-shaped leaf, finely toothed; alternate; small urn-shaped flowers; furrowed bark; red in autumn."
+  },
+  "T63": {
+   "prompt": "Southern Red Oak (Quercus falcata): leaves with a rounded bell-shaped base and one long, narrow, slightly curved end lobe with a few bristle-tipped side lobes, tawny-gray beneath; small round acorns with a thin cap. Bark study: dark, rough ridges. Field marks: bell-shaped base, long end lobe; alternate; acorn, cup covers a quarter; furrowed bark."
+  },
+  "T64": {
+   "prompt": "Spruce Pine (Pinus glabra): soft, slender, slightly twisted dark green needles in pairs only, about 7 cm; small, short, egg-shaped cones with almost no prickles. Bark study: gray, tight, narrow furrows like an oak. Field marks: needles in 2s, medium, soft; small cone; furrowed bark."
+  },
+  "T66": {
+   "prompt": "Sugarberry (Celtis laevigata): narrow, long-pointed, mostly untoothed lopsided leaves with three main veins from the base; small round orange-red berries on short stalks. Bark study: smooth light gray with scattered corky warts. Field marks: lance-shaped leaf, smooth margin, three veins from the base; alternate; orange berry-like fruit; smooth bark with corky warts."
+  },
+  "T67": {
+   "prompt": "Sumac (Rhus spp.): depict smooth sumac (Rhus glabra): scarlet leaves of about fifteen narrow toothed leaflets; upright, dense, cone-shaped cluster of fuzzy dark red berries. Bark study: smooth gray-brown with small raised dots."
+  },
+  "T68": {
+   "prompt": "Sweetbay (Magnolia virginiana): smooth oval untoothed leaves, shiny green above and bright silvery-white beneath; one small cup-shaped creamy white flower; small cone-like fruit with red seeds. Bark study: smooth gray. Field marks: elliptic leaf, smooth margin, pale beneath; alternate; creamy cup-shaped flowers; smooth gray bark."
+  },
+  "T70": {
+   "prompt": "Table Mountain Pine (Pinus pungens): short, stiff, twisted, sharp needles in pairs; heavy, egg-shaped cones in rings round the branch, armed with very stout, hooked, claw-like spines. Bark study: dark red-brown scaly plates. Field marks: needles in 2s, short; medium stalkless cone, stout spines; bark in broad plates."
+  },
+  "T71": {
+   "prompt": "Turkey Oak (Quercus laevis): scarlet leaf like a turkey footprint, with three to five long, narrow, spreading, bristle-tipped lobes and a wedge-shaped base; acorn with a bowl-shaped cap. Bark study: blue-gray to black, rough blocks. Field marks: few long narrow bristle-tipped lobes; alternate; acorn, cup covers a third; dark blocky bark; red in autumn."
+  },
+  "T72": {
+   "prompt": "Virginia Pine (Pinus virginiana): short, stiff, strongly twisted needles in pairs, 4 to 7 cm; many small narrow cones with tiny prickles staying on the twigs. Bark study: thin, orange-brown, small scales. Field marks: needles in 2s, short, twisted; small stalkless cone, prickly; scaly bark."
+  },
+  "T73": {
+   "prompt": "Water Oak (Quercus nigra): small, stiff leaves shaped like a spatula or teardrop, narrow at the base and wide and rounded, faintly three-lobed at the tip; small, dark, nearly round acorn with a thin saucer cap. Bark study: gray-black, mostly smooth. Field marks: spatula-shaped leaf, smooth margin; alternate; acorn, cup covers a third."
+  },
+  "T75": {
+   "prompt": "Willow Oak (Quercus phellos): narrow, straight-edged, willow-like leaves with one tiny bristle at the tip and no teeth; tiny round acorns with a thin saucer cap. Bark study: gray, smooth becoming shallowly furrowed. Field marks: narrow willow-like leaf, bristle at the tip; alternate; acorn, cup covers a quarter."
+  },
+  "T76": {
+   "prompt": "Winged Elm (Ulmus alata): small narrow double-toothed leaves; twig with two broad, thin, corky wings on opposite sides; small oval flat reddish seeds with hairy edges. Bark study: light brown, narrow flat ridges. Field marks: lance-shaped leaf, doubly toothed; alternate, corky winged twigs; small oval hairy winged seed; furrowed bark."
+  },
+  "T77": {
+   "prompt": "Yaupon (Ilex vomitoria): small, stiff, glossy oval leaves with evenly scalloped edges, on pale gray twigs; masses of translucent red berries. Bark study: smooth pale gray with white patches. Field marks: elliptic leaf, rounded teeth; alternate; red berry-like fruit; smooth gray bark."
+  },
+  "W01": {
+   "prompt": "Red alder (Alnus rubra): oval leaves with coarse blunt teeth whose edges are tightly rolled under, rusty veins beneath; small oval woody cones and long reddish catkins. Bark study: smooth pale gray with white lichen patches. Field marks: ovate leaf, doubly toothed; alternate; small woody cone-like fruits; smooth gray bark."
+  },
+  "W02": {
+   "prompt": "Bigtooth aspen (Populus grandidentata): broad oval golden leaves with few large, rounded, coarse teeth and flattened stalks; drooping catkin with tiny capsules and white fluff. Bark study: smooth olive-gray with dark diamond marks. Field marks: ovate leaf, coarse teeth; alternate; capsules releasing cottony seed; pale smooth bark with dark scars; gold in autumn."
+  },
+  "W03": {
+   "prompt": "Quaking aspen (Populus tremuloides): small, nearly round golden leaves with fine teeth, a short sharp tip and long flattened stalks; slender catkin with white fluff. Bark study: smooth, creamy white-green with black eye-shaped scars. Field marks: nearly round leaf, finely toothed; alternate; capsules releasing cottony seed; pale smooth bark with dark scars; gold in autumn."
+  },
+  "W04": {
+   "prompt": "Paper birch (Betula papyrifera): oval pointed double-toothed leaves with a rounded base, golden; slender hanging cylindrical catkins. Bark study: chalk white, peeling in thin horizontal curls showing orange beneath, dark horizontal dashes. Field marks: ovate leaf, doubly toothed; alternate; catkins; white peeling bark; gold in autumn."
+  },
+  "W05": {
+   "prompt": "Elm group (Ulmus spp.): depict slippery elm (Ulmus rubra): large, rough, sandpapery double-toothed leaves with lopsided bases; tight clusters of round, flat, papery, unfringed seeds. Bark study: red-brown, coarse parallel ridges."
+  },
+  "W06": {
+   "prompt": "Balsam fir (Abies balsamea): short, flat, blunt, shiny needles in two flat rows, two white bands beneath, leaving round smooth scars; upright purple-gray resinous barrel cones. Bark study: smooth gray with raised resin blisters. Field marks: flat single needles in two ranks, pale bands beneath; medium upright cone; smooth bark with resin blisters."
+  },
+  "W07": {
+   "prompt": "Douglas-fir (Pseudotsuga menziesii): soft flat green needles all round the twig, sharp-pointed reddish-brown buds; hanging oval cones with three-pronged bracts sticking out like mouse tails. Bark study: thick, corky, deep red-brown furrows. Field marks: flat single needles all round the twig; medium hanging cone, bracts showing; furrowed bark."
+  },
+  "W08": {
+   "prompt": "Western hemlock (Tsuga heterophylla): lacy flat sprays with short, blunt needles of clearly mixed lengths, white beneath; many tiny oval hanging cones at the tips. Bark study: gray-brown, narrow scaly ridges. Field marks: flat single needles in two ranks, unequal lengths; small hanging cone, thin papery scales; scaly bark."
+  },
+  "W09": {
+   "prompt": "Hickory group (Carya spp.): depict shagbark hickory (Carya ovata): golden leaves of five broad leaflets, the end three largest; round nut in a very thick four-part husk. Bark study: long, loose, curling shaggy plates."
+  },
+  "W10": {
+   "prompt": "Lodgepole pine (Pinus contorta): short, twisted, yellow-green needles in pairs; small, hard, lopsided, tightly closed prickly cones hugging the branch. Bark study: thin, orange-gray, small loose scales. Field marks: needles in 2s, short, twisted; small stalkless cone, prickly, stays closed; scaly bark."
+  },
+  "W11": {
+   "prompt": "Ponderosa pine (Pinus ponderosa): long yellow-green needles in bundles of three, in large tufts; big oval cone with outward-pointing sharp prickles. Bark study: large, flat, cinnamon-orange jigsaw plates. Field marks: needles in 3s, long; large stalkless cone, prickly; orange-brown bark plates; cone prickles point outward."
+  },
+  "W12": {
+   "prompt": "Red pine (Pinus resinosa): long, brittle, straight dark green needles in pairs; small, egg-shaped, smooth chestnut-brown cones with no prickles. Bark study: reddish, flat, flaky plates. Field marks: needles in 2s, medium; small cone; bark in broad plates."
+  },
+  "W13": {
+   "prompt": "Western redcedar (Thuja plicata): glossy, drooping, flat fern-like sprays of scale leaves with pale butterfly-shaped marks beneath; small, slim, upright bean-shaped cones with few scales. Bark study: red-brown, long fibrous strips. Field marks: flat sprays of scale leaves; small upright cone; fibrous reddish bark; pale butterfly-shaped marks beneath the sprays."
+  },
+  "W14": {
+   "prompt": "Red spruce (Picea rubens): shiny yellow-green, curved, four-sided sharp needles all round a hairy orange-brown twig; small, egg-shaped, hanging red-brown cones with stiff rounded scales. Bark study: gray-brown, small round scales. Field marks: sharp four-sided needles on pegs; small hanging cone; scaly bark; yellow-green needles; hairy twigs; egg-shaped cone."
+  },
+  "W15": {
+   "prompt": "Sitka spruce (Picea sitchensis): stiff, flat, very sharp blue-green needles sticking out all round the twig; hanging cones with thin, papery, wavy, toothed scales. Bark study: thin gray-purple loose round scales. Field marks: sharp flattened needles on pegs; medium hanging cone, thin papery scales; scaly bark; thin notched cone scales."
+  },
+  "W16": {
+   "prompt": "White spruce (Picea glauca): blue-green, four-sided, stiff needles crowded on the upper side of a smooth pale hairless twig; slim, cylindrical hanging cones with smooth, flexible, rounded scales. Bark study: thin ash-gray scales. Field marks: sharp four-sided needles on pegs; small hanging cone; scaly bark; blue-green needles; hairless twigs; cigar-shaped cone."
+  },
+  "W17": {
+   "prompt": "Sycamore group (Platanus spp.): depict California sycamore (Platanus racemosa): leaves with five deep, long, pointed lobes; a string of three to five bristly round fruit balls on one hanging stalk. Bark study: patches of white, tan and gray."
+  },
+  "GX10": {
+   "prompt": "Yellow birch (Betula alleghaniensis): oval double-toothed golden leaves with many straight veins; fat, upright, egg-shaped catkins. Bark study: shiny yellow-bronze, peeling in thin, tight, ribbon-like curls. Field marks: ovate leaf, doubly toothed; alternate; catkins; bronze bark in thin curls; gold in autumn."
+  },
+  "GX16": {
+   "prompt": "Hackberry (Celtis occidentalis): oval, lopsided, sharply toothed leaves with long tips and three main veins from the base; single dark purple pea-sized berries on long stalks. Bark study: gray with prominent corky warts and ridges. Field marks: ovate leaf, finely toothed, three veins from the base; alternate; purple berry-like fruit; corky warts and ridges."
+  },
+  "GX20": {
+   "prompt": "Larch group (Larix spp.): depict tamarack (Larix laricina): soft golden needles in round tufts on stubby spurs along a knobbly twig; tiny round upright rose-brown cones with few scales. Bark study: thin red-brown scales."
+  },
+  "T78": {
+   "prompt": "American basswood (Tilia americana): large, lopsided, heart-shaped, sharply toothed green leaves; cluster of small fragrant cream-yellow star flowers hanging from the middle of a long pale green strap-like bract. Bark study: gray-brown, long narrow ridges. Field marks: heart-shaped leaf, coarsely toothed; alternate; flowers hanging from a strap-shaped bract; furrowed bark."
+  }
+ }
+}

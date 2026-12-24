@@ -1,0 +1,26 @@
+{
+ "out": "../../site/games/decked-out-garden/ui",
+ "sheet": true,
+ "style": "warm painterly vintage storybook portrait, head and shoulders, friendly confident expression, soft plain cream background, consistent lighting",
+ "defaults": {
+  "size": [
+   320,
+   320
+  ],
+  "transparent": false
+ },
+ "images": {
+  "rival0": {
+   "prompt": "Iris Bell, floral designer: adult woman with curly auburn hair tied in a red scarf, cream blouse and green apron, holding pink dahlias"
+  },
+  "rival1": {
+   "prompt": "Rowan Vale, woodland grower: older adult with long silver braided hair, wide green felt hat and moss vest, holding one orange maple leaf"
+  },
+  "rival2": {
+   "prompt": "Kit Moss, nursery propagator: adult man with short curly black hair and round glasses, cream shirt and brown apron, holding a tray of green seedlings"
+  },
+  "judge": {
+   "prompt": "the flower show judge: distinguished adult with a neat gray moustache, tweed jacket, a flower in the buttonhole, holding a clipboard"
+  }
+ }
+}
