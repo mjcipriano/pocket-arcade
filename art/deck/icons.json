@@ -1,0 +1,64 @@
+{
+ "out": "../../site/games/decked-out-garden/ui",
+ "sheet": true,
+ "grid": 4,
+ "style": "premium game interface icons, polished painted enamel and brass badge style, simple bold silhouettes that stay readable at 20 pixels, crisp dark green outline, soft top light",
+ "defaults": {
+  "size": [
+   96,
+   96
+  ],
+  "transparent": true,
+  "pad": 0.02
+ },
+ "images": {
+  "i-care": {
+   "prompt": "a green heart with one water droplet on it"
+  },
+  "i-stress": {
+   "prompt": "a wilted orange-brown drooping leaf with a small crack of lightning"
+  },
+  "i-guard": {
+   "prompt": "a blue shield with a leaf on it"
+  },
+  "i-petal": {
+   "prompt": "a golden-pink five-petalled flower coin"
+  },
+  "i-studio": {
+   "prompt": "a round deep rose badge with a white peony"
+  },
+  "i-glass": {
+   "prompt": "a round teal badge with a white greenhouse"
+  },
+  "i-nursery": {
+   "prompt": "a round leaf-green badge with a white potted sapling"
+  },
+  "i-wood": {
+   "prompt": "a round dark brown badge with a cream acorn"
+  },
+  "i-south": {
+   "prompt": "a round burnt-orange badge with a cream palm tree"
+  },
+  "i-west": {
+   "prompt": "a round indigo badge with a white conifer and mountain"
+  },
+  "i-shed": {
+   "prompt": "a round kraft-brown badge with a cream trowel"
+  },
+  "i-play": {
+   "prompt": "a garden gate with a small sunrise, cream and gold"
+  },
+  "i-deck": {
+   "prompt": "a fan of three playing cards with a leaf on the front one, cream and gold"
+  },
+  "i-binder": {
+   "prompt": "an open botanical album book, cream and gold"
+  },
+  "i-shop": {
+   "prompt": "a seed packet with a small flower, cream and gold"
+  },
+  "i-action": {
+   "prompt": "a pair of green gardening gloves"
+  }
+ }
+}

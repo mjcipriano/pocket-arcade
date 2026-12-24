@@ -20,3 +20,17 @@ To redo cards, edit their descriptions, then run:
     node scripts/plates.mjs
 
 `--single` gives each card its own request, which suits corrections. Without it, cards are made four to a sheet, using a quarter of the image allowance.
+
+## Interface art
+
+These go to `site/games/decked-out-garden/ui/`, not `plates/`, so they do not need `plates.mjs`. Every `ui/` file the game uses is also listed in `site/plant-offline.js`.
+
+| File | Makes |
+|---|---|
+| scenes.json | The three painted match gardens. Each has one bed per third, because the game shows a third behind each bed. |
+| packs.json | Seed packets (blank paper at the bottom holds the name) and card backs |
+| icons.json | Navigation, set and match icons, sixteen to a request |
+| moments.json | Win, loss, promotion and finished-set art |
+| rivals.json | Rival and judge portraits |
+
+If a cut picture shows a sliver of its neighbour, the sheet was drawn off centre. Cut it again from the original named in the run's output instead of paying for a new one.

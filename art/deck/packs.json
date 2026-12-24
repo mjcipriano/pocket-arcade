@@ -1,0 +1,62 @@
+{
+ "out": "../../site/games/decked-out-garden/ui",
+ "sheet": true,
+ "style": "exquisite premium collectible card game printing, fine ornamental border work, subtle gold foil lines, rich ink on textured paper",
+ "defaults": {
+  "size": [
+   360,
+   504
+  ],
+  "transparent": false
+ },
+ "images": {
+  "pack-studio": {
+   "prompt": "front of a vintage seed packet illustration, portrait composition kept within the central two thirds of the panel width, with an empty plain pale area in the lower quarter for a title: a lush florist bouquet of peonies, tulips and anemones in Dutch still-life oil style on deep plum black"
+  },
+  "pack-glass": {
+   "prompt": "front of a vintage seed packet illustration, portrait composition kept within the central two thirds of the panel width, with an empty plain pale area in the lower quarter for a title: a potted monstera and orchid in a glass greenhouse, pale aqua gouache"
+  },
+  "pack-nursery": {
+   "prompt": "front of a vintage seed packet illustration, portrait composition kept within the central two thirds of the panel width, with an empty plain pale area in the lower quarter for a title: a flowering dogwood sprig and a coneflower, antique chromolithograph on ivory and sage"
+  },
+  "pack-wood": {
+   "prompt": "front of a vintage seed packet illustration, portrait composition kept within the central two thirds of the panel width, with an empty plain pale area in the lower quarter for a title: oak leaves with acorns and a pine cone, hand-coloured engraving on tan parchment"
+  },
+  "pack-south": {
+   "prompt": "front of a vintage seed packet illustration, portrait composition kept within the central two thirds of the panel width, with an empty plain pale area in the lower quarter for a title: a palm and bougainvillea in front of a coral sunset over turquoise water, Florida travel poster"
+  },
+  "pack-west": {
+   "prompt": "front of a vintage seed packet illustration, portrait composition kept within the central two thirds of the panel width, with an empty plain pale area in the lower quarter for a title: a tall conifer branch with cones before misty blue mountains, Japanese woodblock print"
+  },
+  "pack-shed": {
+   "prompt": "front of a vintage seed packet illustration, portrait composition kept within the central two thirds of the panel width, with an empty plain pale area in the lower quarter for a title: crossed pruning shears and trowel with a coil of twine, sepia and watercolour on kraft paper"
+  },
+  "pack-mixed": {
+   "prompt": "front of a vintage seed packet illustration, portrait composition kept within the central two thirds of the panel width, with an empty plain pale area in the lower quarter for a title: a cheerful mixed cottage garden border of many different flowers, warm cream and gold"
+  },
+  "back-studio": {
+   "prompt": "ornate symmetrical playing-card back pattern filling the whole panel, one round medallion in the centre: a peony, deep plum and rose with gold"
+  },
+  "back-glass": {
+   "prompt": "ornate symmetrical playing-card back pattern filling the whole panel, one round medallion in the centre: a monstera leaf, teal and pale aqua with silver glazing-bar lattice"
+  },
+  "back-nursery": {
+   "prompt": "ornate symmetrical playing-card back pattern filling the whole panel, one round medallion in the centre: a dogwood blossom, sage green and ivory with fine scrollwork"
+  },
+  "back-wood": {
+   "prompt": "ornate symmetrical playing-card back pattern filling the whole panel, one round medallion in the centre: an acorn with oak leaves, dark walnut brown and tan with wood-engraved lines"
+  },
+  "back-south": {
+   "prompt": "ornate symmetrical playing-card back pattern filling the whole panel, one round medallion in the centre: a sun with palm fronds, burnt orange and turquoise art deco rays"
+  },
+  "back-west": {
+   "prompt": "ornate symmetrical playing-card back pattern filling the whole panel, one round medallion in the centre: a conifer over a mountain, indigo blue and white with Japanese wave pattern"
+  },
+  "back-shed": {
+   "prompt": "ornate symmetrical playing-card back pattern filling the whole panel, one round medallion in the centre: crossed trowel and shears, kraft brown with rope border"
+  },
+  "pack-premium": {
+   "prompt": "front of a vintage seed packet illustration, portrait composition kept within the central two thirds of the panel width, with an empty plain pale area in the lower quarter for a title: a single magnificent golden-edged orchid with a purple velvet and gold sunburst background, the most luxurious packet of all"
+  }
+ }
+}
