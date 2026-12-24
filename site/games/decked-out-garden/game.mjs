@@ -5,6 +5,7 @@ import {events,eventRound,eventSkills} from '../acquire-all-the-plants/competiti
 import {fx} from '../../shared/feedback.mjs';
 import * as TA from './treeart.mjs';
 import * as PA from './plantart.mjs';
+import {plates} from './plates/index.mjs';
 // One front door for drawn plates: forest cards come from treeart, the other converted sets from plantart.
 const ART={has:id=>TA.hasTree(id)||PA.hasArt(id),url:id=>TA.hasTree(id)?TA.plateURL(id):PA.plateURL(id,db.get(id)?.color,E.setOf(db.get(id))),marks:id=>TA.hasTree(id)?TA.marks(id):PA.features(id),describe:id=>TA.hasTree(id)?TA.describe(id):PA.describe(id)};
 // New catalog entries may have no sprite for their form: show a lettered tile instead of breaking the view.
@@ -57,7 +58,11 @@ function sketch(p){const src=icon(p,false,48);try{const d=src.getContext('2d').g
  if(x1<0)return src;const c=document.createElement('canvas');c.width=x1-x0+1;c.height=y1-y0+1;c.getContext('2d').drawImage(src,-x0,-y0);c.style.setProperty('--w',c.width);c.style.setProperty('--h',c.height);c.setAttribute('role','img');c.setAttribute('aria-label',p.n+' field sketch');return c}catch{return src}}
 const artIDs=[...E.painted,'lens','tray','shears','cloth'];
 function atlas(i,cols,rows,file,cls){const a=el('span','',cls);a.style.backgroundImage='url('+file+')';a.style.backgroundSize=cols*100+'% '+rows*100+'%';a.style.backgroundPosition=(i%cols)*100/(cols-1)+'% '+Math.floor(i/cols)*100/(rows-1)+'%';a.setAttribute('aria-hidden','true');return a}
-function picture(id){const i=artIDs.indexOf(id);if(i>=0)return atlas(i,4,3,'specimens.webp','plate');
+// Painted plates, one style per set. If the file cannot load (offline, say) the card falls back to its drawn art.
+function painted(id){const p=cards.get(id),a=el('span','','plate tree'),img=new Image();img.alt='';img.decoding='async';img.draggable=false;
+ img.onerror=()=>a.replaceWith(picture(id,true));img.src=new URL('plates/'+id+'.webp',import.meta.url).href;a.append(img);
+ a.setAttribute('role','img');a.setAttribute('aria-label',p.n+(ART.has(id)?': '+ART.describe(id):''));return a}
+function picture(id,drawn=false){if(!drawn&&plates.has(id))return painted(id);const i=artIDs.indexOf(id);if(i>=0)return atlas(i,4,3,'specimens.webp','plate');
  // Forest cards carry a drawn botanical plate built from their identification traits.
  if(db.has(id)&&ART.has(id)){const a=el('span','','plate tree'),img=new Image();img.src=ART.url(id);img.alt='';img.decoding='async';img.draggable=false;a.append(img);a.setAttribute('role','img');a.setAttribute('aria-label',db.get(id).n+': '+ART.describe(id));return a}if(db.has(id)){const a=el('span','','plate pixel t'+E.tierOf(db.get(id)));a.append(sketch(db.get(id)));return a}
  const k=['mildew','aphids','wet','mites','rust','scorch','mulch','drain','wire','divide','scout','stake'].indexOf(id);return atlas(k<0?15:k,4,4,'fieldkit.webp','plate')}

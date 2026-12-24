@@ -1,0 +1,188 @@
+{
+ "out": "../../site/games/decked-out-garden/plates",
+ "style": "Botanically accurate, clearly identifiable to a horticulture student, true proportions and correct leaf arrangement. Early twentieth-century Japanese shin-hanga woodblock print: clean ink key lines, subtle wood-grain and soft bokashi colour gradation. One large detailed branch in the foreground, with misty blue layered mountain ridges and pale sky behind.",
+ "sheet": true,
+ "defaults": {
+  "size": [
+   480,
+   480
+  ],
+  "transparent": false
+ },
+ "images": {
+  "OR36": {
+   "prompt": "Pacific madrone (Arbutus menziesii): branch with smooth cinnamon-red bark peeling in thin curls to reveal pale green, glossy oval evergreen leaves with smooth edges and pale undersides, and clusters of small orange-red pebbly berries."
+  },
+  "OR44": {
+   "prompt": "Coast redwood (Sequoia sempervirens): flat feathery sprays of short, flat, pointed dark-green needles in two ranks along each twig, with a few small egg-shaped woody cones about an inch long with wrinkled shield-shaped scales. Behind, the straight fibrous red-brown trunk of a giant tree."
+  },
+  "OR49": {
+   "prompt": "Sugar pine (Pinus lambertiana): long horizontal branch tip with blue-green needles in bundles of five, and two extremely long, slender cylindrical brown cones hanging straight down from the tip, with smooth rounded scales and no prickles."
+  },
+  "OR50": {
+   "prompt": "Western sword fern (Polystichum munitum): an arching clump of long, once-divided dark-green fronds; each narrow, finely toothed, pointed leaflet has a small upward-pointing lobe like a sword hilt at its base; one frond shows two rows of round brown spore dots beneath."
+  },
+  "OR1": {
+   "prompt": "Bigleaf maple (Acer macrophyllum): very large opposite golden leaves, each with five deep narrow lobes with few blunt teeth; hanging clusters of bristly-bodied paired winged seeds. Field marks: five deep palmate lobes; opposite; paired winged keys, at a narrow angle; furrowed bark; gold in autumn."
+  },
+  "OR2": {
+   "prompt": "Black cottonwood (Populus trichocarpa): long triangular-oval leaves, dark shiny green above and silvery-white with rusty stains beneath; hanging strings of round capsules splitting in three with white cotton. Field marks: ovate leaf, rounded teeth, pale beneath; alternate; capsules releasing cottony seed; furrowed bark; gold in autumn."
+  },
+  "OR4": {
+   "prompt": "Bracken fern (Pteridium aquilinum): large, single, broad triangular fronds divided three times, each on one tall, stiff, upright tan stalk; curled fiddlehead. Field marks: fern; triangular divided frond."
+  },
+  "OR5": {
+   "prompt": "California black oak (Quercus kelloggii): large golden leaves with six or seven deep, bristle-tipped lobes; large oblong acorns in deep, bowl-shaped, thin-scaled caps. Field marks: deep bristle-tipped lobes; alternate; acorn, cup covers half; dark blocky bark; gold in autumn."
+  },
+  "OR6": {
+   "prompt": "California hazelnut (Corylus cornuta var. californica): soft, rounded, heart-based, double-toothed fuzzy leaves; pairs of nuts in bristly green husks drawn out into a tube-like beak. Field marks: nearly round leaf, doubly toothed; alternate; nut in a beaked bristly husk; smooth gray bark."
+  },
+  "OR7": {
+   "prompt": "Canyon live oak (Quercus chrysolepis): thick, leathery leaves, some smooth-edged and some holly-like with spines on the same twig, golden-powdery beneath; large acorn with a thick, gold-fuzzy, turban-like cap. Field marks: elliptic leaf, spiny margin, golden fuzz beneath young leaves; alternate; acorn, cup covers a quarter, golden cup; pale gray scaly bark."
+  },
+  "OR8": {
+   "prompt": "Cascara (Frangula purshiana): oval glossy leaves with ten to fifteen very straight, parallel, sunken side veins; small round berries, red to purple-black; tiny bare brown fuzzy bud. Field marks: elliptic leaf, finely toothed, straight parallel veins; alternate; black berry-like fruit; smooth gray bark."
+  },
+  "OR9": {
+   "prompt": "Ceanothus group (Ceanothus spp.): depict blueblossom (Ceanothus thyrsiflorus): dense, fluffy, plume-like clusters of tiny blue flowers; small glossy leaves with three strong veins from the base."
+  },
+  "OR11": {
+   "prompt": "Dwarf Oregon grape (Berberis nervosa): long leaves of eleven to nineteen dull, spiny, holly-like leaflets with several veins from each base; upright yellow flower spikes and hanging clusters of dusty blue berries. Field marks: pinnate leaf, about 13 leaflets; alternate; blue berry-like fruit in hanging rows."
+  },
+  "OR12": {
+   "prompt": "Elderberry group (Sambucus spp.): depict blue elderberry (Sambucus cerulea): opposite leaves of seven sharply toothed leaflets; flat-topped, wide clusters of powder-blue berries and one creamy flat flower head."
+  },
+  "OR13": {
+   "prompt": "Engelmann spruce (Picea engelmannii): slender, flexible, blue-green needles all round a finely hairy twig; small hanging tan cones with thin, papery, wavy, ragged-edged scales. Field marks: sharp four-sided needles on pegs; small hanging cone, thin papery scales; scaly bark; thin flexible cone scales."
+  },
+  "OR15": {
+   "prompt": "Cutleaf blackberry (Rubus laciniatus): arching thorny cane with leaves of five leaflets, each deeply cut and jagged like parsley; pink-white flowers with three-notched petals; red and black berries. Field marks: arching canes; five deeply cut leaflets; alternate; black blackberry-like fruit."
+  },
+  "OR16": {
+   "prompt": "Evergreen huckleberry (Vaccinium ovatum): branch with small, shiny, thick, finely toothed oval leaves in flat rows, bronze-red new tips, pinkish bell flowers and shiny black berries. Field marks: ovate leaf, finely toothed; alternate; black berry-like fruit."
+  },
+  "OR17": {
+   "prompt": "Giant sequoia (Sequoiadendron giganteum): rope-like blue-green branchlets covered in short, pointed, overlapping awl-like scales; egg-shaped woody cones with diamond-shaped wrinkled scales; massive cinnamon-red fluted trunk of a giant tree behind. Field marks: awl-shaped leaves clasping the twig; medium cone; fibrous reddish bark."
+  },
+  "OR18": {
+   "prompt": "Golden chinkapin (Chrysolepis chrysophylla): leathery, narrow, pointed, untoothed leaves, dark green above and bright golden beneath; clusters of very spiny golden-brown burs; creamy upright flower spikes. Field marks: lance-shaped leaf, smooth margin, golden beneath; alternate; spiny bur; furrowed bark."
+  },
+  "OR19": {
+   "prompt": "Hawthorn group (Crataegus spp.): depict black hawthorn (Crataegus douglasii): twig with stout, straight thorns, leaves widest above the middle with toothed, slightly lobed tips, small white flowers and clusters of shiny purple-black small apples."
+  },
+  "OR20": {
+   "prompt": "Himalayan blackberry (Rubus armeniacus): thick, ridged, red-tinged canes with big hooked thorns; leaves of five large oval toothed leaflets, white beneath; pale pink flowers and big clusters of glossy black berries. Field marks: arching canes; leaflets radiating from one point; alternate; black blackberry-like fruit."
+  },
+  "OR21": {
+   "prompt": "Incense cedar (Calocedrus decurrens): bright, flat, vertical sprays of long, scale-like leaves with joints shaped like wine glasses; small hanging cones that open like a duck bill with a tongue. Reddish shreddy trunk. Field marks: flat sprays of scale leaves; small cone, split like a duck bill; fibrous reddish bark."
+  },
+  "OR22": {
+   "prompt": "Jeffrey pine (Pinus jeffreyi): long, stiff blue-gray-green needles in bundles of three; one very large, heavy, beehive-shaped cone with prickles turned inward; bark in red-brown plates. Field marks: needles in 3s, long; very large hanging cone, prickles curve inward; orange-brown bark plates."
+  },
+  "OR23": {
+   "prompt": "Knobcone pine (Pinus attenuata): slender yellow-green needles in bundles of three; whorls of hard, closed, curved, asymmetrical cones with large pointed knobs on the outer side, growing directly on the main stem. Field marks: needles in 3s, medium; large stalkless cone, knobbed, stays closed; scaly bark."
+  },
+  "OR25": {
+   "prompt": "Manzanita group (Arctostaphylos spp.): depict common or greenleaf manzanita: crooked, smooth, polished dark mahogany-red branches; stiff, upright, oval gray-green leaves; clusters of tiny pink-white urn flowers; small apple-like berries."
+  },
+  "OR26": {
+   "prompt": "Mountain hemlock (Tsuga mertensiana): blue-green needles of equal length standing all round the twigs in star-like tufts; cylindrical, purplish-brown hanging cones, clearly longer than other hemlocks; snowy peaks behind. Field marks: flat single needles all round the twig; medium hanging cone; furrowed bark."
+  },
+  "OR27": {
+   "prompt": "Mountain mahogany group (Cercocarpus spp.): depict birchleaf mountain mahogany (Cercocarpus betuloides): small, wedge-shaped leaves toothed at the tip with straight veins; many seeds, each with a long, silvery, feathery, twisted tail."
+  },
+  "OR28": {
+   "prompt": "Ninebark group (Physocarpus spp.): depict Pacific ninebark (Physocarpus capitatus): small maple-like, three to five lobed, toothed leaves; dense, round, dome-shaped clusters of small white flowers with pink stamens; stem bark peeling in thin brown strips."
+  },
+  "OR29": {
+   "prompt": "Noble fir (Abies procera): dense blue-green needles curving up like a hockey stick; one very large, upright, barrel-shaped cone covered with shaggy, downward-pointing papery bracts, standing on top of the branch. Field marks: flat single needles curving upward; very large upright cone, bracts showing; smooth bark with resin blisters."
+  },
+  "OR30": {
+   "prompt": "Oceanspray (Holodiscus discolor): arching branches with long, drooping, foamy, cream-white lilac-like flower plumes; small, fan-shaped, coarsely toothed soft leaves. Field marks: ovate leaf, coarse teeth; alternate; drooping cream flower plumes."
+  },
+  "OR31": {
+   "prompt": "Oregon ash (Fraxinus latifolia): opposite leaves of five to seven broad, oval, nearly stalkless leaflets; dense hanging clusters of single-winged paddle-like seeds. Field marks: pinnate leaf, about 7 leaflets; opposite; single-winged keys in clusters; interlacing ridged bark; broad leaflets, hairy when young, almost stalkless."
+  },
+  "OR32": {
+   "prompt": "Pacific crabapple (Malus fusca): oval toothed leaves, some with one or two small pointed side lobes; flat clusters of white-pink blossoms and small, oblong, yellow to red apples on long stalks. Field marks: ovate leaf, finely toothed; alternate; small yellow apple-like fruits; scaly bark."
+  },
+  "OR33": {
+   "prompt": "Oregon myrtle (Umbellularia californica): long, narrow, smooth, shiny dark green pointed leaves; small clusters of pale yellow flowers and round-to-oval green-purple olive-like fruits, each on a golf-tee-like yellow stalk. Field marks: lance-shaped leaf, smooth margin; alternate; olive-like berry-like fruit."
+  },
+  "OR34": {
+   "prompt": "Oregon white oak (Quercus garryana): leathery, dark, shiny leaves with seven to nine deep rounded lobes, some golden; large oval acorns with shallow, rough caps; gray furrowed bark with lichen. Field marks: rounded lobes; alternate; acorn, cup covers a third; pale gray scaly bark."
+  },
+  "OR35": {
+   "prompt": "Pacific dogwood (Cornus nuttallii): large flower heads with six (four to seven) broad, creamy white, pointed bracts, without notches, round a dome of tiny green flowers; opposite leaves with curved veins; cluster of red berries. Field marks: elliptic leaf, smooth margin, veins curving to the tip; opposite; large white bracts round the flower head; smooth gray bark."
+  },
+  "OR37": {
+   "prompt": "Pacific silver fir (Abies amabilis): flat, glossy, dark needles, silver-white beneath, the upper ones pressed forward covering the twig top; large, upright, barrel-shaped deep purple cones. Field marks: flat single needles, the upper ones pointing forward along the twig, pale bands beneath; large upright cone; smooth bark with resin blisters."
+  },
+  "OR38": {
+   "prompt": "Pacific yew (Taxus brevifolia): drooping branches with flat, soft-pointed needles in two rows, green on both sides, and small bright red, cup-shaped fruits; thin, peeling, purple-red bark. Field marks: flat single needles in two ranks; seed in a red fleshy cup; scaly bark."
+  },
+  "OR40": {
+   "prompt": "Port Orford cedar (Chamaecyparis lawsoniana): soft, drooping, lacy flat sprays of blue-green scale leaves with fine white X patterns beneath; small, round, soccer-ball-like cones with shield-shaped scales. Field marks: flat sprays of scale leaves; small cone; fibrous reddish bark; white X marks beneath the sprays; round cone with shield-shaped scales."
+  },
+  "OR43": {
+   "prompt": "Red huckleberry (Vaccinium parvifolium): bright green, sharply angled thin twigs with small, thin, oval, untoothed pale green leaves and translucent bright red round berries, growing on an old stump. Field marks: elliptic leaf, smooth margin; alternate; red berry-like fruit; green twigs."
+  },
+  "OR45": {
+   "prompt": "Rhododendron group (Rhododendron spp.): depict Pacific rhododendron (Rhododendron macrophyllum): large rounded trusses of rose-pink, wavy bell flowers; long, leathery, dark untoothed leaves in whorls."
+  },
+  "OR46": {
+   "prompt": "Salal (Gaultheria shallon): thick, leathery, oval, finely toothed leaves on zigzag stems; one-sided rows of small, pinkish-white, sticky, urn-shaped flowers on red stalks, and dark purple hairy berries. Field marks: ovate leaf, finely toothed; alternate; small urn-shaped flowers."
+  },
+  "OR47": {
+   "prompt": "Salmonberry (Rubus spectabilis): zigzag stems with leaves of three toothed leaflets, the lower two forming a butterfly shape; one magenta-pink five-petalled flower; salmon-orange and red raspberry-like berries. Field marks: three leaflets; alternate; orange blackberry-like fruit; shreddy bark in thin strips."
+  },
+  "OR48": {
+   "prompt": "Scotch broom (Cytisus scoparius): stiff, five-angled, bright green, broom-like stems with tiny leaves; many bright yellow pea flowers; flat, black-brown hairy pods. Field marks: upright green stems; tiny three-part leaves; alternate; yellow pea flowers, flat pods; green twigs."
+  },
+  "OR52": {
+   "prompt": "Tanoak (Notholithocarpus densiflorus): stiff, oblong, leathery leaves with straight parallel veins each ending in a tooth, whitish and woolly beneath; large acorns with a shallow cap covered in curly bristles; upright creamy flower spikes. Field marks: elliptic leaf, smooth margin, straight parallel veins; alternate; acorn, cup covers a quarter, bristly cup; furrowed bark; margin smooth or coarsely toothed."
+  },
+  "OR53": {
+   "prompt": "Thimbleberry (Rubus parviflorus): very large, soft, maple-like, five-lobed fuzzy leaves; large, white, crinkled five-petalled flowers with yellow centres; shallow, thimble-shaped bright red berries; no thorns. Field marks: soft maple-like leaf; alternate; red blackberry-like fruit."
+  },
+  "OR54": {
+   "prompt": "Vine maple (Acer circinatum): round, opposite leaves with seven to nine short, toothed, pointed lobes, like a fan, in gold, orange and red; red paired winged seeds spread in a straight line. Field marks: seven to nine shallow lobes; opposite; paired winged keys, spread in a nearly straight line; smooth gray bark; red in autumn."
+  },
+  "OR56": {
+   "prompt": "Western larch (Larix occidentalis): soft, golden needles in tufts of 15 to 30 on short woody spurs; small, upright oval cones with long, thin, pointed bracts sticking out beyond the scales; orange-brown flaky bark. Field marks: soft needles in tufts on spurs, deciduous; small upright cone, bracts showing; orange-brown bark plates; gold in autumn."
+  },
+  "OR57": {
+   "prompt": "Western juniper (Juniperus occidentalis): thick, stubby, gray-green cord-like twigs of scale leaves in threes, each dotted with white resin; blue-black, frosted berry-like cones; rugged, twisted, red-brown trunk on a dry high-desert ridge. Field marks: scale leaves on cord-like twigs; blue-black berry-like cones; fibrous reddish bark; scale leaves mostly in threes, each with a resin gland."
+  },
+  "OR59": {
+   "prompt": "Western white pine (Pinus monticola): slender, blue-green, fine needles in bundles of five; long, narrow, slightly curved hanging cones with thin scales, clearly smaller and slimmer than sugar pine; dark small-square-block bark. Field marks: needles in 5s, medium, slender; large hanging cone; dark blocky bark."
+  },
+  "OR61": {
+   "prompt": "Grand fir (Abies grandis): shiny, flat needles in two very flat rows like a comb, alternating long and short, white lines beneath; upright, yellow-green cylindrical cones on top of the branch. Field marks: flat single needles in two ranks, unequal lengths; medium upright cone; smooth bark with resin blisters."
+  },
+  "OR62": {
+   "prompt": "Willow group (Salix spp.): depict Scouler's willow (Salix scouleriana): leaves widest above the middle, dark above and rusty-gray beneath; fat, silky, silver-gray pussy-willow catkins with yellow anthers."
+  },
+  "WA1": {
+   "prompt": "Whitebark pine (Pinus albicaulis): stout, flexible pale branch with short, stiff, yellow-green needles in bundles of five tufted at the tip; small, egg-shaped, closed, dark purple-brown cones with thick pointed scales; high rocky ridge with a gray-and-white nutcracker bird far away. Field marks: needles in 5s, short; small upright cone, stays closed; smooth gray bark; cone breaks apart rather than opening."
+  },
+  "WA2": {
+   "prompt": "Subalpine larch (Larix lyallii): woolly white-haired young twigs with pale golden needles in tufts of 30 to 40; upright purple-brown cones with long bristly bracts; gnarled tree at rocky timberline. Field marks: soft needles in tufts on spurs, deciduous; small upright cone, bracts showing; scaly bark; gold in autumn."
+  },
+  "WA3": {
+   "prompt": "Subalpine fir (Abies lasiocarpa): dense, blue-green needles with white lines on both sides, all curving upward; upright, cylindrical, deep purple cones with silvery resin; narrow, spire-shaped firs on a mountain meadow behind. Field marks: flat single needles curving upward; medium upright cone; smooth bark with resin blisters."
+  },
+  "WA4": {
+   "prompt": "Alaska yellow cedar (Callitropsis nootkatensis): long, limp, drooping flat sprays of dark blue-green prickly scale leaves; small, round cones with four to six scales each with a pointed knob. Field marks: weeping branchlets; drooping sprays of scale leaves; small cone; shreddy bark in thin strips."
+  },
+  "WA5": {
+   "prompt": "Rocky Mountain juniper (Juniperus scopulorum): thin, delicate, drooping gray-blue cord-like twigs of tiny scale leaves in opposite pairs; many small, bright blue, waxy berry-like cones; dry rocky foothills. Field marks: scale leaves on cord-like twigs; blue berry-like cones; fibrous reddish bark; fine drooping foliage; scale leaves in opposite pairs."
+  },
+  "WA6": {
+   "prompt": "Western paper birch (Betula papyrifera var. commutata): oval pointed double-toothed golden leaves, hanging cylindrical catkins, and white trunk with papery curling bark, pinkish-tan beneath, with dark horizontal lines. Field marks: ovate leaf, doubly toothed; alternate; catkins; white peeling bark; gold in autumn; western form of paper birch: same field marks."
+  },
+  "WA7": {
+   "prompt": "Netleaf hackberry (Celtis reticulata): small, thick, rough leaves with lopsided bases, smooth edges and a strong raised net of veins beneath; single orange-red pea-sized berries on slender stalks; gray bark with corky warts, dry canyon setting. Field marks: ovate leaf, smooth margin, netted veins; alternate; orange berry-like fruit; smooth bark with corky warts."
+  }
+ }
+}

@@ -1,0 +1,323 @@
+{
+ "out": "../../site/games/decked-out-garden/plates",
+ "style": "Botanically accurate, clearly identifiable to a horticulture student, true proportions and correct leaf arrangement. Luminous Dutch still-life oil painting: a close view of one cut stem whose flowers and leaves fill the upper three quarters of the panel, with only the short neck of a clear glass vase visible at the bottom edge, against a deep plum-black background, dramatic warm side light, visible fine brushwork, rich jewel colour.",
+ "sheet": true,
+ "defaults": {
+  "size": [
+   480,
+   480
+  ],
+  "transparent": false
+ },
+ "images": {
+  "F110": {
+   "prompt": "Snapdragon (Antirrhinum majus): one upright raceme of peach flowers opening from the bottom, tight green buds at the tip; each flower has two closed lips like a dragon mouth with a yellow palate; narrow lance-shaped leaves."
+  },
+  "F191": {
+   "prompt": "Peony (Paeonia): one large pink double bowl-shaped bloom with many layered ruffled petals, one round unopened bud, and dark green leaves divided into broad pointed leaflets."
+  },
+  "GS22": {
+   "prompt": "Kangaroo paw (Anigozanthos): leafless branched stem covered in red felt-like hairs, carrying one-sided clusters of curved tubular red flowers whose tips split into six short green pointed lobes like a paw."
+  },
+  "GD47": {
+   "prompt": "Sea holly (Eryngium): branched steel-blue stems with several egg-shaped thistle-like blue cones, each sitting on a star-shaped ruff of stiff, narrow, spiny silver-blue bracts."
+  },
+  "F102": {
+   "prompt": "Floss Flower (Ageratum houstonianum): dense flat-topped clusters of powder-blue thread-like fluffy flowers; oval heart-based leaves. Field marks: fuzzy button clusters with no ray florets; soft toothed leaves in pairs."
+  },
+  "F105": {
+   "prompt": "Peruvian Lily (Alstroemeria hybrid): peach trumpet-like flowers, two upper inner tepals yellow with dark maroon dashes; narrow lance leaves twisted at the base. Field marks: six tepals, the inner ones narrower and streaked; two-sided symmetry; loose umbel; leaves twist on their stalks."
+  },
+  "F106": {
+   "prompt": "Wind Flower (Anemone coronaria): one scarlet poppy-like flower on a bare stem, 6-8 rounded petals, black button centre with a ring of black stamens; ruff of finely cut leaves below the flower. Field marks: ring of petal-like sepals round a dark centre; ruffled divided leaves."
+  },
+  "F107": {
+   "prompt": "Dill (Anethum graveolens): hollow green stem; umbels like open umbrellas of small yellow umbellets; blue-green thread-fine feathery foliage. Field marks: flat umbrella clusters of tiny yellow flowers; threadlike leaves."
+  },
+  "F108": {
+   "prompt": "Angelonia (Angelonia hybrid): small purple flowers like tiny snapdragons with an open cupped throat and five lobes, no closed mouth. Field marks: open-faced two-lipped blooms in pairs up the spike; narrow toothed leaves."
+  },
+  "F114": {
+   "prompt": "Aster (Aster amellus): lance-shaped untoothed leaves; clear lavender-violet rays in one ring. Field marks: yellow disc ringed by narrow violet rays; several heads on a branched stem."
+  },
+  "F115": {
+   "prompt": "Astilbe (Astilbe hybrid): fluffy feathery pink plume made of tiny flowers; glossy toothed ferny leaflets. Field marks: airy branched plume; leaves divided into toothed leaflets in threes."
+  },
+  "F116": {
+   "prompt": "Wax begonia (Begonia Semperflorens-Cultorum Group): small pink flowers with two large rounded and two narrow petals, bright yellow centre; glossy bronze-green rounded leaves; succulent stem. Field marks: small flowers with yellow stamens; round glossy waxy leaves, slightly lopsided."
+  },
+  "F117": {
+   "prompt": "Tuberous Begonia (Begonia × tuberhybrida): large peach fully double camellia-like bloom; asymmetrical pointed leaf like an angel wing. Field marks: large rose-like double flowers; pointed lopsided toothed leaves; tuber."
+  },
+  "F121": {
+   "prompt": "China Aster (Callistephus chinensis): full pink double daisy with many narrow rays and a small yellow centre; leafy green bracts beneath. Field marks: layered ray florets round a yellow disc; coarsely toothed leaves."
+  },
+  "F122": {
+   "prompt": "Bell Flower (Campanula hybrid): several upright violet-blue cup-shaped bells along a stem; softly toothed leaves. Field marks: bell of fused petals with five pointed lobes."
+  },
+  "F123": {
+   "prompt": "Canna (Canna × generalis): scarlet canna with large floppy irregular petal-like stamens; broad banana-like leaf wrapping the stem. Field marks: broad paddle leaves sheathing the stem; flamboyant irregular flowers at the top; rhizome."
+  },
+  "F125": {
+   "prompt": "Cockscomb (Celosia argentea): crimson velvety crest folded like a brain or rooster comb on a thick stem; lance leaves. Field marks: velvety folded crest (other cultivars carry flame-shaped plumes)."
+  },
+  "F126": {
+   "prompt": "Cornflower, Bachelor’s Button (Centaurea cyanus): true-blue head, outer florets flared and deeply toothed, violet inner florets; scaly oval base. Field marks: fringed trumpet-shaped outer florets; scaly bracts under the head; narrow grey-green leaves."
+  },
+  "F128": {
+   "prompt": "Waxflower (Chamelaucium uncinatum): small five-petalled waxy pink flowers with a dark pink central cup; short needle leaves on fine woody twigs. Field marks: small waxy round-petalled flowers with a dark cup; fine needle-like leaves."
+  },
+  "F130": {
+   "prompt": "Chrysanthemum (Chrysanthemum × morifolium): golden double chrysanthemum with incurved many layered florets; leaf with rounded deep lobes. Field marks: head of many layered florets; pinnately lobed leaves, alternate."
+  },
+  "F131": {
+   "prompt": "Clematis (Clematis hybrid): violet flower with 6 to 8 broad pointed flat sepals, each with a central rib, and a cream boss of stamens; leaflets in threes on a slender vine. Field marks: four to eight broad pointed sepals round a boss of stamens; opposite leaves on twining stalks."
+  },
+  "F137": {
+   "prompt": "Cyclamen (Cyclamen × persicum): pink petals flung straight back like a shuttlecock above a nodding bare stalk; round heart-shaped leaves with silver marbling. Field marks: petals swept sharply upward; heart-shaped leaves marbled with silver."
+  },
+  "F140": {
+   "prompt": "Dahlia (Dahlia hybrid): deep red fully double decorative dahlia with precise overlapping spiralled petals; opposite divided leaves with oval toothed leaflets. Field marks: fully double head in geometric layers; opposite compound toothed leaves; tuberous roots."
+  },
+  "F142": {
+   "prompt": "Annual larkspur (Consolida ajacis): open slender spire of violet-blue flowers, each with one backward spur; thread-like divided leaves. Field marks: spurred flowers on an airy raceme; finely cut ferny leaves."
+  },
+  "F143": {
+   "prompt": "Dendrobium Orchid (Dendrobium): arching spray of purple-magenta flat orchids with a white-and-purple lip, along a bare stem, coming from an upright jointed cane. Field marks: sprays of flat-faced orchid flowers; jointed cane-like stems."
+  },
+  "F144": {
+   "prompt": "Carnation (Dianthus caryophyllus): ruffled pink flower with zigzag fringed petal edges rising from a long green tubular calyx; narrow blue-gray paired leaves at swollen joints. Field marks: fringed petal edges; narrow blue-green leaves paired at swollen nodes."
+  },
+  "F150": {
+   "prompt": "Poinsettia (Euphorbia pulcherrima): large scarlet pointed leafy bracts in a star around tiny green-and-yellow cup-like flowers; dark green lobed leaves lower down. Field marks: red bracts are modified leaves; tiny yellow true flowers in the centre."
+  },
+  "F151": {
+   "prompt": "Lisianthus (Eustoma grandiflorum): purple ruffled rose-like cup flowers with a visible green-yellow centre; furled spiral buds; blue-green oval clasping leaves. Field marks: rose-like cupped flowers; pointed spiral buds; smooth blue-green leaves in pairs."
+  },
+  "F157": {
+   "prompt": "Freesia (Freesia × hybrida): arching stem bent nearly horizontal with yellow funnel flowers all standing upright on its upper side, graded down to small green buds. Field marks: one-sided row of funnels bent away from the stem tip; narrow sword leaves."
+  },
+  "F158": {
+   "prompt": "Gardenia (Gardenia jasminoides): creamy-white flower with about six to many waxy petals in a pinwheel; glossy dark oval leaves with strong veins. Field marks: waxy white pinwheel flower; glossy dark leathery leaves in pairs."
+  },
+  "F159": {
+   "prompt": "Gerbera Daisy (Gerbera jamesonii): large peach daisy, long outer rays, shorter inner ring, dark or cream centre; bare hairy stalk with no leaves. Field marks: large daisy on a leafless stalk; two rings of rays; basal rosette."
+  },
+  "F160": {
+   "prompt": "Gladiolus (Gladiolus × hortulanus): tall spike of ruffled coral-red funnel flowers all facing one side, largest at the bottom, green sheathed buds at the tip; sword leaves. Field marks: A tall one-sided flower spike emerges from swordlike foliage above a corm.."
+  },
+  "F161": {
+   "prompt": "Globe Amaranths (Gomphrena hybrid): round magenta-pink clover-like papery globes, each with two small leaves directly beneath; softly hairy lance leaves. Field marks: papery clover-like globes; opposite leaves."
+  },
+  "F162": {
+   "prompt": "Baby’s Breath (Gypsophila elegans): open airy spray of small five-petalled white flowers on very fine forked stems; narrow paired gray-green leaves. Field marks: Fine forked stems carry many tiny white flowers, useful as floral filler.."
+  },
+  "F164": {
+   "prompt": "Sunflower (Helianthus annuus): large golden-rayed head with a broad brown spiral-patterned disc; rough heart-shaped alternate leaves; thick hairy stem. Field marks: A broad disk of small florets is surrounded by a ring of yellow rays.."
+  },
+  "F166": {
+   "prompt": "Hibiscus (Hibiscus spp.): five overlapping broad pink petals with a darker red eye and one long projecting column tipped with stamens; toothed leaves. Field marks: five broad petals; long column of joined stamens."
+  },
+  "F170": {
+   "prompt": "Hyacinth (Hyacinthus orientalis): dense fat column of violet waxy star-shaped bells with curled-back lobes on a thick fleshy stalk; strap leaves. Field marks: dense column of waxy tubular bells with curled-back lobes; thick fleshy stalk; strap leaves; bulb."
+  },
+  "F171": {
+   "prompt": "Big Leaf Hydrangea (Hydrangea macrophylla): big round blue mophead of flat four-sepalled florets; large oval coarsely toothed opposite leaves. Field marks: rounded mophead of four-parted florets; large toothed leaves in pairs."
+  },
+  "F173": {
+   "prompt": "New Guinea Impatiens (Impatiens hawkeri): large flat pink five-petalled flower with a thin curved spur; whorl of long pointed dark bronze-green leaves with a red midrib. Field marks: flat five-petalled flower; long pointed leaves in pairs or whorls on fleshy stems."
+  },
+  "F175": {
+   "prompt": "Dutch iris (Iris × hollandica): blue flower with three narrow upright standards, three falls each with a clean yellow blaze and no fuzzy beard; narrow channelled leaves. Field marks: three upright standards; three spreading falls with a yellow signal."
+  },
+  "F176": {
+   "prompt": "Shrimp Plant (Justicia brandegeana): drooping curved spike of overlapping heart-shaped coppery-pink bracts like a shrimp tail; slender white two-lipped flowers poking out; soft oval leaves. Field marks: overlapping shrimp-coloured bracts in an arching spike; small white tubular flowers peep out."
+  },
+  "F178": {
+   "prompt": "Shasta Daisy (Leucanthemum × superbum): single large white daisy with a flat yellow disc; dark green narrow toothed leaves. Field marks: one large head per stem; white rays round a yellow disc; toothed dark leaves."
+  },
+  "F179": {
+   "prompt": "Blazing stars (Liatris spicata): tall wand densely packed with fluffy purple thread-like heads, open at the top and still in bud at the bottom; narrow grassy leaves. Field marks: fuzzy purple spike opening from the top down; grass-like leaves."
+  },
+  "F180": {
+   "prompt": "Asiatic or Oriental Lily (Lilium hybrid): peach-orange outward-facing lily with six recurved tepals, a few dark freckles, six long stamens with rust anthers; short lance leaves scattered up the stem. Field marks: six tepals and six prominent stamens; leaves all the way up the stem; scaly bulb."
+  },
+  "F181": {
+   "prompt": "Statice (Limonium sinuatum): flat one-sided clusters of papery violet calyces each holding a tiny white flower; stem with ruffled green wings. Field marks: papery coloured calyces that keep their colour dry; winged stems."
+  },
+  "F182": {
+   "prompt": "Alyssum (Lobularia maritima): low domed clusters of tiny four-petalled white flowers; small narrow leaves. Field marks: tiny four-petalled flowers in domed clusters; low mound."
+  },
+  "F185": {
+   "prompt": "Stock (Matthiola incana): thick upright spike of ruffled double pink flowers; soft gray-green blunt lance leaves. Field marks: dense upright spike of four-petalled flowers (doubles are common); grey-green leaves."
+  },
+  "F187": {
+   "prompt": "Daffodil or Narcissus (Narcissus hybrid): golden flower with a frilled orange-yellow trumpet and six petals, facing sideways on a bent neck with a papery sheath; flat strap leaves. Field marks: central trumpet ringed by six segments; strap leaves; bulb."
+  },
+  "F194": {
+   "prompt": "Zonal Geranium (Pelargonium × hortorum): ball-shaped cluster of scarlet five-petalled flowers on a long bare stalk; round scalloped leaf with a dark horseshoe-shaped ring. Field marks: rounded umbel on a long stalk; round scalloped leaf with a dark zone."
+  },
+  "F195": {
+   "prompt": "Pentas star flower (Pentas hybrid): domed cluster of small pink five-pointed star flowers; oval, deeply veined, hairy opposite leaves. Field marks: domed clusters of five-pointed stars; opposite veined leaves."
+  },
+  "F198": {
+   "prompt": "Petunia (Petunia × hybrida): broad flaring purple trumpet with darker veins and a wavy five-lobed rim; soft oval hairy leaves. Field marks: broad funnel of fused petals; soft, often sticky leaves."
+  },
+  "F203": {
+   "prompt": "Fairy primrose (Primula malacoides): slender hairy stalk with several separate whorls of small lilac-pink yellow-eyed notched flowers; rounded scalloped basal leaves. Field marks: small flowers in tiers up the stalk; soft scalloped basal leaves."
+  },
+  "F204": {
+   "prompt": "Protea (Protea sp.): king protea: large goblet of overlapping pointed pink bracts around a pale silky central dome; stiff oval leathery leaves. Field marks: cup of pointed bracts round a dome of tiny flowers; leathery leaves."
+  },
+  "F205": {
+   "prompt": "Buttercups (Ranunculus hybrids): peach ranunculus flower with a great many paper-thin petals packed in tight circles; divided toothed leaves. Field marks: many paper-thin petals in tight concentric rings; the same garden plant as Persian buttercup."
+  },
+  "F206": {
+   "prompt": "Azalea (Rhododendron simsii): pink funnel-shaped azalea flowers with darker freckles on the upper lobe and long curved stamens; small oval hairy leaves. Field marks: funnel blooms with eight to ten long curved stamens; spotted upper lobe; small leathery leaves."
+  },
+  "F209": {
+   "prompt": "Salvia (Salvia splendens): upright spike of long scarlet tubular flowers in scarlet bell calyces; oval pointed toothed opposite leaves. Field marks: red tubes from red calyces in an upright spike; opposite toothed leaves."
+  },
+  "F217": {
+   "prompt": "Solidago (Solidago hybrid): arching golden plume with tiny heads mostly along the upper side of each branch; narrow lance leaves. Field marks: arching plumes of tiny golden heads."
+  },
+  "F220": {
+   "prompt": "Bird of Paradise (Strelitzia reginae): horizontal beak-like green and red-edged bract with upright pointed orange sepals and one blue arrow-shaped petal; long-stalked paddle leaf. Field marks: orange sepals and blue arrow-shaped petals; stiff boat-shaped bract; paddle leaves."
+  },
+  "F222": {
+   "prompt": "Marigold (Tagetes spp.): dense ruffled golden-orange pompom head on a swollen green cup; ferny leaves with toothed narrow leaflets. Field marks: ruffled pompom head; aromatic ferny leaves."
+  },
+  "F225": {
+   "prompt": "Tulip (Tulipa): one smooth red tulip cup of six tepals on a bare stem; two or three broad blue-green lance leaves. Field marks: upright cup of six tepals; broad smooth leaves; bulb."
+  },
+  "F226": {
+   "prompt": "Garden verbena (Verbena × hybrida): rounded flat-topped cluster of small purple five-lobed flowers with notched lobes and a pale eye; deeply toothed gray-green leaves. Field marks: flat-topped heads of five-lobed flowers; opposite toothed leaves."
+  },
+  "F227": {
+   "prompt": "Pansy (Viola × wittrockiana): large flat purple and yellow flower with a dark face blotch: two upper, two side and one lower petal; oval scalloped leaves. Field marks: five overlapping petals; dark face blotches and guide lines."
+  },
+  "F228": {
+   "prompt": "Calla Lily (Zantedeschia hybrid): one smooth ivory funnel-shaped spathe with a flared pointed rim around a yellow finger-like spadix; arrow-shaped leaf. Field marks: funnel spathe wrapped round a yellow spadix; long-stalked arrow-shaped leaves."
+  },
+  "F229": {
+   "prompt": "Zinnia (Zinnia): pink flower with many stiff overlapping rows of rounded rays around a small ring of tiny yellow star florets; opposite clasping oval leaves. Field marks: stiff layered rays; opposite stalkless rough leaves."
+  },
+  "GD4": {
+   "prompt": "Perennial baby's breath (Gypsophila paniculata): dense hazy cloud of very many tiny DOUBLE white pompom flowers on wiry repeatedly forking stems; far smaller and denser flowers than annual baby's breath. Field marks: cloud of tiny white flowers on wiry branching stems."
+  },
+  "GD5": {
+   "prompt": "Bells of Ireland (Moluccella laevis): tall spire crowded with bright green, veined, shell-shaped cups, each with a tiny white flower deep inside; a few small scalloped leaves. Field marks: green shell-like calyces whorled up the stem; tiny white flower inside each."
+  },
+  "GD6": {
+   "prompt": "Round-leaved thoroughwax (Bupleurum rotundifolium): rounded blue-green leaves completely encircling the stem so the stem passes through them; star-like yellow-green leafy bracts round tiny yellow flowers. Field marks: round leaves that the stem seems to pierce; small greenish-yellow umbels."
+  },
+  "GD7": {
+   "prompt": "Billy buttons (Craspedia spp.): three perfectly round bright yellow button-like balls on straight bare gray-green stems; no petals or leaves. Field marks: perfect golden sphere on a bare stem."
+  },
+  "GD15": {
+   "prompt": "Tall delphinium (Delphinium elatum): tall thick spire of blue flowers with a white central 'bee' and a spur behind each; palm-shaped deeply cut leaves. Field marks: deeply divided leaves."
+  },
+  "GD16": {
+   "prompt": "Green Trick dianthus (Dianthus barbatus ‘Green Trick’): round fuzzy bright green moss-like ball made of fine hair-like bracts, with no petals; narrow paired leaves. Field marks: green mossy ball with no visible petals."
+  },
+  "GD18": {
+   "prompt": "Eucalyptus group (Eucalyptus spp.): depict silver-dollar style florist eucalyptus (Eucalyptus cinerea): stem with round silvery-blue stalkless leaves in opposite pairs."
+  },
+  "GD22": {
+   "prompt": "Tree asparagus fern (Asparagus virgatus): airy upright plume of very fine, soft, thread-like green needles on slender branching stems; no flowers. Field marks: upright stem with branching sprays of fine needle-like cladodes."
+  },
+  "GD26": {
+   "prompt": "Hydrangea group (Hydrangea spp.): depict a lacecap hydrangea: flat head with a ring of large pink four-sepalled florets round many tiny pink bead-like fertile flowers; toothed opposite leaves."
+  },
+  "GD27": {
+   "prompt": "Hypericum berry (Hypericum spp.): branched stem with clusters of smooth glossy red oval berries, each sitting on five small green sepals; oval opposite leaves. Field marks: clusters of glossy berry-like fruits; opposite leaves."
+  },
+  "GD28": {
+   "prompt": "Safari Sunset leucadendron (Leucadendron ‘Safari Sunset’): long stem topped by a tulip-like cup of pointed wine-red leathery bracts with a greenish-yellow centre; narrow leaves flushed red. Field marks: red-flushed bracts round a central cone; narrow leathery leaves."
+  },
+  "GD31": {
+   "prompt": "Broadleaf sea lavender (Limonium platyphyllum): wide, open, wiry branched spray misted with very tiny lavender flowers; no papery wings on the stem. Field marks: fine haze of tiny lavender flowers; broad basal leaves."
+  },
+  "GD38": {
+   "prompt": "Spray rose (Rosa Floribunda Group (spray forms)): one branching stem carrying five or six small pink roses at different stages; leaves of five toothed leaflets; a few prickles. Field marks: several small roses on one branched stem; toothed compound leaves."
+  },
+  "GD39": {
+   "prompt": "Israeli ruscus (Ruscus hypoglossum): thick upright green stem with large, glossy, broad oval pointed leaf-like blades with parallel veins, one tiny greenish flower in the middle of a few blades. Field marks: flat leaf-like shoots; tiny flower in the middle of each."
+  },
+  "GD40": {
+   "prompt": "Italian ruscus (Ruscus aculeatus): long gracefully arching spray with many small, narrow, glossy, sharply pointed bright green leaf-like blades; no flowers. Field marks: long arching stems; small glossy pointed leaf-like shoots, no flowers on them; the florist product is usually Danae racemosa, listed as Ruscus aculeatus."
+  },
+  "GD41": {
+   "prompt": "Safflower (Carthamus spp.): orange-yellow shaggy thistle tuft bursting from a rounded green head of spiny leafy bracts; oval spiny-edged leaves. Field marks: orange thistle tuft; overlapping spiny bracts."
+  },
+  "GD49": {
+   "prompt": "Spike speedwell (Veronica spicata): several slim tapering violet-blue spikes of tiny flowers with long stamens, opening from the bottom; narrow toothed opposite leaves. Field marks: slender tapering spike of tiny packed flowers."
+  },
+  "GS1": {
+   "prompt": "Agapanthus (Agapanthus spp.): round globe of many blue trumpet flowers, each on its own stalk, on one thick leafless stem; strap leaves. Field marks: round umbel of funnel flowers on a leafless stalk; strap leaves."
+  },
+  "GS4": {
+   "prompt": "Heath aster (Symphyotrichum ericoides): spray of slender branches crowded with tiny white daisies with yellow centres; small needle-like leaves. Field marks: masses of tiny white daisies along branching stems; narrow leaves."
+  },
+  "GS9": {
+   "prompt": "Corkscrew willow (Salix matsudana ‘Tortuosa’): bare and lightly leafed golden-green twigs that spiral and curl like corkscrews; narrow twisted leaves. Field marks: twigs twist and curl like a corkscrew."
+  },
+  "GS10": {
+   "prompt": "Sweet William (Dianthus barbatus): dense flat-topped head of small pink and white-eyed flowers with toothed petals; bristly narrow bracts between; paired lance leaves. Field marks: dense flat head of fringed flowers; opposite leaves."
+  },
+  "GS12": {
+   "prompt": "Japanese fatsia (Fatsia japonica): one very large glossy dark green leaf, hand-shaped, with 7 to 9 deep pointed lobes and pale veins, on a long stalk. Field marks: large glossy leaf with seven to eleven toothed finger-like lobes."
+  },
+  "GS13": {
+   "prompt": "Ming asparagus (Asparagus macowanii): wiry zigzag stem with separate dense puffy pompom tufts of bright green soft needles, like tiny clouds. Field marks: small tufts of needle-like cladodes spaced along wiry shoots."
+  },
+  "GS15": {
+   "prompt": "Galax (Galax urceolata): a bunch of three round glossy bronze-green leaves with finely toothed edges and a deep heart-shaped notch, on thin wiry stalks. Field marks: round leathery leaf with scalloped edge; heart-shaped base."
+  },
+  "GS17": {
+   "prompt": "Ginger group (Zingiber spp.): depict beehive or shampoo ginger (Zingiber zerumbet): red, waxy, pinecone-like head of overlapping rounded bracts on a leafless stalk, with a small creamy flower."
+  },
+  "GS18": {
+   "prompt": "Common beargrass (Xerophyllum tenax): florist foliage: a tied bunch of very long, narrow, arching grass-like green blades tapering to hair-fine tips; no flowers. Field marks: tuft of narrow flat blades; tapering to hair-fine arching tips."
+  },
+  "GS19": {
+   "prompt": "Steel grass (Xanthorrhoea johnsonii): a tight bunch of extremely thin, straight, stiff, wire-like dark green blades with blunt cut ends; no flowers. Field marks: very narrow leaves, arching on the plant but stiff and wiry once cut; four-angled when rolled; blunt cut ends."
+  },
+  "GS20": {
+   "prompt": "Love-lies-bleeding (Amaranthus caudatus): several long, soft, rope-like crimson tassels hanging straight down; broad oval pointed leaves. Field marks: long dense tassels hanging downward."
+  },
+  "GS21": {
+   "prompt": "Heliconia (Heliconia spp.): depict hanging or upright lobster-claw heliconia: thick zigzag stalk with alternating boat-shaped orange-red bracts edged yellow-green; paddle leaf."
+  },
+  "GS25": {
+   "prompt": "Common myrtle (Myrtus communis): small white five-petalled flowers with a big puff of long white stamens; small glossy pointed paired leaves. Field marks: white flowers with a puff of fine stamens; small aromatic leaves in pairs."
+  },
+  "GS28": {
+   "prompt": "Ornamental kale (Brassica oleracea (ornamental kale)): cabbage-like rosette of ruffled leaves, magenta-purple in the centre and blue-green outside, on a stem. Field marks: ruffled leaf rosette; contrasting centre colour."
+  },
+  "GS30": {
+   "prompt": "Poppy group (Papaver spp.): depict corn or Iceland poppy: scarlet crinkled bowl of four petals with dark stamens; one hairy nodding bud and one ribbed capsule with a flat lid."
+  },
+  "GS32": {
+   "prompt": "Bishop’s flower (Ammi majus): large flat white lace-like compound umbel with thread-like divided green bracts underneath; finely toothed divided leaves. Field marks: lacy flat compound umbels of tiny white flowers; divided bracts under the umbel; toothed leaflets."
+  },
+  "GS33": {
+   "prompt": "Persian buttercup (Ranunculus asiaticus): pink ranunculus with hundreds of thin concentric petals around a green-black eye, and a round bud; ferny divided leaves. Field marks: layered flower with a green eye; finely divided leaves; claw-like storage roots; the same garden plant as Buttercups."
+  },
+  "GS34": {
+   "prompt": "Pygmy date palm (Phoenix roebelenii): one arching feather palm frond with many very narrow, soft, drooping glossy leaflets on both sides of the rib. Field marks: fine arching feather-shaped frond."
+  },
+  "GS35": {
+   "prompt": "Pincushion flower (Scabiosa spp.): lavender domed flower with frilly larger outer florets and pale pin-like stamens standing above; one round papery seed head; lobed stem leaves. Field marks: domed head with stamens standing out like pins; frilled outer florets; opposite leaves, the stem leaves lobed."
+  },
+  "GS36": {
+   "prompt": "Star of Bethlehem (Ornithogalum spp.): cone-shaped cluster of white six-pointed star flowers with green-black centres on a leafless stem; strap leaves. Field marks: raceme of star-shaped flowers, usually white, each with free tepals; strap leaves; bulb."
+  },
+  "GS37": {
+   "prompt": "Common yarrow (Achillea millefolium): flat plate-like heads of many tiny white five-rayed flowers; narrow leaves cut so finely they look like feathers. Field marks: flat clusters of small flower heads; feathery finely divided leaves."
+  },
+  "GD99": {
+   "prompt": "Rose (Rosa spp.): one classic red rose with a high spiral centre; stem with curved prickles; leaves of five toothed oval leaflets. Field marks: single high-centred bloom; prickly stem; toothed compound leaves."
+  }
+ }
+}

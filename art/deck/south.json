@@ -1,0 +1,326 @@
+{
+ "out": "../../site/games/decked-out-garden/plates",
+ "style": "Botanically accurate, clearly identifiable to a horticulture student, true proportions and correct leaf arrangement. Sun-drenched mid-century Florida travel-poster painting in opaque gouache: bold shapes and crisp cast shadows with accurate detail, glowing apricot-to-coral sky background with a low pale sun, turquoise and warm green accents.",
+ "sheet": true,
+ "defaults": {
+  "size": [
+   480,
+   480
+  ],
+  "transparent": false
+ },
+ "images": {
+  "FN11": {
+   "prompt": "Bougainvillea: arching thorny woody stem with alternate oval pointed green leaves and clusters of three thin papery magenta bracts, each cluster surrounding three small slender cream tubular flowers."
+  },
+  "FS9": {
+   "prompt": "Sea grape (Coccoloba uvifera): stout branch with large, almost circular, thick leathery green leaves with a bold red midrib and red side veins, and long hanging clusters of round green-to-purple grape-like fruits."
+  },
+  "FN10": {
+   "prompt": "Bismarck palm (Bismarckia nobilis): whole palm with one stout gray trunk and a full round crown of enormous stiff silver-blue fan-shaped leaves, each split about a third of the way into pointed segments."
+  },
+  "L26": {
+   "prompt": "Leatherleaf mahonia (Mahonia bealei): stiff whorled pinnate leaves with pairs of broad, dull blue-green, holly-like spiny leaflets, topped by a spray of erect yellow flower spikes, with a few hanging clusters of waxy powder-blue berries."
+  },
+  "L01": {
+   "prompt": "Japanese anise tree (Illicium anisatum): branch with whorled, smooth, glossy oval leaves, pale creamy flowers with many narrow petals, and a flat, woody, eight-pointed star fruit. Field marks: glossy aromatic evergreen leaves clustered near the branch tips; star-shaped fruit of many pointed segments."
+  },
+  "L02": {
+   "prompt": "Japanese aucuba (Aucuba japonica): large, glossy, opposite toothed leaves heavily speckled with gold, on thick green stems; a few red oval berries. Field marks: opposite leathery leaves toothed toward the tip; often spotted with gold; green stems."
+  },
+  "L03": {
+   "prompt": "Japanese barberry (Berberis thunbergii): arching twig with single slender spines, clusters of small burgundy-red spoon-shaped leaves and hanging bright red oval berries. Field marks: small smooth-edged leaves in clusters; single spine at each node; red berries."
+  },
+  "L04": {
+   "prompt": "Sasanqua camellia (Camellia sasanqua): single to semi-double pink flower with loose, slightly wavy petals and a big boss of golden stamens; small dark finely toothed leaves. Field marks: small glossy leaves; open flowers in autumn round a boss of yellow stamens."
+  },
+  "L05": {
+   "prompt": "Cast-iron plant (Aspidistra elatior): clump of tall, broad, plain dark green lance-shaped blades, each rising on its own stalk directly from the ground; no trunk. Field marks: single leathery upright blades on long stalks straight from the rhizome."
+  },
+  "L06": {
+   "prompt": "Centipedegrass (Eremochloa ophiuroides): low grass with thick flat creeping leafy runners, short upright flattened shoots and single slender nail-like seed spikes. Field marks: low surface stolons like a centipede; short creased blades, hairy along the edge near the base, alternate along flattened runners; single slender seed spike."
+  },
+  "L07": {
+   "prompt": "Japanese cleyera (Ternstroemia gymnanthera): whorls of thick, glossy, spoon-shaped dark leaves with reddish stalks and bronze-red new leaves; small hanging cream flowers and red-green round fruits. Field marks: glossy leathery leaves clustered toward the shoot tips; bronze new growth."
+  },
+  "L08": {
+   "prompt": "Japanese cedar (Cryptomeria japonica): rope-like branchlets covered in short, curved, forward-pointing needles in spirals; small round spiky brown cones. Field marks: awl-shaped leaves curving inward round the shoots; small round cones; reddish fibrous bark."
+  },
+  "L09": {
+   "prompt": "Golden mop false cypress (Chamaecyparis pisifera ‘Golden Mop’): low mop-like mound of thin, thread-like, drooping bright golden-yellow branchlets; whole shrub shown. Field marks: threadlike golden branchlets hanging from a low rounded plant."
+  },
+  "L10": {
+   "prompt": "Indian hawthorn (Rhaphiolepis indica): whorls of thick, leathery, dark, bluntly toothed oval leaves below clusters of pale pink five-petalled flowers with red stamens. Field marks: leathery toothed leaves clustered beneath terminal sprays of five-petalled flowers."
+  },
+  "L11": {
+   "prompt": "Carissa holly (Ilex cornuta ‘Carissa’): compact mounded shrub branch with glossy, flat oval leaves each with only ONE spine at the tip and perfectly smooth sides; no berries. Field marks: glossy flat leaf with a single strong spine at the tip and smooth sides; compact mound wider than tall; rarely fruits."
+  },
+  "L12": {
+   "prompt": "Compact Japanese holly (Ilex crenata ‘Compacta’): dense rounded shrub with very small, dark, alternate, slightly scalloped leaves; whole dome-shaped plant plus foliage detail; no berries. Field marks: small alternate leaves scalloped toward the tip; a male clone, so it bears no fruit."
+  },
+  "L13": {
+   "prompt": "Dwarf Burford holly (Ilex cornuta ‘Burfordii Nana’): glossy, dark, puffy, convex leaves with one spine at the tip, and heavy clusters of large bright red berries. Field marks: glossy puckered leaf, usually with one tip spine; heavy crops of red berries; compact."
+  },
+  "L14": {
+   "prompt": "Dwarf yaupon holly (Ilex vomitoria ‘Nana’): tight mound with tiny gray-green oval leaves scalloped all round, pale gray twigs and purplish-red new tips; no berries. Field marks: small leaves scalloped all round, on very short shoots; dense mound; pale gray twigs and purplish new growth."
+  },
+  "L15": {
+   "prompt": "Heller holly (Ilex crenata ‘Helleri’): very low, wide, flat cushion of tiny, dull dark green oval leaves; whole low spreading plant shown. Field marks: tiny alternate evergreen leaves, about half an inch long; very low spreading mound."
+  },
+  "L16": {
+   "prompt": "Sky Pencil holly (Ilex crenata ‘Sky Pencil’): one very tall, thin, pencil-like column of upright branches with small, shiny, dark cupped leaves; whole plant shown, about ten times taller than wide. Field marks: strongly upright branches forming a narrow column; small rounded leaves; black fruits."
+  },
+  "L17": {
+   "prompt": "Savannah holly (Ilex × attenuata ‘Savannah’): branch with light green, dull, medium-long leaves with a few small spines on each side, and large clusters of red berries. Field marks: light green leaves with several small spines; clusters of red berries."
+  },
+  "L18": {
+   "prompt": "Weeping yaupon (Ilex vomitoria ‘Pendula’): weeping small tree with long hanging pale gray branches, tiny oval scalloped leaves and masses of red berries. Field marks: slender drooping pale gray twigs; small rounded leaves scalloped all round; red berries."
+  },
+  "L19": {
+   "prompt": "Star jasmine (Trachelospermum jasminoides): twining vine with pure white flowers whose five petals twist like a pinwheel; shiny dark oval opposite leaves. Field marks: fragrant white pinwheel-shaped flowers; glossy opposite leaves; twining stems."
+  },
+  "L20": {
+   "prompt": "Blue Rug juniper (Juniperus horizontalis ‘Wiltonii’): perfectly flat carpet of silver-blue scale-leaved trailing branches spreading over sandy ground. Field marks: flat trailing sprays of blue-green foliage hugging the soil."
+  },
+  "L21": {
+   "prompt": "Shore juniper (Juniperus conferta): trailing coastal branches with sharp, bright gray-green needle leaves in threes, each with one white stripe, over sand dunes. Field marks: prickly needle leaves in threes, each with a white band; sprawling coastal branches."
+  },
+  "L22": {
+   "prompt": "Andorra juniper (Juniperus horizontalis ‘Plumosa’): low, wide, layered shrub with feathery branches rising at an angle, soft gray-green needles with plum-purple tips. Field marks: ascending feather-like branchlets of short soft awl-shaped leaves; low mounded habit; purplish in winter."
+  },
+  "L23": {
+   "prompt": "Common lantana (Lantana camara): rounded flower heads with yellow buds in the middle and orange, peach and pink outer florets; rough, wrinkled, toothed opposite leaves. Field marks: rounded heads of small tubular flowers that change colour with age; rough toothed opposite leaves."
+  },
+  "L24": {
+   "prompt": "Big blue lilyturf (Liriope muscari): clump of dark arching strap leaves with thick upright spikes of violet grape-hyacinth-like flowers. Field marks: clump of strap leaves; upright spikes of purple bead-like flowers."
+  },
+  "L25": {
+   "prompt": "Chinese fringe flower (Loropetalum chinense): arching branch with clusters of fringe-like hot pink flowers of narrow ribbon petals, and small burgundy oval leaves. Field marks: flowers of four narrow ribbon-like petals, several together in fringed clusters; small oval leaves."
+  },
+  "L27": {
+   "prompt": "Mondo grass (Ophiopogon japonicus): dense tuft of very thin, dark green, arching grass-like leaves; a few small bright blue berries half hidden inside. Field marks: very narrow dark arching blades in dense clumps; flowers hidden among the leaves."
+  },
+  "L28": {
+   "prompt": "Fragrant tea olive (Osmanthus fragrans): branch with stiff, glossy, finely toothed opposite leaves and clusters of tiny creamy-white four-lobed flowers at the leaf joints. Field marks: glossy opposite leaves; tiny intensely fragrant four-lobed flowers in the leaf axils."
+  },
+  "L29": {
+   "prompt": "Japanese pittosporum (Pittosporum tobira): whorls of thick, leathery, round-tipped leaves with rolled-under edges around a cluster of creamy white five-petalled star flowers. Field marks: spoon-shaped leathery leaves crowded at the shoot tips; fragrant white flowers."
+  },
+  "L30": {
+   "prompt": "Variegated Chinese privet (Ligustrum sinense ‘Variegatum’): slender branch with small oval opposite gray-green leaves with irregular creamy white edges, and small cones of white flowers. Field marks: small opposite leaves with irregular white edges; white flower clusters."
+  },
+  "L31": {
+   "prompt": "Glossy privet (Ligustrum lucidum): large, shiny, pointed oval opposite leaves with big cone-shaped clusters of many blue-black berries. Field marks: large glossy opposite leaves; wide terminal flower panicles; clusters of blue-black fruits."
+  },
+  "L32": {
+   "prompt": "Rosemary (Salvia rosmarinus): upright woody stems with dense, narrow, needle-like leaves, dark green above and white beneath, and small pale blue two-lipped flowers. Field marks: narrow aromatic leaves with pale rolled-under edges; small pale blue two-lipped flowers."
+  },
+  "L33": {
+   "prompt": "Chinese snowball (Viburnum macrocephalum ‘Sterile’): very large, round, snowball-like heads of flat white five-petalled flowers; oval opposite leaves. Field marks: very large rounded heads of showy sterile white flowers; opposite leaves."
+  },
+  "L34": {
+   "prompt": "Weeping willow (Salix babylonica): whole weeping willow by the water with long, thin yellow-green branches hanging like curtains to the ground. Field marks: long pendulous branches hanging in curtains; narrow finely toothed leaves."
+  },
+  "L35": {
+   "prompt": "Japanese plum yew (Cephalotaxus harringtonia): branch with long, flat, dark, pointed needles in two V-shaped rows, and olive-shaped, plum-like green-brown seeds. Field marks: long flat needles in two ranks; olive-like fruit; shade-tolerant spreading shrub."
+  },
+  "L36": {
+   "prompt": "Emerald zoysiagrass (Zoysia ‘Emerald’): patch of very fine, dense, dark green, needle-like turf with a runner and rhizome shown, long hairs at the blade base and short slim seed spikes. Field marks: a fine-bladed hybrid zoysia: very fine stiff blades with long hairs near the base; dense turf spreading by stolons and rhizomes."
+  },
+  "L37": {
+   "prompt": "Hybrid bermudagrass (Cynodon dactylon × C. transvaalensis): patch of fine blue-green turf with thin runners and small seed heads of three or four short fingers. Field marks: fine-textured blades; stolons; sterile finger-like seed heads, so it is planted from sprigs or sod."
+  },
+  "L38": {
+   "prompt": "Boxwood group (Buxus spp.): depict littleleaf boxwood (Buxus microphylla) shown as a clipped dense green ball with a close twig of small, opposite, notched oval leaves."
+  },
+  "L39": {
+   "prompt": "Dwarf heavenly bamboo (Nandina domestica dwarf cultivars): compact dwarf clump of short upright canes with lacy, smooth-edged pointed leaflets in green, bronze and red; no berries. Field marks: compact cane-like stems; divided leaves with smooth-edged leaflets; often bronze new growth."
+  },
+  "L40": {
+   "prompt": "Catawba rhododendron (Rhododendron catawbiense): rounded trusses of lilac-purple bell flowers above whorls of large, oblong, smooth-edged leathery leaves. Field marks: broad leathery evergreen leaves; rounded terminal trusses of flowers."
+  },
+  "L41": {
+   "prompt": "Bayberry group (Morella spp.): depict southern bayberry (Morella caroliniensis): leathery, aromatic olive-green leaves widest above the middle and clusters of small, warty, silvery-gray wax-covered berries on the twig."
+  },
+  "FT6": {
+   "prompt": "Carolina ash (Fraxinus caroliniana): opposite leaves of five to seven stalked oval leaflets; hanging clusters of broad, flat, diamond-shaped winged seeds, some with three wings; swamp water behind. Field marks: opposite pinnate leaves; winged keys; small wetland tree."
+  },
+  "FT14": {
+   "prompt": "Loblolly bay (Gordonia lasianthus): large white flower with five fringed, slightly cupped petals and a mass of golden stamens on a long red stalk; narrow, glossy, blunt-toothed leaves, one old leaf red. Field marks: showy white flowers with a boss of yellow stamens; glossy finely toothed evergreen leaves."
+  },
+  "FT21": {
+   "prompt": "Red mulberry (Morus rubra): large, rough, dull, heart-shaped toothed leaves, one unlobed and one with three lobes; long, cylindrical dark red to purple berries. Field marks: rough leaves, lobed or unlobed; long blackberry-like fruit."
+  },
+  "FT22": {
+   "prompt": "Sand pine (Pinus clausa): short, slender, dark green needles in pairs; tight clusters of small, closed, gray-brown egg-shaped cones; white sandy scrub ground behind. Field marks: short needles in pairs; small cones that often stay closed; tree of dry sand."
+  },
+  "FT24": {
+   "prompt": "Shumard oak (Quercus shumardii): shiny leaves with seven to nine lobes, each ending in many bristle tips, deep rounded gaps; large, fat, egg-shaped acorn in a shallow, flat, saucer-like cap. Field marks: deeply cut leaf with pointed bristle-tipped lobes; large acorn in a shallow cup."
+  },
+  "FT28": {
+   "prompt": "Southern redcedar (Juniperus virginiana var. silicicola): slender, drooping, thread-fine evergreen scale-leaved sprays with many tiny powder-blue berry-like cones; salt marsh behind. Field marks: fine evergreen sprays; small blue fleshy seed cones; southern coastal form of eastern redcedar."
+  },
+  "FT30": {
+   "prompt": "Swamp tupelo (Nyssa biflora): whole tree standing in dark swamp water with a strongly swollen flared trunk base; branch with narrow, blunt, shiny untoothed leaves and pairs of small blue-black fruits. Field marks: swollen trunk base; narrow smooth-edged leaves; dark fruits; wetland tree."
+  },
+  "FT35": {
+   "prompt": "Water hickory (Carya aquatica): leaves of nine to thirteen narrow, curved, sickle-shaped leaflets; flat, four-winged, wrinkled nuts in thin husks. Field marks: many narrow curved leaflets; flattened thin-husked nut; bottomland tree."
+  },
+  "FT37": {
+   "prompt": "Wax myrtle (Morella cerifera): branch of narrow, olive-green, wedge-shaped leaves with a few coarse teeth near the tip and yellow resin dots; tiny pale blue-gray waxy berries packed along the stem. Field marks: narrow evergreen leaves toothed toward the tip; aromatic when crushed; small waxy fruits on female plants."
+  },
+  "FS2": {
+   "prompt": "Carolina cherry laurel (Prunus caroliniana): glossy, narrow oval pointed leaves with short dense spikes of tiny white flowers, and small shiny black oval fruits. Field marks: glossy evergreen leaves; narrow upright clusters of small white flowers; black fruits."
+  },
+  "FS4": {
+   "prompt": "Florida maple (Acer floridanum): small opposite leaves with three to five blunt, rounded lobes and wavy edges, golden, whitish beneath; paired winged seeds. Field marks: small leaf with three to five blunt shallow lobes; opposite; paired keys."
+  },
+  "FS5": {
+   "prompt": "Gum bumelia (Sideroxylon lanuginosum): thorny zigzag twig with clusters of small blunt oval leaves, tan and woolly beneath, tiny white flowers and single black oval berries. Field marks: small leaves clustered on short spurs, hairy beneath; thorny twigs."
+  },
+  "FS6": {
+   "prompt": "Gumbo-limbo (Bursera simaruba): thick, shiny, coppery-red trunk with bark peeling in thin papery sheets over green; pinnate leaves of five to seven smooth pointed leaflets; small dark red three-angled fruits. Field marks: peeling copper-red papery bark over smooth green; pinnate leaves."
+  },
+  "FS7": {
+   "prompt": "Pond apple (Annona glabra): shiny oval pointed leaves; one large, smooth, apple-like yellow-green fruit; one creamy flower with a red spot inside; mangrove water behind. Field marks: glossy pointed leaves; large smooth green-to-yellow fruit; wetland tree."
+  },
+  "FS8": {
+   "prompt": "Redbay (Persea borbonia): smooth, shiny, narrow oval leaves with pale gray undersides; small dark blue round fruits on red-orange stalks. Field marks: aromatic leathery leaves, pale beneath; dark blue fruits."
+  },
+  "FN2": {
+   "prompt": "Copperleaf (Acalypha wilkesiana): large, oval, pointed, toothed leaves mottled coppery red, pink, bronze and green; thin, hanging, catkin-like red flower tassels. Field marks: broad toothed leaves patched with copper, pink and green; slender hanging flower tassels."
+  },
+  "FN3": {
+   "prompt": "Pineapple guava (Acca sellowiana): flower with thick, cupped petals, white outside and rosy inside, and a big tuft of long crimson stamens; gray-green opposite leaves, white felted beneath; one oblong green fruit. Field marks: flowers with a brush of conspicuous red stamens; opposite leaves, silvery beneath."
+  },
+  "FN6": {
+   "prompt": "Golden trumpet (Allamanda cathartica): large, golden-yellow, five-lobed trumpet flowers with wide rounded lobes; glossy pointed leaves in whorls of three or four on a vine. Field marks: large yellow trumpets; glossy narrow leaves in whorls; milky sap."
+  },
+  "FN12": {
+   "prompt": "Snowbush (Breynia disticha): red zigzag stems with small round alternate leaves mottled white, pink, red and green. Field marks: slender zigzag stems; small leaves often marbled cream and pink."
+  },
+  "FN17": {
+   "prompt": "European fan palm (Chamaerops humilis): several short trunks in one clump, each with a head of small, stiff, gray-green fan leaves; leaf stalks lined with long, straight, needle-like yellow spines. Field marks: cluster of stems; stiff fan leaves; needle-like spines on the leaf stalks."
+  },
+  "FN18": {
+   "prompt": "Cocoplum (Chrysobalanus icaco): stiff, round, glossy leaves all held upright on the twig, with smooth, plum-sized purple-red fruits. Field marks: rounded leathery leaves; plum-like fruit, purple or white by form (purple shown)."
+  },
+  "FN19": {
+   "prompt": "Satinleaf (Chrysophyllum oliviforme): oval pointed leaves, shiny dark green above, turned to show silky, shimmering copper-gold undersides; small dark purple oval fruit. Field marks: glossy leaf with a silky copper-coloured underside."
+  },
+  "FM2": {
+   "prompt": "Silver buttonwood (Conocarpus erectus var. sericeus): branch with silky, silver-gray lance-shaped alternate leaves and small, round, reddish-brown button-like cone heads. Field marks: silky silver leaves; small button-like fruit heads."
+  },
+  "FM4": {
+   "prompt": "Mexican heather (Cuphea hyssopifolia): low twiggy mound with tiny, narrow, glossy opposite leaves in flat rows and many tiny six-petalled lavender-purple flowers. Field marks: tiny six-petalled purple flowers in the leaf axils; narrow opposite leaves on a finely branched mound."
+  },
+  "FM6": {
+   "prompt": "Cycas group (Cycas spp.): depict queen sago (Cycas circinalis / rumphii): whole plant with a rough dark trunk and a wide crown of long, glossy, arching feather leaves with soft flat narrow leaflets."
+  },
+  "FM8": {
+   "prompt": "Japanese holly fern (Cyrtomium falcatum): clump of arching fronds with large, thick, shiny, dark green, holly-like curved pointed leaflets, one frond showing scattered round brown spore dots beneath. Field marks: glossy leathery sickle-shaped leaflets lining each frond."
+  },
+  "FM10": {
+   "prompt": "Loquat (Eriobotrya japonica): large, long, stiff, dark, deeply ribbed, toothed leaves, rusty-woolly beneath; clusters of pear-shaped yellow-orange fruits. Field marks: large deeply veined toothed leaves, fuzzy beneath; clusters of yellow fruits."
+  },
+  "FM15": {
+   "prompt": "Carolina jessamine (Gelsemium sempervirens): slender reddish vine with small, shiny, pointed opposite leaves and fragrant bright yellow funnel flowers with five rounded lobes. Field marks: yellow funnel-shaped flowers along slender twining stems; opposite lance leaves."
+  },
+  "FP3": {
+   "prompt": "Chinese hibiscus (Hibiscus rosa-sinensis): one large scarlet flower with five overlapping wavy petals and a very long projecting column with red-yellow stamens; glossy toothed leaves. Field marks: broad flower with a long projecting staminal column; glossy toothed leaves."
+  },
+  "FP7": {
+   "prompt": "East Palatka holly (Ilex × attenuata ‘East Palatka’): narrow, dull, dark green oval leaves with smooth edges and one small tip spine; many clusters of bright red berries. Field marks: dull dark leaves with mostly smooth edges and a single tip spine; red berries."
+  },
+  "FP8": {
+   "prompt": "Yellow anise (Illicium parviflorum): upright shrub branch with stiff, light olive-green, blunt oval leaves held at an upward angle, and tiny, round, nodding yellow-green flowers. Field marks: olive-green aromatic evergreen leaves held upright; small yellow-green flowers."
+  },
+  "FP9": {
+   "prompt": "Florida anise (Illicium floridanum): dark maroon-red star-like flowers with 20 to 30 narrow, strap-like petals; long, smooth, pointed whorled leaves; one star-shaped green fruit. Field marks: dark red flowers with many narrow strap-like segments; aromatic evergreen leaves."
+  },
+  "FP10": {
+   "prompt": "Hollywood juniper (Juniperus chinensis ‘Torulosa’): whole shrub with dramatically twisting, windswept, flame-like upright branches of rich green scale foliage. Field marks: irregular twisting upright branches; rich green scale foliage; sculptural habit."
+  },
+  "FP12": {
+   "prompt": "Parson's juniper (Juniperus davurica ‘Parsonii’): wide, low, spreading shrub with thick, stiff, horizontal branches and gray-blue-green tufted foliage. Field marks: low spreading shoots; blue-green foliage mixing juvenile needles and adult scales."
+  },
+  "FQ4": {
+   "prompt": "Mango (Mangifera indica): branch with long, narrow, leathery leaves, some new leaves coppery red; large mangoes flushed green, red and yellow hanging on long stalks. Field marks: long leathery leaves, reddish when they flush; branched flower clusters; large hanging drupes."
+  },
+  "FQ5": {
+   "prompt": "Weeping bottlebrush (Melaleuca viminalis): drooping branches with scarlet, cylindrical, bottlebrush-like flower spikes tipped with new leaves; narrow gray-green leaves; small woody button capsules on the old stem. Field marks: cylindrical brushes of long red stamens; drooping branches; narrow leaves."
+  },
+  "FQ6": {
+   "prompt": "Pink muhly grass (Muhlenbergia capillaris): clump of fine wiry green blades under a large misty cloud of rosy-pink, hair-fine flower plumes. Field marks: airy pink clouds of flower panicles above a mound of thin blades."
+  },
+  "FR1": {
+   "prompt": "Firepower nandina (Nandina domestica ‘Firepower’): low, dense, round mound with broad, slightly cupped, pointed leaflets in blazing red with lime-green; no flowers or berries. Field marks: compact nandina with broad cupped leaflets; foliage turning brilliant red in cool weather (shown in winter colour); rarely flowers or fruits."
+  },
+  "FR2": {
+   "prompt": "Oleander (Nerium oleander): stems with long, narrow, stiff gray-green leaves in whorls of three and clusters of pink five-petalled flowers with fringed throats. Field marks: narrow leathery leaves, often in whorls of three; clusters of funnel-shaped flowers."
+  },
+  "FR3": {
+   "prompt": "Bahiagrass (Paspalum notatum): grass clump with thick, short, woody runners, coarse blades and tall stems each topped by a V-shaped, two-branched seed head with two rows of round seeds. Field marks: seed head usually split into two branches like a V; coarse blades."
+  },
+  "FR8": {
+   "prompt": "Canary Island date palm (Phoenix canariensis): whole palm with one massive trunk with diamond-patterned leaf scars, a pineapple-like bulge at the top and a huge dense crown of over a hundred arching feather leaves; hanging orange fruit. Field marks: thick trunk patterned with leaf scars."
+  },
+  "FR12": {
+   "prompt": "Cape plumbago (Plumbago auriculata): loose rounded clusters of sky-blue flat five-petalled flowers with long thin tubes; small light-green spoon-shaped leaves. Field marks: pale blue five-lobed flowers in loose terminal clusters; sprawling stems."
+  },
+  "FR13": {
+   "prompt": "Frangipani (Plumeria rubra): thick, blunt, gray, forked branch with large pointed leaves at the tip and a cluster of waxy pink five-petalled pinwheel flowers with golden-yellow throats. Field marks: thick blunt branches; pinwheel-like flowers with a yellow throat; leaves at the branch tips."
+  },
+  "FR20": {
+   "prompt": "Cabbage palm (Sabal palmetto): whole palm with one straight gray trunk with criss-cross old leaf bases near the top and a round crown of green fan leaves, each strongly folded and arched downward along a curved midrib, with threads hanging from the segments. Field marks: fan leaf bent along a pronounced curved midrib; smooth leaf stalks."
+  },
+  "FR21": {
+   "prompt": "Saw palmetto (Serenoa repens): low clump with creeping, shaggy, horizontal trunks and stiff, flat, round, yellow-green fan leaves; leaf stalks edged with tiny sharp saw teeth; pine flatwoods setting. Field marks: low creeping trunks; fan leaves; fine saw teeth along the leaf stalks."
+  },
+  "FR23": {
+   "prompt": "Bridal wreath spirea (Spiraea cantoniensis): long arching branches lined with small rounded clusters of white flowers; narrow blue-green toothed leaves. Field marks: clusters of white flowers lining arching woody stems."
+  },
+  "FR24": {
+   "prompt": "St. Augustinegrass (Stenotaphrum secundatum): thick, flattened, reddish-green runner rooting at the nodes with broad, flat, blunt, boat-tipped blades and one thick, flat, spike-like seed head. Field marks: broad flat blades with blunt rounded tips; thick flattened runners."
+  },
+  "FR25": {
+   "prompt": "West Indian mahogany (Swietenia mahagoni): leaves of six to eight shiny, lopsided, sickle-pointed leaflets; large, brown, egg-shaped woody capsule standing upright, one split into five parts with flat winged seeds. Field marks: pinnate leaves of lopsided leaflets; upright woody capsules that split to release winged seeds."
+  },
+  "FR26": {
+   "prompt": "Queen palm (Syagrus romanzoffiana): whole palm with one tall, smooth, gray, ringed trunk and a crown of long, dark, plume-like, droopy feather leaves; big hanging cluster of bright orange date-like fruit. Field marks: smooth ringed gray trunk; arching plume-like fronds with leaflets held in several planes; large hanging clusters of orange fruits."
+  },
+  "FR29": {
+   "prompt": "Princess flower (Pleroma urvilleanum): large, flat, royal purple five-petalled flowers with curled, spider-like purple stamens; velvety oval leaves with three to five strong lengthwise veins; red-pink buds. Field marks: large purple flowers with purple stamens; velvety leaves with prominent lengthwise veins."
+  },
+  "FR30": {
+   "prompt": "Asian jasmine (Trachelospermum asiaticum): low mat of wiry stems with small, dark, shiny, pointed oval opposite leaves with whitish vein markings; no flowers. Field marks: small opposite evergreen leaves with paler veins, on wiry trailing stems; dense groundcover."
+  },
+  "FR32": {
+   "prompt": "Dwarf Fakahatchee grass (Tripsacum floridanum): arching clump of narrow, shiny green blades with tall stems ending in one or two slender finger-like spikes with orange stamens and purple stigmas. Field marks: arching clump of blades; upright jointed flower spikes."
+  },
+  "FR33": {
+   "prompt": "Society garlic (Tulbaghia violacea): clump of narrow gray-green strap leaves with tall bare stalks holding clusters of lilac-pink six-pointed star tubes. Field marks: umbels of lavender stars on leafless stalks; narrow garlic-scented leaves."
+  },
+  "FR34": {
+   "prompt": "Drake elm (Ulmus parvifolia ‘Drake’): graceful branch with small, thick, dark green, single-toothed leaves, small oval flat papery seeds, and a trunk section with mottled gray, green, orange jigsaw-like bark. Field marks: small serrated leaves; mottled exfoliating bark."
+  },
+  "FR36": {
+   "prompt": "Sweet viburnum (Viburnum odoratissimum): large, thick, bright green, very glossy opposite leaves with cone-shaped clusters of tiny white fragrant flowers. Field marks: large glossy opposite leaves; clusters of small fragrant white five-lobed flowers at the shoot tips."
+  },
+  "FR37": {
+   "prompt": "Sandankwa viburnum (Viburnum suspensum): dense shrub branch with rough, dark, oval, toothed opposite leaves with sunken veins, warty brown twigs and small drooping clusters of pinkish-white tubular flowers. Field marks: opposite coarse-textured leaves with toothed margins and impressed veins."
+  },
+  "FR38": {
+   "prompt": "Greater periwinkle (Vinca major): trailing vine with broad, glossy, heart-based opposite leaves with fine hairy edges, and large blue-violet pinwheel flowers with five blunt lobes; leaves clearly larger than common periwinkle. Field marks: broad opposite leaves on trailing stems; blue pinwheel flowers."
+  },
+  "FR40": {
+   "prompt": "Mexican fan palm (Washingtonia robusta): whole, extremely tall, very slender palm with a flared reddish base and a small crown of glossy green fan leaves, with a short skirt of dead brown leaves below; beach setting. Field marks: very tall slender trunk ringed with leaf scars; hooked teeth on the leaf stalks."
+  },
+  "FR41": {
+   "prompt": "Coontie (Zamia pumila): low clump with no visible trunk, stiff, dark, glossy feather leaves with narrow blunt leaflets, and one upright, velvety, rusty-red-brown cone at ground level. Field marks: stiff pinnate leaves, the leaflets with parallel veins and no midrib; upright rusty-brown cones."
+  },
+  "FR42": {
+   "prompt": "Zoysiagrass group (Zoysia spp.): depict Zoysia japonica: dense stiff green turf with runners and rhizomes, medium-width pointed blades, long hairs at the collar and short, narrow, brownish single-spike seed heads."
+  }
+ }
+}
