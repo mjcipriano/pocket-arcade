@@ -34,6 +34,14 @@ function renderMenu() {
     const art = node('div',g.mark,'art');
     art.style.setProperty('--ink',g.color);
     art.setAttribute('aria-hidden','true');
+    if (g.cover) {
+      const cover = new Image();
+      cover.alt = '';
+      // The mark stays underneath until the picture arrives, and if it never does.
+      cover.onerror = () => cover.remove();
+      cover.src = './games/' + g.id + '/' + g.cover;
+      art.append(cover);
+    }
     const info = node('div','','info');
     info.append(node('small',g.genre),node('h2',g.title),node('p',g.description));
     const note = badge(g.id), last = shelf.recent[0] === g.id;
