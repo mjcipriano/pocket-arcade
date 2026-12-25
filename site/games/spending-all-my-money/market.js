@@ -151,7 +151,7 @@ function previewBundle(a){
  const pieces=piecesFor(a);if(!pieces)return;
  const q=bundleQuote(pieces);$('bundleTitle').textContent=a.name;
  $('bundleList').replaceChildren(...pieces.map((x,i)=>{const li=document.createElement('li');
- li.textContent=itemName(x)+(x.edition?' · delivery '+x.edition:'')+' · paid $'+x.paid+(x.parts?' + $'+x.parts+' parts':'')+(x.finishSpend?' + $'+x.finishSpend+' pigments':'')+' · offer $'+q.individual[i];return li}));
+ li.textContent=itemName(x)+(x.edition?' · delivery '+x.edition:'')+' · paid $'+x.paid+(x.parts?' + $'+x.parts+' parts':'')+(x.finishSpend?' + $'+x.finishSpend+' pigments':'')+' · offer $'+q.individual[i];li.prepend(picOf(x));return li}));
  $('bundleInfo').textContent='Paid $'+q.paid+' in total · Set bonus +$'+q.bonus+' (25%) · '+difference(q.paid,q.total)+(q.brokerUses?' · Private buyer uses: '+q.brokerUses:'');
  $('bundleSell').textContent='Sell '+pieces.length+' items for $'+q.total;
  $('bundleSell').onclick=()=>{
@@ -197,7 +197,7 @@ function fly(i){
  const source=cards[i].button.closest('article').querySelector('.icon'),target=$('storage');
  const a=source.getBoundingClientRect(),b=target.getBoundingClientRect();
  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!source.animate)return;
- const ghost=document.createElement('span');ghost.className='parcel';ghost.textContent=rows[i][0];ghost.setAttribute('aria-hidden','true');
+ const ghost=document.createElement('span');ghost.className='parcel';ghost.append(pic(i,variant(i).color));ghost.setAttribute('aria-hidden','true');
  const x=Math.min(innerWidth-36,Math.max(0,a.left)),y=Math.max(b.bottom,Math.min(innerHeight-40,a.top));
  ghost.style.left=x+'px';ghost.style.top=y+'px';document.body.append(ghost);
  const anim=ghost.animate([{transform:'scale(1)'},{transform:'translate('+ (b.left+b.width/2-x)+'px,'+(b.top-y)+'px) scale(.35)',opacity:.2}],{duration:360,easing:'ease-in'});
@@ -216,13 +216,13 @@ function buy(i){if(i>=craftStart)return goPattern(i);if(!onShelf(i)&&!early(i)){
  if(priorOrder!==state.order){chime('bonus');notice(state.buyerReceipt+(count?' · Collection ready to claim.':''),'bonus');return}chime(count?'bonus':'buy');
  notice(itemName(item)+' packed · −$'+q.cost+(discovery?' · First find +2 pts':'')+(regular(i)>q.cost?' · Saved $'+(regular(i)-q.cost):'')+(count?' · Collection ready! Open Collections to claim.':'')+(!wasReady&&orderReady()?' · Buyer order ready! Deliver it in Collections.':''),count?'bonus':'purchase',true);
 }
-const cards=rows.slice(0,craftStart).map(([icon,name],i)=>{const el=document.createElement('article');
- el.innerHTML='<span class="icon">'+icon+'</span><h3>'+name+'</h3><small>'+collections[group(i)]+' · '+size(i)+' slot'+(size(i)>1?'s':'')+'</small><strong class="variant"></strong><div class="tags"></div><button class="journal">Read reviews</button><span class="pricing"></span><small class="flip"></small><button class="buy"></button>';
- el.querySelector('.journal').onclick=()=>review(i);const button=el.lastElementChild;button.onclick=()=>buy(i);$('items').append(el);
+const cards=rows.slice(0,craftStart).map(([,name],i)=>{const el=document.createElement('article');
+ el.innerHTML='<span class="icon"></span><h3>'+name+'</h3><small>'+collections[group(i)]+' · '+size(i)+' slot'+(size(i)>1?'s':'')+'</small><strong class="variant"></strong><div class="tags"></div><button class="journal">Read reviews</button><span class="pricing"></span><small class="flip"></small><button class="buy"></button>';
+ el.firstElementChild.append(pic(i,null,true));el.querySelector('.journal').onclick=()=>review(i);const button=el.lastElementChild;button.onclick=()=>buy(i);$('items').append(el);
  return {el,button,label:el.querySelector('.pricing'),flip:el.querySelector('.flip'),tags:el.querySelector('.tags'),badge:el.querySelector('.variant'),journal:el.querySelector('.journal')}});
 function prices(){const now=Date.now();paintSale(now);cards.forEach(({button,label,flip,el},i)=>{if(el.hidden)return;const q=quote(i,now);button.dataset.price=q.cost;button.textContent='Buy · $'+q.cost;
  const labels=[];if(shopFault(i))labels.push('As-is −55%');if(eventFactor(i,4,now)<1)labels.push('Event −25%');
- if(q.seconds)labels.push('⚡ Flash sale −'+saleCut*100+'% · '+q.seconds+'s');
+ if(q.seconds)labels.push('Flash sale −'+saleCut*100+'% · '+q.seconds+'s');
  if(state.club.dealer)labels.push('Dealer −20%');
  el.classList.toggle('onsale',q.seconds>0);label.className='pricing'+(q.seconds?' sale':'');label.textContent=labels.length?'Full retail $'+q.retail+' · '+labels.join(' · '):'Full retail $'+q.retail;
  const worth=resale({id:i,grade:variant(i).grade,retail:q.retail,fault:shopFault(i),rated:cards[i].buzz,boughtAt:now},now).value,gap=worth-q.cost;
@@ -235,7 +235,7 @@ function catalog(){let found=0;const term=$('search').value.trim().toLowerCase()
  badge.textContent=colorDescription(id,v.color)+' · '+grades[v.grade]+(shopFault(id)?' · As-is':'')+(id>=originalCount?(early(id)?' · Backroom preview':' · Timed release'):'');el.style.setProperty('--ink',inks[v.color]);
  el.hidden=Boolean((!onShelf(id)&&!early(id))||($('department').value==='sale'?!(flash.open&&flash.ids.includes(id)):$('department').value==='wishlist'?!state.wishes.some(w=>w.id===id&&wishMatch(w)):$('department').value==='timed'?id<originalCount:$('department').value&&$('department').value!==dept)||![rows[id][1],collections[group(id)],badge.textContent,dept].join(' ').toLowerCase().includes(term));if(!el.hidden)found++});
  $('empty').hidden=found>0;$('batch').textContent='Delivery '+(state.delivery+1)+' · '+found+' finds';$('releaseTime').textContent='Rare shelf changes at '+localTime((clockSlot()+1)*fiveMinutes);
- if(!found&&term){const missing=rows.slice(0,craftStart).findIndex((r,i)=>r[1].toLowerCase()===term&&!onShelf(i));$('empty').textContent=missing<0?'No finds match these filters.':rows[missing][1]+' returns at '+localTime(nextOpening(missing))+'.'}else $('empty').textContent=$('department').value==='sale'&&!flash.open?'No flash sale right now. The next one starts in '+flash.seconds+'s.':'No finds match these filters.';wishlistUI();$('townEvent').textContent=townEvent()[0]+' · '+townEvent()[1]+' until '+localTime((boardSlot()+1)*boardInterval);prices();tagCards()}
+ if(!found&&term){const missing=rows.slice(0,craftStart).findIndex((r,i)=>r[1].toLowerCase()===term&&!onShelf(i));$('empty').textContent=missing<0?'No finds match these filters.':rows[missing][1]+' returns at '+localTime(nextOpening(missing))+'.'}else $('empty').textContent=$('department').value==='sale'&&!flash.open?'No flash sale right now. The next one starts in '+flash.seconds+'s.':'No finds match these filters.';wishlistUI();scene($('eventScene'),'event'+townEvents.indexOf(townEvent()));$('townEvent').textContent=townEvent()[0]+' · '+townEvent()[1]+' until '+localTime((boardSlot()+1)*boardInterval);prices();tagCards()}
 for(const dept of [...new Set(departments)].sort())$('department').add(new Option(dept,dept));
 $('search').oninput=catalog;$('department').onchange=catalog;
 function review(id){
@@ -243,36 +243,36 @@ function review(id){
  function paint(){const entry=ordered[page];$('stars').textContent='★'.repeat(entry.rating)+'☆'.repeat(5-entry.rating);$('stars').setAttribute('aria-label',entry.rating+' out of 5 stars');$('reviewText').textContent=entry.body;$('reviewBy').textContent=entry.by+' · Review '+(page+1)+' of '+ordered.length}
  $('inspectFault').hidden=!shopFault(id);$('faultReport').textContent='';$('inspectFault').onclick=()=>{$('faultReport').textContent=workshop[id][0]+' · '+workshop[id][2]+' costs $'+partsCost({retail:regular(id)})+'. Buy as-is, then repair in Town.'};
  $('wishThis').hidden=!unlocked('wish');$('wishThis').onclick=()=>{$('reviews').close();$('wishProduct').value=id;$('wishColor').value=variant(id).color;$('wishGrade').value=variant(id).grade;$('wishForm').open=true;tab('town');$('wishForm').scrollIntoView({block:'nearest'})};
- $('reviewTitle').textContent=rows[id][1];$('spec').textContent=spec+'. '+(shopFault(id)?'This copy is sold as-is. ':'')+resale({id,grade:variant(id).grade,fault:shopFault(id),boughtAt:Date.now()}).label;
+ $('reviewPic').replaceChildren(pic(id,variant(id).color));$('reviewTitle').textContent=rows[id][1];$('spec').textContent=spec+'. '+(shopFault(id)?'This copy is sold as-is. ':'')+resale({id,grade:variant(id).grade,fault:shopFault(id),boughtAt:Date.now()}).label;
  $('reviewMean').textContent=average+' / 5 · '+reviews.length+' shopper reviews'+(cards[id].buzz>0?' · Shoppers love it: copies bought this delivery resell for 8% more.':cards[id].buzz<0?' · Shoppers are lukewarm: copies bought this delivery resell for 8% less.':' · Middling word of mouth: no effect on resale.');$('reviewOrder').value='latest';
  $('reviewOrder').onchange=()=>{const sort=$('reviewOrder').value;ordered=sort==='latest'?reviews:[...reviews].sort((a,b)=>sort==='low'?a.rating-b.rating:b.rating-a.rating);page=0;paint()};
  $('prev').onclick=()=>{page=(page+ordered.length-1)%ordered.length;paint()};$('next').onclick=()=>{page=(page+1)%ordered.length;paint()};paint();$('reviews').showModal()}
 $('reviewClose').onclick=()=>$('reviews').close();
 function discard(index,sell,offer){const x=state.bag[index],value=sell?(offer??netOffer(x).value):0;if(x.trophy)return;if(sell&&state.club.broker)state.club.broker--;state.bag.splice(index,1);state.cash+=value;save();render();if(sell)coins();notice(sell?'Sold '+itemName(x)+' for $'+value+' · You paid $'+x.paid+' · '+difference(costBasis(x),value)+'.':'Tossed '+rows[x.id][1]+'.')}
-function render(){paintDistrict();$('clubOpen').textContent='★ '+state.club.points;$('clubOpen').setAttribute('aria-label','Collector club, '+state.club.points+' points');const [tier,cap]=tiers[state.tier];paintWallet();$('score').textContent='$'+state.spent;$('space').textContent=tier+' '+used()+'/'+cap;
+function render(){paintDistrict();$('clubOpen').textContent=state.club.points;$('clubOpen').setAttribute('aria-label','Collector club, '+state.club.points+' points');const [tier,cap]=tiers[state.tier];paintWallet();$('score').textContent='$'+state.spent;$('space').textContent=tier+' '+used()+'/'+cap;
  $('tier').textContent='Your '+tier.toLowerCase();const next=tiers[state.tier+1];$('upgrade').replaceChildren();
  if(next){const b=document.createElement('button');b.textContent='Upgrade to '+next[0]+' · '+next[1]+' slots · $'+next[2];b.onclick=()=>{if(state.cash<next[2])return notice('Earn $'+(next[2]-state.cash)+' more to upgrade.','error');state.cash-=next[2];state.spent+=next[2];state.tier++;save();render();const opened=unlockNews.splice(0);notice('Moved into the '+next[0].toLowerCase()+'!'+(opened.length?' New in Town: '+opened.join(', ')+'.':''),'bonus');
   $('case').classList.remove('moved');void $('case').offsetWidth;$('case').classList.add('moved');if(!$('ending').open)celebrate('Moved into the '+next[0].toLowerCase()+'!',next[1]+' storage slots'+(opened.length?' · New in Town: '+opened.join(', '):''))};$('upgrade').append(b)}
- $('case').dataset.tier=state.tier;$('caseLabel').textContent=tier+' · '+used()+' / '+cap+' slots';
+ $('case').dataset.tier=state.tier;scene($('tierScene'),'tier'+state.tier);$('caseLabel').textContent=tier+' · '+used()+' / '+cap+' slots';
  $('stock').replaceChildren();
  const sorted=state.bag.map((item,index)=>({item,index}));
  const sortKey=x=>state.sort==='collection'?collections[group(x.id)]:state.sort==='type'?departments[group(x.id)]:'';
  if(state.sort!=='packed')sorted.sort(({item:a},{item:b})=>(state.sort==='rarity'?(heldGrade(b)-heldGrade(a)):sortKey(a).localeCompare(sortKey(b)))||rows[a.id][1].localeCompare(rows[b.id][1])||itemName(a).localeCompare(itemName(b)));
  $('sort').value=state.sort;
  sorted.forEach(({item,index})=>{
-   const [icon,name]=rows[item.id],tile=document.createElement('button');
+   const [,name]=rows[item.id],tile=document.createElement('button');
    tile.className=item.trophy?'packed displayed':'packed';tile.style.gridColumn='span '+size(item.id);
-   tile.innerHTML='<span aria-hidden="true">'+icon+'</span><small>'+name+'</small>';
+   tile.append(picOf(item));appendText(tile,'small',name);
    tile.style.borderBottom='5px solid '+(inks[item.color]||'#917959');tile.lastElementChild.textContent=(vintage(item)?'Vintage · ':'')+itemName(item);if(item.trophy)appendText(tile,'b','🏆 On display');tile.setAttribute('aria-label','Inspect '+itemName(item)+(item.trophy?' · on trophy shelf':''));tile.onclick=()=>inspect(index);$('stock').append(tile);
  });
- for(const l of state.consignments.lots){const slot=appendText($('stock'),'div',rows[l.item.id][0]+' At auction');slot.className='vacant onloan';slot.style.gridColumn='span '+size(l.item.id)}
+ for(const l of state.consignments.lots){const slot=appendText($('stock'),'div','');slot.className='vacant onloan';slot.append(picOf(l.item),'At auction');slot.style.gridColumn='span '+size(l.item.id)}
  for(let n=used();n<Math.min(cap,used()+24);n++){
    const slot=document.createElement('div');slot.className='vacant';slot.setAttribute('aria-hidden','true');$('stock').append(slot);
  }
  function entry(a,i){const el=document.createElement('article'),done=i===-2?state.guestReady!=null:i===-1?orderReady():state.sets.includes(i),paid=i>=0&&state.rewarded.includes(i);
- const heading=document.createElement('h3');heading.textContent=a.name;el.append(heading);
+ const heading=document.createElement('h3');heading.textContent=a.name;if(i===-1){const buyer=state.patron??0,face=portrait({id:buyer}),top=document.createElement('div');top.className='buyerHead';top.append(face,heading);el.append(top)}else el.append(heading);
  const held=r=>i===-1?state.bag.some(x=>!x.trophy&&matches(x,r)):owns(r);
- for(const r of a.needs){const button=document.createElement('button');button.className='piece';button.textContent=(held(r)?'✓ ':'⌕ ')+rows[r.id][1]+(r.color==null?'':' · '+colorDescription(r.id,r.color))+(r.min?' · Rare or better':'');button.onclick=()=>{if(r.id>=craftStart)return goPattern(r.id);$('search').value=rows[r.id][1];$('department').value='';catalog();tab(false)};el.append(button)}
+ for(const r of a.needs){const button=document.createElement('button');button.className='piece';button.textContent=(held(r)?'✓ ':'⌕ ')+rows[r.id][1]+(r.color==null?'':' · '+colorDescription(r.id,r.color))+(r.min?' · Rare or better':'');button.onclick=()=>{if(r.id>=craftStart)return goPattern(r.id);$('search').value=rows[r.id][1];$('department').value='';catalog();tab(false)};const shown=picWanted(r);if(!held(r))shown.classList.add('missing');button.prepend(shown);el.append(button)}
  const footer=document.createElement(done&&!paid?'button':'small');footer.textContent=paid?'✓ Claimed · $'+a.bonus:done?'Claim $'+purse(a)+' + '+claimPoints(i)+' pts':a.needs.filter(owns).length+'/3 held · $'+purse(a)+' + '+claimPoints(i)+' pts';if(done&&!paid){footer.className='buy';footer.onclick=()=>i===-1?openOrder():claim(i)}el.append(footer);
  if(i===-1)footer.textContent=orderWaiting()?'Order delivered · the next buyer arrives with the next delivery':done?'Review & deliver · $'+purse(a)+' + '+claimPoints(i)+' pts':a.needs.filter(held).length+'/3 held · Pays $'+purse(a)+' + '+claimPoints(i)+' pts';
  return el}
@@ -285,7 +285,7 @@ function render(){paintDistrict();$('clubOpen').textContent='★ '+state.club.po
   const el=document.createElement('article'),h=document.createElement('h3'),detail=document.createElement('small'),b=document.createElement('button');
   h.textContent=a.name;const pieces=piecesFor(a);detail.textContent=a.needs.map(r=>(owns(r)?'✓ ':'')+rows[r.id][1]+(r.color==null?'':' · '+colorDescription(r.id,r.color))+(r.min?' (Rare+)':'')).join(' · ');
   b.disabled=!pieces;b.textContent=pieces?'Review bundle sale · +25%':a.needs.filter(owns).length+'/'+a.needs.length+' pieces in storage';
-  b.onclick=()=>previewBundle(a);el.append(h,detail,b);return el;
+  b.onclick=()=>previewBundle(a);el.append(h,picRow(a.needs),detail,b);return el;
  }));
 
  const slot=boardSlot(), guest=$('guest');guest.replaceChildren();
@@ -300,7 +300,7 @@ function render(){paintDistrict();$('clubOpen').textContent='★ '+state.club.po
  $('book').textContent='Collections'+(pending?' ('+pending+')':'');$('mode').textContent='Mode: '+(state.advanced?'Advanced':'Casual');$('mode').setAttribute('aria-pressed',state.advanced);
  prices();afterRender()}
 function inspect(index){
- const item=state.bag[index],[icon,name]=rows[item.id];$('detailIcon').textContent=icon;$('itemTitle').textContent=itemName(item);
+ const item=state.bag[index];$('detailIcon').replaceChildren(picOf(item));$('itemTitle').textContent=itemName(item);
  $('itemInfo').textContent=(item.edition?grades[item.grade]+' · Delivery '+item.edition:'Original issue')+(vintage(item)?' · Vintage / '+grades[heldGrade(item)]:'')+' · Full retail $'+item.retail+(item.crafted?' · Build cost $':' · Paid $')+item.paid+' · '+size(item.id)+' storage slot'+(size(item.id)>1?'s':'');
  $('itemTrophy').textContent=item.trophy?'Take off trophy shelf':'Display on trophy shelf';$('itemTrophy').onclick=()=>{$('itemDialog').close();toggleTrophy(item)};
  $('consignItem').hidden=!unlocked('consign');$('consignItem').disabled=Boolean(item.trophy);$('consignItem').onclick=()=>{$('itemDialog').close();previewConsignment(item)};

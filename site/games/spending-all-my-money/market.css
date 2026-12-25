@@ -94,3 +94,52 @@ body{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
 #auctionStamp.won{border-color:#1d6a4b;color:#1d6a4b}#auctionStamp.thud{animation:thud .35s cubic-bezier(.3,1.6,.5,1)}@keyframes thud{from{transform:rotate(-14deg) scale(2.4);opacity:0}}
 #stuck{margin:0 0 10px;padding:9px 12px;border-left:4px solid #c48413;background:#fff4cf;font-weight:650;font-size:14px;font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce){#workMeter i.fill,#saleBanner.enter,.reveal,#auctionStamp.thud{animation:none}}
+
+/* Painted goods, neighbors and places (art.js). The tint layer colors only the masked part of each picture. */
+.pic{position:relative;display:inline-block;width:1em;height:1em;font-size:64px;line-height:1;flex:none;isolation:isolate;vertical-align:middle}
+.pic img{display:block;width:100%;height:100%;object-fit:contain}
+.pic i{position:absolute;inset:0;background:var(--ink);mix-blend-mode:multiply;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat;pointer-events:none}
+.pic.plain{display:inline-grid;place-items:center;font-size:44px!important}
+.pic.missing{opacity:.5;filter:saturate(.4)}
+.glyph{width:1.5em;height:1.5em;object-fit:contain;vertical-align:-.4em}
+#items .icon{display:grid;place-items:center;padding:6px;height:128px;background:radial-gradient(circle at 50% 38%,#fffdf6,color-mix(in srgb,var(--ink) 20%,#f3ead6))}
+#items .icon .pic{font-size:112px;filter:drop-shadow(0 5px 4px #3b2c1838)}
+.packed{padding:4px 3px 5px;align-content:center}
+.packed .pic{font-size:62px;line-height:1;filter:drop-shadow(1px 3px 2px #0003)}
+.packed.displayed .pic{filter:drop-shadow(1px 3px 2px #0003)}
+.onloan .pic{font-size:44px;margin:auto;opacity:.65}
+.parcel .pic{font-size:64px}.parcel.coin .glyph{width:24px;height:24px;display:block}
+#detailIcon,#reviewPic,#craftPic{display:grid;place-items:center;border-radius:10px;background:radial-gradient(circle at 50% 40%,#fffdf6,#efe3c8);filter:none;margin:8px 0}
+#detailIcon .pic,#craftPic .pic{font-size:168px}#reviewPic .pic{font-size:128px}
+#bundleList{list-style:none;padding:0}#bundleList li{display:flex;align-items:center;gap:10px}#bundleList .pic{font-size:52px}
+.piece{display:flex;align-items:center;gap:9px}.piece .pic{font-size:46px}.picrow{display:flex;gap:6px}.picrow .pic{font-size:52px}
+.buyerHead{display:flex;align-items:center;gap:10px}
+.craftIngredient .pic{font-size:44px;margin-right:8px}
+#patterns button{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:center}#patterns .pic{grid-row:1 / 3;font-size:58px}
+#trophies article,#listedLots article,#bench article,#profileBody .localSale{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center}
+#trophies article>*,#listedLots article>*,#bench article>*,#profileBody .localSale>*{grid-column:2}
+#trophies article>.pic,#listedLots article>.pic,#bench article>.pic,#profileBody .localSale>.pic{grid-column:1;grid-row:1 / span 3}
+#trophies .pic{font-size:84px;filter:drop-shadow(0 5px 3px #0004)}
+.residentFace{image-rendering:auto;object-fit:cover;object-position:50% 0;border:1px solid #cdbf9f}.neighborCard .residentFace{width:56px;height:56px}
+.neighborCard{grid-template-columns:56px minmax(0,1fr) auto}.neighborCard .pic{font-size:46px}
+.portraitHead .residentFace{width:104px;height:104px}
+.scene{background:#24463b center/cover no-repeat;border-radius:10px;height:clamp(120px,34vw,230px);margin:10px 0;box-shadow:inset 0 0 0 1px #0002}
+#tierScene{max-width:610px;margin:14px auto -8px}
+#auctionStage{background-image:url(art/scenes/auction.webp);display:grid;place-items:end center;padding-bottom:6px}#auctionStage .pic{font-size:clamp(96px,26vw,150px);filter:drop-shadow(0 6px 5px #0008)}
+#colorScene{background-image:url(art/scenes/color.webp)}#makerScene{background-image:url(art/scenes/maker.webp)}#benchScene{background-image:url(art/scenes/bench.webp)}
+#lockerArt{display:flex;align-items:end;justify-content:center;gap:4%;height:clamp(130px,36vw,240px);padding:0 4% 8px;background:#263a3c center/cover no-repeat}#lockerArt .pic{font-size:clamp(70px,20vw,120px);filter:drop-shadow(0 5px 4px #0008)}
+.marketwire{position:relative;min-height:clamp(92px,24vw,170px);align-items:end;padding:10px 12px;border:0;border-radius:12px;background:#24463b right center/cover no-repeat;color:#fff8e7;overflow:hidden}
+.marketwire:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#10271fd9,#10271f66 55%,transparent),linear-gradient(0deg,#10271fa6,transparent 60%)}
+.marketwire>*{position:relative}.marketwire small{font-size:14px;line-height:1.35;font-weight:650;max-width:68%;color:#fff8e7;text-shadow:0 1px 3px #000a}
+#saleBanner.live:before,#auctionStamp:before{content:'';display:inline-block;width:1.7em;height:1.7em;margin-right:6px;vertical-align:-.5em;background:url(art/items/bolt.webp) center/contain no-repeat}
+#auctionStamp:before{background-image:url(art/items/gavel.webp)}
+#townLocked .glyph{margin-right:6px}
+#endingArt{height:clamp(150px,44vw,210px);border-radius:12px;background:#24463b center/cover no-repeat;display:grid;place-items:end center}#endingArt .glyph{width:110px;height:110px}
+@media(max-width:370px){#items .icon{height:108px}#items .icon .pic{font-size:94px}}
+/* Collections: the three pieces sit side by side above the reward. */
+#sets article,#commission article,#guest article{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#sets article>:not(.piece),#commission article>:not(.piece),#guest article>:not(.piece){grid-column:1 / -1}
+#sets .piece,#commission .piece,#guest .piece{flex-direction:column;justify-content:flex-start;text-align:center;font-size:13px;line-height:1.25;gap:4px;padding:2px 0;overflow-wrap:anywhere}
+#sets .piece .pic,#commission .piece .pic,#guest .piece .pic{font-size:clamp(58px,18vw,72px)}
+#clubOpen:before{content:'';display:inline-block;width:1.5em;height:1.5em;margin-right:4px;vertical-align:-.35em;background:url(art/items/star.webp) center/contain no-repeat}
+#sets{grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr))}

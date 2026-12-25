@@ -1,0 +1,112 @@
+{
+ "out": "../site/games/spending-all-my-money/art/people",
+ "sheet": true,
+ "grid": 4,
+ "style": "warm hand-painted gouache character portrait for a cosy vintage-market game, an invented adult townsperson, head and shoulders, facing slightly to the left, friendly natural expression, consistent head size, clean lower edge at chest height, soft light from the upper left",
+ "defaults": {
+  "size": [
+   160,
+   160
+  ],
+  "transparent": true,
+  "pad": 0.02
+ },
+ "images": {
+  "n0": {
+   "prompt": "Dot, a cheerful round-faced older supper club host with short curly grey hair and a mustard apron"
+  },
+  "n1": {
+   "prompt": "Gus, a burly bearded middle-aged record collector in a dark green cardigan with round glasses"
+  },
+  "n2": {
+   "prompt": "Inez, a sharp-eyed young street photographer with a black bob, a camera strap and a denim jacket"
+  },
+  "n3": {
+   "prompt": "Bea, an elegant tailor in their fifties with a silver bun and a measuring tape around the neck"
+  },
+  "n4": {
+   "prompt": "a young person with dark brown skin, short locs and a teal jumper"
+  },
+  "n5": {
+   "prompt": "a freckled person with a ginger ponytail and a cream shirt"
+  },
+  "n6": {
+   "prompt": "an elderly man with light brown skin, a white moustache and a flat cap"
+  },
+  "n7": {
+   "prompt": "a middle-aged woman in a sage green hijab and a warm smile"
+  },
+  "n8": {
+   "prompt": "a young man with East Asian features, tousled black hair and an ochre jacket"
+  },
+  "n9": {
+   "prompt": "a woman with deep brown skin, a cropped natural hairstyle and gold hoop earrings"
+  },
+  "n10": {
+   "prompt": "a person with a blond undercut, one earring and a navy overall"
+  },
+  "n11": {
+   "prompt": "an elderly woman with olive skin, long white braid and a rust shawl"
+  },
+  "n12": {
+   "prompt": "a middle-aged man with brown skin, a neat black turban and beard and a burgundy waistcoat"
+  },
+  "n13": {
+   "prompt": "an adult with a shaved head, medium brown skin and a paint-flecked blue shirt"
+  },
+  "n14": {
+   "prompt": "a plump woman with rosy cheeks, brown bun and a floral blouse"
+  },
+  "n15": {
+   "prompt": "a lean man with tan skin, long dark hair tied back and a linen shirt"
+  },
+  "n16": {
+   "prompt": "a young woman with South Asian features, a long black plait and a mustard cardigan"
+  },
+  "n17": {
+   "prompt": "a pale older man with wild white hair, a bow tie and thick black glasses"
+  },
+  "n18": {
+   "prompt": "a person with vitiligo, short curly brown hair and a forest green shirt"
+  },
+  "n19": {
+   "prompt": "a broad-shouldered woman with a sunburnt nose, a straw hat and a blue bandana"
+  },
+  "n20": {
+   "prompt": "a middle-aged Black man with a greying beard and a cream roll-neck"
+  },
+  "n21": {
+   "prompt": "a young person with copper skin, a black beanie and a grey hoodie"
+  },
+  "n22": {
+   "prompt": "an older woman with East Asian features, a short silver bob and a plum scarf"
+  },
+  "n23": {
+   "prompt": "a man with red hair, a big beard and a checked shirt"
+  },
+  "n24": {
+   "prompt": "a woman with wavy auburn hair, a beret and a dark coat"
+  },
+  "n25": {
+   "prompt": "an adult with a hearing aid, sandy short hair and a striped jumper"
+  },
+  "n26": {
+   "prompt": "an elderly Black woman with silver curls, pearl earrings and a teal coat"
+  },
+  "n27": {
+   "prompt": "a man with brown skin, wavy hair, a neat moustache and a barista apron"
+  },
+  "n28": {
+   "prompt": "a woman with light brown skin, big curly dark hair and an orange scarf"
+  },
+  "n29": {
+   "prompt": "a slim person with black hair in two buns and round red glasses"
+  },
+  "n30": {
+   "prompt": "an older man with a bald head, grey stubble and a fisherman's jumper"
+  },
+  "n31": {
+   "prompt": "a tall woman with a high black afro puff and a yellow raincoat"
+  }
+ }
+}

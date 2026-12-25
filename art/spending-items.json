@@ -1,0 +1,312 @@
+{
+ "out": "../site/games/spending-all-my-money/art/items",
+ "sheet": true,
+ "grid": 3,
+ "style": "premium cosy vintage-market shop illustration, polished hand-painted gouache with crisp edges, realistic proportions and materials, warm light from the upper left, one object seen from a slight three-quarter angle, readable at 64 pixels. Colour key: every part called MAGENTA is painted in one saturated pure magenta, exactly #FF00FF hue, with normal light and shade, because the game recolours it later; no other part of any object is pink, purple, red-violet or magenta, and no magenta light spills onto other parts",
+ "defaults": {
+  "size": [
+   256,
+   256
+  ],
+  "transparent": true
+ },
+ "images": {
+  "p0": {
+   "prompt": "a chunky hand-held flashlight with a MAGENTA body, steel lens ring and a wrist loop"
+  },
+  "p1": {
+   "prompt": "a folding camping chair with a steel frame and a MAGENTA canvas seat and back"
+  },
+  "p2": {
+   "prompt": "a picnic cooler box with a MAGENTA body, white lid and carry handle"
+  },
+  "p3": {
+   "prompt": "a glazed stoneware coffee mug, the glaze entirely MAGENTA, with a cream rim and a curl of steam"
+  },
+  "p4": {
+   "prompt": "a kraft paper bag of whole coffee beans with a large blank MAGENTA label, a few brown beans in front"
+  },
+  "p5": {
+   "prompt": "a gooseneck pour-over kettle with a MAGENTA enamel body, steel lid and black handle"
+  },
+  "p6": {
+   "prompt": "a pair of garden gloves in MAGENTA fabric with dark coated palms"
+  },
+  "p7": {
+   "prompt": "a lush green sweet basil plant in a MAGENTA pot"
+  },
+  "p8": {
+   "prompt": "a long-spouted watering can in MAGENTA metal with a brass rose"
+  },
+  "p9": {
+   "prompt": "over-ear headphones with MAGENTA ear cups and a black headband"
+  },
+  "p10": {
+   "prompt": "a small vintage pocket radio with a MAGENTA case, brass speaker grille, tuning dial and telescopic aerial"
+  },
+  "p11": {
+   "prompt": "a USB desktop microphone with a MAGENTA body, silver mesh head and short stand"
+  },
+  "p12": {
+   "prompt": "three cream dice with MAGENTA pips"
+  },
+  "p13": {
+   "prompt": "a fanned deck of playing cards showing MAGENTA patterned card backs beside a MAGENTA tuck box"
+  },
+  "p14": {
+   "prompt": "an open folding wooden chess board with light wood pieces facing MAGENTA painted pieces"
+  },
+  "p15": {
+   "prompt": "a fan of six artist paintbrushes with MAGENTA handles and natural bristles"
+  },
+  "p16": {
+   "prompt": "an open watercolor tin with a MAGENTA enamel tin and small pans of blue, green, yellow, orange and brown paint"
+  },
+  "p17": {
+   "prompt": "a spiral bound sketchbook with a plain MAGENTA cover and a pencil on it"
+  },
+  "p18": {
+   "prompt": "a black cast iron skillet with a MAGENTA handle sleeve, seen from above at an angle"
+  },
+  "p19": {
+   "prompt": "a tall classic pepper mill with a MAGENTA lacquered body and steel top"
+  },
+  "p20": {
+   "prompt": "three beechwood cooking spoons, each with a MAGENTA hanging loop at the end"
+  },
+  "p21": {
+   "prompt": "a pair of sunglasses with MAGENTA frames and dark lenses"
+  },
+  "p22": {
+   "prompt": "an open beach umbrella with MAGENTA and white striped canopy and a wooden pole"
+  },
+  "p23": {
+   "prompt": "a pair of flip-flop sandals with MAGENTA straps and soles"
+  },
+  "p24": {
+   "prompt": "an open metal tool box in MAGENTA with a wrench, screwdrivers and sockets inside"
+  },
+  "p25": {
+   "prompt": "a retractable tape measure with a MAGENTA housing and yellow steel tape pulled out a little"
+  },
+  "p26": {
+   "prompt": "a glass jar full of steel bolts and nuts with a MAGENTA screw lid"
+  },
+  "p27": {
+   "prompt": "a used 35 mm film camera, silver top and lens, with MAGENTA leatherette body"
+  },
+  "p28": {
+   "prompt": "a standing picture frame, frame painted MAGENTA, holding a small landscape photo of green hills"
+  },
+  "p29": {
+   "prompt": "a black 35 mm film canister standing beside its MAGENTA cardboard film box"
+  },
+  "p30": {
+   "prompt": "a folded woven wool scarf in MAGENTA with fringed ends"
+  },
+  "p31": {
+   "prompt": "a baseball cap in MAGENTA cotton twill"
+  },
+  "p32": {
+   "prompt": "a pair of ribbed socks in MAGENTA with cream toes and heels"
+  },
+  "p33": {
+   "prompt": "a stack of two paperback books with MAGENTA covers"
+  },
+  "p34": {
+   "prompt": "a lit candle in a MAGENTA tinted glass jar, soft warm flame"
+  },
+  "p35": {
+   "prompt": "an adjustable arm desk lamp with a MAGENTA shade and base and brass joints, glowing bulb"
+  },
+  "p36": {
+   "prompt": "a waxed cotton field jacket in MAGENTA with a brown corduroy collar, laid as if on an invisible hanger"
+  },
+  "p37": {
+   "prompt": "an open storm umbrella with a MAGENTA canopy and a curved wooden handle"
+  },
+  "p38": {
+   "prompt": "a pair of Chelsea rain boots in glossy MAGENTA rubber with dark elastic sides"
+  },
+  "p39": {
+   "prompt": "an unstructured linen blazer in MAGENTA with patch pockets, as if on an invisible hanger"
+  },
+  "p40": {
+   "prompt": "a ribbed knit top in MAGENTA with short sleeves, laid flat"
+  },
+  "p41": {
+   "prompt": "a pair of pleated tapered trousers in MAGENTA, laid flat"
+  },
+  "p42": {
+   "prompt": "a step-through city bicycle with a MAGENTA frame, brown saddle, rear rack, full side view"
+  },
+  "p43": {
+   "prompt": "a rounded cycling commuter helmet in MAGENTA with a black chin strap"
+  },
+  "p44": {
+   "prompt": "a roll-top bicycle pannier bag in MAGENTA with black buckles and rack hooks"
+  },
+  "p45": {
+   "prompt": "a flat digital kitchen scale with a MAGENTA housing, a steel plate and a small blank dark display"
+  },
+  "p46": {
+   "prompt": "a round cane bread proofing basket with a cream linen liner that has a MAGENTA trim, holding a dough ball"
+  },
+  "p47": {
+   "prompt": "a serrated bread knife with a MAGENTA handle, lying diagonally in front of a small crusty loaf"
+  },
+  "p48": {
+   "prompt": "a weekender duffel bag in MAGENTA canvas with brown leather handles"
+  },
+  "p49": {
+   "prompt": "a softly folded travel wrap shawl in MAGENTA brushed weave"
+  },
+  "p50": {
+   "prompt": "a slim steel travel flask with a MAGENTA body and a steel screw cap"
+  },
+  "p51": {
+   "prompt": "a short sleeved pique polo shirt in MAGENTA with a two button collar, laid flat"
+  },
+  "p52": {
+   "prompt": "a pair of tennis court shorts in MAGENTA with a white side stripe, laid flat"
+  },
+  "p53": {
+   "prompt": "a pair of low-top canvas court shoes in MAGENTA with white rubber soles and white laces"
+  },
+  "p54": {
+   "prompt": "a belt-drive turntable with a black record and tonearm on a MAGENTA plinth"
+  },
+  "p55": {
+   "prompt": "a record cleaning kit: a carbon brush with a MAGENTA handle beside a folded grey cloth and a black vinyl record"
+  },
+  "p56": {
+   "prompt": "one bookshelf speaker with a MAGENTA cabinet and black drivers"
+  },
+  "p57": {
+   "prompt": "an open hinged pencil tin in MAGENTA holding six grey graphite pencils"
+  },
+  "p58": {
+   "prompt": "a small A6 pocket sketch pad with a plain MAGENTA cover and an elastic band"
+  },
+  "p59": {
+   "prompt": "an unrolled canvas tool roll in MAGENTA with brushes and pencils in stitched pockets and tie strings"
+  },
+  "p60": {
+   "prompt": "a day hiking backpack in MAGENTA with black straps and a side bottle pocket"
+  },
+  "p61": {
+   "prompt": "a clear baseplate compass with a red needle and a MAGENTA lanyard"
+  },
+  "p62": {
+   "prompt": "a five-panel trail cap in MAGENTA with a flat brim and rear buckle"
+  },
+  "p63": {
+   "prompt": "an uncapped fountain pen with a MAGENTA barrel and a gold and steel nib, lying diagonally"
+  },
+  "p64": {
+   "prompt": "a hardback dot-grid journal with a plain MAGENTA cover and a ribbon, slightly open"
+  },
+  "p65": {
+   "prompt": "a two tier desk letter tray in MAGENTA metal holding white paper"
+  },
+  "p66": {
+   "prompt": "a worn 35 mm slide film canister beside its faded MAGENTA film box and two cardboard slides"
+  },
+  "p67": {
+   "prompt": "an antique brass rangefinder camera with MAGENTA leatherette grip"
+  },
+  "p68": {
+   "prompt": "a small photographer's contact sheet loupe with a MAGENTA housing and thick glass, standing on a strip of film negatives"
+  },
+  "p69": {
+   "prompt": "a bouquet of ranunculus flowers in cream, peach and yellow wrapped in MAGENTA paper"
+  },
+  "p70": {
+   "prompt": "a hand-thrown narrow-neck stoneware bud vase glazed MAGENTA holding one small white flower stem"
+  },
+  "p71": {
+   "prompt": "a pair of florist snips with MAGENTA grips and steel blades"
+  },
+  "p72": {
+   "prompt": "a vinyl record sliding out of a plain MAGENTA sleeve"
+  },
+  "p73": {
+   "prompt": "a compact phono preamp box with a MAGENTA faceplate, one silver knob, switches and rear sockets"
+  },
+  "p74": {
+   "prompt": "a small stylus cleaning brush with a MAGENTA handle and short white bristles"
+  },
+  "p75": {
+   "prompt": "a round-cornered tea tin in MAGENTA with loose green sencha leaves spilled in front"
+  },
+  "p76": {
+   "prompt": "a Japanese side-handle teapot, kyusu, glazed MAGENTA with a wooden lid knob"
+  },
+  "p77": {
+   "prompt": "a carved bamboo tea scoop with green tea resting on a MAGENTA folded paper sleeve"
+  },
+  "p78": {
+   "prompt": "a gold dress wristwatch with a cream dial, small seconds dial and a MAGENTA leather strap"
+  },
+  "p79": {
+   "prompt": "a watchmaker's eye loupe with a MAGENTA housing and polished lens"
+  },
+  "p80": {
+   "prompt": "a slim watchmaker's spring bar tool with a MAGENTA knurled grip and a fine forked steel tip, beside two tiny steel pins"
+  },
+  "p81": {
+   "prompt": "an unframed art print of an abstract transit map with blue, green and orange lines and a wide MAGENTA border"
+  },
+  "p82": {
+   "prompt": "a brass map divider with needle points lying on its open MAGENTA lined case"
+  },
+  "p83": {
+   "prompt": "a long cylindrical map tube in MAGENTA with brown end caps and a strap, a rolled old map peeking out"
+  },
+  "p84": {
+   "prompt": "an open portable watercolor studio case in MAGENTA with a paint palette, brushes and a spiral sketchbook fitted inside"
+  },
+  "p85": {
+   "prompt": "an open wooden tray kit holding a gooseneck kettle, a bag of coffee beans and a mug, all trimmed in MAGENTA"
+  },
+  "p86": {
+   "prompt": "a half unrolled MAGENTA drawing roll with a pencil tin and a small sketch pad tucked in it"
+  },
+  "p87": {
+   "prompt": "an open MAGENTA weekender case lined in cream holding a vintage pocket radio and headphones"
+  },
+  "p88": {
+   "prompt": "a large wooden framed abstract transit map with a MAGENTA mat border and a small pencil sketch beside it"
+  },
+  "p89": {
+   "prompt": "a bamboo tray tea service with a side-handle teapot, a tea tin and two cups glazed MAGENTA"
+  },
+  "p90": {
+   "prompt": "a grand open travelling artist's trunk in MAGENTA with brass corners, drawers of brushes, paints and pencils"
+  },
+  "p91": {
+   "prompt": "a mid-century wooden listening console cabinet with a turntable on top, amplifier dials, headphones and MAGENTA speaker cloth"
+  },
+  "p92": {
+   "prompt": "a museum display case with a framed antique map, brass dividers and a rolled map on a MAGENTA velvet lining"
+  },
+  "coin": {
+   "prompt": "one shiny gold coin with a plain star on it, no magenta"
+  },
+  "trophy": {
+   "prompt": "a grand gold trophy cup with laurel handles on a wooden base, no magenta"
+  },
+  "lock": {
+   "prompt": "a sturdy brass padlock, closed, no magenta"
+  },
+  "bolt": {
+   "prompt": "a bold golden yellow lightning bolt, no magenta"
+  },
+  "star": {
+   "prompt": "a gold and dark green enamel star badge, no magenta"
+  },
+  "gavel": {
+   "prompt": "a polished wooden auction gavel on its round block, no magenta"
+  }
+ }
+}

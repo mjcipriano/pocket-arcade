@@ -1,0 +1,28 @@
+{
+ "out": "../site/games/spending-all-my-money/art/scenes",
+ "style": "premium cosy vintage-market game art, hand-painted storybook gouache, rich warm detail, soft directional light, deep green, cream and brass palette, no people",
+ "defaults": {
+  "size": [
+   1200,
+   360
+  ],
+  "transparent": false
+ },
+ "images": {
+  "event0": {
+   "prompt": "a vintage street market during a jazz night: a lamplit street market with a tiny bandstand, a double bass, a saxophone on a chair and strings of lights. Wide panorama that will be cropped to a thin 10:3 strip: keep everything important in the middle half of the height, focal subject on the right, calm darker area on the left for white text"
+  },
+  "event1": {
+   "prompt": "a vintage street market during a rainy afternoon: market awnings dripping, umbrellas on a stall, glossy wet cobbles with reflections. Wide panorama that will be cropped to a thin 10:3 strip: keep everything important in the middle half of the height, focal subject on the right, calm darker area on the left for white text"
+  },
+  "event2": {
+   "prompt": "a vintage street market during a moving sale: a removal van with its doors open and folding chairs, desk lamps and boxes on the pavement. Wide panorama that will be cropped to a thin 10:3 strip: keep everything important in the middle half of the height, focal subject on the right, calm darker area on the left for white text"
+  },
+  "event3": {
+   "prompt": "a vintage street market during a gallery walk: open gallery doors at dusk, framed photographs on easels along the street. Wide panorama that will be cropped to a thin 10:3 strip: keep everything important in the middle half of the height, focal subject on the right, calm darker area on the left for white text"
+  },
+  "event4": {
+   "prompt": "a vintage street market during a kitchen swap: a long market table with copper pans, bread, bowls, scales and wooden spoons. Wide panorama that will be cropped to a thin 10:3 strip: keep everything important in the middle half of the height, focal subject on the right, calm darker area on the left for white text"
+  }
+ }
+}
