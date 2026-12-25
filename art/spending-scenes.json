@@ -1,0 +1,62 @@
+{
+ "out": "../site/games/spending-all-my-money/art/scenes",
+ "sheet": true,
+ "style": "premium cosy vintage-market game art, hand-painted storybook gouache, rich warm detail, soft directional light, deep green, cream and brass palette, no people",
+ "defaults": {
+  "size": [
+   720,
+   360
+  ],
+  "transparent": false
+ },
+ "images": {
+  "tier0": {
+   "prompt": "one old brown leather suitcase open on a bed in a small attic room, a few folded clothes. It will be cropped to a 2:1 strip, so keep everything important in the middle half of the height"
+  },
+  "tier1": {
+   "prompt": "a neat walk-in closet with wooden shelves, hanging clothes and hat boxes. It will be cropped to a 2:1 strip, so keep everything important in the middle half of the height"
+  },
+  "tier2": {
+   "prompt": "a tidy home garage with pegboard tools, shelves of crates and a bicycle. It will be cropped to a 2:1 strip, so keep everything important in the middle half of the height"
+  },
+  "tier3": {
+   "prompt": "a brick warehouse with rows of wooden pallet racks and a hand truck. It will be cropped to a 2:1 strip, so keep everything important in the middle half of the height"
+  },
+  "tier4": {
+   "prompt": "a railway freight depot with an open goods wagon, crates and a platform lamp. It will be cropped to a 2:1 strip, so keep everything important in the middle half of the height"
+  },
+  "tier5": {
+   "prompt": "a vast bright distribution hall with tall racks, a conveyor and a forklift. It will be cropped to a 2:1 strip, so keep everything important in the middle half of the height"
+  },
+  "tier6": {
+   "prompt": "a grand underground bonded vault with a huge round brass door standing open on shelves of treasures. It will be cropped to a 2:1 strip, so keep everything important in the middle half of the height"
+  },
+  "tier7": {
+   "prompt": "the great hall of a collector’s country estate, display cabinets, paintings, a chandelier and a sweeping staircase. It will be cropped to a 2:1 strip, so keep everything important in the middle half of the height"
+  },
+  "auction": {
+   "prompt": "a small village auction room with a wooden podium, a gavel, rows of chairs and a draped lot under a spotlight. It will be cropped to a 2:1 strip, so keep everything important in the middle half of the height"
+  },
+  "locker": {
+   "prompt": "a storage locker corridor with one rolling door half raised, boxes glimpsed in the dark behind it. It will be cropped to a 2:1 strip, so keep everything important in the middle half of the height"
+  },
+  "open": {
+   "prompt": "the inside of an open storage locker, bare concrete floor and metal walls with cardboard boxes pushed to both sides, empty clear space in the middle. It will be cropped to a 2:1 strip, so keep everything important in the middle half of the height"
+  },
+  "maker": {
+   "prompt": "a sunlit maker workshop bench with clamps, leather, wood pieces, a sewing machine and half built cases. It will be cropped to a 2:1 strip, so keep everything important in the middle half of the height"
+  },
+  "color": {
+   "prompt": "a colour studio table with pots of bright paint, dye vats, hanging dyed cloth and brushes. It will be cropped to a 2:1 strip, so keep everything important in the middle half of the height"
+  },
+  "bench": {
+   "prompt": "a restoration workbench under a lamp with tiny gears, a magnifier, screwdrivers and an opened radio. It will be cropped to a 2:1 strip, so keep everything important in the middle half of the height"
+  },
+  "garage": {
+   "prompt": "evening view of a proud first garage with its door open and golden light spilling over neatly stacked vintage finds, an old suitcase in front. It will be cropped to a 2:1 strip, so keep everything important in the middle half of the height"
+  },
+  "estate": {
+   "prompt": "a collector’s country estate at golden sunset with banners, lanterns and fireworks above a garden full of market stalls. It will be cropped to a 2:1 strip, so keep everything important in the middle half of the height"
+  }
+ }
+}

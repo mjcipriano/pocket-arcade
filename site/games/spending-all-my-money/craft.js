@@ -36,14 +36,14 @@ function craftSubmit(i,pieces,estimate){
 }
 function goPattern(id){if(!unlocked('maker'))return lockedNote('maker');tab('town');showPattern(id-craftStart)}
 function showPattern(i){
- const r=patterns[i],body=$('craftBody'),dialog=$('craftDialog');body.replaceChildren();$('craftTitle').textContent=r.icon+' '+r.name;
+ const r=patterns[i],body=$('craftBody'),dialog=$('craftDialog');body.replaceChildren();$('craftTitle').textContent=r.name;$('craftPic').replaceChildren(pic(craftStart+i,null));
  appendText(body,'p',r.spec+' '+(r.level===5?'Archive':'Rare')+' · '+r.slots+' storage slot'+(r.slots===1?'':'s')+'. The first ingredient sets the finished color.');
  const unlocked=state.made.length>=r.level;
  if(!unlocked)appendText(body,'p','Unlocks after making '+r.level+' different recipes ('+state.made.length+' made).');
  const choices=[];
  for(const req of r.needs){
   const options=state.bag.filter(x=>craftMatches(x,req)).sort((a,b)=>resale(a).value-resale(b).value);
-  const label=appendText(body,'label',requirement(req));label.className='craftIngredient';
+  const label=appendText(body,'label',requirement(req));label.className='craftIngredient';label.prepend(picWanted(req));
   const select=document.createElement('select');label.append(select);
   if(!options.length){select.add(new Option('Missing eligible copy',''));select.disabled=true;
    action(body,req.id>=craftStart?'View ingredient recipe':'Find '+rows[req.id][1],()=>{if(req.id>=craftStart)return showPattern(req.id-craftStart);dialog.close();jumpTo(req.id)});
@@ -67,5 +67,5 @@ function paintCraft(){
  const box=$('patterns');box.replaceChildren();
  $('craftCount').textContent='Maker workshop · '+state.made.length+'/'+patterns.length+' recipes made';
  patterns.forEach((r,i)=>{const count=r.needs.filter(req=>state.bag.some(x=>craftMatches(x,req))).length;
- const b=action(box,r.icon+' '+r.name,()=>showPattern(i));appendText(b,'small',state.made.length<r.level?'Unlock at '+r.level+' recipes':(state.made.includes(craftStart+i)?'✓ Made · ':'')+count+'/3 ingredients · $'+r.fee);});
+ const b=action(box,r.name,()=>showPattern(i));b.prepend(pic(craftStart+i,null));appendText(b,'small',state.made.length<r.level?'Unlock at '+r.level+' recipes':(state.made.includes(craftStart+i)?'✓ Made · ':'')+count+'/3 ingredients · $'+r.fee);});
 }

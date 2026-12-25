@@ -63,7 +63,7 @@ function toggleTrophy(x){
 function trophyUI(){
  const box=$('trophies');box.replaceChildren();const shown=state.bag.filter(x=>x.trophy);
  if(!shown.length)appendText(box,'small','Open a stored item to display it here. Displayed pieces are protected from sales and still use storage.');
- for(const x of shown){const el=appendText(box,'article','');appendText(el,'strong',rows[x.id][0]+' '+itemName(x));
+ for(const x of shown){const el=appendText(box,'article','');el.append(picOf(x));appendText(el,'strong',itemName(x));
  appendText(el,'small',(x.edition?'Delivery '+x.edition:'Original issue')+' · Paid $'+x.paid+' · Current offer $'+netOffer(x).value);action(el,'Return to storage',()=>toggleTrophy(x))}
 }
 function roll(salt,max){const v=lot(salt,state.delivery,state.seed);return (v.color*17+v.grade*31+Math.imul(state.delivery+1,salt))%max}
@@ -134,7 +134,7 @@ function auctionTick(now){
 }
 function paintAuction(){
  const a=auctionInfo(),sale=state.auction,live=Boolean(sale.live)&&!sale.closed,mine=sale.leader==='You',next=auctionNext(a,sale);
- $('auctionName').textContent=rows[a.id][0]+' '+itemName({id:a.id,...variant(a.id)});
+ const lotKey=a.id+'/'+state.delivery;if($('auctionPic').dataset.lot!==lotKey){$('auctionPic').dataset.lot=lotKey;$('auctionPic').replaceChildren(pic(a.id,variant(a.id).color))}$('auctionName').textContent=itemName({id:a.id,...variant(a.id)});
  $('auctionInfo').textContent='Retail $'+regular(a.id)+' · resells for $'+resale({id:a.id,grade:variant(a.id).grade,retail:regular(a.id),boughtAt:Date.now()}).value+' · '+size(a.id)+' slot'+(size(a.id)>1?'s':'')+'. '+a.rivals.map(r=>r.name+' collects '+r.taste.toLowerCase()).join(' · ')+'.';
  const left=live?Math.max(0,sale.endsAt-Date.now()):0;
  $('auctionClock').hidden=!live;$('auctionClock').className=left<=3000?'twice':left<=6000?'once':'';
@@ -147,7 +147,7 @@ function paintAuction(){
  $('bid').disabled=Boolean(sale.closed)||(live&&mine);$('pass').disabled=Boolean(sale.closed);
  $('bid').textContent=sale.closed?'Lot closed':!live?'Open bidding · from $'+a.start:mine?'You lead at $'+sale.price:'Bid $'+next+(short?' · short':'');
  $('pass').textContent=live?'Walk away':'Pass on lot';
- const stamp=$('auctionStamp');stamp.hidden=!sale.closed;stamp.textContent=sale.playerWon?'🔨 Sold · yours':sale.price&&sale.leader?'🔨 Sold':'Passed';stamp.className=sale.playerWon?'won':'';
+ const stamp=$('auctionStamp');stamp.hidden=!sale.closed;stamp.textContent=sale.playerWon?'Sold · yours':sale.price&&sale.leader?'Sold':'Passed';stamp.className=sale.playerWon?'won':'';
 }
 const lockers=[
  {hint:'Record sleeves and a coiled audio cable',common:[10,55,9],prize:54},
@@ -182,14 +182,14 @@ function repair(x){
  $('repairFeedback').textContent='Parts fitted. You can resume later at no extra cost.';task();dialog.showModal();
 }
 function paintDistrict(){
- const e=townEvent();$('townEvent').textContent=e[0]+' · '+e[1]+' until '+localTime((boardSlot()+1)*boardInterval);
+ const e=townEvent();scene($('eventScene'),'event'+townEvents.indexOf(e));$('townEvent').textContent=e[0]+' · '+e[1]+' until '+localTime((boardSlot()+1)*boardInterval);
  paintAuction();
- const l=lockerInfo();$('lockerArt').textContent=state.lockerOpened?l.ids.map(id=>rows[id][0]).join('  '):['💿  📦','📸  📦','🥣  📦','🗺️  📦'][roll(13,lockers.length)];$('lockerInfo').textContent=state.lockerOpened?'Unpacked: '+l.ids.map(id=>rows[id][1]).join(', '):l.hint+'. Three pieces · '+l.slots+' slots.';
+ const l=lockerInfo();scene($('lockerArt'),state.lockerOpened?'open':'locker');$('lockerArt').replaceChildren(...state.lockerOpened?l.ids.map(id=>pic(id,variant(id).color)):[]);$('lockerInfo').textContent=state.lockerOpened?'Unpacked: '+l.ids.map(id=>rows[id][1]).join(', '):l.hint+'. Three pieces · '+l.slots+' slots.';
  $('takeLocker').disabled=state.lockerOpened;$('takeLocker').textContent=state.lockerOpened?'Locker collected':'Buy sealed locker · $'+l.price;
  const bench=$('bench');bench.replaceChildren();
  const broken=state.bag.filter(x=>x.fault);
  if(!broken.length)appendText(bench,'small','Look for as-is items in the shop. Their reviews reveal the fault.');
- for(const x of broken){const el=appendText(bench,'article','');appendText(el,'strong',itemName(x));appendText(el,'small',workshop[x.id][0]+' · As-is offer $'+resale(x).value+' · Restored offer $'+resale({...x,fault:false,restored:true}).value);
+ for(const x of broken){const el=appendText(bench,'article','');el.append(picOf(x));appendText(el,'strong',itemName(x));appendText(el,'small',workshop[x.id][0]+' · As-is offer $'+resale(x).value+' · Restored offer $'+resale({...x,fault:false,restored:true}).value);
  action(el,x.parts?'Resume repair':'Fit '+workshop[x.id][2]+' · $'+partsCost(x),()=>repair(x))}
  wishlistUI();trophyUI();paintNeighborhood();paintCraft();paintColors();paintConsignments();
 }

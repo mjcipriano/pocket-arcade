@@ -69,7 +69,7 @@ function withdrawLot(listing){
 function paintConsignments(){
  const h=state.consignments,box=$('listedLots');box.replaceChildren();$('consignCount').textContent='Your auction lots · '+h.lots.length+'/'+consignmentLimit;
  if(!h.lots.length)appendText(box,'small','Inspect an item in Storage and choose Put up for auction.');
- for(const l of h.lots){const row=appendText(box,'article','');appendText(row,'strong',itemName(l.item));appendText(row,'small','Appraised $'+l.appraisal+' · $'+l.fee+' listing paid');action(row,'Withdraw · forfeit fee',()=>withdrawLot(l))}
+ for(const l of h.lots){const row=appendText(box,'article','');row.append(picOf(l.item));appendText(row,'strong',itemName(l.item));appendText(row,'small','Appraised $'+l.appraisal+' · $'+l.fee+' listing paid');action(row,'Withdraw · forfeit fee',()=>withdrawLot(l))}
  $('closeRound').disabled=!h.lots.length;
  const log=$('consignLog');log.replaceChildren();for(const round of h.history){appendText(log,'strong','Delivery '+round.round);for(const receipt of round.receipts)appendText(log,'p',receipt)}
 }

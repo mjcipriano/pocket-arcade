@@ -105,7 +105,8 @@ function promiseNeighbor(r,cycle){
  if(!state.village.people.includes(r)||r.cycle!==cycle||r.sold||r.promised)return;
  r.promised=true;remember(r,'You promised to bring '+requestNoun(need(r).item),0);save();paintNeighborhood();
 }
-function portrait(id){
+// Drawn stand-in for the painted portraits in art.js.
+function sketch(id){
  const canvas=document.createElement('canvas');canvas.width=canvas.height=32;canvas.className='residentFace';canvas.setAttribute('aria-hidden','true');
  const c=canvas.getContext?.('2d');if(!c)return canvas;
  const pick=(n,palette)=>palette[neighborRoll(id,n,palette.length)];
@@ -140,8 +141,9 @@ function paintNeighborhood(){
  if(!all.length)appendText(box,'small','Nobody has moved away yet.');
  for(const r of all.slice(directoryPage*5,directoryPage*5+5)){
   const {p,item}=need(r),b=action(box,'',()=>{profileId=r.id;paintProfile(r);$('neighborDialog').showModal()});b.className='neighborCard';
-  b.append(portrait(r.id));const copy=appendText(b,'span','');appendText(copy,'strong',p.name);
+  b.append(portrait(r));const wants=pic(item,p.color);const copy=appendText(b,'span','');appendText(copy,'strong',p.name);
   appendText(copy,'small',trustLabel(r.trust)+' · '+(r.left!=null?'Former resident':r.sold?'Request filled':(r.promised?'Promised: ':'Wants ')+rows[item][1]));
+  if(!r.sold&&r.left==null)b.append(wants);
   if(!directoryPast&&canFill(r)){b.classList.add('canFill');appendText(copy,'em','✓ You can fill this now')}
  }
  const nav=$('directoryPages');nav.replaceChildren();if(pages>1){action(nav,'Previous',()=>{directoryPage--;paintNeighborhood()}).disabled=directoryPage===0;appendText(nav,'small',(directoryPage+1)+' / '+pages);action(nav,'Next',()=>{directoryPage++;paintNeighborhood()}).disabled=directoryPage===pages-1}
@@ -149,7 +151,7 @@ function paintNeighborhood(){
 }
 function paintProfile(r){
  const {p,item,dept}=need(r),v=state.village,body=$('profileBody'),away=r.left!=null;
- $('profilePic').replaceChildren(portrait(r.id));$('neighborName').textContent=p.name;
+ $('profilePic').replaceChildren(portrait(r));$('neighborName').textContent=p.name;
  $('neighborBio').textContent=trades[p.job][0]+' · '+street(r.id)+' · '+(away?'Moved away':'Resident since turn '+(r.since+1));
  body.replaceChildren();appendText(body,'strong',trustLabel(r.trust)+' · '+r.trust+' trust');
  appendText(body,'p','Likes '+departments[dept].toLowerCase()+' and '+dyeNames[p.color]+'. '+dispositions[p.trait].join(' · '));
@@ -167,7 +169,7 @@ function paintProfile(r){
    const pieces=state.bag.filter(x=>!x.trophy&&x.id===item).sort((a,b)=>Number(Boolean(preciousNote(a)))-Number(Boolean(preciousNote(b))));
    if(!pieces.length)action(body,'Find '+rows[item][1]+' in Shop',()=>{$('neighborDialog').close();jumpTo(item)});
    for(const x of pieces){
-    const card=appendText(body,'div','');card.className='localSale';appendText(card,'strong',itemName(x));
+    const card=appendText(body,'div','');card.className='localSale';card.append(picOf(x));appendText(card,'strong',itemName(x));
     appendText(card,'small','Paid $'+x.paid+(x.parts?' + $'+x.parts+' parts':'')+' · '+(x.fault?'Broken':x.restored?'Restored':'Working'));
     const guard=preciousNote(x);if(guard)appendText(card,'small','⚠ Guarded copy: '+guard+'.');
     for(const disclose of x.fault?[true,false]:[true]){

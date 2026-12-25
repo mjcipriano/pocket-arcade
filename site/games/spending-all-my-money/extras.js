@@ -77,7 +77,7 @@ function saleInfo(now=Date.now()){
 }
 function paintSale(now){
  const s=saleInfo(now),b=$('saleBanner');
- const text=s.open?'⚡ Flash sale −'+saleCut*100+'% · '+s.ids.map(i=>rows[i][1]).join(' · ')+' · '+s.seconds+'s left':'Next flash sale in '+s.seconds+'s · three finds at half price';
+ const text=s.open?'Flash sale −'+saleCut*100+'% · '+s.ids.map(i=>rows[i][1]).join(' · ')+' · '+s.seconds+'s left':'Next flash sale in '+s.seconds+'s · three finds at half price';
  if(b.textContent!==text)b.textContent=text;const live=b.classList.contains('live');if(live!==s.open)b.className=s.open?'live enter':'';
 }
 
@@ -139,7 +139,7 @@ function openOrder(){
  if(!lists.every(list=>list.length)){if(state.ready)deliverOrder(null);return}
  $('orderTitle').textContent=a.name;body.replaceChildren();
  const selects=lists.map((options,j)=>{
-  const r=a.needs[j],label=appendText(body,'label',rows[r.id][0]+' '+rows[r.id][1]+(options.length>1?' · '+options.length+' copies':''));label.className='craftIngredient';
+  const r=a.needs[j],label=appendText(body,'label',rows[r.id][1]+(options.length>1?' · '+options.length+' copies':''));label.className='craftIngredient';label.prepend(picWanted(r));
   const select=document.createElement('select');label.append(select);
   // Ordinary copies sort first. If every copy is guarded, nothing is pre-selected: the player has to pick one.
   if(preciousNote(options[0]))select.add(new Option('Only guarded copies · choose one to hand over',''));
@@ -179,12 +179,12 @@ function syncUnlocks(){
 }
 function paintLocks(){
  const box=$('townLocked');box.replaceChildren();
- for(const p of townPanels){const open=unlocked(p.key),el=$(p.el);if(open&&el.hidden&&booted)el.classList.add('reveal');el.hidden=!open;if(!open){const row=appendText(box,'p','🔒 '+p.name+' ');appendText(row,'small',unlockHint(p))}}
+ for(const p of townPanels){const open=unlocked(p.key),el=$(p.el);if(open&&el.hidden&&booted)el.classList.add('reveal');el.hidden=!open;if(!open){const row=appendText(box,'p',p.name+' ');row.prepend(glyph('lock'));appendText(row,'small',unlockHint(p))}}
 }
 
 // First-run checklist.
 const guideSteps=[
- ['Buy a flash-sale item','Tap the ⚡ banner in the Shop: three finds at half price for 60 seconds, every 90. At half price a quick resale about breaks even, and anyone who wants the item pays you a profit.',()=>state.guide.sale,()=>{$('search').value='';$('department').value='sale';catalog();tab(false)}],
+ ['Buy a flash-sale item','Tap the yellow flash sale banner in the Shop: three finds at half price for 60 seconds, every 90. At half price a quick resale about breaks even, and anyone who wants the item pays you a profit.',()=>state.guide.sale,()=>{$('search').value='';$('department').value='sale';catalog();tab(false)}],
  ['Fill an order','Shop cards show who wants what. A buyer in Collections pays about $100 over shelf price for three items (one order per delivery), and neighbors in Town pay more than the shelf price for one.',()=>state.guide.order||state.order>0,()=>tab('album')],
  ['Claim a set','Hold all three pieces of a collection at once, claim its cash in Collections, then sell the pieces or keep them for a buyer.',()=>state.rewarded.length>0,()=>tab('album')],
  ['Upgrade storage',()=>'Trade the suitcase for a '+tiers[1][1]+'-slot closet in Storage for $'+tiers[1][2]+'. It opens the wishlist, live auction and workbench in Town.',()=>state.tier>0,()=>tab(true)]
@@ -215,7 +215,7 @@ function celebrate(title,detail,sound='level'){
 function netWorth(now=Date.now()){return state.cash+state.bag.reduce((n,x)=>n+resale(x,now).value,0)+state.consignments.lots.reduce((n,l)=>n+resale(l.item,now).value,0)}
 function showEnding(win){
  const worth=netWorth();
- $('endingArt').textContent=win?'🏆':'🧳 → 🚪 → 🏠';$('endingArt').className=win?'win':'';
+ scene($('endingArt'),win?'estate':'garage');$('endingArt').replaceChildren(...win?[glyph('trophy')]:[]);$('endingArt').className=win?'win':'';
  $('endingKicker').textContent=win?'THE WHOLE MARKET':'MILESTONE';
  $('endingTitle').textContent=win?'Every album complete, and an estate to keep it in':'You traded up to a garage!';
  $('endingText').textContent=win?'You started with $80 and one suitcase. Final score: '+money(worth)+' net worth. The market stays open for as long as you like.':'One suitcase became forty slots of your own. The locker, color studio and your own auction lots are now open in Town. Next: fill every album and reach the '+tiers[tiers.length-1][0]+'.';
@@ -248,7 +248,7 @@ function coins(){
  if(tapX==null||calm()||!document.body.animate||document.querySelector('dialog[open]'))return;
  const w=$('wallet').getBoundingClientRect(),dx=w.left+w.width/2-tapX,dy=w.top+w.height/2-tapY;
  for(let i=0;i<5;i++){
-  const c=document.createElement('span');c.className='parcel coin';c.textContent='🪙';c.setAttribute('aria-hidden','true');c.style.left=(tapX-11)+'px';c.style.top=(tapY-11)+'px';document.body.append(c);
+  const c=document.createElement('span');c.className='parcel coin';c.append(glyph('coin'));c.setAttribute('aria-hidden','true');c.style.left=(tapX-11)+'px';c.style.top=(tapY-11)+'px';document.body.append(c);
   const a=c.animate([{transform:'translate('+(i*10-20)+'px,'+(i%2?-12:4)+'px) scale(1)',opacity:1},{transform:'translate('+dx+'px,'+dy+'px) scale(.55)',opacity:.4}],{duration:300,delay:i*20,easing:'ease-in',fill:'backwards'});
   a.onfinish=a.oncancel=()=>c.remove();
  }
