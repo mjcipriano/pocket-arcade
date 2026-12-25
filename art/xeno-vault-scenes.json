@@ -1,0 +1,33 @@
+{
+ "out": "../site/games/xeno-vault/scenes",
+ "style": "premium mobile game environment art, polished 3D cartoon render, glossy materials, dramatic rim light, rich saturated colour, deep dark space tones. Very wide panorama that will be cropped to a thin 4:1 strip, so keep everything important inside the middle 40 percent of the height. The focal object sits left of centre; the right half is calm, dark open space where white text will be placed",
+ "defaults": {
+  "size": [
+   1320,
+   330
+  ],
+  "transparent": false
+ },
+ "images": {
+  "sector0": {
+   "prompt": "Outer orbit: a peach and rose ringed gas giant on the left, low jagged indigo alien mountains along the bottom, violet-blue starry sky with a faint nebula"
+  },
+  "sector1": {
+   "prompt": "the Ember Belt: a cracked molten orange planet on the left with a sweeping belt of glowing ember asteroids trailing to the right through dark maroon and burnt-orange dust"
+  },
+  "sector2": {
+   "prompt": "the Glass Nebula: a cluster of huge translucent teal and mint crystal shards floating on the left like a glass planet, refracting light into soft aqua and violet nebula clouds"
+  },
+  "sector3": {
+   "prompt": "the Vault Gate: a colossal round golden alien vault door floating in space on the left, ornate rings and a glowing cream seam of light, dark navy space with drifting golden motes"
+  },
+  "scout": {
+   "prompt": "a small sleek alien explorer spaceship, pearl white and teal hull with a glowing cyan cockpit and a short bright engine flame, side view flying to the right",
+   "size": [
+    160,
+    110
+   ],
+   "transparent": true
+  }
+ }
+}

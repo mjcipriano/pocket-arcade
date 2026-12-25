@@ -18,3 +18,22 @@ button{min-height:44px}#guide{width:44px}
 .stars{animation:stars .5s ease-out}
 @keyframes stars{from{transform:scale(.8);opacity:0}60%{transform:scale(1.06)}}
 @media(prefers-reduced-motion:reduce){.gain{display:none}.coach .tile.move,.stars{animation:none}}
+
+/* Painted charts */
+#banner{position:relative;isolation:isolate;overflow:hidden;align-items:flex-end;min-height:clamp(96px,27vw,132px);padding:10px 12px;border-radius:14px;border:2px solid #a7976c;background:linear-gradient(90deg,#0a2229d9,#0a222966 48%,#0a222900 75%),linear-gradient(0deg,#0a2229b0,#0a222900 60%),var(--cove) 50%/cover,#17424d}
+#banner h1{text-shadow:0 2px 6px #06181ddd}#banner small{color:#e4f3ea;text-shadow:0 1px 3px #06181d}#banner .tools{align-self:flex-start}#banner button{background:#102f37d9}
+.chart{padding:5px;background:linear-gradient(145deg,#8a6a3e,#5e4526);border-color:#c9ac70;box-shadow:0 8px 20px -10px #000c,inset 0 0 0 1px #3a2a16}
+#board{gap:0;background:#1b5260 50%/cover;background-blend-mode:screen;border-radius:7px;overflow:hidden}
+.tile,.tile.rock,.tile.harbor,.tile.shallow,.tile.boat,.tile.current,.tile.whirl,.tile.fog{background:none;border:0;border-radius:0;box-shadow:inset 0 0 0 .5px #ffffff2b;display:grid;place-items:center;overflow:visible}
+.tile:disabled{color:inherit}.tile .piece{width:88%;height:94%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 3px 3px #04141a99)}
+.tile .piece.shallows,.tile .piece.whirl,.tile .piece.fog{width:100%;height:100%;filter:none}.tile .piece.empty{width:46%;opacity:.7}.tile .piece.current{width:78%;filter:none;opacity:.92}
+.tile.move{outline:0;box-shadow:inset 0 0 0 2.5px #ffdf96;background:#ffe7a626;border-radius:9px}.tile.move:hover{background:#ffe7a64d}
+.tile.boat .piece{width:100%;height:112%;margin-top:-12%}.tile.boat[data-under]{background:radial-gradient(closest-side,#ffe9b055,#ffe9b000)}
+.tile .count{position:absolute;left:4px;top:3px;min-width:19px;height:19px;padding:0 4px;border-radius:10px;font:800 13px/19px system-ui,sans-serif;text-align:center;background:#fff4d2;color:#4a2f12;box-shadow:0 1px 3px #0008}
+.tile i{right:4px;bottom:3px;padding:1px 4px;border-radius:6px;font-size:11px;background:#0b272fd9;color:#ffe9b0;opacity:1}.tile i.risk{color:#ffb3a3}
+.coach .tile.move{animation-name:coachglow}@keyframes coachglow{50%{background:#ffe7a666;box-shadow:inset 0 0 0 3px #fff}}
+.key span{display:inline-flex;align-items:center;gap:3px}.key .piece{width:22px;height:22px;object-fit:contain}#extraKey{flex-wrap:wrap;gap:4px 8px}
+#message{display:flex;align-items:center;gap:12px;border-radius:0 10px 10px 0}#prize:empty{display:none}#prize .piece{display:block;width:82px;height:82px;object-fit:contain;animation:stars .5s ease-out}
+@media(prefers-reduced-motion:reduce){.coach .tile.move,#prize .piece{animation:none}}
+.deckbar{display:flex;gap:6px;margin-top:10px}#modes{flex:1;margin:0}#modes button{padding-inline:6px}.tools button{padding-inline:8px;white-space:nowrap}
+#extraKey{display:contents}.key{gap:4px 9px}.tile.harbor{background:radial-gradient(closest-side,#ffe08acc,#ffe08a00)}

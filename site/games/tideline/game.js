@@ -1,5 +1,6 @@
 import {fx} from '../../shared/feedback.mjs';
 import {charts,chartAt,dailyChart,startRun,tiles,sail,canMove,canDock,cost,best,stars,neighbors} from './voyage.mjs';
+import {piece,sea,cove,lift} from './art.mjs';
 const $=id=>document.getElementById(id),key='pocket-arcade.tideline.v2';
 const today=()=>new Date().toISOString().slice(0,10);
 // The expedition slot keeps its original save shape; the daily chart has its own route.
@@ -65,23 +66,39 @@ function symbol(t,empty,hidden){
  if(!empty&&/\d/.test(t))return hidden?['● ?','Pearl bed hidden by fog','pearl fog']:['● '+t,t+' pearls','pearl'];
  return ['∿','Open water','water'];
 }
+// Which painted piece stands on a square. Reefs alternate so clusters do not look stamped.
+function pictured(t,n,empty,hidden){
+ if(t==='H')return 'harbor';if(t==='#')return n>>1&1?'reef':'reef2';if(t==='~')return 'shallows';if(t==='W')return 'whirl';
+ if(arrows[t])return 'current';if(!empty&&t==='B')return 'buoy';
+ if(/\d/.test(t))return empty?'empty':hidden?'fog':'pearl'+Math.max(2,Math.min(5,Number(t)));
+ return null;
+}
+const turn={'>':0,'v':90,'<':180,'^':270};
+for(const el of document.querySelectorAll('[data-piece]'))el.prepend(piece(el.dataset.piece));
 const starText=n=>'★'.repeat(n)+'☆'.repeat(3-n);
 function draw(){
  const c=chart(),map=tiles(c),s=slot(),won=run.phase==='landed',failed=run.phase==='stranded',leg=data.landed.length,max=best(c);
  const finale=!daily()&&leg===charts.length-1;
  $('name').textContent=c.name;$('leg').textContent=daily()?'Daily':String(leg+1);$('haul').textContent=run.pearls+' / '+c.quota;$('time').textContent=run.time;
- $('objective').textContent='Deliver '+c.quota+' pearls to ⚓ harbor. Gold haul: '+c.gold+'. Perfect: '+max+'.';
+ $('objective').textContent='Deliver '+c.quota+' pearls to the harbor. Gold haul: '+c.gold+'. Perfect: '+max+'.';
  for(const b of document.querySelectorAll('#modes button'))b.setAttribute('aria-pressed',b.dataset.mode===data.mode);
+ const water=daily()?new Date(data.daily.date).getUTCDate():leg;
+ $('board').style.backgroundImage=sea(water);$('board').style.backgroundColor=lift(water);$('banner').style.setProperty('--cove',cove(water));
  const legend=[];
- if(map.includes('#'))legend.push('▲ Reef');if(map.includes('~'))legend.push('≈ Shallows −2');if(map.includes('B'))legend.push('⚑ Buoy +3');
- if(/[<>^v]/.test(map))legend.push('→ Current');if(map.includes('W'))legend.push('◎ Whirlpool');if(c.fog?.length)legend.push('? Fog');
- $('extraKey').textContent=legend.join(' · ');
+ if(map.includes('#'))legend.push(['reef','Reef']);if(map.includes('~'))legend.push(['shallows','Shallows −2']);if(map.includes('B'))legend.push(['buoy','Buoy +3']);
+ if(/[<>^v]/.test(map))legend.push(['current','Current']);if(map.includes('W'))legend.push(['whirl','Whirlpool']);if(c.fog?.length)legend.push(['fog','Fog']);
+ $('extraKey').replaceChildren(...legend.map(([name,text])=>{const el=document.createElement('span');el.append(piece(name),text);return el}));
  // Fog lifts from any pearl bed next to a square the boat has visited.
  const near=new Set((run.seen??[]).flatMap(p=>[p,...neighbors(p)]));
  $('board').replaceChildren(...Array.from(map,(t,n)=>{
   const boat=n===run.pos,hidden=c.fog?.includes(n)&&!near.has(n),[mark,label,kind]=symbol(t,run.taken.includes(n),hidden),legal=canMove(c,run,n);
   const b=document.createElement('button');b.className='tile '+(boat?'boat':kind)+(legal?' move':'');b.disabled=!legal;
-  b.textContent=boat?'⛵':mark;
+  const name=pictured(t,n,run.taken.includes(n),hidden);
+  if(boat){b.append(piece('boat','⛵'));if(name==='harbor'||name==='shallows'||name==='whirl'||name==='current')b.dataset.under=name}
+  else if(name){
+   const img=piece(name,mark);if(arrows[t])img.style.transform='rotate('+turn[t]+'deg)';b.append(img);
+   if(kind.startsWith('pearl')){const count=document.createElement('b');count.className='count';count.textContent=hidden?'?':t;b.append(count)}
+  }
   let after='';
   if(legal){
    // Preview the tide you would have left after this move, including buoys and currents.
@@ -118,12 +135,14 @@ function draw(){
  else if(dock){heading='Safe in harbor';detail='Bank this haul, or spend your remaining tide chasing '+(run.pearls<c.gold?'gold.':run.pearls<max?'the perfect '+max+'.':'nothing more — this is the perfect haul.')}
  else if(!s.route.length){
   heading='Cast off';
-  detail=daily()?'One chart for everyone today. The small number on each square is the tide you would have left.':leg===0?'Tap an outlined neighbor. Collect numbered pearls and reach the anchor before your 8 tide runs out.':map.includes('W')?'Whirlpools (◎) drag you to their twin.':c.fog?.length?'Fog hides pearl counts until you sail alongside.':/[<>^v]/.test(map)?'Currents (→) carry you one extra square for free.':'Shallows cost 2 tide. A buoy restores 3 after you reach it.';
+  detail=daily()?'One chart for everyone today. The small number on each square is the tide you would have left.':leg===0?'Tap an outlined neighbor. Collect numbered pearls and reach the harbor before your 8 tide runs out.':map.includes('W')?'Whirlpools drag you to their twin.':c.fog?.length?'Fog hides pearl counts until you sail alongside.':/[<>^v]/.test(map)?'Currents carry you one extra square for free.':'Shallows cost 2 tide. A buoy restores 3 after you reach it.';
  }else{
   const l=run.last;
   heading=tiles(c)[run.pos]==='H'?'Harbor reached':l.haul?'Gathered '+l.haul+' pearls':l.buoy?'Buoy supplied +3 tide':l.warped?'Pulled through the whirlpool':l.pushed?'The current carried you':l.spent===2?'Crossed shallows · −2 tide':'Sailing';
-  detail=needed?'Collect '+needed+' more pearl'+(needed===1?'':'s')+' and reach harbor.':'Quota aboard. Reach the anchor to bank your haul.';
+  detail=needed?'Collect '+needed+' more pearl'+(needed===1?'':'s')+' and reach harbor.':'Quota aboard. Reach the harbor to bank your haul.';
  }
+ const prize=won?'chest':failed?'wreck':'';
+ if($('prize').dataset.name!==prize){$('prize').dataset.name=prize;$('prize').replaceChildren(...(prize?[piece(prize)]:[]))}
  $('headline').textContent=heading;$('detail').textContent=detail;
  $('record').textContent=daily()?'Today’s best · '+(data.daily.best||'—'):'Best hauls · '+(data.records.length?data.records.slice(-5).map(v=>v||'—').join(' / '):'—');
  $('sound').textContent=fx.sound?'♪ On':'♪ Off';$('sound').setAttribute('aria-pressed',fx.sound);
