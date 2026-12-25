@@ -6,7 +6,7 @@ Needs: Codex signed in with ChatGPT (no API key), Python 3.9+, Pillow.
 """
 import argparse, concurrent.futures as cf, glob, json, os, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageChops, ImageFilter
 
 HOME = Path(os.environ.get('CODEX_HOME', Path.home() / '.codex'))
 
@@ -93,10 +93,44 @@ def seam(sheet, axis):
     return best if edge(best) > .6 else middle
 
 
+def cutouts(sheet, grid):
+    """Cut a transparent sheet around its objects, since they often lean over the straight cell lines."""
+    small = 4
+    w, h = sheet.width // small, sheet.height // small
+    solid = sheet.getchannel('A').resize((w, h), Image.BOX).point(lambda a: 255 if a > 24 else 0)
+    px, owner, seen = solid.load(), Image.new('L', (w, h), 255), bytearray(w * h)
+    put = owner.load()
+    for start in range(w * h):
+        if seen[start] or not px[start % w, start // w]:
+            continue
+        seen[start], blob = 1, [start]
+        for at in blob:
+            x, y = at % w, at // w
+            for nx, ny in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
+                if 0 <= nx < w and 0 <= ny < h and px[nx, ny] and not seen[ny * w + nx]:
+                    seen[ny * w + nx] = 1
+                    blob.append(ny * w + nx)
+        xs, ys = [i % w for i in blob], [i // w for i in blob]
+        wide = max(max(xs) - min(xs), max(ys) - min(ys)) > 1.5 * w / grid
+        home = (min(xs) + max(xs)) * grid // (2 * w) + grid * ((min(ys) + max(ys)) * grid // (2 * h))
+        for x, y in zip(xs, ys):
+            # Two objects that touch can only be parted along the cell line.
+            put[x, y] = x * grid // w + grid * (y * grid // h) if wide else home
+    out = []
+    for i in range(grid * grid):
+        mine = owner.point(lambda v: 255 if v == i else 0).filter(ImageFilter.MaxFilter(3)).resize(sheet.size, Image.NEAREST)
+        cell = sheet.copy()
+        cell.putalpha(ImageChops.multiply(sheet.getchannel('A'), mine))
+        out.append(cell)
+    return out
+
+
 def cells(source, grid=2, clear=False):
     """Cut a sheet into its panels, trimming a little so neighbours never bleed in."""
     sheet = Image.open(source).convert('RGBA')
-    if clear or grid != 2:
+    if clear:
+        return cutouts(sheet, grid)
+    if grid != 2:
         w, h = sheet.width / grid, sheet.height / grid
         return [sheet.crop((round(x * w), round(y * h), round((x + 1) * w), round((y + 1) * h)))
                 for y in range(grid) for x in range(grid)]
