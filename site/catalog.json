@@ -36,6 +36,15 @@
     "id": "spending-all-my-money"
   },
   {
+    "title": "The Sorting Shed",
+    "genre": "Cozy sorting · plant study",
+    "description": "Sort seedlings into crates, rope loops and shelves by the features gardeners really use, and fill a field journal as you learn them.",
+    "mark": "❦",
+    "color": "#a8643f",
+    "cover": "cover.webp",
+    "id": "sorting-shed"
+  },
+  {
     "title": "Tideline",
     "genre": "Strategy",
     "description": "Plot a pearl run across three coves. Fill the hold and reach harbor before the tide runs out.",
