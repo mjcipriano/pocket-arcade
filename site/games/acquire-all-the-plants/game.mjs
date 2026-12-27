@@ -676,7 +676,7 @@ function idGuide(){
   const q=idTerm.trim().toLowerCase(),list=idItems.filter(x=>(idList==='all'||x.id.startsWith(idList))&&(!q||[x.name,x.clue,x.latin||'',x.cause||'',categoryNames[x.category]].join(' ').toLowerCase().includes(q)));
   idPage=Math.max(0,Math.min(idPage,Math.ceil(list.length/18)-1));
   const prev=button('← Previous',()=>{idPage--;results()},'',idPage===0),next=button('Next →',()=>{idPage++;results()},'',(idPage+1)*18>=list.length);
-  result.replaceChildren(el('p',list.length+' items','hint'),group('grid',...list.slice(idPage*18,idPage*18+18).map(x=>{const b=button('',()=>itemCard(x),'card plant idCard');b.append(itemIcon(x,56),el('strong',x.name),el('small',x.event+' · '+categoryNames[x.category]));return b})),group('row',prev,el('small',(idPage+1)+' / '+Math.max(1,Math.ceil(list.length/18))),next));
+  result.replaceChildren(el('p',list.length+' items','hint'),group('grid',...list.slice(idPage*18,idPage*18+18).map(x=>{const b=button('',()=>itemCard(x),'card plant idCard');b.append(itemIcon(x,76),el('strong',x.name),el('small',x.event+' · '+categoryNames[x.category]));return b})),group('row',prev,el('small',(idPage+1)+' / '+Math.max(1,Math.ceil(list.length/18))),next));
  }
  input.oninput=()=>{idTerm=input.value;idPage=0;results()};
  board.append(group('row',input,select('Identification list',[['all','All lists'],...idLists.map(l=>[l.code+'-'+l.category+'-',l.event+' · '+l.title+' ('+l.items.length+')'])],idList,v=>{idList=v;idPage=0;results()})),result);results();
@@ -775,7 +775,7 @@ function quizRound(){
  board.append(el('p',round.topic+' · '+(round.i+1)+' / '+round.qs.length+(state.answerStreak>1?' · streak ×'+state.answerStreak:''),'pill'),el('small',q.station||''),el('h1',q.prompt));const panel=group('panel');
  // Canvas alt text does not reveal the answer to a name-identification round.
  const card=q.item&&itemById.get(q.item);
- if(p||card){const illustration=p?icon(p,false,88):itemIcon(card,96);illustration.setAttribute('aria-label','Illustrated practice specimen');if(!round.answered)illustration.classList.add('flipIn');panel.append(illustration)}
+ if(p||card){const illustration=p?icon(p,false,88):itemIcon(card,128);illustration.setAttribute('aria-label','Illustrated practice specimen');if(!round.answered)illustration.classList.add('flipIn');panel.append(illustration)}
  function answer(value){if(round.answered)return;const normalize=s=>s.trim().toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'');const correct=q.numeric?value.trim()!==''&&Number(value.replace(/,/g,''))===Number(q.answer):normalize(value)===normalize(q.answer);round.answered=true;round.correct=correct;
  if(correct){round.hits++;state.answerStreak++;round.pay=(round.pay??(round.hits-1)*quizCoin)+quizCoin+streakBonus(state.answerStreak);bump('answers');fx.cue('good',1+Math.min(.5,state.answerStreak*.04))}else{state.answerStreak=0;fx.cue('bad')}
  (round.results??=[]).push({station:q.station||round.topic,correct});
