@@ -21,3 +21,29 @@
 .nudge{animation:nudge 1.6s ease-in-out infinite}
 @keyframes nudge{50%{box-shadow:0 0 0 7px #f2ca8e44}}
 @media(prefers-reduced-motion:reduce){.clear,.join,.record,.nudge{animation:none}}
+
+/* Painted night: one pixel-art sky per mode, with the pads as signs hung in it. */
+html{min-height:100%;background:#12132e}
+body{min-height:100vh;min-height:100dvh;box-sizing:border-box;color:#f4efff;background:linear-gradient(#0c0d2a66,transparent 60%),url(art/classic.webp) center bottom/cover no-repeat fixed #12132e}
+body[data-mode=reverse]{background-image:linear-gradient(#160c2a66,transparent 60%),url(art/reverse.webp)}
+body[data-mode=daily]{background-image:linear-gradient(#071f2b66,transparent 60%),url(art/daily.webp)}
+#hint,.meta{text-shadow:0 1px 4px #000c}
+#status{font:700 18px/1.35 ui-monospace,Menlo,Consolas,monospace;min-height:1.35em;padding:10px 12px;border:3px solid #6f63b4;border-radius:4px;background:#15143acc;box-shadow:0 0 0 3px #0d0c26,inset 0 0 0 2px #2b2862;color:#ffe9a8}
+#modes button,#reset,#sound{border-radius:4px}
+#modes button{background:#1b1a45e0;border:2px solid #5a50a0;color:#e6e0ff}
+#modes button[aria-pressed=true]{background:#6a4fb0;border-color:#ffd98a;color:#fff}
+#reset{background:#f0b544;color:#2a1a05;border:0;box-shadow:0 4px 0 #9a6414,0 0 0 3px #1a1230}
+#reset:active{transform:translateY(3px);box-shadow:0 1px 0 #9a6414,0 0 0 3px #1a1230}
+.signal button{display:grid;place-items:center;padding:0;border:3px solid #4a4590;border-radius:6px;background:radial-gradient(circle at 50% 40%,#2a2a66e6,#14143ce6);box-shadow:0 0 0 3px #0d0c26,inset 0 0 0 2px #1f1e50;opacity:1}
+.signal button[hidden]{display:none}
+.signal img{width:72%;height:72%;object-fit:contain;filter:brightness(.62) saturate(.75);transition:filter .08s,transform .08s;pointer-events:none}
+.signal button:not(:disabled) img{filter:brightness(.88)}
+.signal button.lit{border-color:#fff8dc;background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--glow) 70%,#fff) 0,var(--glow) 34%,#2a2a66 78%);box-shadow:0 0 0 3px #0d0c26,0 0 26px 6px var(--glow)}
+.signal button.lit img{filter:brightness(1.12) drop-shadow(0 0 6px #fff);transform:scale(1.12)}
+.meta{align-items:center;color:#efe8ff}
+#lives:before{content:'';display:inline-block;width:26px;height:26px;margin-right:6px;vertical-align:-8px;background:url(art/dark.webp) center/contain no-repeat}
+#lives.ready:before{background-image:url(art/heart.webp)}
+@media(prefers-reduced-motion:reduce){.signal button.lit img{transform:none}}
+.meta{padding:6px 12px;border-radius:4px;background:#12132ed9}
+#sound{background:#12132ed9;border-color:#6f63b4}
+#hint{padding:2px 8px;background:#12132e80;border-radius:4px;min-height:auto}

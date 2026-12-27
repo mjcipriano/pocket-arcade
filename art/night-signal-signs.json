@@ -1,0 +1,42 @@
+{
+ "out": "../site/games/night-signal/art",
+ "sheet": true,
+ "grid": 3,
+ "style": "chunky pixel art game icon on an even grid about 48 squares across, hard square pixels, no anti-aliasing, dark indigo outline, glossy highlights, bold simple silhouette",
+ "defaults": {
+  "size": [
+   192,
+   192
+  ],
+  "transparent": true
+ },
+ "images": {
+  "star": {
+   "prompt": "a plump five-pointed golden star"
+  },
+  "moon": {
+   "prompt": "a silver-blue crescent moon with small craters"
+  },
+  "sun": {
+   "prompt": "a bright orange sun with chunky triangular rays"
+  },
+  "diamond": {
+   "prompt": "a faceted turquoise diamond gem"
+  },
+  "comet": {
+   "prompt": "a pink-violet comet with a sweeping sparkling tail"
+  },
+  "planet": {
+   "prompt": "a green ringed planet with bands"
+  },
+  "heart": {
+   "prompt": "a glowing warm lantern shaped like a heart, lit"
+  },
+  "dark": {
+   "prompt": "the same heart-shaped lantern unlit, dark and grey"
+  },
+  "dish": {
+   "prompt": "a small brass telescope on a tripod with a gold ribbon"
+  }
+ }
+}
