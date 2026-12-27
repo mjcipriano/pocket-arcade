@@ -26,7 +26,7 @@ export function fresh(){
   return {v:VERSION,pearls:0,seen:{},inst:[],nextU:1,place:{ledge:Array(5).fill(null),cubby:Array(5).fill(null)},shelves:['ledge','cubby'],
     gear:{satchel:0,charm:0,fin:0,brush:0},decor:{owned:[],on:[]},areas:['reef'],dives:0,bestTidy:0,bonuses:[],
     goals:{active:[],done:[],count:0},sets:[],visitors:{favours:{},gifts:[],lent:[],now:null,last:[]},tut:{dive:false,cove:false,place:false},
-    daily:{date:'',caught:false},log:[],bag:[],sweep:null,stats:{found:0,cleaned:0,traded:0}};
+    daily:{date:'',caught:false},hints:[],log:[],bag:[],sweep:null,stats:{found:0,cleaned:0,traded:0}};
 }
 const int=(v,lo,hi,fallback)=>Number.isFinite(+v)?Math.max(lo,Math.min(hi,Math.round(+v))):fallback;
 const list=v=>Array.isArray(v)?v:[];
@@ -80,6 +80,7 @@ export function migrate(raw){
   for(const x of s.inst)x.lent=s.visitors.lent.some(l=>l.u===x.u);
   for(const k of Object.keys(s.tut))s.tut[k]=!!obj(r.tut)[k];
   const dly=obj(r.daily);s.daily={date:typeof dly.date==='string'?dly.date:'',caught:!!dly.caught};
+  s.hints=[...new Set(list(r.hints).filter(x=>typeof x==='string'))];
   s.log=list(r.log).filter(x=>typeof x==='string').slice(-40);
   s.bag=list(r.bag).filter(u=>by.has(u));
   s.sweep=r.sweep&&typeof r.sweep==='object'&&obj(r.sweep.place)?{place:obj(r.sweep.place),score:int(r.sweep.score,0,1e6,0)}:null;

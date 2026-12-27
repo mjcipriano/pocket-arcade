@@ -12,9 +12,18 @@ export const SHELVES=[
   {id:'rack',name:'Driftwood Rack',type:'rack',n:5,at:70,hint:'Wide and tall things.'},
   {id:'clam',name:'Giant Clam Display',type:'clam',n:3,at:95,hint:'A showpiece and two companions.'},
   {id:'alcove',name:'Castle Alcove',type:'ledge',n:5,at:125,hint:'Takes anything that stands or sits.'},
+  // round 2: the back gallery, a second room so the main cave stays uncluttered
+  {id:'drawer',name:'Specimen Drawer',type:'drawer',n:8,at:150,room:1,hint:'Eight little compartments for tiny and small things.'},
+  {id:'sill',name:'Window Sill',type:'sill',n:6,at:180,room:1,hint:'Takes anything that stands or sits.'},
+  {id:'pegs',name:'Rope and Pegs',type:'hook',n:6,at:210,room:1,hint:'Things that hang: keys, chains, charms.'},
+  {id:'board',name:'Chessboard Table',type:'board',n:5,at:245,room:1,hint:'Small things, one to a square.'},
+  {id:'net',name:'Net Hammock',type:'net',n:4,at:280,room:1,hint:'Big, wide and awkward things.'},
+  {id:'plinth',name:'Lighthouse Plinths',type:'niche',n:5,at:320,room:1,hint:'Tall things stand here.'},
 ];
+export const ROOMS=['The main cave','The back gallery'];
 export const SHELF=Object.fromEntries(SHELVES.map(s=>[s.id,s]));
-const ACCEPT={ledge:['tiny','small','wide','tall'],cubby:['tiny','small'],jar:['tiny'],hook:['hang'],niche:['tall','small'],rack:['small','wide','tall'],clam:['tiny','small','wide','tall','hang']};
+const ACCEPT={ledge:['tiny','small','wide','tall'],cubby:['tiny','small'],jar:['tiny'],hook:['hang'],niche:['tall','small'],rack:['small','wide','tall'],clam:['tiny','small','wide','tall','hang'],
+  drawer:['tiny','small'],sill:['tiny','small','wide','tall'],board:['tiny','small'],net:['wide','tall']};
 export function fits(itemId,shelfId){const d=ITEM[itemId],s=SHELF[shelfId];return !!d&&!!s&&ACCEPT[s.type].includes(d.fit)}
 export function whyNot(itemId,shelfId){const s=SHELF[shelfId];return ITEM[itemId].name+' does not fit the '+s.name+'. '+s.hint}
 
@@ -28,6 +37,9 @@ export const BONUS={
   mirror:{name:'Symmetry',points:5,line:'The same from the left as from the right.'},
   set:{name:'Together again',points:8,line:'A whole set on one shelf sparkles.'},
   centre:{name:'Centrepiece',points:6,line:'A rare thing flanked by a matching pair.'},
+  ages:{name:'Through the ages',points:5,line:'Youngest to oldest: shell, ship, castle, fossil.'},
+  variety:{name:'Cabinet of curiosities',points:5,line:'A full shelf where every find is from a different family.'},
+  best:{name:'Best in show',points:5,line:'A full shelf of nothing but pristine finds.'},
 };
 const hue=id=>HUES.indexOf(ITEM[id].col);
 const monotone=v=>v.every((x,i)=>!i||x>=v[i-1])||v.every((x,i)=>!i||x<=v[i-1]);
@@ -50,6 +62,10 @@ export function shelfBonuses(shelfId,row){
     const sizes=row.map(x=>ITEM[x.id].size);
     if(new Set(sizes).size>=3&&monotone(sizes))out.push({id:'steps',slots:all});
     if(n>=3&&ids.size>1&&row.every((x,i)=>x.id===row[n-1-i].id))out.push({id:'mirror',slots:all});
+    const ages=row.map(x=>ITEM[x.id].age);
+    if(new Set(ages).size>=3&&monotone(ages))out.push({id:'ages',slots:all});
+    if(n>=5&&new Set(row.map(x=>ITEM[x.id].fam)).size===n)out.push({id:'variety',slots:all});
+    if(n>=4&&row.every(x=>x.q===2))out.push({id:'best',slots:all});
     if(SHELF[shelfId]?.type==='clam'&&row[0].id===row[2].id&&row[0].id!==row[1].id&&ITEM[row[1].id].rare===3)out.push({id:'centre',slots:all});
   }
   return out;
@@ -99,6 +115,23 @@ export const GOALS=[
   {id:'castle',text:'A shelf of castle finds only',pearls:5,area:'castle',test:t=>any(t,'origin',r=>r[0].from==='castle')},
   {id:'centre',text:'Give the giant clam a rare centrepiece flanked by a pair',pearls:8,needs:'clam',test:t=>has(t,'clam','centre')},
   {id:'set',text:'Display any complete set on one shelf',pearls:5,test:t=>any(t,'set')},
+  // round 2
+  {id:'spiral-steps',text:'A size-ordered row of spiral shells',pearls:6,test:t=>any(t,'steps',r=>r.every(x=>ITEM[x.id].shape==='spiral'))},
+  {id:'handed',text:'Left- and right-handed whelks side by side',pearls:6,area:'meadow',test:t=>Object.values(t.rows).some(r=>r.some((x,i)=>x&&r[i+1]&&[x.id,r[i+1].id].sort().join()==='whelk,whelk-left'))},
+  {id:'ages',text:'Order a shelf from youngest to oldest',pearls:5,area:'wreck',test:t=>any(t,'ages')},
+  {id:'variety',text:'A shelf where every find is from a different family',pearls:5,area:'kelp',test:t=>any(t,'variety')},
+  {id:'best',text:'A whole shelf of pristine finds',pearls:6,test:t=>any(t,'best')},
+  {id:'pools',text:'A shelf of rock-pool finds only',pearls:4,area:'pools',test:t=>any(t,'origin',r=>r[0].from==='pools')},
+  {id:'meadow',text:'A shelf of seagrass-meadow finds only',pearls:4,area:'meadow',test:t=>any(t,'origin',r=>r[0].from==='meadow')},
+  {id:'harbour',text:'A shelf of harbour finds only',pearls:5,area:'harbour',test:t=>any(t,'origin',r=>r[0].from==='harbour')},
+  {id:'grotto',text:'A shelf of grotto finds only',pearls:6,area:'grotto',test:t=>any(t,'origin',r=>r[0].from==='grotto')},
+  {id:'place',text:'Lay a full place setting: plate, fork, knife, spoon and tankard',pearls:8,area:'harbour',test:t=>Object.values(t.bonuses).flat().some(b=>b.set==='place')},
+  {id:'chart',text:'Set out the chart table: sextant, dividers and chart case',pearls:8,area:'harbour',test:t=>Object.values(t.bonuses).flat().some(b=>b.set==='chart-table')},
+  {id:'chess',text:'Stand the five chess pieces together',pearls:10,area:'castle',test:t=>Object.values(t.bonuses).flat().some(b=>b.set==='chess')},
+  {id:'chess-board',text:'Fill the chessboard table with chess pieces',pearls:8,needs:'board',test:t=>!!t.rows.board&&t.rows.board.every(x=>x&&ITEM[x.id].tags.includes('chess'))},
+  {id:'drawer',text:'Fill the specimen drawer with natural finds',pearls:8,needs:'drawer',test:t=>!!t.rows.drawer&&t.rows.drawer.every(x=>x&&['shell','curio','pearl'].includes(ITEM[x.id].fam))},
+  {id:'pegs',text:'Hang something on every peg',pearls:5,needs:'pegs',test:t=>!!t.rows.pegs&&t.rows.pegs.every(Boolean)},
+  {id:'fossils',text:'A shelf of fossils, older than anything else you own',pearls:8,area:'grotto',test:t=>fullRows(t).some(r=>r.every(x=>ITEM[x.id].age===6))},
 ];
 export const GOAL=Object.fromEntries(GOALS.map(g=>[g.id,g]));
 // Choose up to three active goals: unfinished ones first, in a gentle order; once all are done they come round again.
@@ -139,6 +172,17 @@ export const WISHES=[
   {id:'red',text:'something red or pink',hint:'Rosy, ruby or coral pink.',test:x=>['red','pink'].includes(d(x).col)},
   {id:'green',text:'something green',hint:'Green as kelp.',test:x=>d(x).col==='green'},
   {id:'golden',text:'something golden',hint:'Gold in colour, whatever it is made of.',test:x=>d(x).col==='gold'},
+  // round 2
+  {id:'pools',text:'something from the rock pools',hint:'Anything found in the Low-tide Pools.',test:x=>x.from==='pools'},
+  {id:'meadow',text:'something from the seagrass meadow',hint:'Anything found in the Seagrass Meadow.',test:x=>x.from==='meadow'},
+  {id:'harbour',text:'something from the drowned harbour',hint:'Anything found in the Drowned Harbour.',test:x=>x.from==='harbour'},
+  {id:'grotto',text:'something from the glowing grotto',hint:'Anything found in the Glow Grotto.',test:x=>x.from==='grotto'},
+  {id:'chess',text:'a piece for my chess game',hint:'Pawn, rook, knight, bishop or queen.',test:x=>d(x).tags.includes('chess')||x.id==='knight'},
+  {id:'fossil',text:'something turned to stone long ago',hint:'A fossil: the very oldest kind of find.',test:x=>d(x).age===6},
+  {id:'light',text:'something that gives or bends light',hint:'A lantern, a prism or a candlestick.',test:x=>d(x).tags.includes('light')||x.id==='candlestick'},
+  {id:'hole',text:'something with a hole right through it',hint:'A ring, a holed coin, a keyhole limpet.',test:x=>d(x).tags.includes('hole')||['coin-holed','ring-gold','ring-ruby','ring-signet','bracelet'].includes(x.id)},
+  {id:'float',text:'something that floats',hint:'Driftwood, pumice, a cuttlebone, a glass float.',test:x=>d(x).tags.includes('float')||x.id==='sea-bean'},
+  {id:'lefty',text:'a shell that opens on the left',hint:'Only the lightning whelk does.',test:x=>x.id==='whelk-left'},
   {id:'any-shell',text:'any shell you can spare',hint:'Any shell at all.',test:x=>d(x).fam==='shell'},
 ];
 export const WISH=Object.fromEntries(WISHES.map(w=>[w.id,w]));

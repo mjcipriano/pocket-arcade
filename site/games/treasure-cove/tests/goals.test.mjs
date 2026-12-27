@@ -94,18 +94,56 @@ assert.equal(chooseWish([{u:1,id:'oyster',from:'wreck',q:1}],rng(1),['wreck','ol
 for(const w of WISHES)assert.ok(ITEMS.some(i=>{const x={id:i.id,from:i.areas[0],q:2};return w.test(x,{owned:[x,{...x}]})}),w.id+' matches something');
 console.log('goals ok');
 // dive layouts: repeatable, solvable (grapes for the crab, a key or an eel for the chest), nothing stacked
-import {layout,dailyTide,floorY,W,H} from '../layout.mjs';
+import {layout,dailyTide,floorY,W,H,SIGNATURE} from '../layout.mjs';
 for(const a of AREAS)for(let n=0;n<60;n++){
   const L=layout(a.id,'day:'+n,{tide:dailyTide('2026-01-'+(n%28+1)),dailyOpen:n%2===0}),L2=layout(a.id,'day:'+n,{tide:dailyTide('2026-01-'+(n%28+1)),dailyOpen:n%2===0});
   assert.deepEqual(L,L2,'same seed, same dive');
   assert.ok(L.spots.length>=14);
-  for(const s of L.spots){assert.ok(ITEM[s.item].areas.includes(a.id),s.item+' belongs in '+a.id);assert.ok(s.x>60&&s.x<W-60&&s.y<floorY(a.id,s.x)&&s.y>0)}
+  for(const s of L.spots){if(s.decoy){assert.equal(s.item,null);continue}assert.ok(ITEM[s.item].areas.includes(a.id),s.item+' belongs in '+a.id);assert.ok(s.x>60&&s.x<W-60&&s.y<floorY(a.id,s.x)&&s.y>0)}
   if(L.spots.some(s=>s.type==='crab'))assert.ok(L.tokens.some(t=>t.kind==='grapes'));
   if(L.spots.some(s=>s.type==='chest'))assert.ok(L.tokens.some(t=>t.kind==='key')||L.creatures.some(c=>c.who==='moss'));
-  const xs=[...L.spots,...L.tokens,...L.creatures.filter(c=>c.who!=='brine'&&c.who!=='pip')].map(s=>s.x).sort((p,q)=>p-q);
+  if(SIGNATURE[a.id])assert.ok(L.spots.filter(s=>s.type===SIGNATURE[a.id]&&!s.decoy).length>=5,a.id+' has its signature finds');
+  if(a.id==='harbour')assert.ok(L.tokens.some(t=>t.kind==='bell'));if(a.id==='grotto')assert.ok(L.creatures.some(c=>c.who==='glim'));
+  const xs=[...L.spots,...L.tokens,...L.creatures.filter(c=>!['brine','pip','mellow','glim'].includes(c.who))].map(s=>s.x).sort((p,q)=>p-q);
   for(let i=1;i<xs.length;i++)assert.ok(xs[i]-xs[i-1]>=40,a.id+' '+n+': things '+(xs[i]-xs[i-1])+'px apart');
   assert.equal(L.drops.length,n%2===0?4:3);if(n%2===0)assert.ok(L.drops[0].daily);
 }
 const T1=layout('reef','x',{tutorial:true});assert.deepEqual(T1.spots.slice(0,3).map(s=>s.type+':'+s.item),['open:scallop-coral','buried:cockle','clam:pearl-white']);
 assert.deepEqual(dailyTide('2026-03-03'),dailyTide('2026-03-03'));assert.ok(ITEM[dailyTide('2026-03-04').item]);
 console.log('layout ok');
+// ── round 2: bigger catalog, new areas, sets, bonuses, shelves ──
+import {SHELF,BONUS,ROOMS,TOTAL} from '../goals.mjs';
+import {TYPES} from '../layout.mjs';
+assert.ok(TOTAL>=150,'about double the catalog');assert.equal(AREAS.length,9);assert.ok(SETS.length>=21);
+assert.deepEqual(AREAS.map(a=>a.id),['reef','pools','kelp','meadow','wreck','harbour','castle','grotto','trench']);
+for(let i=1;i<AREAS.length;i++){assert.ok(AREAS[i].need>AREAS[i-1].need,'thresholds rise');assert.ok(TYPES[AREAS[i].id])}
+// an area can always be opened using only finds from the areas before it
+for(let i=1;i<AREAS.length;i++){const before=new Set(AREAS.slice(0,i).map(a=>a.id));assert.ok(ITEMS.filter(x=>x.areas.some(a=>before.has(a))).length>=AREAS[i].need+12,AREAS[i].id+' is reachable with room to spare')}
+for(const id of ['pools','meadow','harbour','grotto'])assert.ok(ITEMS.filter(i=>i.areas[0]===id).length>=10,id+' has finds of its own');
+for(const i of ITEMS)if(['shell','curio','pearl'].includes(i.fam)&&i.fact)assert.ok(i.fact.length>30&&i.fact.endsWith('.'),i.id+' fact reads as a sentence');
+assert.equal(ROOMS.length,2);assert.ok(SHELVES.filter(s=>s.room===1).length>=4);
+assert.ok(fits('pawn','board')&&!fits('horn','board')&&fits('horn','net')&&!fits('pawn','net')&&fits('chain','pegs')&&fits('jingle','drawer')&&!fits('conch','drawer')&&fits('sceptre','sill')&&fits('sceptre','plinth'));
+b=shelfBonuses('board',['pawn','rook','knight','bishop','queen'].map(x=>it(x,'castle')));
+assert.ok(['set','family','origin','steps'].every(k=>ids(b).includes(k)),'chess set, small to tall');
+b=shelfBonuses('ledge',[it('cockle'),it('glass-green'),it('fork'),it('goblet'),it('ammonite')]);
+assert.ok(ids(b).includes('ages')&&ids(b).includes('variety'),'youngest to oldest, five families');
+assert.ok(!ids(shelfBonuses('ledge',[it('cockle'),it('limpet'),it('fork'),it('goblet'),it('ammonite')])).includes('variety'));
+assert.ok(!ids(shelfBonuses('ledge',[it('fork'),it('cockle'),it('glass-green'),it('goblet'),it('ammonite')])).includes('ages'));
+assert.ok(ids(shelfBonuses('ledge',[1,2,3,4,5].map(()=>it('cockle','reef',2)))).includes('best'));
+assert.ok(!ids(shelfBonuses('ledge',[it('cockle','reef',2),it('cockle','reef',2),it('cockle','reef',1),it('cockle','reef',2),it('cockle','reef',2)])).includes('best'));
+assert.deepEqual(ids(shelfBonuses('ledge',[it('whelk'),it('whelk-left'),null,null,null])),['friends','set']);
+for(const k of ['ages','variety','best'])assert.ok(BONUS[k].points>0);
+const mk=(list,from='harbour')=>list.map((id,i)=>({u:i+1,id,from,q:1}));
+t=tidy({ledge:[1,2,3,4,5]},mk(['plate','fork','knife','spoon','tankard']));assert.ok(GOAL.place.test(t));
+t=tidy({ledge:[1,2,3,null,null]},mk(['sextant','dividers','chart-case']));assert.ok(GOAL.chart.test(t)&&!GOAL.place.test(t));
+t=tidy({board:[1,2,3,4,5]},mk(['pawn','rook','knight','bishop','queen'],'castle'));assert.ok(GOAL.chess.test(t)&&GOAL['chess-board'].test(t)&&GOAL.castle.test(t));
+t=tidy({cubby:[1,2,null,null,null]},mk(['whelk-left','whelk']));assert.ok(GOAL.handed.test(t));
+t=tidy({cubby:[1,null,2,null,null]},mk(['whelk-left','whelk']));assert.ok(!GOAL.handed.test(t));
+t=tidy({cubby:[1,2,3,4,5]},mk(['periwinkle','turban','sundial','whelk','murex'].sort((p,q)=>ITEM[p].size-ITEM[q].size),'reef'));assert.ok(GOAL['spiral-steps'].test(t));
+t=tidy({drawer:[1,2,3,4,5,6,7,8]},mk(['jingle','coquina','chiton','pearl-seed','crinoid','amber','cockle','limpet'],'pools'));assert.ok(GOAL.drawer.test(t)&&GOAL.pools.test(t));
+t=tidy({cubby:[1,2,3,4,5]},mk(['trilobite','belemnite','crinoid','amber','shark-tooth'],'grotto'));assert.ok(GOAL.fossils.test(t)&&GOAL.grotto.test(t));
+assert.ok(!chooseGoals([],[],['ledge','cubby'],['reef'],rng(3)).some(id=>GOAL[id].area||GOAL[id].needs));
+const own2=[{u:1,id:'whelk-left',from:'meadow',q:1},{u:2,id:'pumice',from:'harbour',q:1},{u:3,id:'pawn',from:'castle',q:1},{u:4,id:'lens',from:'harbour',q:1},{u:5,id:'keyhole',from:'pools',q:1},{u:6,id:'trilobite',from:'grotto',q:1}];
+assert.deepEqual(wishMatches('lefty',own2).map(x=>x.u),[1]);assert.deepEqual(wishMatches('float',own2).map(x=>x.u),[2]);assert.deepEqual(wishMatches('chess',own2).map(x=>x.u),[3]);
+assert.deepEqual(wishMatches('light',own2).map(x=>x.u),[4]);assert.deepEqual(wishMatches('hole',own2).map(x=>x.u),[5]);assert.deepEqual(wishMatches('fossil',own2).map(x=>x.u),[6]);assert.deepEqual(wishMatches('harbour',own2).map(x=>x.u),[2,4]);
+console.log('round 2 ok');

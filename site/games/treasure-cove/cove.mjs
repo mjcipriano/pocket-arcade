@@ -2,7 +2,7 @@
 // display bonuses, visitors and the before/after sweep.
 import {fx} from '../../shared/feedback.mjs';
 import {ITEM,ITEMS,FAMILIES,AREA,QUALITY,SIZES,SETS} from './items.mjs';
-import {SHELVES,SHELF,fits,whyNot,BONUS,tidy,nextShelf,upcomingShelf,GOAL,chooseGoals,WISH,wishMatches,chooseWish,tradeValue,setProgress} from './goals.mjs';
+import {SHELVES,SHELF,ROOMS,fits,whyNot,BONUS,tidy,nextShelf,upcomingShelf,GOAL,chooseGoals,WISH,wishMatches,chooseWish,tradeValue,setProgress} from './goals.mjs';
 import {looseItems,ownedClean,logLine,gearValue,DECOR,GEAR} from './state.mjs';
 import {itemHTML,itemImage,creatureSVG,CREATURES,mermaidSVG} from './art.mjs';
 import {caveSVG,slotDecor} from './cove-art.mjs';
@@ -16,7 +16,7 @@ export function showCove(root,ctx,{fromDive=false}={}){
   const {state}=ctx;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const byU=u=>state.inst.find(x=>x.u===u);
-  let sel=null,drag=null,lastKeys=new Set(),suppressClick=false;
+  let room=0,sel=null,drag=null,lastKeys=new Set(),suppressClick=false;
   const bonusKeys=t=>{const out=new Set();for(const [sh,list] of Object.entries(t.bonuses))for(const b of list)out.add(sh+':'+b.id+':'+(b.set||'')+':'+b.slots.join(','));return out};
 
   // ── arriving ──
@@ -34,6 +34,9 @@ export function showCove(root,ctx,{fromDive=false}={}){
     }
   }
   if(state.visitors.now&&!WISH[state.visitors.now.wish])state.visitors.now=null;
+  { // shelves earned by an earlier, tidier day (or added by an update) appear on arrival
+    let ns;while((ns=nextShelf(state.shelves,state.bestTidy))){state.shelves=SHELVES.filter(s=>s.id===ns.id||state.shelves.includes(s.id)).map(s=>s.id);state.place[ns.id]=Array(SHELF[ns.id].n).fill(null);logLine(state,'A new shelf: '+ns.name+'.')}
+  }
   refreshGoals();ctx.save();
   lastKeys=bonusKeys(tidy(state.place,state.inst));
   if(state.bag.length)pile();else shelves();
@@ -142,7 +145,8 @@ export function showCove(root,ctx,{fromDive=false}={}){
         <div class="meter" role="img" aria-label="Tidy sparkle ${t.score}${up?', next shelf at '+up.at:''}"><span class="meter-n">✦ <b>${t.score}</b> tidy sparkle</span><div class="meter-bar"><i style="transform:scaleX(${up?Math.min(1,state.bestTidy/up.at).toFixed(3):1})"></i></div><span class="meter-next">${up?esc(up.name)+' at ✦ '+up.at:'Every shelf unlocked'}</span></div>
       </section>
       <section class="ideas" aria-label="Tidy ideas"><h2>Tidy ideas <small>optional, never required</small></h2><ul>${state.goals.active.map(id=>`<li><span>${esc(GOAL[id].text)}</span><b>+${GOAL[id].pearls} pearls</b></li>`).join('')}</ul></section>
-      <div class="shelves">${state.shelves.map(id=>{
+      ${state.shelves.some(id=>SHELF[id].room)?`<div class="rooms" role="group" aria-label="Rooms of the cove">${ROOMS.map((name,i)=>`<button type="button" data-room="${i}" aria-pressed="${i===room}">${esc(name)} <small>${state.shelves.filter(id=>(SHELF[id].room||0)===i).reduce((n,id)=>n+state.place[id].filter(u=>u!=null).length,0)} placed</small></button>`).join('')}</div>`:''}
+      <div class="shelves room${room}">${state.shelves.filter(id=>(SHELF[id].room||0)===room).map(id=>{
         const sh=SHELF[id],row=state.place[id],bon=t.bonuses[id]||[];
         const chips=[...new Map(bon.map(b=>[b.id+(b.set||''),b])).values()].map(b=>`<span class="chip">✦ ${esc(b.id==='set'?SETS.find(s=>s.id===b.set).name:BONUS[b.id].name)} +${BONUS[b.id].points}</span>`).join('');
         return `<section class="shelf ty-${sh.type}" data-shelf="${id}" aria-label="${esc(sh.name)}"><header><h3>${esc(sh.name)}</h3><small>${esc(sh.hint)}</small></header><div class="chips">${chips}</div><div class="slots n${sh.n}">${row.map((u,i)=>{
@@ -165,6 +169,7 @@ export function showCove(root,ctx,{fromDive=false}={}){
   function wire(){
     const $=s=>root.querySelector(s);
     $('#diveBtn').addEventListener('click',()=>ctx.toMap());
+    for(const b of root.querySelectorAll('[data-room]'))b.addEventListener('click',()=>{room=+b.dataset.room;fx.cue('card');shelves();root.querySelector(`[data-room="${room}"]`)?.focus({preventScroll:true});ctx.say(ROOMS[room]+'.')});
     $('#shopBtn').addEventListener('click',async()=>{await ctx.openShop();shelves()});
     $('#sweepBtn').addEventListener('click',sweep);
     $('#pileBtn')?.addEventListener('click',pile);
@@ -226,7 +231,7 @@ export function showCove(root,ctx,{fromDive=false}={}){
   function unlockShelf(id,text){
     if(state.shelves.includes(id))return false;
     state.shelves=SHELVES.filter(s=>s.id===id||state.shelves.includes(s.id)).map(s=>s.id);state.place[id]=Array(SHELF[id].n).fill(null);
-    logLine(state,'A new shelf: '+SHELF[id].name+'.');ctx.toast(text,5200);fx.cue('win');return true;
+    logLine(state,'A new shelf: '+SHELF[id].name+'.');ctx.toast(text+(SHELF[id].room?' It is in the back gallery.':''),5200);fx.cue('win');return true;
   }
 
   // ── dragging (mouse and touch) ──
