@@ -33,7 +33,7 @@ function coach(text,ms=0,low=false){
 function dialog(html,wire){
   return new Promise(resolve=>{
     let settled=false;
-    const done=v=>{if(settled)return;settled=true;dlg.removeEventListener('click',onClick);dlg.removeEventListener('close',onClose);if(dlg.open)dlg.close();resolve(v)};
+    const done=v=>{if(settled)return;settled=true;dlg.removeEventListener('click',onClick);dlg.removeEventListener('close',onClose);if(dlg.open)dlg.close();dlg.innerHTML='';resolve(v)};
     const onClick=ev=>{const b=ev.target.closest('[data-i]');if(b&&dlg.contains(b))done(b.dataset.i)};
     const onClose=()=>done(null);
     if(dlg.open)dlg.close();
@@ -46,12 +46,13 @@ function pearls(n){
   const el=$('#pearls');fx.countUp(el.querySelector('b'),from,state.pearls);el.setAttribute('aria-label','Pearls: '+state.pearls);
   if(n>0){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}
 }
-function checkUnlocks(){
-  let name='';const n=distinctSeen(state);
-  for(const a of AREAS)if(a.need<=n&&!state.areas.includes(a.id)){state.areas.push(a.id);name=a.name;logLine(state,'A new place to dive: '+a.name+'.');toast('New dive area: '+a.name+'!',5200);fx.cue('win')}
+function checkUnlocks(quiet=false){
+  const names=[],n=distinctSeen(state);
+  for(const a of AREAS)if(a.need<=n&&!state.areas.includes(a.id)){state.areas.push(a.id);names.push(a.name);logLine(state,'A new place to dive: '+a.name+'.')}
+  if(names.length){toast((names.length>1?'New dive areas: ':'New dive area: ')+names.join(', ')+'!',6000);if(!quiet)fx.cue('win')}
   state.areas=AREAS.filter(a=>state.areas.includes(a.id)).map(a=>a.id);
   fx.badge('treasure-cove',n+'/'+TOTAL+' finds');
-  return name;
+  return names.join(', ');
 }
 const ctx={state,save:()=>save(state),say,toast,dialog,pearls,coach,checkUnlocks,toMap:()=>map(),openJournal:(tab,item)=>openJournal(ctx,tab,item),openShop:()=>openShop(ctx)};
 
@@ -102,6 +103,6 @@ $('#pearls i').innerHTML=pearlIcon();$('#pearls b').textContent=state.pearls;$('
 
 await loadPainted();
 if(hasPainted('cover'))document.documentElement.style.setProperty('--cover',`url("${paintedURL('cover')}")`);
-checkUnlocks();save(state);
+checkUnlocks(true);save(state);
 if(debug)window.__tc={state,ctx,save:()=>save(state),get dive(){return diveApi},map,cove,startArea:dive,ITEM};
 if(state.bag.length&&state.tut.dive)cove();else map();

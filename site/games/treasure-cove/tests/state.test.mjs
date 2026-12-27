@@ -34,3 +34,19 @@ assert.deepEqual(migrate(m),m);assert.deepEqual(migrate(JSON.stringify(old)),old
 const r1=rng('reef:2026-01-01:3'),r2=rng('reef:2026-01-01:3');for(let i=0;i<20;i++)assert.equal(r1(),r2());
 assert.notEqual(rng('a')(),rng('b')());assert.match(dayKey(new Date(2026,0,5)),/^2026-01-05$/);
 console.log('state ok');
+// ── a real save from version 1.0 (79 items, five areas, nine shelves) loads untouched into the bigger game ──
+import {readFileSync} from 'node:fs';
+import {tidy,SHELF,nextShelf} from '../goals.mjs';
+import {AREAS,ITEM} from '../items.mjs';
+const v1=JSON.parse(readFileSync(new URL('./round1-save.json',import.meta.url),'utf8')),up=migrate(v1);
+assert.equal(up.pearls,v1.pearls);assert.equal(up.inst.length,v1.inst.length);assert.deepEqual(up.inst.map(x=>[x.u,x.id,x.q,x.from]),v1.inst.map(x=>[x.u,x.id,x.q,x.from]));
+assert.deepEqual(up.place,v1.place,'every placed find stays exactly where it was');assert.deepEqual(up.shelves,v1.shelves);
+assert.deepEqual(up.seen,v1.seen);assert.deepEqual(up.sets,v1.sets);assert.deepEqual(up.bonuses,v1.bonuses);assert.deepEqual(up.goals,v1.goals);assert.deepEqual(up.gear,v1.gear);assert.deepEqual(up.decor,v1.decor);
+assert.deepEqual(up.visitors,v1.visitors);assert.equal(up.dives,v1.dives);assert.equal(up.bestTidy,v1.bestTidy);assert.deepEqual(up.tut,v1.tut);
+assert.deepEqual(up.areas,AREAS.filter(a=>v1.areas.includes(a.id)).map(a=>a.id),'areas already open stay open, whatever the new thresholds');
+assert.deepEqual(up.hints,[]);assert.ok(Object.keys(up.seen).every(id=>ITEM[id]));
+assert.equal(tidy(up.place,up.inst).placed,tidy(v1.place,v1.inst).placed);assert.ok(tidy(up.place,up.inst).score>=91,'new bonuses can only add sparkle');
+assert.equal(nextShelf(up.shelves,up.bestTidy).id,'drawer','the first gallery shelf is waiting for a tidy cove');
+const withNew=migrate({...v1,shelves:[...v1.shelves,'drawer','net'],place:{...v1.place,drawer:[7,null,null,null,null,null,null,null]},hints:['pools','pools',4]});
+assert.equal(withNew.place.drawer[0],null,'a find cannot sit on two shelves');assert.equal(withNew.place.net.length,SHELF.net.n);assert.deepEqual(withNew.hints,['pools']);
+console.log('round 1 save ok');

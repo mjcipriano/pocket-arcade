@@ -78,7 +78,7 @@ const rows=[
 ['goblet','Golden Goblet','relic','gold',3,'tall','odd','castle',5,6,2,'holds shiny','For toasts nobody remembers.',''],
 ['crown','Coral Crown','relic','gold',3,'wide','odd','castle',5,9,3,'shiny','Small enough for a child, or a mermaid.',''],
 ['candlestick','Silver Candlestick','relic','grey',4,'tall','long','castle',5,4,2,'','It held light in the great hall.',''],
-['knight','Chess Knight','relic','white',2,'small','odd','castle',5,4,2,'','A marble horse, waiting for its turn.',''],
+['knight','Chess Knight','relic','white',2,'small','odd','castle',5,4,2,'chess','A marble horse, waiting for its turn.',''],
 ['tile','Mosaic Tile','relic','aqua',2,'small','flat','castle',5,3,1,'','A square of tiny glazed pieces: a wave.',''],
 ['signet','Wax Seal Stamp','relic','red',2,'small','odd','castle',5,4,2,'','It pressed a castle into soft wax.',''],
 ['glass-shard','Window Jewel','relic','violet',2,'small','flat','castle',5,4,2,'','A diamond of stained glass in a lead frame.',''],
@@ -90,10 +90,105 @@ const rows=[
 ['ammonite','Ammonite','curio','brown',3,'small','spiral','trench castle',6,8,3,'mystery','A stone spiral, older than the castle by far.','Ammonites were sea animals related to squid and the nautilus. They died out about 66 million years ago, leaving their coiled shells as fossils.'],
 ['shark-tooth','Fossil Shark Tooth','curio','black',2,'small','odd','trench',6,6,2,'','A dark triangle with saw edges.','Sharks shed and replace teeth all their lives. Fossil teeth are dark because minerals from the mud and sand around them slowly soaked in and coloured them.'],
 ['moonstone','Moonstone','curio','blue',1,'tiny','round','trench',2,7,3,'shiny','A milky pebble with blue light sliding inside.','Moonstone is a kind of feldspar. Its floating glow comes from light scattering between very thin layers inside the stone.'],
+// ── round 2: more shells and tests ──
+['cowrie-money','Money Cowrie','shell','gold',1,'tiny','round','reef pools',1,2,2,'','Small, pale yellow and smooth as a sweet.','Small yellow-white cowries like this were strung together and used as money for centuries in parts of Africa and Asia.'],
+['cone','Cone Shell','shell','orange',2,'small','odd','reef',1,3,2,'','A neat cone wrapped in a net of orange.','Cone snails are hunters that catch their prey with a venomous, harpoon-like tooth. A living one can sting, so only empty shells are for collecting.'],
+['turban','Turban Shell','shell','green',2,'small','spiral','pools kelp',1,2,1,'','A round green spiral, like a wound-up scarf.','A turban snail can shut its shell with a hard round door called an operculum.'],
+['slipper','Slipper Limpet','shell','white',1,'small','round','pools',1,1,1,'','An oval cap with a little shelf inside.','Turn it over: a shelf inside makes it look like a tiny slipper. Slipper limpets often live piled on top of one another in stacks.'],
+['keyhole','Keyhole Limpet','shell','grey',1,'small','round','pools',1,2,1,'hole','A ribbed cone with a hole at the very top.','The hole at the top of a keyhole limpet lets water flow out after it has passed over the animal\'s gills.'],
+['chiton','Chiton Plate','shell','aqua',1,'tiny','odd','pools',1,2,2,'','A small winged plate, often blue-green inside.','A chiton wears armour made of eight overlapping plates. After it dies the plates come apart. They are sometimes called butterfly shells.'],
+['coquina','Coquina Pair','shell','pink',1,'tiny','flat','pools meadow',1,2,1,'','Two tiny striped shells, still joined.','Coquinas are small clams that come in many colours and patterns. An opened pair looks like a butterfly.'],
+['barnacle','Barnacle Cluster','curio','white',2,'small','odd','pools harbour',1,1,1,'','Three little volcanoes on a chip of rock.','Barnacles look like shells but are relatives of crabs and shrimp. A barnacle glues itself down head-first and catches food with its feathery legs.'],
+['olive','Olive Shell','shell','brown',2,'small','long','meadow',1,3,2,'','A glossy brown cylinder with zigzag markings.','Olive snails plough along just under the sand. Like cowries, they keep the shell glossy by wrapping it in their soft body.'],
+['jingle','Jingle Shell','shell','gold',1,'tiny','flat','meadow',1,1,1,'','Thin as a fingernail and shiny as a coin.','Jingle shells are thin and shiny. A handful of them shaken together makes a jingling sound, which is how they got their name.'],
+['angel-wing','Angel Wing','shell','white',3,'small','long','meadow',1,4,2,'','Pure white, ribbed and feather-light.','The angel wing is a clam that bores into mud and clay. Its thin white shells look like a pair of wings when laid side by side.'],
+['tusk','Tusk Shell','shell','white',2,'small','long','meadow',1,2,1,'','A little curved tube, like a tiny tusk.','A tusk shell is a curved tube open at both ends. The animal lives buried in the sand, wide end down.'],
+['pen-shell','Pen Shell','shell','brown',4,'tall','fan','meadow',1,4,2,'','A big thin fan, smoky brown and see-through at the edge.','Pen shells stand point-down in the sand, anchored by a tuft of fine threads.'],
+['heart-urchin','Sea Potato','shell','white',2,'small','round','meadow',1,3,2,'','A pale, papery, heart-shaped dome.','A sea potato is the test of a heart urchin, a kind of sea urchin that burrows in sand. Alive, it is covered in fine spines that look like hair.'],
+['whelk-left','Lightning Whelk','shell','brown',3,'small','spiral','meadow harbour',1,4,2,'','Cream with brown lightning streaks. Its opening is on the left.','Hold most snail shells point-up and the opening is on the right. The lightning whelk is one of the few that opens on the left.'],
+['murex','Spiny Murex','shell','pink',3,'small','spiral','grotto reef',1,5,2,'','A spiral bristling with neat rows of spines.','Murex snails grow rows of spines along their shells. Long ago, people made a famous purple dye from some kinds of murex.'],
+['wentletrap','Wentletrap','shell','white',2,'small','spiral','grotto',1,5,3,'','A white spire ringed with raised ribs.','Its name comes from a Dutch word for a spiral staircase.'],
+['sundial','Sundial Shell','shell','brown',2,'small','spiral','grotto',1,4,2,'','A low flat spiral, chequered brown and cream.','A sundial shell is a low, flat spiral. Seen from above, its pattern winds round and round like a staircase.'],
+['carrier','Carrier Shell','shell','grey',3,'wide','spiral','grotto trench',1,6,3,'','A shell that has glued other shells all over itself.','A carrier snail cements pebbles and other shells onto its own shell as it grows.'],
+// ── round 2: more sea glass ──
+['glass-pink','Pink Sea Glass','glass','pink',1,'tiny','smooth','meadow',3,4,2,'','Soft pink, like the inside of a shell.','Pink sea glass is rare. Some began as pink glass tableware, and some was clear glass that years of sunlight slowly turned pink.'],
+['glass-teal','Teal Sea Glass','glass','aqua',1,'tiny','smooth','pools',3,3,2,'','Deeper than aqua, greener than blue.',''],
+['glass-yellow','Yellow Sea Glass','glass','gold',1,'tiny','smooth','grotto',3,5,3,'','A drop of pale sunshine. Very seldom found.',''],
+['glass-black','Black Sea Glass','glass','black',1,'tiny','smooth','harbour',3,3,2,'','Looks like a pebble until the light goes through it.','Glass that looks black is usually a very dark green or brown. Hold it up to a strong light to see its true colour.'],
+['stopper','Glass Stopper','glass','white',2,'tiny','odd','harbour wreck',3,3,2,'','It once kept a scent bottle shut.',''],
+['bottle-bottom','Bottle Bottom','glass','green',2,'small','round','harbour pools',3,2,1,'','A thick green disc with a dimple in the middle.',''],
+['bottle-neck','Bottle Neck','glass','aqua',2,'small','odd','pools harbour',3,2,1,'hole','A frosted ring of glass: the top of an old bottle.',''],
+['marble-cat','Bottle Marble','glass','green',1,'tiny','round','harbour',3,3,2,'','A plain pale-green marble, frosted by the sea.','Some old fizzy-drink bottles were sealed by a glass marble held in the neck. Many sea-glass marbles came from bottles like that.'],
+// ── round 2: more pearls ──
+['pearl-lavender','Dusk Pearl','pearl','violet',1,'tiny','round','meadow',1,6,2,'shiny','Pale purple, like the sky just after sunset.',''],
+['pearl-baroque','Baroque Pearl','pearl','white',1,'tiny','odd','grotto',1,6,2,'shiny','Lumpy, lopsided and lovely.','Not all pearls are round. Lumpy, uneven ones are called baroque pearls.'],
+['pearl-seed','Seed Pearls','pearl','white',1,'tiny','round','pools',1,3,1,'shiny','Three pearls no bigger than grains of rice.','Very small pearls are called seed pearls.'],
+['pearl-blister','Blister Pearl','pearl','pink',2,'small','round','grotto',1,7,3,'shiny','A pearly dome still joined to a piece of shell.','A blister pearl grows stuck to the inside of the shell instead of loose inside the animal, so it comes out as a dome.'],
+// ── round 2: more coins ──
+['coin-cob','Silver Cob','coin','grey',1,'tiny','odd','harbour wreck',4,4,2,'shiny','A lumpy coin, clipped by hand from a silver bar.',''],
+['coin-bronze','Ship Penny','coin','brown',2,'tiny','round','meadow harbour',3,2,1,'','A big bronze coin with a sailing ship on it.',''],
+['coin-star','Star Bit','coin','grey',1,'tiny','round','pools',3,2,1,'shiny','Tiny and thin, stamped with a star.',''],
+['coin-cut','Cut Quarter','coin','gold',1,'tiny','odd','harbour',4,4,2,'shiny','A wedge of a gold coin, cut clean. Nobody knows why.',''],
+['coin-token','Ferry Token','coin','gold',1,'tiny','round','harbour',3,2,1,'hole','Brass, with a round hole and the word FERRY.',''],
+// ── round 2: more jewellery ──
+['bracelet','Bead Bracelet','jewel','blue',2,'small','round','meadow',3,4,2,'','Blue glass beads on a stretchy cord.',''],
+['earring','Pearl Earring','jewel','white',1,'tiny','odd','pools',3,4,2,'shiny','One of a pair. The other is still out there.',''],
+['cameo','Shell Cameo','jewel','pink',2,'small','round','grotto',4,6,3,'','A tiny carved portrait in pink and white shell.',''],
+['comb','Coral Comb','jewel','orange',2,'small','odd','meadow',3,4,2,'','A hair comb carved with waves.',''],
+['anchor-charm','Anchor Charm','jewel','grey',1,'hang','odd','harbour',3,3,1,'shiny','A sailor\'s good-luck charm on a loop.',''],
+['ring-signet','Signet Ring','jewel','gold',1,'tiny','round','grotto castle',5,6,3,'shiny','A flat gold face engraved with a fish.',''],
+['chain','Gold Chain','jewel','gold',2,'hang','odd','harbour',3,5,2,'shiny','Fine links, a little tangled.',''],
+// ── round 2: more things from ships and the harbour ──
+['lantern','Ship\'s Lantern','ship','black',3,'small','odd','harbour',3,5,2,'light','Iron and glass. It hung at the stern.',''],
+['sextant','Sextant','ship','gold',3,'small','odd','harbour',3,7,3,'way','A brass arc and a tiny mirror, for measuring the stars.','A navigator used a sextant to measure how high the sun or a star was above the horizon, and from that worked out where the ship was.'],
+['dividers','Chart Dividers','ship','grey',2,'small','long','harbour',3,4,2,'way','Two steel legs for stepping across a map.',''],
+['chart-case','Chart Case','ship','brown',4,'tall','long','harbour',3,5,2,'way holds','A leather tube. The map inside is long gone.',''],
+['porthole','Porthole Ring','ship','gold',4,'wide','round','harbour wreck',3,5,2,'hole','A heavy brass ring with its bolts still in.',''],
+['pulley','Pulley Block','ship','brown',3,'hang','odd','harbour',3,3,1,'','A wooden block with a wheel, and a hook to hang it by.',''],
+['biscuit-tin','Biscuit Tin','ship','red',3,'wide','odd','harbour',3,4,2,'holds','A dented tin with a lighthouse on the lid.',''],
+['net-float','Glass Float','ship','green',3,'small','round','harbour',3,5,2,'float','A green glass ball in a jacket of knotted rope.',''],
+['lens','Lighthouse Prism','ship','aqua',2,'small','odd','harbour',3,6,3,'light','A wedge of thick glass that throws rainbows.','A lighthouse lamp sits inside a great lens made of many glass prisms, which bend its light into one strong beam.'],
+['whistle','Bosun\'s Whistle','ship','grey',1,'tiny','long','harbour',3,4,2,'music','A thin silver pipe with a ball on the end.',''],
+['ship-bottle','Ship in a Bottle','ship','aqua',4,'wide','long','harbour',3,8,3,'','A tiny three-master, sailing nowhere, perfectly dry.',''],
+['plate','Dinner Plate','ship','white',3,'small','flat','wreck harbour',3,3,1,'','White china with a rope pattern round the rim.',''],
+['tankard','Pewter Tankard','ship','grey',3,'small','odd','wreck harbour',3,3,1,'holds','Dented, with a glass bottom.',''],
+['dice','Bone Die','ship','white',1,'tiny','odd','wreck pools',3,2,1,'','It has landed on six.',''],
+['thimble','Silver Thimble','ship','grey',1,'tiny','odd','wreck pools',3,2,1,'shiny','The sailmaker\'s, covered in tiny dimples.',''],
+['fig-tail','Figurehead Tail','ship','brown',4,'wide','odd','wreck harbour',4,6,3,'figure mystery','A carved wooden curl with painted scales.',''],
+// ── round 2: more castle relics ──
+['rook','Chess Rook','relic','white',2,'small','odd','castle',5,4,2,'chess','A little marble tower.',''],
+['bishop','Chess Bishop','relic','white',2,'small','odd','castle',5,4,2,'chess','Tall, with a notch in its cap.',''],
+['pawn','Chess Pawn','relic','black',1,'small','odd','castle',5,3,1,'chess','Small, dark and brave.',''],
+['queen','Chess Queen','relic','black',3,'small','odd','castle',5,6,3,'chess','Dark stone, with a tiny crown of points.',''],
+['cup-silver','Silver Cup','relic','grey',2,'small','odd','castle',5,4,2,'holds shiny','A small cup with two leafy handles.',''],
+['key-ring','Castle Keys','relic','black',3,'hang','odd','castle',5,5,2,'hole','Three iron keys on one great ring.',''],
+['tile-sun','Sun Tile','relic','gold',2,'small','flat','castle',5,4,2,'','A square of tiny glazed pieces: a sun.',''],
+['horn','Hunting Horn','relic','gold',3,'wide','odd','castle',5,6,2,'music','A curved horn with silver bands.',''],
+['sceptre','Sceptre','relic','gold',4,'tall','long','castle',5,8,3,'shiny','A gold rod topped with a blue stone.',''],
+['plaque','Stone Crest','relic','grey',3,'wide','odd','castle',5,5,2,'','A carved shield with a fish and three waves.',''],
+// ── round 2: more curios ──
+['driftwood','Driftwood Knot','curio','brown',3,'wide','odd','reef pools',1,2,1,'float','A silvery, twisted knot of wood.','Driftwood is wood that has been smoothed by water and sand, and often bleached pale by the sun.'],
+['coral-frag','Coral Fragment','curio','white',2,'small','odd','reef',1,2,1,'','A white, branching twig of stone.','Stony coral is built by tiny animals called polyps. This piece is the hard white skeleton they left behind.'],
+['crab-moult','Crab Moult','curio','orange',2,'small','odd','pools',1,2,1,'','An empty crab shell, light as a leaf.','A crab cannot grow inside its hard shell. It backs out of the old one wearing a soft new shell, swells up, and the new shell hardens a size bigger. The empty one left behind is called a moult.'],
+['urchin-spine','Pencil Urchin Spine','curio','violet',2,'small','long','pools reef',1,2,1,'','A thick, blunt, purple spine.','Slate pencil urchins have thick, blunt spines. They are named after the slate pencils children once wrote with.'],
+['sponge','Sea Sponge','curio','gold',3,'small','round','meadow',1,3,1,'','Soft, golden and full of holes.','A sponge is an animal, though it has no brain, heart or eyes. It feeds by filtering water through its many tiny holes.'],
+['cuttlebone','Cuttlebone','curio','white',3,'small','long','meadow',1,2,1,'float','A chalky white oval, light as foam.','A cuttlebone is the light inner shell of a cuttlefish. It is full of tiny chambers and helps the animal control how it floats.'],
+['holdfast','Kelp Holdfast','curio','brown',3,'small','odd','kelp',1,2,1,'','A tangle like a bundle of little fingers.','Kelp has no roots. It grips the rock with a tangle called a holdfast.'],
+['egg-case','Whelk Egg Case','curio','gold',2,'small','odd','kelp harbour',1,3,2,'mystery','A papery string of little pouches.','This papery string is the empty egg case of a whelk. Each little pouch once held baby whelks.'],
+['pumice','Pumice Stone','curio','grey',2,'small','round','harbour pools',2,2,1,'float','A grey stone that weighs almost nothing.','Pumice is volcanic rock so full of gas bubbles that it can float on water.'],
+['amber','Amber','curio','orange',1,'tiny','smooth','harbour',6,7,3,'shiny','A warm, honey-coloured drop, clear as tea.','Amber is fossil tree resin, millions of years old. It is so light that waves can carry it onto beaches.'],
+['sea-fan','Sea Fan','curio','violet',3,'tall','fan','grotto reef',1,4,2,'','A purple fan of fine lace.','A sea fan is a coral: a colony of tiny animals that share one flat, branching skeleton.'],
+['crinoid','Crinoid Stem','curio','grey',1,'tiny','long','grotto',6,4,2,'','A little stack of stone rings.','Crinoids, or sea lilies, are animals related to starfish. Fossil pieces of their stems look like stacks of tiny rings or beads.'],
+['trilobite','Trilobite','curio','grey',2,'small','odd','grotto trench',6,7,3,'mystery','A stone creature with a ridged back, curled in the rock.','Trilobites were armoured sea animals, distant relatives of crabs and insects. They died out about 250 million years ago, before the first dinosaurs.'],
+['belemnite','Belemnite','curio','brown',2,'small','long','grotto',6,4,2,'','A smooth stone bullet.','This bullet-shaped fossil was the hard inner part of a belemnite, an extinct animal that looked rather like a squid.'],
+['geode','Geode','curio','violet',3,'small','round','grotto trench',5,6,2,'shiny','A plain grey rock, split to show purple crystals.','A geode is a hollow rock lined with crystals that grew slowly inside it.'],
 ];
+// Older finds that also turn up in the newer dive areas.
+const ALSO={pools:['limpet','periwinkle','cockle','mussel','glass-frost','button-bone','sea-bean'],meadow:['moon-snail','sand-dollar','scallop-gold','scallop-white','razor','glass-green','coin-copper'],
+  harbour:['oyster','key-iron','bottle-green','button-brass','bell','coin-silver','glass-amber','mussel'],grotto:['nautilus','pearl-black','moonstone','glass-lavender','ammonite','urchin']};
 export const ITEMS=rows.map(([id,name,fam,col,size,fit,shape,areas,age,value,rare,tags,note,fact])=>{
   const t=tags.split(' ').filter(Boolean);
-  return {id,name,fam,col,size,fit,shape,areas:areas.split(' '),age,value,rare,tags:t,mystery:t.includes('mystery'),note,fact};
+  return {id,name,fam,col,size,fit,shape,areas:areas.split(' ').concat(Object.keys(ALSO).filter(k=>ALSO[k].includes(id))),age,value,rare,tags:t,mystery:t.includes('mystery'),note,fact};
 });
 export const ITEM=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
 export const FAMILIES={shell:'Shells and tests',glass:'Sea glass',pearl:'Pearls',coin:'Coins',jewel:'Jewellery',ship:'Ship things',relic:'Castle relics',curio:'Curios'};
@@ -101,12 +196,17 @@ export const FAMILIES={shell:'Shells and tests',glass:'Sea glass',pearl:'Pearls'
 export const HUES=['red','orange','gold','green','aqua','blue','violet','pink','white','grey','brown','black'];
 export const SIZES=['','tiny','small','medium','large','huge'];
 export const QUALITY=['Worn','Fine','Pristine'];
+// "need" is how many kinds the journal must hold before the area opens.
 export const AREAS=[
   {id:'reef',name:'Reef Shallows',need:0,blurb:'Bright sand, coral heads and scallops.'},
-  {id:'kelp',name:'Kelp Forest',need:8,blurb:'Tall green curtains with things tucked behind.'},
-  {id:'wreck',name:'The Wreck of the Lark',need:18,blurb:'A tea-clipper asleep on her side.'},
-  {id:'castle',name:'Castle Ruins',need:30,blurb:'Drowned halls, arches and old gold.'},
-  {id:'trench',name:'Moonlit Trench',need:44,blurb:'Deep blue quiet, lit from above by the moon.'},
+  {id:'pools',name:'Low-tide Pools',need:8,blurb:'Sunlit rock pools. Lift the flat stones to see what hides beneath.'},
+  {id:'kelp',name:'Kelp Forest',need:20,blurb:'Tall green curtains with things tucked behind.'},
+  {id:'meadow',name:'Seagrass Meadow',need:34,blurb:'A green plain of swaying grass to comb through.'},
+  {id:'wreck',name:'The Wreck of the Lark',need:50,blurb:'A tea-clipper asleep on her side.'},
+  {id:'harbour',name:'The Drowned Harbour',need:68,blurb:'A fallen lighthouse, a quay and a trail of lost crates.'},
+  {id:'castle',name:'Castle Ruins',need:86,blurb:'Drowned halls, arches and old gold.'},
+  {id:'grotto',name:'Glow Grotto',need:104,blurb:'A sea cave full of soft living light. Bring a friend with a light.'},
+  {id:'trench',name:'Moonlit Trench',need:120,blurb:'Deep blue quiet, lit from above by the moon.'},
 ];
 export const AREA=Object.fromEntries(AREAS.map(a=>[a.id,a]));
 export const SETS=[
@@ -121,7 +221,26 @@ export const SETS=[
   {id:'figurehead',name:'The Figurehead',items:['fig-face','fig-wing'],pearls:10,gift:null},
   {id:'court',name:'The Castle Court',items:['crown','goblet','candlestick','signet'],pearls:14,gift:null},
   {id:'fossils',name:'Deep Time',items:['ammonite','shark-tooth'],pearls:8,gift:null},
+  // round 2
+  {id:'rockpool',name:'Rock-pool Regulars',items:['limpet','keyhole','slipper','chiton','barnacle'],pearls:8,gift:null},
+  {id:'delicate',name:'Thin and Delicate',items:['angel-wing','jingle','coquina','tusk'],pearls:8,gift:null},
+  {id:'handed',name:'Left and Right',items:['whelk','whelk-left'],pearls:6,gift:null},
+  {id:'fancy',name:'Fancy Spirals',items:['murex','cone','olive','wentletrap','sundial'],pearls:12,gift:null},
+  {id:'beachcomber',name:'Beachcomber\'s Shelf',items:['driftwood','crab-moult','cuttlebone','sponge','coral-frag'],pearls:8,gift:null},
+  {id:'stone',name:'Stone Menagerie',items:['trilobite','belemnite','crinoid','geode','amber'],pearls:14,gift:null},
+  {id:'rare-glass',name:'Rare Colours',items:['glass-pink','glass-yellow','glass-teal','glass-black'],pearls:12,gift:null},
+  {id:'bottle-bits',name:'Bits of Bottle',items:['stopper','bottle-bottom','bottle-neck','marble-cat'],pearls:8,gift:null},
+  {id:'odd-pearls',name:'Odd Pearls',items:['pearl-lavender','pearl-baroque','pearl-seed','pearl-blister'],pearls:14,gift:null},
+  {id:'purse-coins',name:'The Harbour Purse',items:['coin-cob','coin-bronze','coin-star','coin-cut','coin-token'],pearls:10,gift:null},
+  {id:'dressing',name:'The Dressing Table',items:['comb','cameo','earring','bracelet'],pearls:10,gift:null},
+  {id:'chart-table',name:'The Chart Table',items:['sextant','dividers','chart-case'],pearls:10,gift:null},
+  {id:'keeper',name:'The Keeper\'s Things',items:['lantern','lens','whistle','net-float'],pearls:12,gift:null},
+  {id:'place',name:'A Full Place Setting',items:['plate','fork','knife','spoon','tankard'],pearls:10,gift:null},
+  {id:'carving',name:'The Whole Figurehead',items:['fig-face','fig-wing','fig-tail'],pearls:12,gift:null},
+  {id:'chess',name:'The Chess Set',items:['pawn','rook','knight','bishop','queen'],pearls:14,gift:null},
+  {id:'hall',name:'The Great Hall',items:['cup-silver','horn','sceptre','plaque','tile-sun'],pearls:14,gift:null},
 ];
 // Pairs that like to sit side by side (a discovered display bonus).
-export const FRIENDS=[['teacup','saucer'],['compass','spyglass'],['fork','knife'],['pearl-white','oyster'],['crown','goblet'],['locket','key-brass'],['music-box','bell'],['cockle','scallop-white'],['whelk','conch'],['knight','tile'],['bottle-blue','bottle-green'],['ammonite','nautilus'],['fig-face','fig-wing'],['watch','hourglass']];
+export const FRIENDS=[['teacup','saucer'],['compass','spyglass'],['fork','knife'],['pearl-white','oyster'],['crown','goblet'],['locket','key-brass'],['music-box','bell'],['cockle','scallop-white'],['whelk','conch'],['knight','tile'],['bottle-blue','bottle-green'],['ammonite','nautilus'],['fig-face','fig-wing'],['watch','hourglass'],
+  ['whelk','whelk-left'],['plate','fork'],['plate','tankard'],['sextant','dividers'],['lantern','lens'],['rook','bishop'],['pawn','queen'],['tile','tile-sun'],['comb','cameo'],['pearl-blister','abalone'],['stopper','bottle-neck'],['chain','anchor-charm'],['key-ring','key-iron'],['trilobite','belemnite'],['driftwood','holdfast'],['cowrie','cowrie-money'],['net-float','pulley'],['horn','cup-silver']];
 export function isFriend(a,b){return FRIENDS.some(([x,y])=>(x===a&&y===b)||(x===b&&y===a))}

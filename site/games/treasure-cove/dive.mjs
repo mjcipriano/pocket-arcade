@@ -2,9 +2,9 @@
 // with one canvas on top for fish, bubbles and sparkles.
 import {fx} from '../../shared/feedback.mjs';
 import {ITEM,AREA,QUALITY} from './items.mjs';
-import {W,H,floorY,layout} from './layout.mjs';
+import {W,H,floorY,ceilY,layout,SIGNATURE} from './layout.mjs';
 import {THEME,nearSVG,farSVG} from './scene.mjs';
-import {itemHTML,mermaidSVG,creatureSVG,CREATURES,clamSVG,chestSVG,rockSVG,moundSVG,grapesSVG,chestKeySVG,kelpFrond,hullSVG,satchelIcon,hasPainted,paintedURL} from './art.mjs';
+import {itemHTML,mermaidSVG,creatureSVG,CREATURES,clamSVG,chestSVG,rockSVG,moundSVG,grapesSVG,chestKeySVG,kelpFrond,hullSVG,satchelIcon,slabSVG,grassTuft,crateSVG,bellSVG,hasPainted,paintedURL} from './art.mjs';
 import {gearValue} from './state.mjs';
 import {rng,dayKey} from './rng.mjs';
 
@@ -41,10 +41,19 @@ export function startDive(root,ctx){
   q('.near').innerHTML=nearSVG(area,plan.seed);
   // swaying kelp (more of it in the forest), some in front of the mermaid
   const fronds=q('.fronds');let frondHTML='';
-  const kelpN=area==='kelp'?26:area==='trench'?6:10;
+  const kelpN=area==='kelp'?26:area==='trench'?6:area==='pools'?4:area==='grotto'?3:area==='meadow'?0:10;
   for(let i=0;i<kelpN;i++){const x=r.range(40,W-40),h=r.range(area==='kelp'?260:120,area==='kelp'?620:300),fy=floorY(area,x);
     frondHTML+=`<i class="frond${r.chance(.3)?' front':''}" style="left:${Math.round(x)}px;top:${Math.round(fy-h+8)}px;animation-delay:${(-r()*6).toFixed(1)}s;animation-duration:${r.range(5,8).toFixed(1)}s">${kelpFrond(Math.round(h),i%2)}</i>`}
+  if(area==='meadow')for(let i=0;i<46;i++){const x=r.range(30,W-30),h=Math.round(r.range(90,200)),fy=floorY(area,x);
+    frondHTML+=`<i class="frond grass${r.chance(.25)?' front':''}" style="left:${Math.round(x)}px;top:${Math.round(fy-h+10)}px;margin-left:-50px;animation-delay:${(-r()*5).toFixed(1)}s;animation-duration:${r.range(3.4,5.6).toFixed(1)}s">${grassTuft(h,r.int(6,9),i%2)}</i>`}
+  // rock-pool anemones fold shut when Nori brushes past
+  const anems=[];
+  if(area==='pools')for(let i=0;i<9;i++){const x=Math.round(r.range(120,W-80)),y=Math.round(floorY(area,x))-10,col=r.pick(['#ff8fa8','#ffb26b','#c79bf2','#7fe0c8']);anems.push({x,y});
+    frondHTML+=`<i class="anem" style="left:${x}px;top:${y}px"><svg viewBox="0 0 60 50" width="60" height="50" aria-hidden="true"><g class="anem-arms" stroke="${col}" stroke-width="5" stroke-linecap="round" fill="none"><path d="M30 34Q14 24 8 10M30 34Q22 20 20 4M30 34Q30 18 30 2M30 34Q38 20 40 4M30 34Q46 24 52 10"/></g><path d="M14 48Q14 30 30 30Q46 30 46 48Z" fill="#e8739a" stroke="#27384f" stroke-width="2.5"/></svg></i>`}
   fronds.innerHTML=frondHTML;
+  const anemEls=[...fronds.querySelectorAll('.anem')];
+  if(area==='grotto'){const gl=document.createElement('div');gl.className='gloom';gl.setAttribute('aria-hidden','true');el.insertBefore(gl,canvas)}
+  const gloom=q('.gloom');
 
   // ── view and camera ──
   let vw=1,vh=1,zoom=1,dpr=1;const cam={x:0,y:0};
@@ -63,13 +72,13 @@ export function startDive(root,ctx){
   const startX=220,m={x:startX,y:floorY(area,startX)-230,vx:0,vy:0,face:1,ang:0,tx:startX+40,ty:floorY(area,startX)-200,phase:0,cheer:0,reach:0};
   const part=name=>nori.querySelector('.m-'+name);
   const parts={tail1:part('tail1'),tail2:part('tail2'),fluke:part('fluke'),hair:part('hairback'),arm:part('arm'),armb:part('armback'),head:part('head'),bag:part('bag')};
-  let held=false,goal=null,brushing=null,bx=0,by=0,bacc=0;const keys=new Set();
+  let frameN=0,held=false,goal=null,brushing=null,bx=0,by=0,bacc=0;const keys=new Set();
   const toWorld=ev=>{const b=el.getBoundingClientRect();return {x:(ev.clientX-b.left)/zoom+cam.x,y:(ev.clientY-b.top)/zoom+cam.y}};
   el.addEventListener('pointerdown',ev=>{
     if(ev.target.closest('button,.hud,.coach'))return;
     const pnt=toWorld(ev);try{el.setPointerCapture(ev.pointerId)}catch{}
     // a swipe that starts just beside a buried or kelp-hidden find still brushes it
-    brushing=spots.find(s=>s.stage!=='gone'&&((s.type==='buried'&&s.left>0)||(s.type==='kelp'&&!s.parted))&&Math.hypot(pnt.x-s.x,pnt.y-s.y)<72&&near(s))||null;
+    brushing=spots.find(s=>s.stage!=='gone'&&((s.type==='buried'&&s.left>0)||(s.type==='kelp'&&!s.parted)||(s.type==='grass'&&s.comb<3))&&Math.hypot(pnt.x-s.x,pnt.y-s.y)<72&&near(s))||null;
     if(brushing){bx=ev.clientX;by=ev.clientY;bacc=0;return}
     held=true;goal=null;m.tx=pnt.x;m.ty=pnt.y;
     if(!reduced)bubble(pnt.x,pnt.y,3,2);
@@ -88,15 +97,21 @@ export function startDive(root,ctx){
   const near=s=>Math.hypot(m.x+m.face*30-s.x,m.y+10-s.y)<92;
   function spotLabel(s){
     const name=ITEM[s.item]?.name;
-    if(s.kind==='token')return s.what==='key'?'A small chest key':'A bunch of sea grapes';
+    if(s.kind==='token')return s.what==='bell'?'The harbour bell. Ring it.':s.what==='key'?'A small chest key':'A bunch of sea grapes';
+    if(s.decoy)return s.comb>=3?'Combed seagrass, nothing here':'A thick tuft of seagrass';
     if(s.kind==='creature')return CREATURES[s.who].name+' the '+CREATURES[s.who].kind;
     return {open:name+', lying in the open',buried:s.left>0?'Something half-buried in the sand':name+', brushed clean of sand',clam:'A clam that opens and closes',kelp:s.parted?name+', behind the parted kelp':'Something behind the kelp',
-      crab:s.moved?name+', uncovered':'A rock with a crab on it',chest:s.opened?name+', in the open chest':'A locked chest',drift:name+', drifting down'}[s.type];
+      crab:s.moved?name+', uncovered':'A rock with a crab on it',chest:s.opened?name+', in the open chest':'A locked chest',drift:name+', drifting down',
+      rock:s.lift>=3?name+', under the lifted stone':'A flat stone covered in limpets',grass:s.comb>=3?name+', in the combed seagrass':'A thick tuft of seagrass',crate:s.knock>=3?name+', floating up from the crate':'A lost crate with its lid nailed down',dark:s.lit?name+', in the lantern light':'Something in the dark'}[s.type];
   }
   function render(s){
     const it=s.item?`<span class="it">${itemHTML(s.item)}</span>`:'';
     let h='';
-    if(s.kind==='token')h=`<span class="it">${s.what==='key'?chestKeySVG():grapesSVG()}</span>`;
+    if(s.what==='bell')h=`<span class="bellw">${bellSVG()}</span>`;
+    else if(s.kind==='token')h=`<span class="it">${s.what==='key'?chestKeySVG():grapesSVG()}</span>`;
+    else if(s.type==='rock')h=it+`<span class="slabw">${slabSVG(s.x)}</span>`;
+    else if(s.type==='grass')h=it+`<span class="tuft"><i>${grassTuft(112,9,0)}</i><i>${grassTuft(98,8,1)}</i></span>`;
+    else if(s.type==='crate')h=`<span class="cratew">${crateSVG()}</span>`+it;
     else if(s.kind==='creature')h=`<span class="cr">${creatureSVG(s.who)}</span>`+(s.who==='moss'?`<span class="hole"></span>`:'');
     else if(s.type==='buried')h=it+`<span class="mound">${moundSVG()}</span>`;
     else if(s.type==='clam')h=`<span class="clamw">${clamSVG()}</span>`+it;
@@ -110,18 +125,21 @@ export function startDive(root,ctx){
   function addSpot(s){
     s.kind=s.kind||'find';s.stage='there';
     if(s.type==='buried')s.left=4;
+    if(s.type==='rock')s.lift=0;if(s.type==='grass')s.comb=0;if(s.type==='crate')s.knock=0;
     s.el=document.createElement('button');s.el.type='button';
-    s.el.className='spot k-'+s.kind+' t-'+(s.type||s.what||s.who)+(s.daily?' daily':'');
+    s.el.className='spot k-'+s.kind+' t-'+(s.type||s.what||s.who)+(s.daily?' daily':'')+(s.decoy?' decoy':'');
     s.el.style.left=s.x+'px';s.el.style.top=s.y+'px';
     render(s);things.append(s.el);spots.push(s);
     let stroke=0,px=0,py=0,down=false;
-    s.el.addEventListener('pointerdown',ev=>{down=true;px=ev.clientX;py=ev.clientY;stroke=0;try{s.el.setPointerCapture(ev.pointerId)}catch{}});
+    let holdT=0;
+    s.el.addEventListener('pointerdown',ev=>{down=true;px=ev.clientX;py=ev.clientY;stroke=0;try{s.el.setPointerCapture(ev.pointerId)}catch{}
+      if(s.type==='rock'&&s.lift<3){clearTimeout(holdT);holdT=setTimeout(()=>{if(down&&near(s)&&s.lift<3){s.lift=2;s.swiped=true;act(s)}},650)}});
     s.el.addEventListener('pointermove',ev=>{
-      if(!down||!(s.type==='buried'||s.type==='kelp'))return;
+      if(!down||!(s.type==='buried'||s.type==='kelp'||s.type==='grass'))return;
       stroke+=Math.abs(ev.clientX-px)+Math.abs(ev.clientY-py);px=ev.clientX;py=ev.clientY;
       if(stroke>22){stroke=0;s.swiped=true;if(near(s))act(s,true);else go(s)}
     });
-    const up=()=>{down=false};s.el.addEventListener('pointerup',up);s.el.addEventListener('pointercancel',up);
+    const up=()=>{down=false;clearTimeout(holdT)};s.el.addEventListener('pointerup',up);s.el.addEventListener('pointercancel',up);
     s.el.addEventListener('click',()=>{if(s.swiped){s.swiped=false;return}if(near(s))act(s);else go(s)});
     return s;
   }
@@ -140,7 +158,10 @@ export function startDive(root,ctx){
   function arrive(s){
     if(s.stage==='gone')return;
     if(s.kind==='token'||s.kind==='creature')return act(s);
-    if(s.type==='open'||s.type==='drift'||s.type==='crab'||s.type==='chest')return act(s);
+    if(s.type==='open'||s.type==='drift'||s.type==='crab'||s.type==='chest'||s.type==='dark')return act(s);
+    if(s.type==='rock')return s.lift>=3?act(s):say('Lift the stone: tap it three times, or press and hold.','pip',4200);
+    if(s.type==='grass')return s.comb>=3?act(s):say('Comb through the seagrass: swipe across it, or tap three times.','pip',4200);
+    if(s.type==='crate')return s.knock>=3?act(s):say('Knock the lid loose: tap the crate three times.','pip',4200);
     if(s.type==='buried')return s.left>0?say('Brush the sand away: swipe across it, or tap a few times.','pip',4200):act(s);
     if(s.type==='kelp')return s.parted?act(s):say('Part the kelp: swipe across it, or tap twice.','pip',4200);
     if(s.type==='clam')return say('The clam opens and closes on a rhythm. Tap while it is open.','pip',4200);
@@ -148,6 +169,31 @@ export function startDive(root,ctx){
   async function act(s,swipe=false){
     if(ended||s.stage==='gone'||s.busy)return;
     m.reach=.5;
+    if(s.what==='bell')return ringBell(s);
+    if(s.type==='rock'&&s.lift<3){
+      s.lift++;fx.tone(150+s.lift*40,.09,'triangle',.09);fx.buzz(10);puff(s.x,s.y+10,'#ecd9a6',4);s.el.dataset.lift=s.lift;
+      if(s.lift>=3){s.el.classList.add('lifted');render(s);fx.cue('pop');bubble(s.x,s.y,5,2.5)}
+      return;
+    }
+    if(s.type==='grass'&&s.comb<3){
+      s.comb++;fx.cue('whoosh',1.3+s.comb*.1);s.el.dataset.comb=s.comb;
+      if(s.comb>=3){s.el.classList.add('combed');render(s);
+        if(s.decoy){s.stage='gone';s.el.disabled=true;const real=spots.filter(x=>x.type==='grass'&&!x.decoy&&x.stage!=='gone'&&x.comb<3).sort((a,b)=>Math.abs(a.x-s.x)-Math.abs(b.x-s.x))[0];
+          const b=document.createElement('i');b.className='bitsy';b.innerHTML=creatureSVG('bitsy');s.el.append(b);fx.cue('pop',1.4);if(real)ping(real);
+          return say(real?'Nothing here but Bitsy, a baby seahorse! She darts off toward a tuft that does hide something, '+whereWords(real)+'.':'Nothing here but Bitsy, a baby seahorse, who waves her tail.','bitsy',5200)}
+        fx.cue('pop');if(swipe)setTimeout(()=>act(s),420)}
+      return;
+    }
+    if(s.type==='crate'&&s.knock<3){
+      s.knock++;fx.tone(110+s.knock*30,.07,'square',.07);fx.buzz(12);s.el.classList.remove('nope');void s.el.offsetWidth;s.el.classList.add('nope');
+      if(s.knock>=3){s.el.classList.remove('nope','rattle');s.el.classList.add('popped');render(s);fx.cue('pop');bubble(s.x,s.y-20,7,3);say('The lid pops off and something floats up!','pip',2600)}
+      return;
+    }
+    if(s.type==='dark'&&!s.lit){
+      const gl=spots.find(x=>x.who==='glim');if(gl&&!gl.follow)ping(gl);
+      s.el.classList.remove('nope');void s.el.offsetWidth;s.el.classList.add('nope');
+      return say(gl&&!gl.follow?'Too dark to tell what it is. Glim the little anglerfish can light the way: find Glim, '+whereWords(gl)+', and tap.':'Too dark to tell what it is. Wait for Glim to catch up.','glim',5200);
+    }
     if(s.kind==='token'){
       pocket[s.what]=true;gone(s);fx.cue('coin');pocketUI();
       return say(s.what==='key'?'A little key! It must open a chest somewhere.':'Sea grapes. A crab would love these.','pip',4000);
@@ -229,11 +275,45 @@ export function startDive(root,ctx){
 
   async function meet(s){
     const name=CREATURES[s.who].name;
+    const todo=()=>spots.filter(x=>x.stage!=='gone'&&x.kind==='find'&&!x.decoy);
+    if(s.who==='tuck'){
+      const best=todo().sort((a,b)=>ITEM[b.item].rare-ITEM[a.item].rare||ITEM[b.item].value-ITEM[a.item].value)[0];
+      if(!best)return say('Tuck: "Nothing left, friend. You have a sharp eye."','tuck');
+      ping(best,8000);fx.cue('good');return say('Tuck the hermit crab: "I know every stone here. The best thing left is '+whereWords(best)+'."','tuck',6000);
+    }
+    if(s.who==='dot'){
+      const crab=spots.find(x=>x.type==='crab'&&!x.moved&&x.stage!=='gone'),chest=spots.find(x=>x.type==='chest'&&!x.opened&&x.stage!=='gone');
+      const give=what=>{pocket[what]=true;pocketUI();const t=spots.find(x=>x.what===what&&x.stage!=='gone');if(t)gone(t);fx.cue('coin')};
+      if(crab&&!pocket.grapes){give('grapes');return say('Dot the blenny pops out of a pool: "Looking for these? I was saving them." Sea grapes!','dot',5200)}
+      if(chest&&!pocket.key){give('key');return say('Dot: "I found this in my pool. It is no use to a fish." A chest key!','dot',5200)}
+      return say('Dot blows a bubble and grins.','dot',3000);
+    }
+    if(s.who==='mellow'){
+      const t=spots.filter(x=>x.type==='grass'&&x.stage!=='gone'&&x.comb<3).sort((a,b)=>(!!a.decoy-!!b.decoy)||Math.abs(a.x-s.x)-Math.abs(b.x-s.x))[0];
+      if(!t||t.decoy||(s.uses||0)>=3)return say('Mellow the dugong munches peacefully.','mellow',3200);
+      s.uses=(s.uses||0)+1;t.comb=3;t.el.dataset.comb=3;t.el.classList.add('combed');render(t);ping(t);fx.cue('plant');
+      return say('Mellow grazes a tuft right down to the sand, '+whereWords(t)+'. There was something in it!','mellow',5200);
+    }
+    if(s.who==='clack'){
+      const t=spots.filter(x=>x.type==='crate'&&x.stage!=='gone'&&x.knock<3).sort((a,b)=>Math.abs(a.x-s.x)-Math.abs(b.x-s.x))[0];
+      if(!t||(s.uses||0)>=2)return say('Clack the lobster clicks his claws. "All in a day\'s work."','clack',3200);
+      s.uses=(s.uses||0)+1;t.knock=3;t.el.classList.remove('rattle');t.el.classList.add('popped');render(t);ping(t);fx.cue('pop');bubble(t.x,t.y-20,7,3);
+      return say('Clack: "Stuck lid? Allow me." Snip! A crate springs open, '+whereWords(t)+'.','clack',5200);
+    }
+    if(s.who==='glim'){
+      if(s.follow)return say('Glim glows a little brighter. "Right behind you!"','glim',3000);
+      s.follow=true;fx.cue('level');return say('Glim the little anglerfish: "Dark in here, isn\'t it? I will swim beside you. Things show up in my light."','glim',5600);
+    }
+    if(s.who==='snip'){
+      const i=bag.findIndex(b=>b.q<2);
+      if(s.used||i<0)return say(s.used?'Snip waves his feelers. "Always a pleasure."':'Snip the cleaner shrimp: "Bring me a find that needs a polish."','snip',3600);
+      s.used=true;bag[i].q=2;fx.cue('good');return say('Snip the cleaner shrimp nibbles the '+ITEM[bag[i].id].name+' spotless. It is pristine now.','snip',5200);
+    }
     if(s.who==='pip'){
-      const cand=spots.filter(x=>x.stage!=='gone'&&x.kind!=='creature').sort((a,b)=>Math.hypot(a.x-m.x,a.y-m.y)-Math.hypot(b.x-m.x,b.y-m.y))[0];
+      const cand=spots.filter(x=>x.stage!=='gone'&&x.kind!=='creature'&&!x.decoy&&x.what!=='bell').sort((a,b)=>Math.hypot(a.x-m.x,a.y-m.y)-Math.hypot(b.x-m.x,b.y-m.y))[0];
       if(!cand)return say('Pip: "You have found everything here. What a haul!"','pip');
       ping(cand);fx.cue('good');
-      const how={buried:'half-buried',clam:'inside a clam',kelp:'behind some kelp',crab:'under the crab\'s rock',chest:'in a chest',drift:'drifting down',open:'lying in the open'}[cand.type]||'waiting';
+      const how={buried:'half-buried',clam:'inside a clam',kelp:'behind some kelp',crab:'under the crab\'s rock',chest:'in a chest',drift:'drifting down',open:'lying in the open',rock:'under a flat stone',grass:'in a tuft of seagrass',crate:'in a lost crate',dark:'in the dark'}[cand.type]||'waiting';
       return say('Pip: "I saw something '+how+', '+whereWords(cand)+'. Follow the sparkle!"','pip',6000);
     }
     if(s.who==='brine'){
@@ -257,6 +337,29 @@ export function startDive(root,ctx){
       s.given=true;pocket.key=true;pocketUI();fx.cue('coin');
       return say('Moss: "…you were so quiet. Here. I kept this key safe." A chest key!','moss',5200);
     }
+  }
+
+  function ringBell(s){
+    fx.tone(523,.9,'sine',.12);setTimeout(()=>fx.tone(392,1.2,'sine',.1),180);fx.buzz([20,60,20]);
+    s.el.classList.remove('ring');void s.el.offsetWidth;s.el.classList.add('ring');
+    const crates=spots.filter(x=>x.type==='crate'&&x.stage!=='gone'&&x.knock<3);
+    for(const cr of crates){cr.el.classList.add('rattle');setTimeout(()=>cr.el.classList.remove('rattle'),5000)}
+    if(!s.rung&&drops.length){s.rung=true;const d=drops.shift(),x=clamp(Math.round(s.x+r.range(-160,160)),80,W-80);
+      const bird=document.createElement('i');bird.className='diverbird';bird.style.left=x+'px';bird.innerHTML=creatureSVG('diver');things.append(bird);setTimeout(()=>bird.remove(),4200);
+      setTimeout(()=>{if(!ended)addSpot({key:'f'+time,type:'drift',x,y:260,item:d.item,q:d.q,daily:d.daily,ph:r()*6})},1500);
+      return say('Bonnng! The crates rattle in answer'+(crates.length?' ('+crates.length+' still shut)':'')+', and Skim the cormorant dives down with something in her beak.','diver',6000)}
+    return say(crates.length?'Bonnng! '+crates.length+' crate'+(crates.length>1?'s rattle':' rattles')+' in answer. Follow the shaking.':'Bonnng! Nothing rattles back. Every crate is open.','pip',4200);
+  }
+  const AREA_HINT={pools:'These are rock pools. Finds hide under the flat stones: tap a stone three times, or press and hold, to lift it. Tuck and Dot live here and like to help.',
+    meadow:'The grass hides things. Swipe across a thick tuft, or tap it three times, to comb through. Some tufts only hide a baby seahorse.',
+    harbour:'Crates fell from the quay long ago. Tap a crate three times to knock the lid loose. Ring the harbour bell and the shut crates rattle.',
+    grotto:'It is dark in the grotto. Tap Glim the little anglerfish and she will swim beside you: finds only show in her light.'};
+  function areaHint(){
+    if(!SIGNATURE[area]||state.hints.includes(area))return false;
+    state.hints.push(area);ctx.save();
+    const first=area==='grotto'?spots.find(x=>x.who==='glim'):spots.filter(x=>x.type===SIGNATURE[area]&&!x.decoy).sort((a,b)=>a.x-b.x)[0];
+    if(first){first.el.classList.add('teach');setTimeout(()=>first.el.classList.remove('teach'),14000)}
+    say(AREA_HINT[area],'pip',11000);return true;
   }
 
   // ── tutorial ──
@@ -305,7 +408,7 @@ export function startDive(root,ctx){
   const vents=[r.range(500,900),r.range(1100,1500),r.range(1600,1900)];
   function drawFX(dt){
     g.setTransform(dpr*zoom,0,0,dpr*zoom,0,0);g.clearRect(0,0,vw,vh);
-    g.fillStyle='#ffffff';
+    g.fillStyle=area==='grotto'?'#9ff5ea':'#ffffff';
     for(const o of motes){if(!reduced){o.y-=dt*.006*o.z;o.x+=Math.sin(time*.3+o.p)*dt*.004;if(o.y<0)o.y=1}
       const x=((o.x*vw*1.4-cam.x*.2*o.z)%vw+vw)%vw,y=o.y*vh;g.globalAlpha=.16+.12*o.z;g.beginPath();g.arc(x,y,1.1*o.z,0,6.3);g.fill()}
     for(const sc of schools){
@@ -339,12 +442,12 @@ export function startDive(root,ctx){
     time+=dt;
     // steering
     if(keys.size){const kx=(keys.has('ArrowRight')?1:0)-(keys.has('ArrowLeft')?1:0),ky=(keys.has('ArrowDown')?1:0)-(keys.has('ArrowUp')?1:0);m.tx=m.x+kx*160;m.ty=m.y+ky*160}
-    if(goal&&goal.stage!=='gone'&&(goal.type==='drift'||goal.who==='brine')){m.tx=goal.x-(m.x<goal.x?30:-30);m.ty=goal.y-20}
+    if(goal&&goal.stage!=='gone'&&(goal.type==='drift'||['brine','mellow','glim'].includes(goal.who))){m.tx=goal.x-(m.x<goal.x?30:-30);m.ty=goal.y-20}
     const dx=m.tx-m.x,dy=m.ty-m.y,dist=Math.hypot(dx,dy);
     let wx=0,wy=0;if(dist>6){const sp=Math.min(maxSpeed,dist*2.6);wx=dx/dist*sp;wy=dy/dist*sp}
     const ease=1-Math.exp(-dt*3.6);m.vx+=(wx-m.vx)*ease;m.vy+=(wy-m.vy)*ease;
     const ox=m.x,oy=m.y;
-    m.x=clamp(m.x+m.vx*dt,50,W-50);m.y=clamp(m.y+m.vy*dt,50,floorY(area,m.x)-40);
+    m.x=clamp(m.x+m.vx*dt,50,W-50);m.y=clamp(m.y+m.vy*dt,ceilY(area),floorY(area,m.x)-40);
     const speed=Math.hypot(m.x-ox,m.y-oy)/Math.max(dt,.001);swum+=Math.hypot(m.x-ox,m.y-oy);
     if(Math.abs(m.vx)>14)m.face=m.vx>0?1:-1;
     const want=clamp(Math.atan2(m.vy,Math.abs(m.vx)+30),-.7,.7);m.ang+=(want-m.ang)*(1-Math.exp(-dt*5));
@@ -358,9 +461,17 @@ export function startDive(root,ctx){
       if(s.kind!=='creature'||s.stage==='gone')continue;
       if(s.who==='brine'){s.x=s.x0+Math.sin(time/9)*240;s.y=s.y0+Math.sin(time/3.1)*18;s.el.style.left=Math.round(s.x)+'px';s.el.style.top=Math.round(s.y)+'px';s.el.classList.toggle('flip',Math.cos(time/9)<0)}
       if(s.who==='pip'){s.y=s.y0+Math.sin(time*1.2)*8;s.el.style.top=Math.round(s.y)+'px'}
+      if(s.who==='mellow'){s.x=s.x0+Math.sin(time/13)*300;s.y=floorY(area,s.x)-120+Math.sin(time/2.7)*10;s.el.style.left=Math.round(s.x)+'px';s.el.style.top=Math.round(s.y)+'px';s.el.classList.toggle('flip',Math.cos(time/13)<0)}
+      if(s.who==='glim'){
+        if(s.follow){const gx=m.x-m.face*56,gy=m.y-52,k=1-Math.exp(-dt*2.6);s.x+=(gx-s.x)*k;s.y+=(gy-s.y)*k;s.el.classList.toggle('flip',m.face<0)}else s.y=s.y0+Math.sin(time*1.4)*10;
+        s.el.style.left=Math.round(s.x)+'px';s.el.style.top=Math.round(s.y)+'px';
+        for(const d of spots)if(d.type==='dark'&&d.stage!=='gone'){const lit=!!s.follow&&Math.min(Math.hypot(d.x-s.x,d.y-s.y),Math.hypot(d.x-m.x,d.y-m.y))<210;if(lit!==!!d.lit){d.lit=lit;d.el.classList.toggle('lit',lit);d.el.setAttribute('aria-label',spotLabel(d));if(lit)fx.tone(880,.05,'sine',.04)}}
+        if(gloom){const gs=spots.find(x=>x.who==='glim');gloom.style.setProperty('--lx',((m.x-cam.x)*zoom).toFixed(0)+'px');gloom.style.setProperty('--ly',((m.y-cam.y)*zoom).toFixed(0)+'px');gloom.style.setProperty('--lr',((gs.follow?170:70)*zoom).toFixed(0)+'px')}
+      }
       if(s.who==='moss'&&!s.given&&!s.out){const d=Math.hypot(m.x-s.x,m.y-s.y);if(d<170&&speed<26)s.calm+=dt;else if(d>230||speed>120)s.calm=0;const out=s.calm>2.2;if(out!==!!s.out){s.out=out;s.el.classList.toggle('peek',out);if(out){fx.cue('pop',.8);say('Moss peeks out, holding something shiny. Tap gently.','moss',4200)}}}
     }
     for(const s of spots)if(s.type==='clam'&&s.stage!=='gone'){const period=s.miss>=2?3.4:2.6,open=((time+s.x*.01)%period)>period*(s.miss>=2?.4:.55);if(open!==!!s.open){s.open=open;s.el.classList.toggle('open',open);s.el.setAttribute('aria-label',open?'An open clam with something inside. Tap now.':'A clam that opens and closes');if(open&&near(s))fx.tone(660,.05,'sine',.05)}}
+    if(anems.length&&(frameN++%6===0))anems.forEach((a,i)=>anemEls[i].classList.toggle('shut',Math.hypot(a.x-m.x,a.y-30-m.y)<110));
     stepShips(dt);
     // bubbles
     if(!reduced){if(speed>40&&Math.random()<dt*speed/26)bubble(m.x+m.face*46,m.y-10,1,2.4);if(Math.random()<dt*2.5)bubble(vents[Math.floor(Math.random()*3)],floorY(area,1000),1,3)}
@@ -405,7 +516,7 @@ export function startDive(root,ctx){
     const b=panel.querySelector('button');b.focus();b.addEventListener('click',()=>{stop();ctx.onEnd({bag,dailyCaught,reason})});
   }
   function stop(){cancelAnimationFrame(raf);clearInterval(hum);clearTimeout(say.t);clearTimeout(ping.t);ro.disconnect()}
-  if(ctx.tutorial)tutorial(0);else say(AREA[area].name+'. '+AREA[area].blurb+(ctx.tide&&!state.daily.caught?' Today: '+ctx.tide.name+'.':''),'pip',4600);
+  if(ctx.tutorial)tutorial(0);else if(!areaHint())say(AREA[area].name+'. '+AREA[area].blurb+(ctx.tide&&!state.daily.caught?' Today: '+ctx.tide.name+'.':''),'pip',4600);
   raf=requestAnimationFrame(frame);
   const api={stop,finish,get m(){return m},get spots(){return spots},get bag(){return bag},get pocket(){return pocket},get cam(){return cam},get zoom(){return zoom},set left(v){left=v},get left(){return left},step,el};
   return api;

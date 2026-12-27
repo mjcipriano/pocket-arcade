@@ -32,8 +32,8 @@ function scallop([b,s,h]){
   return g(p('M32 74L68 74L72 88L28 88Z',s,3.6)+l('M36 80L64 80',O,1.5,.4)+p(`M42 80L${pts[0]} ${d}L58 80Q50 86 42 80Z`,b,3.6)+bands+ribs+hi(34,40,5,11,28,.45),'translate(9 6) scale(.82)');
 }
 function glass([b,s,h],shape){
-  const shapes=['M22 58Q16 34 40 24Q66 14 80 36Q88 56 70 72Q44 86 22 58Z','M18 46Q22 22 50 22Q84 24 82 50Q78 78 46 76Q16 72 18 46Z','M30 26Q54 12 76 30Q86 48 68 74Q46 86 24 66Q14 44 30 26Z'];
-  const d=shapes[shape%3];
+  const shapes=['M22 58Q16 34 40 24Q66 14 80 36Q88 56 70 72Q44 86 22 58Z','M18 46Q22 22 50 22Q84 24 82 50Q78 78 46 76Q16 72 18 46Z','M30 26Q54 12 76 30Q86 48 68 74Q46 86 24 66Q14 44 30 26Z','M14 62Q18 44 44 30Q70 18 86 30Q88 46 66 62Q40 80 22 78Q12 72 14 62Z','M50 16Q62 18 80 70Q78 82 60 82Q30 84 22 74Q18 64 36 30Q42 16 50 16Z'];
+  const d=shapes[shape%5];
   return `<path d="${d}" fill="${b}" stroke="${s}" stroke-width="3.5" stroke-linejoin="round" opacity=".94"/>`+g(f(d,h,.55),'translate(13 11) scale(.72)')+l('M30 40Q38 28 54 27',"#fff",3.5,.75)+dot(60,58,2,'#fff',.6)+dot(42,62,1.5,'#fff',.5)+dot(66,44,1.5,'#fff',.5)+l('M56 68Q66 64 72 54',s,2,.5);
 }
 function pearl([b,s,h],tint){
@@ -181,6 +181,9 @@ const draw={
   moonstone(){return e(50,54,34,28,'#e9f1f6',3,-8)+f('M24 58Q36 36 64 34Q78 40 78 54Q60 44 40 56Q30 62 24 58Z','#7fb2f2',.75)+f('M40 70Q60 60 78 58Q70 76 50 78Z','#b9a8f2',.5)+hi(38,42,9,5,-25,.9)+dot(64,66,3,'#fff',.7)},
 };
 export const ITEM_IDS=Object.keys(draw);
+// Shared drawing kit, so more items can be added from other files (see art-items2.mjs).
+export const kit={O,p,f,l,c,dot,e,hi,g,pt,fan,glass,pearl,coin,ringBand,PAL,SILVER,GOLD,WOOD,STONE,CREAM};
+export function register(more){Object.assign(draw,more);ITEM_IDS.push(...Object.keys(more))}
 const cache=new Map();
 export function itemBody(id){if(!cache.has(id))cache.set(id,(draw[id]||(()=>c(50,50,30,'#ccc')))());return cache.get(id)}
 // Full standalone SVG (also used as a data URL for canvas and <img>).
