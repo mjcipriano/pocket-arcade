@@ -4,24 +4,24 @@
 // "fact" is only filled for natural things and is kept to what is actually true.
 const rows=[
 // ── shells ──
-['scallop-coral','Coral Scallop','shell','orange',2,'small','fan','reef',1,2,1,'scallop','Sunset-orange, ribbed like a little fan.','Scallops have two small "ears" beside the hinge and a flat fan shape. A cockle is rounder and plumper, with no ears, and looks heart-shaped from the side.'],
+['scallop-coral','Coral Scallop','shell','orange',2,'small','fan','reef',1,2,1,'scallop','Sunset-orange, ribbed like a little fan.','Scallops have two small "ears" beside the hinge and a flat fan shape. A cockle is rounder and plumper, with no ears, and looks heart-shaped when you look at it end-on.'],
 ['scallop-gold','Sunny Scallop','shell','gold',2,'small','fan','reef',1,2,1,'scallop','Yellow as a lemon drop.','A living scallop can swim by clapping its two shells together, squirting water out to hop away from danger.'],
 ['scallop-violet','Violet Scallop','shell','violet',2,'small','fan','reef kelp',1,3,2,'scallop','Dusky purple with paler ribs.','Scallops have many tiny eyes around the edge of the shell, often a bright blue, that sense light and movement.'],
 ['scallop-white','Snowy Scallop','shell','white',2,'small','fan','reef',1,2,1,'scallop','Chalk white and perfectly ribbed.','The ribs of a scallop fan out from the hinge. Count the fine lines across them: they are growth rings, added as the shell got bigger.'],
 ['scallop-rose','Rose Scallop','shell','pink',2,'small','fan','reef kelp',1,3,2,'scallop','Blush pink, the hardest of the five to spot.','A scallop shell is two halves joined at a straight hinge. One half is often flatter than the other.'],
-['cockle','Common Cockle','shell','brown',1,'small','round','reef',1,1,1,'','Plump, creamy and deeply ribbed.','Cockles are round and puffed up, with both halves the same. Held side-on, a closed cockle looks like a heart. No "ears" by the hinge: that is how you tell it from a scallop.'],
+['cockle','Common Cockle','shell','brown',1,'small','round','reef',1,1,1,'','Plump, creamy and deeply ribbed.','Cockles are round and puffed up, with both halves the same. Look at a closed cockle end-on, along the hinge, and it is shaped like a heart. No "ears" by the hinge: that is how you tell it from a scallop.'],
 ['limpet','Limpet','shell','grey',1,'small','round','reef',1,1,1,'','A tiny striped tent of a shell.','A limpet clamps to rock with a strong foot. Many wander off to graze on algae at high tide, then return to the very same spot, their "home scar".'],
 ['periwinkle','Periwinkle','shell','brown',1,'tiny','spiral','reef kelp',1,1,1,'','A small dark snail shell, round as a berry.','Periwinkles graze algae off rocks with a radula, a ribbon-like tongue covered in rows of tiny teeth.'],
 ['cowrie','Tiger Cowrie','shell','brown',2,'small','round','reef',1,3,2,'','Glossy as glazed china, with freckles.','A cowrie is shiny because the living animal wraps its soft mantle right over the shell, polishing it. Cowries were once used as money in many parts of the world.'],
 ['moon-snail','Moon Snail','shell','white',2,'small','spiral','reef kelp',1,2,1,'','Smooth and round, like a small moon.','Found a shell with one neat round hole in it? A moon snail may have drilled it. They bore through other shells to reach the animal inside.'],
-['sand-dollar','Sand Dollar','shell','white',2,'small','flat','reef',1,3,2,'','A pale disc with a flower pressed into it.','A sand dollar is a flat sea urchin. The five-petal "star" on top marks where rows of special tube feet used for breathing poked through the shell.'],
+['sand-dollar','Sand Dollar','shell','white',2,'small','flat','reef',1,3,2,'','A pale disc with a flower pressed into it.','A sand dollar is a flat sea urchin. The five-petal "star" on top marks where rows of special tube feet used for breathing poked through its hard case, called a test.'],
 ['auger','Auger Shell','shell','orange',3,'tall','long','reef wreck',1,3,2,'','A tall twisting spire, like a unicorn horn.','Auger snails live buried in sand in warm seas. Each turn of the spire is one whorl, added as the animal grew.'],
 ['mussel','Blue Mussel','shell','blue',2,'small','long','kelp',1,1,1,'','Inky blue outside, pearly inside.','Mussels tie themselves to rocks with strong threads they make themselves, called byssal threads, sometimes nicknamed the beard.'],
 ['razor','Razor Clam','shell','brown',3,'tall','long','kelp',1,2,1,'','Long, narrow and straight as a ruler.','Razor clams are named after old folding razors. Alive, they stand upright in the sand and can dig down remarkably fast.'],
 ['top-shell','Top Shell','shell','pink',2,'small','spiral','kelp',1,2,1,'','A striped cone, like a spinning top.','Top shells are named for their toy-like shape. Under the outer layer the shell is mother-of-pearl.'],
 ['abalone','Abalone','shell','aqua',3,'wide','flat','kelp',1,4,2,'','Rough outside; a pool of rainbows inside.','An abalone has a row of small holes along its shell that water flows out through. Its shimmering lining is nacre, the same material as pearls.'],
 ['urchin','Urchin Test','shell','green',2,'small','round','kelp',1,3,2,'','A delicate bumpy dome, light as paper.','The shell of a sea urchin is called a test. Each bump is where a spine was attached, and the pattern repeats five times around.'],
-['whelk','Whelk','shell','grey',3,'small','spiral','kelp wreck',1,2,1,'','A sturdy grey spiral with a pointed top.','Whelks are cold-water hunters with a plain, spindle-shaped shell. A true conch lives in warm seas, grazes on algae, and grows a wide flared lip. Look at the lip to tell them apart.'],
+['whelk','Whelk','shell','grey',3,'small','spiral','kelp wreck',1,2,1,'','A sturdy grey spiral with a pointed top.','Whelks are hunters, mostly of cool and temperate seas, with a plain, spindle-shaped shell. A true conch lives in warm seas, grazes on algae, and grows a wide flared lip. Look at the lip to tell them apart.'],
 ['conch','Queen Conch','shell','pink',4,'wide','spiral','kelp wreck',1,5,2,'','Big, heavy, with a sunrise-pink lip.','A grown queen conch has a broad flared lip, glossy pink inside. Young conchs have not grown the flare yet and can be mistaken for other snails.'],
 ['oyster','Oyster Shell','shell','grey',3,'small','flat','wreck',1,2,1,'','Craggy and grey, layered like slate.','An oyster feeds by filtering seawater. A single oyster can clean many litres of water in a day.'],
 ['nautilus','Nautilus Shell','shell','orange',4,'wide','spiral','trench',1,7,3,'','Cream with flame stripes, coiled tight.','Inside, a nautilus shell is divided into chambers. The animal lives only in the newest, outermost one and uses the rest to control how it floats.'],
@@ -30,9 +30,9 @@ const rows=[
 ['glass-amber','Amber Sea Glass','glass','orange',1,'tiny','smooth','reef kelp',3,1,1,'','Honey-brown and softly glowing.','Brown and amber sea glass usually began as bottles. It takes decades of tumbling to frost a piece completely.'],
 ['glass-green','Green Sea Glass','glass','green',1,'tiny','smooth','reef kelp',3,1,1,'','Bottle green, smooth as a sweet.','Real sea glass has a pitted, frosty skin and no sharp edges. Under a magnifier you can see tiny c-shaped marks from years of knocks.'],
 ['glass-aqua','Aqua Sea Glass','glass','aqua',1,'tiny','smooth','kelp',3,2,2,'','The colour of shallow water.','Pale aqua glass often comes from old bottles and jars, tinted by a little iron in the sand the glass was made from.'],
-['glass-cobalt','Cobalt Sea Glass','glass','blue',1,'tiny','smooth','wreck',3,3,2,'','A deep, serious blue.','Cobalt blue glass was often used for medicine and poison bottles, so blue sea glass is harder to find.'],
+['glass-cobalt','Cobalt Sea Glass','glass','blue',1,'tiny','smooth','wreck',3,3,2,'','A deep, serious blue.','Cobalt blue glass was made mostly for medicine and poison bottles. Far less of it was made than clear, brown or green glass, so blue sea glass is harder to find.'],
 ['glass-lavender','Lavender Sea Glass','glass','violet',1,'tiny','smooth','castle',3,3,2,'','Palest purple, like dusk.','Some old clear glass was made with manganese. Years of sunlight slowly turn it lavender.'],
-['glass-red','Ruby Sea Glass','glass','red',1,'tiny','smooth','trench',3,6,3,'','The rarest colour. Worth a wish.','Red sea glass is among the rarest, simply because very little red glass was ever made.'],
+['glass-red','Ruby Sea Glass','glass','red',1,'tiny','smooth','trench',3,6,3,'','One of the rarest colours. Worth a wish.','Red sea glass is among the rarest, simply because very little red glass was ever made.'],
 ['marble','Glass Marble','glass','blue',1,'tiny','round','wreck kelp',3,2,2,'','A swirl of blue caught in a clear ball.',''],
 // ── pearls ──
 ['pearl-white','Moon Pearl','pearl','white',1,'tiny','round','reef',1,4,2,'shiny','Small, round, softly bright.','A pearl forms when something irritating gets inside a mollusc, often a tiny parasite. The animal coats it in layer after layer of nacre until it is smooth.'],
@@ -88,7 +88,7 @@ const rows=[
 ['sea-bean','Sea Bean','curio','brown',1,'tiny','round','reef',1,2,2,'','A hard, glossy seed with a dark band.','Sea beans are seeds of tropical plants that fall into rivers and float on ocean currents, sometimes for years, before washing up far away.'],
 ['purse','Mermaid\'s Purse','curio','black',2,'small','odd','kelp',1,3,2,'mystery','A leathery little pouch with a horn at each corner.','A "mermaid\'s purse" is the empty egg case of a skate or a small shark. The young fish grew inside it for months before swimming out.'],
 ['ammonite','Ammonite','curio','brown',3,'small','spiral','trench castle',6,8,3,'mystery','A stone spiral, older than the castle by far.','Ammonites were sea animals related to squid and the nautilus. They died out about 66 million years ago, leaving their coiled shells as fossils.'],
-['shark-tooth','Fossil Shark Tooth','curio','black',2,'small','odd','trench',6,6,2,'','A dark triangle with saw edges.','Sharks shed and replace teeth all their lives. Fossil teeth are dark because minerals slowly took the place of the original tooth.'],
+['shark-tooth','Fossil Shark Tooth','curio','black',2,'small','odd','trench',6,6,2,'','A dark triangle with saw edges.','Sharks shed and replace teeth all their lives. Fossil teeth are dark because minerals from the mud and sand around them slowly soaked in and coloured them.'],
 ['moonstone','Moonstone','curio','blue',1,'tiny','round','trench',2,7,3,'shiny','A milky pebble with blue light sliding inside.','Moonstone is a kind of feldspar. Its floating glow comes from light scattering between very thin layers inside the stone.'],
 ];
 export const ITEMS=rows.map(([id,name,fam,col,size,fit,shape,areas,age,value,rare,tags,note,fact])=>{
@@ -96,7 +96,7 @@ export const ITEMS=rows.map(([id,name,fam,col,size,fit,shape,areas,age,value,rar
   return {id,name,fam,col,size,fit,shape,areas:areas.split(' '),age,value,rare,tags:t,mystery:t.includes('mystery'),note,fact};
 });
 export const ITEM=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
-export const FAMILIES={shell:'Shells',glass:'Sea glass',pearl:'Pearls',coin:'Coins',jewel:'Jewellery',ship:'Ship things',relic:'Castle relics',curio:'Curios'};
+export const FAMILIES={shell:'Shells and tests',glass:'Sea glass',pearl:'Pearls',coin:'Coins',jewel:'Jewellery',ship:'Ship things',relic:'Castle relics',curio:'Curios'};
 // Colour names in spectrum order, used for gradient rows. The last four are neutrals.
 export const HUES=['red','orange','gold','green','aqua','blue','violet','pink','white','grey','brown','black'];
 export const SIZES=['','tiny','small','medium','large','huge'];
