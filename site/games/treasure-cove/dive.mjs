@@ -192,7 +192,7 @@ export function startDive(root,ctx){
     if(s.type==='dark'&&!s.lit){
       const gl=spots.find(x=>x.who==='glim');if(gl&&!gl.follow)ping(gl);
       s.el.classList.remove('nope');void s.el.offsetWidth;s.el.classList.add('nope');
-      return say(gl&&!gl.follow?'Too dark to tell what it is. Glim the lantern fish can light the way: find Glim, '+whereWords(gl)+', and tap.':'Too dark to tell what it is. Wait for Glim to catch up.','glim',5200);
+      return say(gl&&!gl.follow?'Too dark to tell what it is. Glim the little anglerfish can light the way: find Glim, '+whereWords(gl)+', and tap.':'Too dark to tell what it is. Wait for Glim to catch up.','glim',5200);
     }
     if(s.kind==='token'){
       pocket[s.what]=true;gone(s);fx.cue('coin');pocketUI();
@@ -302,7 +302,7 @@ export function startDive(root,ctx){
     }
     if(s.who==='glim'){
       if(s.follow)return say('Glim glows a little brighter. "Right behind you!"','glim',3000);
-      s.follow=true;fx.cue('level');return say('Glim the lantern fish: "Dark in here, isn\'t it? I will swim beside you. Things show up in my light."','glim',5600);
+      s.follow=true;fx.cue('level');return say('Glim the little anglerfish: "Dark in here, isn\'t it? I will swim beside you. Things show up in my light."','glim',5600);
     }
     if(s.who==='snip'){
       const i=bag.findIndex(b=>b.q<2);
@@ -353,7 +353,7 @@ export function startDive(root,ctx){
   const AREA_HINT={pools:'These are rock pools. Finds hide under the flat stones: tap a stone three times, or press and hold, to lift it. Tuck and Dot live here and like to help.',
     meadow:'The grass hides things. Swipe across a thick tuft, or tap it three times, to comb through. Some tufts only hide a baby seahorse.',
     harbour:'Crates fell from the quay long ago. Tap a crate three times to knock the lid loose. Ring the harbour bell and the shut crates rattle.',
-    grotto:'It is dark in the grotto. Tap Glim the lantern fish and she will swim beside you: finds only show in her light.'};
+    grotto:'It is dark in the grotto. Tap Glim the little anglerfish and she will swim beside you: finds only show in her light.'};
   function areaHint(){
     if(!SIGNATURE[area]||state.hints.includes(area))return false;
     state.hints.push(area);ctx.save();

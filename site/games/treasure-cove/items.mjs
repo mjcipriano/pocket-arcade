@@ -96,7 +96,7 @@ const rows=[
 ['turban','Turban Shell','shell','green',2,'small','spiral','pools kelp',1,2,1,'','A round green spiral, like a wound-up scarf.','A turban snail can shut its shell with a hard round door called an operculum.'],
 ['slipper','Slipper Limpet','shell','white',1,'small','round','pools',1,1,1,'','An oval cap with a little shelf inside.','Turn it over: a shelf inside makes it look like a tiny slipper. Slipper limpets often live piled on top of one another in stacks.'],
 ['keyhole','Keyhole Limpet','shell','grey',1,'small','round','pools',1,2,1,'hole','A ribbed cone with a hole at the very top.','The hole at the top of a keyhole limpet lets water flow out after it has passed over the animal\'s gills.'],
-['chiton','Chiton Plate','shell','aqua',1,'tiny','odd','pools',1,2,2,'','A small winged plate, blue-green inside.','A chiton wears armour made of eight overlapping plates. After it dies the plates come apart. They are sometimes called butterfly shells.'],
+['chiton','Chiton Plate','shell','aqua',1,'tiny','odd','pools',1,2,2,'','A small winged plate, often blue-green inside.','A chiton wears armour made of eight overlapping plates. After it dies the plates come apart. They are sometimes called butterfly shells.'],
 ['coquina','Coquina Pair','shell','pink',1,'tiny','flat','pools meadow',1,2,1,'','Two tiny striped shells, still joined.','Coquinas are small clams that come in many colours and patterns. An opened pair looks like a butterfly.'],
 ['barnacle','Barnacle Cluster','curio','white',2,'small','odd','pools harbour',1,1,1,'','Three little volcanoes on a chip of rock.','Barnacles look like shells but are relatives of crabs and shrimp. A barnacle glues itself down head-first and catches food with its feathery legs.'],
 ['olive','Olive Shell','shell','brown',2,'small','long','meadow',1,3,2,'','A glossy brown cylinder with zigzag markings.','Olive snails plough along just under the sand. Like cowries, they keep the shell glossy by wrapping it in their soft body.'],
@@ -111,7 +111,7 @@ const rows=[
 ['sundial','Sundial Shell','shell','brown',2,'small','spiral','grotto',1,4,2,'','A low flat spiral, chequered brown and cream.','A sundial shell is a low, flat spiral. Seen from above, its pattern winds round and round like a staircase.'],
 ['carrier','Carrier Shell','shell','grey',3,'wide','spiral','grotto trench',1,6,3,'','A shell that has glued other shells all over itself.','A carrier snail cements pebbles and other shells onto its own shell as it grows.'],
 // ── round 2: more sea glass ──
-['glass-pink','Pink Sea Glass','glass','pink',1,'tiny','smooth','meadow',3,4,2,'','Soft pink, like the inside of a shell.','Pink sea glass is rare. Much of it began as pink glass tableware.'],
+['glass-pink','Pink Sea Glass','glass','pink',1,'tiny','smooth','meadow',3,4,2,'','Soft pink, like the inside of a shell.','Pink sea glass is rare. Some began as pink glass tableware, and some was clear glass that years of sunlight slowly turned pink.'],
 ['glass-teal','Teal Sea Glass','glass','aqua',1,'tiny','smooth','pools',3,3,2,'','Deeper than aqua, greener than blue.',''],
 ['glass-yellow','Yellow Sea Glass','glass','gold',1,'tiny','smooth','grotto',3,5,3,'','A drop of pale sunshine. Very seldom found.',''],
 ['glass-black','Black Sea Glass','glass','black',1,'tiny','smooth','harbour',3,3,2,'','Looks like a pebble until the light goes through it.','Glass that looks black is usually a very dark green or brown. Hold it up to a strong light to see its true colour.'],
@@ -128,7 +128,7 @@ const rows=[
 ['coin-cob','Silver Cob','coin','grey',1,'tiny','odd','harbour wreck',4,4,2,'shiny','A lumpy coin, clipped by hand from a silver bar.',''],
 ['coin-bronze','Ship Penny','coin','brown',2,'tiny','round','meadow harbour',3,2,1,'','A big bronze coin with a sailing ship on it.',''],
 ['coin-star','Star Bit','coin','grey',1,'tiny','round','pools',3,2,1,'shiny','Tiny and thin, stamped with a star.',''],
-['coin-cut','Cut Quarter','coin','gold',1,'tiny','odd','harbour',4,4,2,'shiny','A wedge cut from a gold coin to make change.',''],
+['coin-cut','Cut Quarter','coin','gold',1,'tiny','odd','harbour',4,4,2,'shiny','A wedge of a gold coin, cut clean. Nobody knows why.',''],
 ['coin-token','Ferry Token','coin','gold',1,'tiny','round','harbour',3,2,1,'hole','Brass, with a round hole and the word FERRY.',''],
 // ── round 2: more jewellery ──
 ['bracelet','Bead Bracelet','jewel','blue',2,'small','round','meadow',3,4,2,'','Blue glass beads on a stretchy cord.',''],
@@ -169,7 +169,7 @@ const rows=[
 // ── round 2: more curios ──
 ['driftwood','Driftwood Knot','curio','brown',3,'wide','odd','reef pools',1,2,1,'float','A silvery, twisted knot of wood.','Driftwood is wood that has been smoothed by water and sand, and often bleached pale by the sun.'],
 ['coral-frag','Coral Fragment','curio','white',2,'small','odd','reef',1,2,1,'','A white, branching twig of stone.','Stony coral is built by tiny animals called polyps. This piece is the hard white skeleton they left behind.'],
-['crab-moult','Crab Moult','curio','orange',2,'small','odd','pools',1,2,1,'','An empty crab shell, light as a leaf.','A crab cannot grow inside its hard shell, so it climbs out of the old one and grows a new, bigger one. The empty shell left behind is called a moult.'],
+['crab-moult','Crab Moult','curio','orange',2,'small','odd','pools',1,2,1,'','An empty crab shell, light as a leaf.','A crab cannot grow inside its hard shell. It backs out of the old one wearing a soft new shell, swells up, and the new shell hardens a size bigger. The empty one left behind is called a moult.'],
 ['urchin-spine','Pencil Urchin Spine','curio','violet',2,'small','long','pools reef',1,2,1,'','A thick, blunt, purple spine.','Slate pencil urchins have thick, blunt spines. They are named after the slate pencils children once wrote with.'],
 ['sponge','Sea Sponge','curio','gold',3,'small','round','meadow',1,3,1,'','Soft, golden and full of holes.','A sponge is an animal, though it has no brain, heart or eyes. It feeds by filtering water through its many tiny holes.'],
 ['cuttlebone','Cuttlebone','curio','white',3,'small','long','meadow',1,2,1,'float','A chalky white oval, light as foam.','A cuttlebone is the light inner shell of a cuttlefish. It is full of tiny chambers and helps the animal control how it floats.'],
@@ -205,7 +205,7 @@ export const AREAS=[
   {id:'wreck',name:'The Wreck of the Lark',need:50,blurb:'A tea-clipper asleep on her side.'},
   {id:'harbour',name:'The Drowned Harbour',need:68,blurb:'A fallen lighthouse, a quay and a trail of lost crates.'},
   {id:'castle',name:'Castle Ruins',need:86,blurb:'Drowned halls, arches and old gold.'},
-  {id:'grotto',name:'Glow Grotto',need:104,blurb:'A sea cave full of soft living light. Bring a lantern fish.'},
+  {id:'grotto',name:'Glow Grotto',need:104,blurb:'A sea cave full of soft living light. Bring a friend with a light.'},
   {id:'trench',name:'Moonlit Trench',need:120,blurb:'Deep blue quiet, lit from above by the moon.'},
 ];
 export const AREA=Object.fromEntries(AREAS.map(a=>[a.id,a]));

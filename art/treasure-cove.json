@@ -195,7 +195,7 @@
   "bitsy": {"prompt": "Bitsy, a tiny pink baby seahorse with a yellow fin, side view"},
   "clack": {"prompt": "Clack, a friendly red lobster with raised claws and round eyes, front view"},
   "diver": {"prompt": "Skim, a sleek dark cormorant diving underwater with a yellow beak and a turquoise eye, side view"},
-  "glim": {"prompt": "Glim, a round turquoise lantern fish with a softly glowing yellow lure on a stalk and a happy face, side view, cute and not scary"},
+  "glim": {"prompt": "Glim, a round turquoise little anglerfish with a softly glowing yellow lure on a stalk and a happy face, side view, cute and not scary"},
   "snip": {"prompt": "Snip, a red-and-white striped cleaner shrimp with long white feelers, side view"},
   "backdrop-pools": {"prompt": "sunlit low-tide rock pools seen underwater: pale sand, big barnacle-covered boulders, olive bladderwrack seaweed, pink anemones, the bright rippling surface just overhead; wide side-on underwater background with no characters, calm and empty in the middle", "size": [1600, 900], "transparent": false},
   "backdrop-meadow": {"prompt": "a wide seagrass meadow: endless swaying green blades on rippled sand, a small pale-blue rowing boat half sunk in the grass, green-gold light; wide side-on underwater background with no characters, calm and empty in the middle", "size": [1600, 900], "transparent": false},
