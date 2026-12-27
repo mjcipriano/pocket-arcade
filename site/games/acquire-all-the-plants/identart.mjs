@@ -1,4 +1,5 @@
-// Pixel illustrations for identification items (tools, pests, disorders, weeds, crops, wood).
+import {order} from './itemsheets.mjs';
+// Drawn pixel illustrations for identification items (tools, pests, disorders, weeds, crops, wood).
 // Each art key in ident.mjs is "family:variant[:options]" and is drawn on a 48 × 48 canvas.
 const K='#2b2b2b',S='#9aa1a8',Sd='#5d646b',Sl='#c9cfd4',W='#8a5a34',Wl='#b98552',G='#4e8a4a',Gl='#7fb069',Gd='#2f6238',Y='#e3b23c',R='#c9342b',B='#3f7cc4',Wh='#f4f1e6',O='#e08a2a',T='#c9a877',Br='#6b4a32',Bl='#1c1c1f',P='#b565a7';
 let g;
@@ -620,4 +621,13 @@ function blank(){r(12,12,24,24,'#d9d2c2');r(22,18,4,8,K);r(22,28,4,4,K)}
 // Returns true when the art key is drawn by a dedicated illustration.
 export function hasItemArt(key){const [f,v]=key.split(':');if(!families[f])return false;if(['beetle','moth','larva','wood','seed','herb','grass'].includes(f))return true;const probe=families[f].toString();return new RegExp('\\b'+v+'\\(\\)\\{').test(probe)}
 export function drawItem(canvas,key){canvas.width=canvas.height=48;g=canvas.getContext('2d');g.imageSmoothingEnabled=false;const [f,...args]=key.split(':');(families[f]||blank)(...args);return canvas}
-export function itemIcon(item,size=64){const c=document.createElement('canvas');drawItem(c,item.art);c.style.width=size+'px';c.className='itemIcon';c.setAttribute('role','img');c.setAttribute('aria-label',item.name+' illustration');return c}
+// Painted pictures, 128 px cells, 100 to a sheet. A sheet loads the first time one of its items is shown;
+// if it cannot load, the drawn illustration above is used, and the next icon tries again.
+const spots=new Map(order.map((key,i)=>[key,i])),sheets=[];
+const sheetOf=n=>sheets[n]||=new Promise((ok,no)=>{const img=new Image();img.onload=()=>{sheets[n]=img;ok(img)};img.onerror=()=>{sheets[n]=null;no()};img.src=new URL('items/items'+n+'.webp',import.meta.url).href});
+function paintItem(c,key){
+ const spot=spots.get(key);if(spot===undefined)return drawItem(c,key);
+ const n=Math.floor(spot/100),i=spot%100,put=img=>{c.width=c.height=128;c.classList.add('paintedItem');c.getContext('2d').drawImage(img,i%10*128,Math.floor(i/10)*128,128,128,0,0,128,128)};
+ const have=sheetOf(n);if(have instanceof Image)put(have);else{c.width=c.height=128;have.then(put,()=>drawItem(c,key))}
+}
+export function itemIcon(item,size=64){const c=document.createElement('canvas');c.className='itemIcon';paintItem(c,item.art);c.style.width=size+'px';c.setAttribute('role','img');c.setAttribute('aria-label',item.name+' illustration');return c}

@@ -1,0 +1,2428 @@
+{
+ "out": "id-items",
+ "sheet": true,
+ "grid": 4,
+ "style": "cosy farming-game pixel art sprite on a coarse even grid about 64 squares tall, hard square pixels, no anti-aliasing, dark outline in a deeper shade of each colour, 3 shades per colour, light from the upper left, the subject drawn large and clear so it can be identified, true to its real shape and colours, its telling features a little oversized",
+ "defaults": {
+  "size": [
+   128,
+   128
+  ],
+  "transparent": true,
+  "pad": 0
+ },
+ "images": {
+  "floral-ribbon-100": {
+   "key": "floral:ribbon:20",
+   "prompt": "#100 ribbon: a very wide roll of glossy pink satin ribbon on its spool, about as wide as a hand, tail trailing"
+  },
+  "floral-ribbon-3": {
+   "key": "floral:ribbon:4",
+   "prompt": "#3 ribbon: a very narrow, thin roll of glossy pink satin ribbon on a slim spool, tail trailing"
+  },
+  "floral-ribbon-40": {
+   "key": "floral:ribbon:14",
+   "prompt": "#40 ribbon: a wide roll of glossy pink satin ribbon on its spool, about two fingers wide, tail trailing"
+  },
+  "floral-ribbon-9": {
+   "key": "floral:ribbon:8",
+   "prompt": "#9 ribbon: a medium-width roll of glossy pink satin ribbon on its spool, about one finger wide, tail trailing"
+  },
+  "floral-18-gauge-floral-wire": {
+   "key": "floral:wire:3",
+   "prompt": "18-gauge floral wire: a small bundle of thick stiff straight dark green metal wires, tied in the middle"
+  },
+  "floral-28-gauge-floral-wire": {
+   "key": "floral:wire:1",
+   "prompt": "28-gauge floral wire: a small bundle of hair-thin silver wires, a few bending softly"
+  },
+  "floral-bouquet-sleeve": {
+   "key": "floral:sleeve",
+   "prompt": "Bouquet sleeve: clear cone-shaped plastic sleeve holding a bunch of cut flowers, green stems showing through"
+  },
+  "floral-cardette": {
+   "key": "floral:cardette",
+   "prompt": "Cardette: clear plastic fork-like stick with a three-pronged head holding a small blank white card"
+  },
+  "floral-chenille-stem": {
+   "key": "floral:chenille",
+   "prompt": "Chenille stem: three fuzzy pipe cleaners, pink, green and white, bent in gentle curves"
+  },
+  "floral-corsage-box": {
+   "key": "floral:corsagebox",
+   "prompt": "Corsage box: small clear plastic clamshell box with a pink corsage inside"
+  },
+  "floral-corsage-pin": {
+   "key": "floral:pin",
+   "prompt": "Corsage pin: one long straight steel pin with a white pearl head, set diagonally, large"
+  },
+  "floral-enclosure-card": {
+   "key": "floral:card",
+   "prompt": "Enclosure card: small blank cream card with a flower drawn in its corner, half out of its envelope"
+  },
+  "floral-fern-pins": {
+   "key": "floral:greeningpin",
+   "prompt": "Fern: three U-shaped steel wire pins like hairpins"
+  },
+  "floral-floral-adhesive": {
+   "key": "floral:adhesive",
+   "prompt": "Floral adhesive: white squeeze tube with a pointed nozzle and red cap, a clear drop of glue at the tip"
+  },
+  "floral-floral-preservative": {
+   "key": "floral:preservative",
+   "prompt": "Floral preservative: small tear-open white sachet spilling white powder beside a glass of water holding a cut flower"
+  },
+  "floral-floral-stem-tape": {
+   "key": "floral:stemtape",
+   "prompt": "Floral stem tape: roll of matte green waxy paper tape, narrow, with its end wrapped round a flower stem"
+  },
+  "floral-glue-gun": {
+   "key": "floral:gluegun",
+   "prompt": "Glue gun: orange pistol-shaped hot glue gun with a trigger, a glue stick in the back and a drop at the nozzle"
+  },
+  "floral-glue-pan": {
+   "key": "floral:gluepan",
+   "prompt": "Glue pan: small square electric frying-pan with a cord, full of melted amber glue"
+  },
+  "floral-glue-sticks": {
+   "key": "floral:gluestick",
+   "prompt": "Glue sticks: four translucent cream-coloured cylinders of glue, stacked"
+  },
+  "floral-nosegay-holder": {
+   "key": "floral:nosegay",
+   "prompt": "Nosegay holder: white plastic bouquet holder: straight handle with a round caged ball of green foam on top"
+  },
+  "floral-pest-strips": {
+   "key": "floral:peststrip",
+   "prompt": "Pest strips: bright yellow sticky card hanging from a wire, dotted with small trapped flies"
+  },
+  "floral-polyethylene-film": {
+   "key": "floral:film",
+   "prompt": "Polyethylene film: large roll of clear shiny plastic sheeting partly unrolled"
+  },
+  "floral-propagation-mat": {
+   "key": "floral:mat",
+   "prompt": "Propagation mat: flat black rubber heating mat with a glowing orange zigzag element and a power cord"
+  },
+  "floral-shade-fabric": {
+   "key": "floral:shade",
+   "prompt": "Shade fabric: sheet of black woven mesh cloth with metal eyelets, light showing through the holes"
+  },
+  "floral-sure-stik-cling": {
+   "key": "floral:cling",
+   "prompt": "Sure-Stik cling: small roll of thick sticky green putty strip with white backing paper, its end peeling away"
+  },
+  "floral-tulle": {
+   "key": "floral:tulle",
+   "prompt": "Tulle: bolt of sheer pale pink net fabric gathered in soft see-through folds"
+  },
+  "floral-water-picks": {
+   "key": "floral:waterpick",
+   "prompt": "Water picks: clear plastic spike tube with a pointed bottom and a green rubber cap, holding one flower stem"
+  },
+  "floral-water-tubes": {
+   "key": "floral:watertube",
+   "prompt": "Water tubes: slim straight clear plastic test-tube-shaped vial, tall and narrow with a rounded bottom, half full of water, green rubber cap gripping one rose stem"
+  },
+  "floral-waterproof-container-tape": {
+   "key": "floral:tape",
+   "prompt": "Waterproof container tape: small roll of narrow shiny dark green tape, with a strip stuck across the rim of a bowl"
+  },
+  "floral-wooden-pick": {
+   "key": "floral:woodpick",
+   "prompt": "Wooden pick: one very thin slender green toothpick-like floral stick with a sharp point, a long loose length of fine silver wire attached at its blunt top"
+  },
+  "floral-wrist-corsage-holder": {
+   "key": "floral:wristlet",
+   "prompt": "Wrist corsage holder: white elastic wrist band with a small mounting plate holding a small pink corsage"
+  },
+  "floral-plastic-flagging": {
+   "key": "floral:flagging",
+   "prompt": "Plastic flagging: roll of bright pink-orange thin plastic ribbon with a strip tied round a twig"
+  },
+  "floral-erosion-netting": {
+   "key": "floral:netting",
+   "prompt": "Erosion netting: roll of open tan jute mesh partly unrolled on a slope"
+  },
+  "floral-grafting-band": {
+   "key": "floral:graftband",
+   "prompt": "Grafting band: flat tan rubber strip wrapped round a grafted twig"
+  },
+  "floral-landscape-fabric": {
+   "key": "floral:fabric",
+   "prompt": "Landscape fabric: roll of black woven sheet partly unrolled, a metal staple in its corner"
+  },
+  "floral-tree-wrap": {
+   "key": "floral:treewrap",
+   "prompt": "Tree wrap: strip of crinkled tan paper wound round a young tree trunk, its roll hanging"
+  },
+  "pot-cell-pack-containers": {
+   "key": "pot:cellpack",
+   "prompt": "Cell pack containers: black thin plastic pack of six joined square cells, each with a small seedling"
+  },
+  "pot-ceramic-container": {
+   "key": "pot:ceramic",
+   "prompt": "Ceramic container: glazed blue ceramic plant pot, rounded, with a shiny highlight"
+  },
+  "pot-glass-vase": {
+   "key": "pot:vase",
+   "prompt": "Glass vase: clear round glass vase half filled with water, no flowers"
+  },
+  "pot-hanging-basket": {
+   "key": "pot:basket",
+   "prompt": "Hanging basket: hanging white plastic basket on three wires and a hook, overflowing with trailing pink flowers"
+  },
+  "pot-nursery-container": {
+   "key": "pot:nursery",
+   "prompt": "Nursery container: sturdy black ribbed plastic nursery pot with a rim, holding a small shrub"
+  },
+  "pot-peat-pots": {
+   "key": "pot:peat",
+   "prompt": "Peat pots: three round brown rough-textured pots of pressed peat, one with a seedling"
+  },
+  "pot-pot-covers": {
+   "key": "pot:cover",
+   "prompt": "Pot covers: flowerpot wrapped in crinkled shiny red foil with a gold bow"
+  },
+  "pot-propagation-trays": {
+   "key": "pot:tray",
+   "prompt": "Propagation trays: shallow black flat divided into many small plug cells, a few sprouted"
+  },
+  "pot-pot-in-pot-units": {
+   "key": "pot:potinpot",
+   "prompt": "Pot-in-pot units: cutaway of the ground showing a black pot with a small tree sitting inside another buried pot"
+  },
+  "pot-wire-tree-basket": {
+   "key": "pot:wirebasket",
+   "prompt": "Wire tree basket: tapered open basket of welded wire holding a round burlap root ball with a young tree trunk standing up out of it"
+  },
+  "gear-chemical-resistant-gloves": {
+   "key": "gear:gloves",
+   "prompt": "Chemical resistant gloves: pair of long-cuffed thick green rubber gloves"
+  },
+  "gear-dust-mask": {
+   "key": "gear:dustmask",
+   "prompt": "Dust mask: white cup-shaped dust mask with a metal nose strip and two yellow elastic bands"
+  },
+  "gear-gas-mask": {
+   "key": "gear:gasmask",
+   "prompt": "Gas mask: black full-face mask with one large clear lens and a round filter canister at the chin"
+  },
+  "gear-hearing-protection": {
+   "key": "gear:earmuff",
+   "prompt": "Hearing protection: red padded ear muffs on a black headband"
+  },
+  "gear-respirator": {
+   "key": "gear:respirator",
+   "prompt": "Respirator: half-face grey rubber mask with a round pink filter cartridge on each side and straps"
+  },
+  "gear-safety-goggles": {
+   "key": "gear:goggles",
+   "prompt": "Safety goggles: clear goggles with a soft blue frame, side vents and a wide elastic strap"
+  },
+  "gear-spray-suit": {
+   "key": "gear:suit",
+   "prompt": "Spray suit: empty white hooded protective coverall standing upright, with yellow gloves and black boots"
+  },
+  "gear-ascender": {
+   "key": "gear:ascender",
+   "prompt": "Ascender: yellow hand-grip rope ascender with a toothed cam, clamped on a vertical rope"
+  },
+  "gear-backpack-fire-pump": {
+   "key": "gear:backpackpump",
+   "prompt": "Backpack fire pump: yellow water tank with shoulder straps, a hose and a brass slide pump"
+  },
+  "gear-carabiner": {
+   "key": "gear:carabiner",
+   "prompt": "Carabiner: one large silver D-shaped carabiner with a gate"
+  },
+  "gear-chainsaw-chaps": {
+   "key": "gear:chaps",
+   "prompt": "Chainsaw chaps: pair of orange protective leg chaps with waist belt and buckles"
+  },
+  "gear-climbing-harness": {
+   "key": "gear:harness",
+   "prompt": "Climbing harness: climbing saddle of red and black webbing with leg loops, a wide belt and metal rings"
+  },
+  "gear-cruising-vest": {
+   "key": "gear:vest",
+   "prompt": "Cruising vest: orange vest with many bulging pockets, a pencil and a folded map"
+  },
+  "gear-fire-shelter": {
+   "key": "gear:shelter",
+   "prompt": "Fire shelter: silver foil dome-like tent with a folded pouch beside it"
+  },
+  "gear-first-aid-kit": {
+   "key": "gear:firstaid",
+   "prompt": "First aid kit: white case with a red cross, open, bandages showing"
+  },
+  "gear-foot-ascender": {
+   "key": "gear:footascender",
+   "prompt": "Foot ascender: small metal toothed cam device with a foot strap, on a boot, gripping a rope"
+  },
+  "gear-pulley": {
+   "key": "gear:pulley",
+   "prompt": "Pulley: silver grooved wheel in a red metal frame with a rope running over it"
+  },
+  "gear-safety-glasses": {
+   "key": "gear:glasses",
+   "prompt": "Safety glasses: clear safety glasses with side shields and black arms"
+  },
+  "gear-safety-hard-hat": {
+   "key": "gear:hardhat",
+   "prompt": "Safety hard hat: yellow hard hat with a brim and ridge"
+  },
+  "gear-tree-climbers": {
+   "key": "gear:spurs",
+   "prompt": "Tree climbers: pair of steel leg irons with leather straps and a sharp spike at the instep"
+  },
+  "media-coconut-coir": {
+   "key": "media:coir",
+   "prompt": "Coconut coir: compressed brown coconut-fibre brick with a loose heap of brown fibres beside it and half a coconut husk"
+  },
+  "media-dry-foam": {
+   "key": "media:dryfoam",
+   "prompt": "Dry foam: solid grey-brown rectangular foam brick with a fine dry texture and one dried stem stuck into it"
+  },
+  "media-ellepot-propagation-cubes": {
+   "key": "media:ellepot",
+   "prompt": "Ellepot propagation cubes: three short cylinders of dark growing mix wrapped in white paper, each with a tiny seedling"
+  },
+  "media-floral-foam": {
+   "key": "media:foam",
+   "prompt": "Floral foam: bright green floral foam brick, darker and wet at the bottom, with two flower stems stuck into it"
+  },
+  "media-granular-fertilizer": {
+   "key": "media:granular",
+   "prompt": "Granular fertilizer: open bag spilling a heap of small mixed grey, white and pinkish granules"
+  },
+  "media-peat-moss": {
+   "key": "media:peat",
+   "prompt": "Peat moss: loose heap of dark brown crumbly fibrous peat spilling from a small bale"
+  },
+  "media-resin-coated-fertilizer": {
+   "key": "media:resin",
+   "prompt": "Resin-coated fertilizer: heap of smooth shiny round amber and yellow beads, one cut open"
+  },
+  "media-rice-hulls": {
+   "key": "media:hulls",
+   "prompt": "Rice hulls: heap of small pale tan boat-shaped rice husks"
+  },
+  "media-rockwool-propagation-cubes": {
+   "key": "media:rockwool",
+   "prompt": "Rockwool propagation cubes: block of joined grey-tan woolly cubes, each with a seedling in its centre hole"
+  },
+  "media-sand": {
+   "key": "media:sand",
+   "prompt": "Sand: smooth conical pile of pale yellow coarse sand with sparkling grains"
+  },
+  "media-sheet-moss": {
+   "key": "media:sheetmoss",
+   "prompt": "Sheet moss: flat torn sheet of soft bright green moss with a thin brown backing, one corner curled"
+  },
+  "media-spanish-moss": {
+   "key": "media:spanish",
+   "prompt": "Spanish moss: long hanging grey-green curly strands draped over a short branch"
+  },
+  "media-sphagnum-moss": {
+   "key": "media:sphagnum",
+   "prompt": "Sphagnum moss: fluffy heap of pale tan and greenish long-fibred dried moss"
+  },
+  "media-styrofoam": {
+   "key": "media:styrofoam",
+   "prompt": "Styrofoam: white foam ball, cone and block together, with a beady texture"
+  },
+  "media-vermiculite": {
+   "key": "media:vermiculite",
+   "prompt": "Vermiculite: heap of shiny golden-tan accordion-layered flakes"
+  },
+  "media-water-soluble-fertilizer": {
+   "key": "media:soluble",
+   "prompt": "Water soluble fertilizer: scoop of bright blue powder pouring into a watering can, the water turning blue"
+  },
+  "media-bark-mulch": {
+   "key": "media:mulch",
+   "prompt": "Bark mulch: heap of shredded dark reddish-brown bark pieces"
+  },
+  "media-burlap": {
+   "key": "media:burlap",
+   "prompt": "Burlap: folded piece of coarse tan woven sackcloth with frayed edges"
+  },
+  "media-dry-lock-wall-block": {
+   "key": "media:wallblock",
+   "prompt": "Dry-lock wall block: grey rough-faced concrete retaining-wall blocks stacked two high, one showing its rear lip"
+  },
+  "media-edging": {
+   "key": "media:edging",
+   "prompt": "Edging: curved strip of black plastic lawn edging with a round top bead, between grass and mulch"
+  },
+  "media-fertilizer-tablet": {
+   "key": "media:tablet",
+   "prompt": "Fertilizer tablet: several thick round brown pressed tablets, one beside a small root"
+  },
+  "media-ground-pelleted-limestone": {
+   "key": "media:lime",
+   "prompt": "Ground/pelleted limestone: open bag spilling white-grey powder and small round white pellets"
+  },
+  "irrig-backflow-preventer": {
+   "key": "irrig:backflow",
+   "prompt": "Backflow preventer: brass backflow preventer: two valve bodies in a row between two shut-off handles, with small test ports, on a short horizontal pipe"
+  },
+  "irrig-compressed-air-sprayer": {
+   "key": "irrig:pumpsprayer",
+   "prompt": "Compressed air sprayer: round white hand-carried tank with a pump handle on top, a black hose and a spray wand"
+  },
+  "irrig-drip-emitter-irrigation": {
+   "key": "irrig:emitter",
+   "prompt": "Drip emitter, irrigation: small round black drip emitter button with a barbed end plugged into a short piece of black tubing, a single blue water drop falling"
+  },
+  "irrig-duster": {
+   "key": "irrig:duster",
+   "prompt": "Duster: hand-crank garden duster: small hopper with a crank and a long tube puffing a cloud of pale powder"
+  },
+  "irrig-fertilizer-injector": {
+   "key": "irrig:injector",
+   "prompt": "Fertilizer injector: upright blue cylindrical fertilizer injector on a water pipe, with a thin clear suction tube running down into a bucket of green liquid"
+  },
+  "irrig-fogger": {
+   "key": "irrig:fogger",
+   "prompt": "Fogger: machine with a round drum body and a wide nozzle blowing a thick white cloud of fog"
+  },
+  "irrig-hose-punch": {
+   "key": "irrig:punch",
+   "prompt": "Hose punch: small yellow T-shaped hand punch with a hollow sharp steel tip, beside a black hose with a neat hole"
+  },
+  "irrig-hose-repair-coupling": {
+   "key": "irrig:coupling",
+   "prompt": "Hose repair coupling: short brass barbed connector joining two cut ends of green hose, with a clamp on each side"
+  },
+  "irrig-hose-end-repair-fitting": {
+   "key": "irrig:endfitting",
+   "prompt": "Hose-end repair fitting: cut end of a green hose with a new threaded brass male end clamped on"
+  },
+  "irrig-hose-end-sprayer": {
+   "key": "irrig:hosesprayer",
+   "prompt": "Hose-end sprayer: spray head with a trigger on a clear jar of blue-green concentrate, joined to a green hose"
+  },
+  "irrig-hose-end-washer": {
+   "key": "irrig:washer",
+   "prompt": "Hose-end washer: thick black rubber ring washer, large, beside a brass hose coupling"
+  },
+  "irrig-impulse-sprinkler": {
+   "key": "irrig:impulse",
+   "prompt": "Impulse sprinkler: brass impact sprinkler on a spike: a spring-loaded swinging arm crossing a water jet"
+  },
+  "irrig-drip-irrigation-tape": {
+   "key": "irrig:driptape",
+   "prompt": "Drip irrigation tape: flat black drip tape partly unrolled from a coil, water drops at even spaces"
+  },
+  "irrig-irrigation-timer": {
+   "key": "irrig:timer",
+   "prompt": "Irrigation timer: grey wall-mounted irrigation controller box with a small screen, a big dial and buttons"
+  },
+  "irrig-mist-nozzle": {
+   "key": "irrig:mist",
+   "prompt": "Mist nozzle: small mist nozzle on a riser making a fine cone of tiny blue droplets"
+  },
+  "irrig-oscillating-sprinkler": {
+   "key": "irrig:oscillating",
+   "prompt": "Oscillating sprinkler: lawn sprinkler: long curved bar with a row of holes on a low frame, fan of water jets"
+  },
+  "irrig-polyethylene-pipe": {
+   "key": "irrig:polypipe",
+   "prompt": "Polyethylene pipe: big coil of flexible black plastic pipe tied with bands"
+  },
+  "irrig-pvc-pipe": {
+   "key": "irrig:pvc",
+   "prompt": "PVC: three rigid white plastic pipes with a white elbow joint"
+  },
+  "irrig-siphon-injector": {
+   "key": "irrig:siphon",
+   "prompt": "Siphon injector: small brass T-shaped fitting between a faucet and a hose, thin clear tube running down into a bucket"
+  },
+  "irrig-solenoid-valve": {
+   "key": "irrig:solenoid",
+   "prompt": "Solenoid valve: black plastic irrigation valve with a cylindrical coil on top and two thin wires"
+  },
+  "irrig-spaghetti-tubing": {
+   "key": "irrig:spaghetti",
+   "prompt": "Spaghetti tubing: loose tangle of very thin black tubing with a small weight at one end"
+  },
+  "irrig-water-breaker": {
+   "key": "irrig:breaker",
+   "prompt": "Water breaker: round watering head with many small holes on an angled wand, soft shower of water"
+  },
+  "irrig-bubbler-head-irrigation": {
+   "key": "irrig:bubbler",
+   "prompt": "Bubbler head, irrigation: small irrigation head on a riser with a gentle umbrella of water welling out into a puddle"
+  },
+  "irrig-pop-up-irrigation-head": {
+   "key": "irrig:popup",
+   "prompt": "Pop-up irrigation head: sprinkler riser standing up out of its canister in the grass, spraying a fan of water"
+  },
+  "irrig-pump-sprayer-tank-not-pressurized": {
+   "key": "irrig:leversprayer",
+   "prompt": "Pump sprayer tank, not pressurized: white backpack sprayer tank with shoulder straps, a side pump lever and a spray wand"
+  },
+  "irrig-soaker-hose": {
+   "key": "irrig:soaker",
+   "prompt": "Soaker hose: coiled rough black porous hose beaded with water drops all along its length"
+  },
+  "tool-anvil-and-blade-pruner": {
+   "key": "tool:anvil",
+   "prompt": "Anvil-and-blade pruner: hand pruners with red handles, half open, one straight blade closing onto a wide flat metal plate"
+  },
+  "tool-bulb-planter": {
+   "key": "tool:bulbplanter",
+   "prompt": "Bulb planter: short hand tool: a metal cylinder open at the bottom with depth lines, a handle across the top, a plug of soil inside"
+  },
+  "tool-corsage-snips": {
+   "key": "tool:snips",
+   "prompt": "Corsage snips: small spring-handled floral snips with short pointed blades and orange grips"
+  },
+  "tool-floral-knife": {
+   "key": "tool:knife",
+   "prompt": "Floral knife: small folding knife, short straight blade open, red handle"
+  },
+  "tool-hook-and-blade-pruners": {
+   "key": "tool:bypass",
+   "prompt": "Hook-and-blade pruners: hand pruners with green handles, half open, one curved sharp blade sliding past a curved hook like scissors"
+  },
+  "tool-pvc-pipe-cutter": {
+   "key": "tool:pvccutter",
+   "prompt": "PVC pipe cutter: ratcheting pipe cutter: one wide triangular blade closing into a curved cradle round a white pipe, red handles"
+  },
+  "tool-ribbon-shears": {
+   "key": "tool:shears",
+   "prompt": "Ribbon shears: scissors with long slim blades and purple handles cutting a pink ribbon"
+  },
+  "tool-rose-and-stem-flower-stripper": {
+   "key": "tool:stripper",
+   "prompt": "Rose and stem flower stripper: small metal-jawed stem stripper with squeeze handles gripping a rose stem, thorns and leaves falling"
+  },
+  "tool-scoop-shovel": {
+   "key": "tool:scoop",
+   "prompt": "Scoop shovel: shovel with a very wide, deep, flat-bottomed aluminium scoop with raised sides, D-handle"
+  },
+  "tool-sharpening-stone": {
+   "key": "tool:stone",
+   "prompt": "Sharpening stone: two-tone grey rectangular sharpening stone with a knife blade resting on it at an angle"
+  },
+  "tool-square-point-shovel": {
+   "key": "tool:square",
+   "prompt": "Square point: long-handled shovel with a flat blade ending in a straight square edge"
+  },
+  "tool-wire-cutter": {
+   "key": "tool:wirecutter",
+   "prompt": "Wire cutter: pliers with short hardened diagonal cutting jaws and blue handles snipping a wire"
+  },
+  "tool-axe": {
+   "key": "tool:axe",
+   "prompt": "Axe: axe with a wedge-shaped steel head and a long curved wooden handle"
+  },
+  "tool-cant-hook": {
+   "key": "tool:canthook",
+   "prompt": "Cant hook: long stout straight wooden pole whose lower end has a blunt flat metal cap with small teeth, no spike and no saw; a separate curved C-shaped steel hook with one sharp point hangs from a hinge bolt partway up the pole"
+  },
+  "tool-chainsaw": {
+   "key": "tool:chainsaw",
+   "prompt": "Chainsaw: orange chainsaw, side view, with a long bar and toothed chain"
+  },
+  "tool-drip-torch": {
+   "key": "tool:driptorch",
+   "prompt": "Drip torch: red cylindrical fuel canister with a handle, a looped spout and a burning wick dripping flame"
+  },
+  "tool-felling-wedge": {
+   "key": "tool:wedge",
+   "prompt": "Felling wedge: bright orange tapered plastic wedge stuck in the cut of a log"
+  },
+  "tool-fire-rake": {
+   "key": "tool:firerake",
+   "prompt": "Fire rake: long wooden handle with a row of four large triangular cutting teeth"
+  },
+  "tool-fire-swatter": {
+   "key": "tool:swatter",
+   "prompt": "Fire swatter: long handle with a wide flat black rubber flap at the end, like a giant fly swatter"
+  },
+  "tool-gas-tank": {
+   "key": "tool:gascan",
+   "prompt": "Gas tank: small red metal fuel can with a handle and yellow spout"
+  },
+  "tool-hypo-hatchet": {
+   "key": "tool:hypohatchet",
+   "prompt": "Hypo-Hatchet: hatchet with a thin tube running from its head to a belt bottle of blue liquid"
+  },
+  "tool-increment-borer": {
+   "key": "tool:borer",
+   "prompt": "Increment borer: T-shaped tool: hollow threaded steel auger with a cross handle and a thin pencil-like wood core lying beside it"
+  },
+  "tool-lopper": {
+   "key": "tool:lopper",
+   "prompt": "Lopper: pruning shears with short curved blades and two very long straight handles, open"
+  },
+  "tool-maul": {
+   "key": "tool:maul",
+   "prompt": "Maul: heavy splitting maul in side view: thick chunky steel head, a big square sledgehammer face on one side and a short fat wedge on the other, long handle"
+  },
+  "tool-peavy": {
+   "key": "tool:peavy",
+   "prompt": "Peavy: stout wooden pole with a hinged curved hook and a long sharp steel spike at the tip"
+  },
+  "tool-plant-press": {
+   "key": "tool:press",
+   "prompt": "Plant press: two wooden lattice frames with layers of paper between, tied by two straps, a leaf poking out"
+  },
+  "tool-pole-saw": {
+   "key": "tool:polesaw",
+   "prompt": "Pole saw: curved saw blade on the end of a very long pole, set diagonally"
+  },
+  "tool-pruning-saw": {
+   "key": "tool:pruningsaw",
+   "prompt": "Pruning saw: hand saw with a narrow curved toothed blade and a pistol-grip wooden handle"
+  },
+  "tool-timber-tongs": {
+   "key": "tool:tongs",
+   "prompt": "Timber tongs: two hinged curved steel arms with sharp points gripping a small log"
+  },
+  "tool-tree-marking-gun": {
+   "key": "tool:paintgun",
+   "prompt": "Tree marking gun: squirt pistol screwed onto a paint can, spraying a blue mark"
+  },
+  "tool-tree-planting-hoe-or-bar": {
+   "key": "tool:plantbar",
+   "prompt": "Tree planting hoe or bar: heavy straight steel dibble bar with a wedge blade and foot step, beside a small pine seedling"
+  },
+  "tool-ball-cart": {
+   "key": "tool:ballcart",
+   "prompt": "Ball cart: upright two-wheeled hand truck with a curved cradle carrying a burlap-wrapped root ball and small tree"
+  },
+  "tool-bow-saw": {
+   "key": "tool:bowsaw",
+   "prompt": "Bow saw: orange bow-shaped tube frame with a narrow straight toothed blade across it"
+  },
+  "tool-broadcast-spreader": {
+   "key": "tool:broadcast",
+   "prompt": "Broadcast: wheeled spreader with a cone hopper over a spinning disc flinging granules in a wide circle"
+  },
+  "tool-bunker-rake": {
+   "key": "tool:bunkerrake",
+   "prompt": "Bunker rake: very wide plastic rake head with short tines on a long handle, smoothing sand"
+  },
+  "tool-cut-off-machine": {
+   "key": "tool:cutoff",
+   "prompt": "Cut-off machine: orange hand-held power saw with a large round abrasive disc under a guard"
+  },
+  "tool-edger": {
+   "key": "tool:edger",
+   "prompt": "Edger: half-moon steel blade on a long handle cutting a crisp lawn edge"
+  },
+  "tool-garden-fork": {
+   "key": "tool:fork",
+   "prompt": "Garden: garden fork with four flat sturdy tines and a short D-handle"
+  },
+  "tool-garden-rake": {
+   "key": "tool:bowrake",
+   "prompt": "Garden: rigid steel rake head of short straight teeth joined to the handle by two curved bows"
+  },
+  "tool-grafting-knife": {
+   "key": "tool:graftknife",
+   "prompt": "Grafting knife: open folding knife with a straight blade beveled on one side, wooden handle, beside a slant-cut twig"
+  },
+  "tool-gravity-spreader": {
+   "key": "tool:dropspreader",
+   "prompt": "Gravity: wheeled box-shaped hopper letting granules fall straight down in a curtain"
+  },
+  "tool-hedge-shears": {
+   "key": "tool:hedgeshears",
+   "prompt": "Hedge shears: two long straight blades on two wooden handles, open like big scissors"
+  },
+  "tool-hoe": {
+   "key": "tool:hoe",
+   "prompt": "Hoe: long wooden handle with a flat rectangular steel blade set at a right angle"
+  },
+  "tool-leaf-rake": {
+   "key": "tool:leafrake",
+   "prompt": "Leaf rake: wide fan-shaped head of long springy green tines on a long handle"
+  },
+  "tool-mattock": {
+   "key": "tool:mattock",
+   "prompt": "Mattock: heavy head with a broad horizontal blade on one side and a pick point on the other, wooden handle"
+  },
+  "tool-mower-blade-balancer": {
+   "key": "tool:balancer",
+   "prompt": "Mower blade balancer: small stand with a pointed cone on which a flat mower blade rests level"
+  },
+  "tool-pick": {
+   "key": "tool:pick",
+   "prompt": "Pick: curved steel head with a sharp point at one end and a narrow chisel at the other, wooden handle"
+  },
+  "tool-planting-earth-soil-auger": {
+   "key": "tool:auger",
+   "prompt": "Planting/earth/soil auger: gas-powered earth auger with two handles and a big spiral steel bit in the ground"
+  },
+  "tool-pole-pruner": {
+   "key": "tool:polepruner",
+   "prompt": "Pole pruner: long pole with a hooked cutting head, a curved saw blade and a pull rope"
+  },
+  "tool-post-hole-digger": {
+   "key": "tool:posthole",
+   "prompt": "Post-hole digger: two hinged scoop-shaped blades facing each other on a pair of long wooden handles"
+  },
+  "tool-power-hedge-trimmer": {
+   "key": "tool:hedgetrimmer",
+   "prompt": "Power hedge trimmer: green power hedge trimmer with a long flat double-toothed bar"
+  },
+  "tool-round-point-shovel": {
+   "key": "tool:roundshovel",
+   "prompt": "Round point shovel: long-handled shovel with a curved blade ending in a rounded point"
+  },
+  "tool-soil-sampling-tube": {
+   "key": "tool:soiltube",
+   "prompt": "Soil sampling tube: T-handled hollow steel tube with a cutaway side showing a core of layered soil"
+  },
+  "tool-spade": {
+   "key": "tool:spade",
+   "prompt": "Spade: flat, nearly straight, square-edged rectangular blade on a short D-handle"
+  },
+  "tool-string-trimmer": {
+   "key": "tool:stringtrimmer",
+   "prompt": "String trimmer: long shaft with a small engine at the top and a spinning orange nylon line at the bottom"
+  },
+  "tool-thatch-rake": {
+   "key": "tool:thatchrake",
+   "prompt": "Thatch rake: rake with a row of sharp crescent-shaped vertical blades on a long handle"
+  },
+  "tool-trowel": {
+   "key": "tool:trowel",
+   "prompt": "Trowel: small hand trowel with a pointed scoop blade and a wooden handle"
+  },
+  "meter-greenhouse-thermostat": {
+   "key": "meter:thermostat",
+   "prompt": "Greenhouse thermostat: grey control box with a round temperature dial and a coiled sensing element beneath"
+  },
+  "meter-ph-testing-meter": {
+   "key": "meter:ph",
+   "prompt": "pH testing meter: yellow pen-shaped hand meter with a small screen and a glass probe tip in a beaker of liquid"
+  },
+  "meter-soil-moisture-meter": {
+   "key": "meter:moisture",
+   "prompt": "Soil moisture meter: round dial meter on top of a long thin metal probe pushed into a patch of soil"
+  },
+  "meter-abney-level": {
+   "key": "meter:abney",
+   "prompt": "Abney level: brass hand-held square sighting tube with a small bubble level on a pivoting arm and a curved degree scale"
+  },
+  "meter-altimeter": {
+   "key": "meter:altimeter",
+   "prompt": "Altimeter: pistol-grip forestry instrument with a trigger and a flat body with a curved needle scale window"
+  },
+  "meter-angle-gauge": {
+   "key": "meter:anglegauge",
+   "prompt": "Angle gauge: small flat metal gauge with notches of different widths on a short bead chain"
+  },
+  "meter-bark-gauge": {
+   "key": "meter:barkgauge",
+   "prompt": "Bark gauge: short chisel-tipped steel probe with a sliding sleeve scale and a round palm handle"
+  },
+  "meter-clinometer": {
+   "key": "meter:clinometer",
+   "prompt": "Clinometer: small pocket-size rounded rectangular aluminium case with a round window showing a scale wheel and one small peephole"
+  },
+  "meter-data-recorder": {
+   "key": "meter:recorder",
+   "prompt": "Data recorder: rugged yellow hand-held computer with a bright screen and a keypad"
+  },
+  "meter-densiometer": {
+   "key": "meter:densiometer",
+   "prompt": "Densiometer: small open wooden box with a round curved mirror etched with a square grid, reflecting treetops"
+  },
+  "meter-diameter-tape": {
+   "key": "meter:dtape",
+   "prompt": "Diameter tape: narrow steel tape wrapped round a tree trunk section, its small round case hanging"
+  },
+  "meter-dot-grid": {
+   "key": "meter:dotgrid",
+   "prompt": "Dot grid: clear square sheet with evenly spaced black dots lying over a small green map"
+  },
+  "meter-fiberglass-measuring-tape": {
+   "key": "meter:reeltape",
+   "prompt": "Fiberglass measuring tape: open-frame yellow reel with a crank and a long white tape pulled out"
+  },
+  "meter-fire-weather-kit": {
+   "key": "meter:weatherkit",
+   "prompt": "Fire weather kit: open red belt pouch holding a pair of small thermometers, a clear wind meter tube and a compass"
+  },
+  "meter-flow-current-meter": {
+   "key": "meter:flow",
+   "prompt": "Flow/current meter: small propeller on a rod with a cable to a hand-held counter, in blue water ripples"
+  },
+  "meter-gps-receiver": {
+   "key": "meter:gps",
+   "prompt": "GPS receiver: yellow hand-held outdoor satellite unit with a small map screen and a stubby antenna"
+  },
+  "meter-hand-compass": {
+   "key": "meter:compass",
+   "prompt": "Hand compass: round compass on a clear base plate, red and white needle"
+  },
+  "meter-hand-lens": {
+   "key": "meter:lens",
+   "prompt": "Hand lens: small folding pocket magnifier with a round lens swung out of its metal cover"
+  },
+  "meter-hip-chain": {
+   "key": "meter:hipchain",
+   "prompt": "Hip chain: small box on a belt with thin white thread running out and a number counter window"
+  },
+  "meter-jacob-staff": {
+   "key": "meter:jacobstaff",
+   "prompt": "Jacob staff: single straight wooden pole with a pointed metal foot and a small mount on top"
+  },
+  "meter-log-rule": {
+   "key": "meter:logrule",
+   "prompt": "Log rule: flat wooden stick with rows of graduations and a brass hook end laid across the end of a log"
+  },
+  "meter-logger-s-tape": {
+   "key": "meter:loggertape",
+   "prompt": "Logger's tape: round metal tape case on a belt clip with a steel tape pulled out ending in a bent nail hook"
+  },
+  "meter-planimeter": {
+   "key": "meter:planimeter",
+   "prompt": "Planimeter: brass drafting instrument: two jointed arms with a tracing point and a small measuring wheel, on a map outline"
+  },
+  "meter-relaskop": {
+   "key": "meter:relaskop",
+   "prompt": "Relaskop: small metal optical box with an eyepiece, three round light windows on its front and a wrist strap"
+  },
+  "meter-scale-stick": {
+   "key": "meter:scalestick",
+   "prompt": "Scale stick: flat hardwood stick with several rows of graduation marks, held against a tree trunk section"
+  },
+  "meter-staff-compass": {
+   "key": "meter:staffcompass",
+   "prompt": "Staff compass: large brass compass with folding sights on top of a wooden staff"
+  },
+  "meter-stereoscope": {
+   "key": "meter:stereoscope",
+   "prompt": "Stereoscope: two round lenses in a frame on folding wire legs over two aerial photographs"
+  },
+  "meter-tally-book": {
+   "key": "meter:tallybook",
+   "prompt": "Tally book: open pocket book with rows of tally strokes and a pencil"
+  },
+  "meter-tally-meter": {
+   "key": "meter:tally",
+   "prompt": "Tally meter: round chrome hand counter with a push button, a finger ring and a number window"
+  },
+  "meter-tree-caliper": {
+   "key": "meter:caliper",
+   "prompt": "Tree caliper: long graduated metal beam with a fixed arm and a sliding arm closed around a log end"
+  },
+  "meter-wedge-prism": {
+   "key": "meter:prism",
+   "prompt": "Wedge prism: small amber glass wedge held over a tree trunk, the piece of trunk seen through it shifted sideways"
+  },
+  "meter-measuring-wheel": {
+   "key": "meter:wheel",
+   "prompt": "Measuring wheel: single large orange wheel on a long handle with a small number counter"
+  },
+  "machine-bulldozer": {
+   "key": "machine:dozer",
+   "prompt": "Bulldozer: yellow bulldozer on tracks with a wide front blade, side view"
+  },
+  "machine-chipper": {
+   "key": "machine:chipper",
+   "prompt": "Chipper: orange towable wood chipper with a feed hopper and a tall chute blowing chips"
+  },
+  "machine-delimber": {
+   "key": "machine:delimber",
+   "prompt": "Delimber: logging machine on tracks with a long sliding boom gripping a felled log and stripping its branches"
+  },
+  "machine-endloader": {
+   "key": "machine:loader",
+   "prompt": "Endloader: yellow wheeled front-end loader with a bucket raised on lift arms"
+  },
+  "machine-feller-buncher": {
+   "key": "machine:feller",
+   "prompt": "Feller buncher: tracked machine with a tall cutting head hugging several upright cut trees"
+  },
+  "machine-harvester": {
+   "key": "machine:harvester",
+   "prompt": "Harvester: green wheeled forestry harvester with a crane arm and a head holding a horizontal log being cut"
+  },
+  "machine-skidder": {
+   "key": "machine:skidder",
+   "prompt": "Skidder: yellow four-wheeled articulated skidder dragging logs with a rear grapple"
+  },
+  "machine-stump-grinder": {
+   "key": "machine:grinder",
+   "prompt": "Stump grinder: small machine with a toothed cutter wheel chewing a tree stump, chips flying"
+  },
+  "machine-yarder": {
+   "key": "machine:yarder",
+   "prompt": "Yarder: tall steel lattice tower on a truck base with guy cables and winches, a log hanging on a line"
+  },
+  "machine-core-aerifier": {
+   "key": "machine:aerifier",
+   "prompt": "Core aerifier: walk-behind machine with a row of hollow tines, small soil plugs left on the turf"
+  },
+  "machine-power-blower": {
+   "key": "machine:blower",
+   "prompt": "Power blower: red backpack leaf blower with a long black tube blowing leaves"
+  },
+  "machine-reel-mower": {
+   "key": "machine:reelmower",
+   "prompt": "Reel mower: push mower with a cylinder of spiral blades between two wheels and a long handle"
+  },
+  "machine-rotary-mower": {
+   "key": "machine:rotarymower",
+   "prompt": "Rotary mower: red walk-behind lawn mower with a flat round deck, engine on top and a handle"
+  },
+  "machine-rototiller": {
+   "key": "machine:tiller",
+   "prompt": "Rototiller: garden rototiller with an engine, two handles and curved rotating tines in loose soil"
+  },
+  "machine-vertical-mower": {
+   "key": "machine:verticalmower",
+   "prompt": "Vertical mower: walk-behind machine seen from the side with a row of thin upright circular knife blades slicing the turf"
+  },
+  "ag-air-compressor-hose": {
+   "key": "ag:compressor",
+   "prompt": "Air compressor/hose: red air compressor: horizontal tank on wheels with a motor, gauge and coiled hose"
+  },
+  "ag-air-seeder": {
+   "key": "ag:airseeder",
+   "prompt": "Air seeder: very wide folding toolbar with rows of openers and thin hoses joined to a tall round seed cart"
+  },
+  "ag-anemometer": {
+   "key": "ag:anemometer",
+   "prompt": "Anemometer: mast with three spinning cups and a wind vane arrow"
+  },
+  "ag-anhydrous-applicator-with-tank": {
+   "key": "ag:anhydrous",
+   "prompt": "Anhydrous applicator with tank: toolbar of soil knives with hoses, towing a white capsule-shaped pressure tank on wheels"
+  },
+  "ag-articulated-tractor": {
+   "key": "ag:tractor:articulated",
+   "prompt": "Articulated tractor: large green four-wheel-drive tractor with eight equal big wheels and a hinge in the middle"
+  },
+  "ag-auger-platform-head-for-combine": {
+   "key": "ag:head:auger",
+   "prompt": "Auger platform head for combine: combine header, front view: low cutter bar, turning reel and a full-width spiral auger with flighting"
+  },
+  "ag-bale-wagon": {
+   "key": "ag:balewagon",
+   "prompt": "Bale wagon: flat hay wagon with tall steel-tube sides loaded with small rectangular bales"
+  },
+  "ag-baler": {
+   "key": "ag:baler:small",
+   "prompt": "Baler: red baler, side view, with a pickup at the front and one rectangular bale coming out behind"
+  },
+  "ag-bean-harvester-head": {
+   "key": "ag:head:bean",
+   "prompt": "Bean harvester head: wide low combine header with a flexible cutter bar tight to the ground, a finger reel and fabric belts, bean plants with pods in front"
+  },
+  "ag-bed-mulcher": {
+   "key": "ag:bedmulcher",
+   "prompt": "Bed mulcher: implement with a rotary tiller under a steel hood finely working the soil of a raised bed"
+  },
+  "ag-bed-shaper": {
+   "key": "ag:bedshaper",
+   "prompt": "Bed shaper: implement with angled steel wings and a flat pan leaving a smooth flat-topped raised bed"
+  },
+  "ag-belt-pickup-head-for-combine": {
+   "key": "ag:head:belt",
+   "prompt": "Belt pickup head for combine: combine header with wide flat rubber belts carrying small plastic fingers, lifting a windrow of cut crop"
+  },
+  "ag-chemigation-unit-for-irrigation": {
+   "key": "ag:chemigation",
+   "prompt": "Chemigation unit for irrigation: chemical tank and small pump on a stand with a tube feeding into a large irrigation pipe with a valve"
+  },
+  "ag-combine": {
+   "key": "ag:combine",
+   "prompt": "Combine: large green combine harvester, side view, with a reel header in front and an unloading auger"
+  },
+  "ag-conveyer-elevator-auger": {
+   "key": "ag:conveyor",
+   "prompt": "Conveyer/Elevator/Auger: long inclined grain auger tube on two wheels, grain pouring from the top"
+  },
+  "ag-corn-head-for-combine": {
+   "key": "ag:head:corn",
+   "prompt": "Corn head for combine: combine header, front view, with a row of long pointed green snouts, corn stalks between them"
+  },
+  "ag-cotton-picker": {
+   "key": "ag:cottonpicker",
+   "prompt": "Cotton picker: big green cotton picker with several tall narrow row units in front and a huge mesh basket full of white cotton"
+  },
+  "ag-cotton-stripper": {
+   "key": "ag:cottonstripper",
+   "prompt": "Cotton stripper: red cotton harvester with a wide front header showing long brushes and bats, and a mesh basket of cotton with brown bolls"
+  },
+  "ag-cultipacker": {
+   "key": "ag:cultipacker",
+   "prompt": "Cultipacker: heavy roller made of many ridged iron wheels side by side on an axle with a drawbar"
+  },
+  "ag-disk": {
+   "key": "ag:disk",
+   "prompt": "Disk: implement with angled gangs of concave round steel blades in an X-layout on a frame"
+  },
+  "ag-disk-chisel": {
+   "key": "ag:diskchisel",
+   "prompt": "Disk chisel: implement with a gang of round disks in front and two rows of curved chisel shanks behind"
+  },
+  "ag-draper-head-for-combine-or-swather": {
+   "key": "ag:head:draper",
+   "prompt": "Draper head for combine or swather: very wide header with flat canvas belts carrying the cut crop sideways to the centre, slim reel above"
+  },
+  "ag-drawn-planter": {
+   "key": "ag:planter:drawn",
+   "prompt": "Drawn planter: row planter with a row of yellow seed boxes, a long tongue and its own transport wheels"
+  },
+  "ag-fertilizer-density-scale": {
+   "key": "ag:densityscale",
+   "prompt": "Fertilizer density scale: small clear cup of fertilizer granules hanging from a hand-held balance beam scale"
+  },
+  "ag-field-cultivator": {
+   "key": "ag:fieldcultivator",
+   "prompt": "Field cultivator: wide frame with several rows of curved springy shanks tipped with flat sweeps"
+  },
+  "ag-forage-harvester": {
+   "key": "ag:forageharvester",
+   "prompt": "Forage harvester: self-propelled forage harvester with a tall curved spout blowing chopped green crop"
+  },
+  "ag-gauge-wheel": {
+   "key": "ag:gaugewheel",
+   "prompt": "Gauge wheel: single black rubber wheel on an adjustable arm beside a round planter opener disk"
+  },
+  "ag-gps-receiver": {
+   "key": "ag:gpsdome",
+   "prompt": "GPS receiver: yellow and white satellite dome receiver on top of a tractor cab roof"
+  },
+  "ag-grain-bin-leg": {
+   "key": "ag:grainbin",
+   "prompt": "Grain bin/leg: round corrugated steel grain bin with a cone roof beside a tall thin elevator leg with a spout"
+  },
+  "ag-grain-drill": {
+   "key": "ag:planter:drill",
+   "prompt": "Grain drill: grain drill: long low seed box over many closely spaced narrow disk openers and tubes"
+  },
+  "ag-grain-dryer": {
+   "key": "ag:graindryer",
+   "prompt": "Grain dryer: tall silver perforated-wall grain dryer with a fan and orange burner glow, warm air waves"
+  },
+  "ag-hay-merger": {
+   "key": "ag:haymerger",
+   "prompt": "Hay merger: implement with a wide tine pickup and a cross conveyor belt moving hay into one windrow"
+  },
+  "ag-hay-mower-conditioner": {
+   "key": "ag:mowercond",
+   "prompt": "Hay mower conditioner: pull-type hay mower with spinning disks in front and a pair of grooved crimping rollers behind, cut hay"
+  },
+  "ag-hay-rake": {
+   "key": "ag:hayrake",
+   "prompt": "Hay rake: hay rake with a row of large spoked finger wheels set at an angle"
+  },
+  "ag-hitch-pin": {
+   "key": "ag:hitchpin",
+   "prompt": "Hitch pin: thick steel pin with a loop handle and a small spring clip keeper through its end"
+  },
+  "ag-hydraulic-cylinder-hose": {
+   "key": "ag:cylinder",
+   "prompt": "Hydraulic cylinder/hose: black hydraulic cylinder with a polished chrome rod partly out and two hoses"
+  },
+  "ag-in-line-ripper": {
+   "key": "ag:ripper:inline",
+   "prompt": "In-line ripper: heavy toolbar with one straight row of tall curved ripper shanks in deep soil"
+  },
+  "ag-integral-planter": {
+   "key": "ag:planter:integral",
+   "prompt": "Integral planter: compact row planter with yellow seed boxes carried on a tractor's three-point hitch, no tongue"
+  },
+  "ag-irrigation-lateral": {
+   "key": "ag:irrigation:lateral",
+   "prompt": "Irrigation – lateral: line of irrigation towers on wheels with a truss pipe, fed from a straight canal beside it, dropping water"
+  },
+  "ag-irrigation-traveling-gun": {
+   "key": "ag:irrigation:gun",
+   "prompt": "Irrigation – traveling gun: wheeled cart with a big sprinkler gun shooting one long water jet, hose running back to a large reel"
+  },
+  "ag-irrigation-pivot": {
+   "key": "ag:irrigation:pivot",
+   "prompt": "Irrigation pivot: one single straight line of pipe on wheeled truss towers reaching from a central pivot pyramid out to the edge of a round green field, like one hand of a clock, sprinklers dropping water; only one arm"
+  },
+  "ag-liquid-manure-tank-applicator": {
+   "key": "ag:manuretank",
+   "prompt": "Liquid manure tank/applicator: large round slurry tank trailer spraying a brown fan at the rear"
+  },
+  "ag-manure-sampling-kit": {
+   "key": "ag:samplekit",
+   "prompt": "Manure sampling kit: white plastic bucket with a trowel, a wide-mouth jar with a screw lid and a zip bag"
+  },
+  "ag-manure-spreader": {
+   "key": "ag:manurespreader",
+   "prompt": "Manure spreader: open box wagon with spiky beaters at the rear flinging brown manure"
+  },
+  "ag-module-builder": {
+   "key": "ag:modulebuilder",
+   "prompt": "Module builder: tall open-topped steel box machine on wheels with a huge brick of packed white cotton coming out"
+  },
+  "ag-moldboard-plow": {
+   "key": "ag:moldboard",
+   "prompt": "Moldboard plow: plow with three curved shiny steel bottoms turning over dark soil"
+  },
+  "ag-nurse-tank-trailer": {
+   "key": "ag:nursetank",
+   "prompt": "Nurse tank trailer: white capsule-shaped tank on a four-wheel running gear with a hose and valves on top"
+  },
+  "ag-pea-harvester": {
+   "key": "ag:peaharvester",
+   "prompt": "Pea harvester: harvester with a picking reel of spring fingers in front, an elevator and a drum body, green pea pods falling"
+  },
+  "ag-peanut-digger": {
+   "key": "ag:peanutdigger",
+   "prompt": "Peanut digger: implement with low digging blades and a slatted shaker conveyor lifting peanut plants with pods"
+  },
+  "ag-plastic-layer": {
+   "key": "ag:plasticlayer",
+   "prompt": "Plastic layer: implement with a roll of black plastic film laying it over a raised bed, disks covering its edges"
+  },
+  "ag-potato-harvester": {
+   "key": "ag:potatoharvester",
+   "prompt": "Potato harvester: machine with a digging blade and a slatted chain conveyor carrying potatoes up"
+  },
+  "ag-press-wheel": {
+   "key": "ag:presswheel",
+   "prompt": "Press wheel: narrow cast wheel pair in a V behind a planter opener, closing a seed furrow"
+  },
+  "ag-pressure-gauge": {
+   "key": "ag:pressuregauge",
+   "prompt": "Pressure gauge: round dial gauge with a red needle and a brass threaded stem"
+  },
+  "ag-pressure-regulator": {
+   "key": "ag:regulator",
+   "prompt": "Pressure regulator: brass valve body with a black adjusting knob on top in a spray line, a small gauge attached"
+  },
+  "ag-pto-shaft": {
+   "key": "ag:pto",
+   "prompt": "PTO shaft: yellow-shielded telescoping drive shaft with a universal joint and yoke at each end"
+  },
+  "ag-rotary-hoe": {
+   "key": "ag:rotaryhoe",
+   "prompt": "Rotary hoe: row of thin spiked spider-like wheels on a toolbar rolling over small seedlings"
+  },
+  "ag-round-baler": {
+   "key": "ag:baler:round",
+   "prompt": "Round baler: green round baler with its rounded rear gate open and one large round bale rolling out"
+  },
+  "ag-row-crop-cultivator": {
+   "key": "ag:rowcultivator",
+   "prompt": "Row crop cultivator: toolbar with groups of shanks and sweeps running between rows of young crop plants"
+  },
+  "ag-row-crop-tractor": {
+   "key": "ag:tractor:row",
+   "prompt": "Row crop tractor: classic red row-crop tractor with large rear wheels and small front wheels, side view"
+  },
+  "ag-row-independent-forage-harvester-head": {
+   "key": "ag:head:rowforage",
+   "prompt": "Row independent forage harvester head: front view of a header with several large toothed rotating drums and pointed dividers, corn stalks in front"
+  },
+  "ag-skid-steer": {
+   "key": "ag:skidsteer",
+   "prompt": "Skid steer: small yellow skid steer loader with four equal wheels, lift arms beside the cab and a bucket"
+  },
+  "ag-soil-penetrometer": {
+   "key": "ag:penetrometer",
+   "prompt": "Soil penetrometer: steel rod with a cone tip, a cross handle and a round pressure dial at the top, pushed into soil"
+  },
+  "ag-soil-sample-bag": {
+   "key": "ag:bag:soil",
+   "prompt": "Soil sample bag: small tan lined paper bag, open, filled with dark soil, blank label"
+  },
+  "ag-soil-thermometer": {
+   "key": "ag:thermometer",
+   "prompt": "Soil thermometer: round dial thermometer on a thin metal stem pushed into soil"
+  },
+  "ag-specialty-tractor": {
+   "key": "ag:tractor:specialty",
+   "prompt": "Specialty tractor: narrow low blue orchard tractor with smooth rounded fenders covering the wheels"
+  },
+  "ag-sprayer": {
+   "key": "ag:sprayer",
+   "prompt": "Sprayer: trailed field sprayer close up, large white tank on two wheels, folding booms angled out to both sides with nozzles spraying downward"
+  },
+  "ag-sprayer-nozzle-nozzle-body": {
+   "key": "ag:nozzle",
+   "prompt": "Sprayer nozzle/nozzle body: sprayer nozzle body clamped to a pipe, coloured cap and tip, fan of spray"
+  },
+  "ag-square-baler": {
+   "key": "ag:baler:square",
+   "prompt": "Square baler: large blue square baler with a long bale chamber and a big rectangular bale tied with twine on its rear chute"
+  },
+  "ag-strip-tiller": {
+   "key": "ag:striptill",
+   "prompt": "Strip tiller: toolbar with row units each with a coulter, row cleaners and one knife, leaving dark narrow strips in stubble"
+  },
+  "ag-sugar-beet-harvester": {
+   "key": "ag:beetharvester",
+   "prompt": "Sugar beet harvester: machine with lifting wheels, cleaning rollers and an elevator dropping white beets into a truck box"
+  },
+  "ag-swather": {
+   "key": "ag:swather",
+   "prompt": "Swather: self-propelled swather with a cab and a very wide header, leaving one windrow of cut crop"
+  },
+  "ag-sweep-net": {
+   "key": "ag:sweepnet",
+   "prompt": "Sweep net: round-hoop insect net with a white cloth bag on a wooden handle"
+  },
+  "ag-tensiometer": {
+   "key": "ag:tensiometer",
+   "prompt": "Tensiometer: clear water-filled tube with a white ceramic tip in soil and a round vacuum gauge on its side"
+  },
+  "ag-tissue-sample-bag": {
+   "key": "ag:bag:tissue",
+   "prompt": "Tissue sample bag: plain brown kraft paper bag, open, with green leaves showing at the top"
+  },
+  "ag-tracked-tractor": {
+   "key": "ag:tractor:tracked",
+   "prompt": "Tracked tractor: green tractor on two long triangular rubber tracks, no wheels"
+  },
+  "ag-vegetable-transplanter": {
+   "key": "ag:planter:transplanter",
+   "prompt": "Vegetable transplanter: low implement with two seats, trays of seedlings and small wheels pressing plants into rows"
+  },
+  "ag-virtual-terminal-monitor-controller": {
+   "key": "ag:terminal",
+   "prompt": "Virtual terminal/monitor/controller: in-cab touch-screen display on an arm showing a coloured field map"
+  },
+  "ag-v-ripper": {
+   "key": "ag:ripper:v",
+   "prompt": "V-ripper: heavy V-shaped frame seen from above and behind, with tall shanks set along both arms of the V"
+  },
+  "ag-wheel-loader": {
+   "key": "ag:tractor:loader",
+   "prompt": "Wheel loader: yellow wheel loader with a wide front bucket and four large equal wheels"
+  },
+  "bug-aphids": {
+   "key": "bug:aphid",
+   "prompt": "Aphids: cluster of plump pear-shaped green aphids with thin legs and two small tail tubes on a green shoot tip"
+  },
+  "bug-fungus-gnats": {
+   "key": "bug:gnat",
+   "prompt": "Fungus gnats: one small dark slender mosquito-like fly with long legs, long beaded antennae and smoky wings"
+  },
+  "bug-leafhopper": {
+   "key": "bug:leafhopper",
+   "prompt": "Leafhopper: one slender wedge-shaped bright green leafhopper, side view, on a leaf stem"
+  },
+  "bug-mealybugs": {
+   "key": "bug:mealybug",
+   "prompt": "Mealybugs: white cottony oval mealybugs with waxy fringes clustered at a stem joint"
+  },
+  "bug-scale": {
+   "key": "bug:scale",
+   "prompt": "Scale: woody twig dotted with brown dome-shaped immobile bumps like tiny shells"
+  },
+  "bug-shore-flies": {
+   "key": "bug:shorefly",
+   "prompt": "Shore flies: one small stout dark fly with short antennae and smoky wings with clear pale spots"
+  },
+  "bug-snails-slugs": {
+   "key": "bug:slug",
+   "prompt": "Snails/slugs: brown garden snail with a spiral shell and a grey slug on a ragged leaf with a silvery trail"
+  },
+  "bug-spider-mites": {
+   "key": "bug:mite",
+   "prompt": "Spider mites: one round reddish mite with eight legs and two dark side spots, fine webbing across a stippled leaf behind"
+  },
+  "bug-thrips": {
+   "key": "bug:thrips",
+   "prompt": "Thrips: one very slender yellow-brown cigar-shaped insect with narrow fringed feather-like wings, seen from above"
+  },
+  "bug-whiteflies": {
+   "key": "bug:whitefly",
+   "prompt": "Whiteflies: three tiny pure white moth-like insects with tent-folded wings on the underside of a leaf"
+  },
+  "bug-bagworm": {
+   "key": "bug:bagworm",
+   "prompt": "Bagworm: spindle-shaped hanging bag covered in bits of evergreen foliage, dangling from a juniper twig"
+  },
+  "bug-tick": {
+   "key": "bug:tick",
+   "prompt": "Tick: one flat oval reddish-brown tick with a small dark shield and eight legs, seen from above"
+  },
+  "bug-white-grub": {
+   "key": "bug:grub",
+   "prompt": "White grub: one fat cream-white C-shaped grub with a tan head and six small legs"
+  },
+  "bug-lacewing": {
+   "key": "bug:lacewing",
+   "prompt": "Lacewing: one pale green slender insect with large clear net-veined wings and golden eyes"
+  },
+  "bug-paper-wasp": {
+   "key": "bug:wasp",
+   "prompt": "Paper wasp: one slender brown and yellow wasp with a very narrow waist, long dangling legs and folded narrow wings"
+  },
+  "bug-praying-mantis": {
+   "key": "bug:mantis",
+   "prompt": "Praying mantis: one green praying mantis, triangular head, spined front legs folded, long body, side view"
+  },
+  "bug-spider": {
+   "key": "bug:spider",
+   "prompt": "Spider: one brown spider with eight legs and two body parts in the middle of a small web"
+  },
+  "bug-cicada": {
+   "key": "bug:cicada",
+   "prompt": "Cicada: one stout cicada with bulging red eyes and large clear veined wings, seen from above"
+  },
+  "bug-hemlock-woolly-adelgid": {
+   "key": "bug:adelgid",
+   "prompt": "Hemlock woolly adelgid: hemlock twig with flat green needles and white woolly tufts at the base of the needles"
+  },
+  "bug-nematode": {
+   "key": "bug:nematode",
+   "prompt": "Nematode: round microscope view of several thin clear S-curved roundworms"
+  },
+  "bug-chinch-bug": {
+   "key": "bug:chinch",
+   "prompt": "Chinch bug: one tiny narrow black bug with white folded wings each marked with a black triangle, reddish legs"
+  },
+  "bug-field-cricket": {
+   "key": "bug:cricket",
+   "prompt": "Field cricket: one black field cricket, side view, big hind legs, long antennae and two tail spikes"
+  },
+  "bug-grasshopper": {
+   "key": "bug:grasshopper",
+   "prompt": "Grasshopper: one green-brown grasshopper, side view, short antennae and long powerful hind legs"
+  },
+  "bug-honeybee": {
+   "key": "bug:bee",
+   "prompt": "Honeybee: one fuzzy golden-brown honeybee with a banded abdomen and yellow pollen on its hind legs, clear wings"
+  },
+  "bug-spittlebug": {
+   "key": "bug:spittle",
+   "prompt": "Spittlebug: mass of white frothy bubbles on a green stem with a small green nymph peeking out"
+  },
+  "bug-squash-bug": {
+   "key": "bug:squashbug",
+   "prompt": "Squash bug: one flat-backed dark grey-brown long shield-shaped bug with orange-edged abdomen, a few bronze eggs beside it"
+  },
+  "bug-stink-bug": {
+   "key": "bug:stinkbug",
+   "prompt": "Stink bug: one broad green shield-shaped bug with a triangle on its back, seen from above"
+  },
+  "bug-tarnished-plant-bug": {
+   "key": "bug:plantbug",
+   "prompt": "Tarnished plant bug: one small oval mottled brown bug with a pale yellow V on its back and yellow-tipped wing covers"
+  },
+  "beetle-lady-beetle": {
+   "key": "beetle:#c9342b:spots:#222",
+   "prompt": "Lady beetle: one round domed red lady beetle with black spots, black head with white cheeks, seen from above"
+  },
+  "beetle-asian-longhorned-beetle": {
+   "key": "beetle:#1b1b1f:whitespots:#1b1b1f:long",
+   "prompt": "Asian longhorned beetle: one large glossy black beetle with irregular white spots and very long black-and-white banded antennae longer than its body, seen from above"
+  },
+  "beetle-douglas-fir-beetle": {
+   "key": "beetle:#4a2f22:gallery:#2a1b14",
+   "prompt": "Douglas-fir beetle: small dark brown cylindrical bark beetle with a reddish back beside a piece of thick bark showing one long straight vertical egg gallery"
+  },
+  "beetle-eastern-larch-beetle": {
+   "key": "beetle:#3a2a22:gallery:#241812",
+   "prompt": "Eastern larch beetle: small dark brown cylindrical bark beetle on scaly larch bark with drops of clear resin, a tuft of soft yellowing larch needles beside it"
+  },
+  "beetle-emerald-ash-borer": {
+   "key": "beetle:#1f9d55:plain:#167a40:slim",
+   "prompt": "Emerald ash borer: one slender bullet-shaped brilliant metallic green beetle, seen from above"
+  },
+  "beetle-fir-engraver-beetle": {
+   "key": "beetle:#2a211c:gallery:#15100d:cross",
+   "prompt": "Fir engraver beetle: small shiny black bark beetle with a cut-off rear beside a piece of wood showing one horizontal gallery running across the grain"
+  },
+  "beetle-ips-engraver-beetle": {
+   "key": "beetle:#3b2a1e:gallery:#20150e:y",
+   "prompt": "Ips engraver beetle: small reddish-brown bark beetle with a scooped spiny rear beside a piece of wood showing a Y-shaped gallery"
+  },
+  "beetle-mountain-pine-beetle": {
+   "key": "beetle:#1c1a19:gallery:#0f0e0d",
+   "prompt": "Mountain pine beetle: small black cylindrical bark beetle on pine bark with popcorn-like cream pitch tubes"
+  },
+  "beetle-spruce-beetle": {
+   "key": "beetle:#3a2418:gallery:#1e120b",
+   "prompt": "Spruce beetle: small dark brown to black cylindrical bark beetle on thin scaly spruce bark with reddish-brown boring dust, a stiff spruce twig beside it"
+  },
+  "beetle-western-pine-beetle": {
+   "key": "beetle:#33241b:gallery:#1b130e:wind",
+   "prompt": "Western pine beetle: small brown bark beetle beside a piece of orange-brown pine bark showing winding crisscrossing spaghetti-like galleries"
+  },
+  "beetle-alfalfa-weevil-adult-or-larva": {
+   "key": "beetle:#7a5a3a:snout:#5a4028",
+   "prompt": "Alfalfa weevil, adult or larva: one small brown fuzzy weevil, side view on a clover-like leaf, with a downward-curved snout, elbowed antennae and a dark stripe along its back"
+  },
+  "beetle-bean-leaf-beetle": {
+   "key": "beetle:#c9a53a:fourspots:#222",
+   "prompt": "Bean leaf beetle: one small yellow-tan beetle with a black triangle behind the head, four black spots and a black outer edge"
+  },
+  "beetle-blister-beetle": {
+   "key": "beetle:#2a2a2e:plain:#2a2a2e:soft",
+   "prompt": "Blister beetle: one long soft-bodied narrow black beetle with a broad head, thin neck and long legs"
+  },
+  "beetle-boll-weevil": {
+   "key": "beetle:#8a7a6a:snout:#6a5a4a:long",
+   "prompt": "Boll weevil: one grey-brown fuzzy weevil with a very long slender curved snout, side view, on a cotton bud"
+  },
+  "beetle-colorado-potato-beetle-adult-or-larva": {
+   "key": "beetle:#e6c96a:stripes:#d98a2a",
+   "prompt": "Colorado potato beetle, adult or larva: one round domed yellow-orange beetle with ten black lengthwise stripes, spotted orange head end"
+  },
+  "beetle-corn-rootworm-adult": {
+   "key": "beetle:#c9c23a:stripes:#c9c23a:slim",
+   "prompt": "Corn rootworm adult: one small slender yellow-green beetle with three uneven black wing stripes that merge, long antennae, black head"
+  },
+  "beetle-flea-beetle": {
+   "key": "beetle:#1c1c22:plain:#1c1c22:tiny",
+   "prompt": "Flea beetle: one small shiny black oval beetle with fat jumping hind legs on a leaf full of tiny round holes"
+  },
+  "beetle-grain-weevil": {
+   "key": "beetle:#5a3a22:snout:#4a2e1a:tiny",
+   "prompt": "Grain weevil: one small dark reddish-brown weevil with a snout, standing on a wheat kernel with a hole in it"
+  },
+  "beetle-japanese-beetle": {
+   "key": "beetle:#b5682a:tufts:#1f8a4a",
+   "prompt": "Japanese beetle: one shiny beetle with metallic green head and thorax, copper-brown wing covers and white hair tufts along the sides"
+  },
+  "beetle-mexican-bean-beetle-adult-or-larva": {
+   "key": "beetle:#c98a3a:manyspots:#c98a3a",
+   "prompt": "Mexican bean beetle, adult or larva: one round domed copper-yellow beetle with sixteen small black spots in three rows, head the same copper colour, no white"
+  },
+  "beetle-striped-cucumber-beetle": {
+   "key": "beetle:#e6d24a:threestripes:#e6b82a:slim",
+   "prompt": "Striped cucumber beetle: one small slender yellow beetle with three crisp straight black stripes and a black head"
+  },
+  "moth-armyworm-adult": {
+   "key": "moth:#b59a6a:dot",
+   "prompt": "Armyworm adult: one tan moth with spread wings, a single small white dot in the middle of each forewing"
+  },
+  "moth-corn-earworm-adult": {
+   "key": "moth:#c9b07a:plain",
+   "prompt": "Corn earworm adult: one buff-tan moth with spread wings, one dark spot in the middle of each forewing and a dark band near the outer edge"
+  },
+  "moth-cutworm-adult": {
+   "key": "moth:#6a5a4a:dagger",
+   "prompt": "Cutworm adult: one dark grey-brown moth with spread wings, a black dagger-shaped mark on each forewing, pale hindwings"
+  },
+  "moth-european-corn-borer-adult": {
+   "key": "moth:#d9b96a:zigzag",
+   "prompt": "European corn borer adult: one small yellow-tan triangular moth with wavy zigzag brown lines across its wings"
+  },
+  "larva-fir-tussock-moth": {
+   "key": "larva:#6b6258:tufts",
+   "prompt": "Fir tussock moth: one hairy grey caterpillar with a row of dense tan brush tufts on its back, red dots and long black hair pencils at both ends"
+  },
+  "larva-sawfly": {
+   "key": "larva:#7d9a5a:rows",
+   "prompt": "Sawfly: three greenish striped caterpillar-like larvae with dark heads on pine needles, rearing up in S-shapes"
+  },
+  "larva-spongy-moth": {
+   "key": "larva:#55504a:bluered",
+   "prompt": "Spongy moth: one hairy dark caterpillar seen from above, long body, along its back exactly five pairs of blue dots near the head followed by exactly six pairs of red dots to the tail"
+  },
+  "larva-spruce-budworm": {
+   "key": "larva:#7a5a3a:dots",
+   "prompt": "Spruce budworm: one brown caterpillar with pairs of pale spots and a dark head on a webbed fir shoot tip"
+  },
+  "larva-tent-caterpillar": {
+   "key": "larva:#3a2f25:tent",
+   "prompt": "Tent caterpillar: white silk tent in the fork of a branch with dark hairy caterpillars on it"
+  },
+  "larva-armyworm-larva": {
+   "key": "larva:#6b6a45:stripes",
+   "prompt": "Armyworm larva: one smooth greenish-brown caterpillar with long pale and orange stripes and a pale upside-down Y on its head"
+  },
+  "larva-corn-earworm-larva": {
+   "key": "larva:#8a9a4a:stripes:tan",
+   "prompt": "Corn earworm larva: one green-brown striped caterpillar with a tan head in the silk end of a corn ear"
+  },
+  "larva-corn-rootworm-larva": {
+   "key": "larva:#efe9d2:plain:brown",
+   "prompt": "Corn rootworm larva: one thin creamy-white wrinkled worm-like larva with a brown head and a brown plate at its tail, on corn roots"
+  },
+  "larva-cutworm-larva": {
+   "key": "larva:#4a443c:curl",
+   "prompt": "Cutworm larva: one plump greasy dark-grey smooth caterpillar curled into a C on soil beside a cut seedling"
+  },
+  "larva-european-corn-borer-larva": {
+   "key": "larva:#d8c9b0:dots:brown",
+   "prompt": "European corn borer larva: one pinkish-cream caterpillar with rows of small dark spots and a dark brown head, in a split corn stalk"
+  },
+  "larva-imported-cabbageworm": {
+   "key": "larva:#6fae4a:velvet",
+   "prompt": "Imported cabbageworm: one velvety green caterpillar with a faint yellow line down its back on a chewed cabbage leaf"
+  },
+  "larva-saltmarsh-caterpillar": {
+   "key": "larva:#b5803a:hairy",
+   "prompt": "Saltmarsh caterpillar: one very hairy, densely woolly yellow-brown caterpillar"
+  },
+  "larva-tomato-or-tobacco-hornworm": {
+   "key": "larva:#5aa04a:horn",
+   "prompt": "Tomato or tobacco hornworm: one very large fat green caterpillar with white diagonal V marks on its sides and a red horn at the rear"
+  },
+  "larva-wireworm": {
+   "key": "larva:#c98a3a:wire",
+   "prompt": "Wireworm: one slender hard shiny yellow-brown segmented worm-like larva with six tiny legs near its head"
+  },
+  "leaf-cold-temperature": {
+   "key": "leaf:frost",
+   "prompt": "Cold temperature: drooping plant shoot whose newest leaves are limp and blackened, with white frost crystals, older leaves still green"
+  },
+  "leaf-cold-water-damage": {
+   "key": "leaf:coldwater",
+   "prompt": "Cold water damage: fuzzy round African violet leaf with pale yellow-white rings and blotches"
+  },
+  "leaf-ethylene-damage": {
+   "key": "leaf:ethylene",
+   "prompt": "Ethylene damage: carnation stem with a half-closed wilting flower, petals falling and leaves bent downward"
+  },
+  "leaf-insufficient-water-damage": {
+   "key": "leaf:wilt",
+   "prompt": "Insufficient water damage: small potted plant collapsed and drooping, brown crisp leaf edges, dry cracked soil"
+  },
+  "leaf-iron-deficiency": {
+   "key": "leaf:iron",
+   "prompt": "Iron deficiency: young leaf bright yellow between the veins with a sharp dark green vein network"
+  },
+  "leaf-nitrogen-deficiency": {
+   "key": "leaf:nitrogen",
+   "prompt": "Nitrogen deficiency: small plant whose lower old leaves are evenly yellow while the top leaves are pale green"
+  },
+  "leaf-phosphorus-deficiency": {
+   "key": "leaf:phosphorus",
+   "prompt": "Phosphorus deficiency: small stunted plant with dull dark green leaves, the older lower leaves flushed purple at their edges and undersides"
+  },
+  "leaf-botrytis": {
+   "key": "leaf:graymold",
+   "prompt": "Botrytis: rose bloom and leaf with brown rotting patches covered in fuzzy grey mould"
+  },
+  "leaf-downy-mildew": {
+   "key": "leaf:downy",
+   "prompt": "Downy mildew: leaf half turned over: yellow angular patches bounded by veins on top, grey-purple fuzz beneath"
+  },
+  "leaf-leaf-spot": {
+   "key": "leaf:blackspot",
+   "prompt": "Leaf spot: rose leaf of five leaflets with round fringed black spots and yellow halos"
+  },
+  "leaf-powdery-mildew": {
+   "key": "leaf:powdery",
+   "prompt": "Powdery mildew: green leaf dusted with white powdery patches"
+  },
+  "leaf-rust": {
+   "key": "leaf:rust",
+   "prompt": "Rust: underside of a leaf covered with raised orange rusty pustules, orange powder falling"
+  },
+  "leaf-tospovirus": {
+   "key": "leaf:virus",
+   "prompt": "Tospovirus: leaf with yellow and brown concentric ring spots and dark streaks, slightly distorted"
+  },
+  "leaf-leaf-miner": {
+   "key": "leaf:mine",
+   "prompt": "Leaf miner: green leaf with pale white winding tunnels squiggling across it"
+  },
+  "leaf-anthracnose": {
+   "key": "leaf:anthracnose",
+   "prompt": "Anthracnose: maple-like leaf with large irregular brown dead blotches following the veins"
+  },
+  "leaf-apple-scab": {
+   "key": "leaf:scab",
+   "prompt": "Apple scab: green apple and apple leaf with olive-brown velvety scabby spots"
+  },
+  "leaf-cedar-apple-rust": {
+   "key": "leaf:cedarrust",
+   "prompt": "Cedar-apple rust: juniper twig with a round brown gall sprouting bright orange jelly-like horns"
+  },
+  "leaf-leaf-scorch": {
+   "key": "leaf:scorch",
+   "prompt": "Leaf scorch: green maple leaf with brown crisp dry edges and tips"
+  },
+  "leaf-2-4-d-injury": {
+   "key": "leaf:herbicide",
+   "prompt": "2,4-D injury: shoot with narrow strap-shaped twisted cupped leaves and a curling corkscrew stem"
+  },
+  "leaf-needle-cast": {
+   "key": "leaf:needlecast",
+   "prompt": "Needle cast: spruce branch with green needles at the tip and brown, spotted, falling needles on the inner part"
+  },
+  "stem-damping-off": {
+   "key": "stem:damping",
+   "prompt": "Damping-off: seed tray corner with several seedlings, some upright and some toppled with thin pinched brown stems at the soil line"
+  },
+  "stem-root-rot": {
+   "key": "stem:rootrot",
+   "prompt": "Root rot: pulled-up wilted yellowing plant with a sparse mass of dark brown mushy roots"
+  },
+  "stem-stem-rot": {
+   "key": "stem:rot",
+   "prompt": "Stem rot: plant stem with a dark sunken soft lesion just above the soil line, top leaning over"
+  },
+  "stem-borer": {
+   "key": "stem:borer",
+   "prompt": "Borer: section of tree trunk with round holes in the bark, sawdust spilling out and sap oozing"
+  },
+  "stem-canker": {
+   "key": "stem:canker",
+   "prompt": "Canker: branch section with a long sunken dark cracked dead patch in the bark"
+  },
+  "stem-crown-gall": {
+   "key": "stem:gall",
+   "prompt": "Crown gall: base of a woody stem with a big rough lumpy tan tumour-like swelling at the soil line, roots below"
+  },
+  "stem-fire-blight": {
+   "key": "stem:fireblight",
+   "prompt": "Fire blight: shoot with blackened scorched hanging leaves and its tip bent into a shepherd's crook"
+  },
+  "stem-pot-bound-roots": {
+   "key": "stem:potbound",
+   "prompt": "Pot-bound roots: root ball out of its pot, dense white roots circling round and round in the shape of the pot, plant on top"
+  },
+  "stem-string-trimmer-injury": {
+   "key": "stem:trimmer",
+   "prompt": "String trimmer injury: base of a young tree trunk in grass with a band of bark shredded away all round, pale wood showing"
+  },
+  "stem-black-knot": {
+   "key": "stem:blackknot",
+   "prompt": "Black knot: cherry twig with hard rough black elongated knobbly swellings"
+  },
+  "stem-mechanical-damage": {
+   "key": "stem:wound",
+   "prompt": "Mechanical damage: tree trunk with a large scraped patch, torn bark flap and gouged pale wood"
+  },
+  "tree-butt-or-heart-rot": {
+   "key": "tree:conk",
+   "prompt": "Butt or heart rot: section of tree trunk with shelf fungus brackets and a hollow rotten opening at the base"
+  },
+  "tree-climatic-injury": {
+   "key": "tree:broken",
+   "prompt": "Climatic injury: tree with its top snapped off and splintered, a broken limb hanging"
+  },
+  "tree-dutch-elm-disease": {
+   "key": "tree:flagging",
+   "prompt": "Dutch elm disease: vase-shaped elm tree, green, with one branch of wilted yellow-brown leaves"
+  },
+  "tree-fire-damage": {
+   "key": "tree:fire",
+   "prompt": "Fire damage: tree trunk with charred black bark and a triangular burn scar at the base, scorched orange needles above"
+  },
+  "tree-lightning-damage": {
+   "key": "tree:lightning",
+   "prompt": "Lightning damage: tall tree trunk with a long spiral strip of bark blown off from top to base, pale wood showing"
+  },
+  "tree-mistletoe": {
+   "key": "tree:mistletoe",
+   "prompt": "Mistletoe: bare tree branch with round clumps of green leafy shoots and white berries"
+  },
+  "tree-rust": {
+   "key": "tree:rust",
+   "prompt": "Rust: pine stem with a swollen spindle-shaped gall covered in orange-yellow spore blisters"
+  },
+  "tree-sudden-oak-death": {
+   "key": "tree:bleeding",
+   "prompt": "Sudden oak death: oak trunk section with dark reddish-black sap bleeding from patches in the bark"
+  },
+  "tree-sunscald": {
+   "key": "tree:sunscald",
+   "prompt": "Sunscald: young thin-barked tree trunk with a long vertical strip of cracked peeling bark on one side, small sun beside it"
+  },
+  "tree-wetwood-or-slime-flux": {
+   "key": "tree:slime",
+   "prompt": "Wetwood or slime flux: tree trunk with a branch crotch and long dark wet streaks running down the bark"
+  },
+  "tree-wildlife-livestock-damage": {
+   "key": "tree:browse",
+   "prompt": "Wildlife/livestock damage: young tree with ragged browsed shoots and a trunk with bark rubbed and gnawed off, tooth marks"
+  },
+  "agent-bacteria": {
+   "key": "agent:bacteria",
+   "prompt": "Bacteria: round petri-dish view of rod-shaped pink and blue bacteria, some with tails"
+  },
+  "agent-chemical": {
+   "key": "agent:chemical",
+   "prompt": "Chemical: spray drift droplets landing on a leaf with burnt yellow-brown spots, a plain spray bottle beside it"
+  },
+  "agent-compaction": {
+   "key": "agent:compaction",
+   "prompt": "Compaction: cutaway of hard dense layered cracked soil with a tyre track on top and short flat sideways roots"
+  },
+  "agent-drought": {
+   "key": "agent:drought",
+   "prompt": "Drought: cracked dry earth with one withered brown plant under a blazing sun"
+  },
+  "agent-frost-damage": {
+   "key": "agent:frost",
+   "prompt": "Frost damage: leaf edged with white frost crystals and a blue snowflake"
+  },
+  "agent-fungus": {
+   "key": "agent:fungus",
+   "prompt": "Fungus: round petri-dish view of branching mould threads with round spore heads"
+  },
+  "agent-hail": {
+   "key": "agent:hail",
+   "prompt": "Hail: leaves torn full of ragged holes with white hailstones falling"
+  },
+  "agent-heat": {
+   "key": "agent:heat",
+   "prompt": "Heat: red thermometer beside a wilting, curling leaf with wavy heat lines"
+  },
+  "agent-insect": {
+   "key": "agent:insect",
+   "prompt": "Insect: leaf with chewed holes and edges and a small beetle on it"
+  },
+  "agent-lightning": {
+   "key": "agent:lightning",
+   "prompt": "Lightning: yellow lightning bolt striking a split tree"
+  },
+  "agent-mechanical": {
+   "key": "agent:mechanical",
+   "prompt": "Mechanical: plant stem crushed and snapped beside a rolling tyre"
+  },
+  "agent-moisture": {
+   "key": "agent:moisture",
+   "prompt": "Moisture: small yellow drooping plant standing in a puddle of flood water, rain drops above"
+  },
+  "agent-nematodes": {
+   "key": "agent:nematode",
+   "prompt": "Nematodes: plant roots with round knotty swellings and a magnifier showing a tiny worm"
+  },
+  "agent-nutritional": {
+   "key": "agent:nutrition",
+   "prompt": "Nutritional: leaf half healthy green and half yellow between the veins beside a small heap of fertilizer granules"
+  },
+  "agent-pollution": {
+   "key": "agent:pollution",
+   "prompt": "Pollution: factory chimneys with grey smoke and a leaf with bleached spots"
+  },
+  "agent-sun-scald": {
+   "key": "agent:sun",
+   "prompt": "Sun scald: red tomato with a white papery sunburnt patch and a bright sun"
+  },
+  "agent-virus": {
+   "key": "agent:virus",
+   "prompt": "Virus: round microscope view of spiky ball-shaped and rod-shaped particles beside a mottled mosaic leaf"
+  },
+  "agent-wind-damage": {
+   "key": "agent:wind",
+   "prompt": "Wind damage: tree bent over sideways by curling gusts, leaves flying off"
+  },
+  "wood-alder": {
+   "key": "wood:#c99a6b:fine",
+   "prompt": "rectangular block of Alder timber in three-quarter view, filling the cell, same shape and size as the others, long face and end grain visible: light reddish-tan, fine even grain, almost no figure"
+  },
+  "wood-ash": {
+   "key": "wood:#dcc8a0:ring",
+   "prompt": "rectangular block of Ash timber in three-quarter view, filling the cell, same shape and size as the others, long face and end grain visible: pale cream-tan, bold open-pored straight ring lines"
+  },
+  "wood-aspen-cottonwood": {
+   "key": "wood:#e8e1cf:fuzzy",
+   "prompt": "rectangular block of Aspen/cottonwood timber in three-quarter view, filling the cell, same shape and size as the others, long face and end grain visible: very pale greyish-white, faint slightly fuzzy grain"
+  },
+  "wood-baldcypress": {
+   "key": "wood:#c2a26b:pecky",
+   "prompt": "rectangular block of Baldcypress timber in three-quarter view, filling the cell, same shape and size as the others, long face and end grain visible: yellowish-brown with elongated dark pecky pockets"
+  },
+  "wood-basswood": {
+   "key": "wood:#efe6cf:plain",
+   "prompt": "rectangular block of Basswood timber in three-quarter view, filling the cell, same shape and size as the others, long face and end grain visible: creamy white, almost no visible grain"
+  },
+  "wood-beech-american": {
+   "key": "wood:#d8b890:fleck",
+   "prompt": "rectangular block of Beech, American timber in three-quarter view, filling the cell, same shape and size as the others, long face and end grain visible: pinkish-tan covered in many tiny short dark flecks"
+  },
+  "wood-birch": {
+   "key": "wood:#e3cfa8:fine",
+   "prompt": "rectangular block of Birch timber in three-quarter view, filling the cell, same shape and size as the others, long face and end grain visible: pale yellowish-cream, fine even grain with soft wavy figure"
+  },
+  "wood-cherry-black": {
+   "key": "wood:#a65a3a:fine",
+   "prompt": "rectangular block of Cherry, black timber in three-quarter view, filling the cell, same shape and size as the others, long face and end grain visible: warm reddish-brown, fine smooth grain with a few tiny dark gum marks"
+  },
+  "wood-elm": {
+   "key": "wood:#b8946a:wavy",
+   "prompt": "rectangular block of Elm timber in three-quarter view, filling the cell, same shape and size as the others, long face and end grain visible: light brown with fine wavy zigzag bands between the rings"
+  },
+  "wood-fir-balsam": {
+   "key": "wood:#eadfc4:soft",
+   "prompt": "rectangular block of Fir, balsam timber in three-quarter view, filling the cell, same shape and size as the others, long face and end grain visible: whitish-cream, soft faint straight grain"
+  },
+  "wood-fir-douglas": {
+   "key": "wood:#d19a66:bold",
+   "prompt": "rectangular block of Fir, Douglas timber in three-quarter view, filling the cell, same shape and size as the others, long face and end grain visible: orange-tan with strongly contrasting narrow dark reddish bands and pale bands"
+  },
+  "wood-hackberry": {
+   "key": "wood:#d6c9a3:wavy",
+   "prompt": "rectangular block of Hackberry timber in three-quarter view, filling the cell, same shape and size as the others, long face and end grain visible: pale yellowish-grey with wavy bands between the rings"
+  },
+  "wood-hemlock": {
+   "key": "wood:#e2cfae:soft",
+   "prompt": "rectangular block of Hemlock timber in three-quarter view, filling the cell, same shape and size as the others, long face and end grain visible: pale buff cream-tan, faint straight grain, not pink"
+  },
+  "wood-hickory-pecan": {
+   "key": "wood:#c49a6c:ringdark",
+   "prompt": "rectangular block of Hickory/pecan timber in three-quarter view, filling the cell, same shape and size as the others, long face and end grain visible: half pale cream sapwood and half reddish-brown heartwood, open-pored ring lines"
+  },
+  "wood-larch": {
+   "key": "wood:#bb7d4a:bold",
+   "prompt": "rectangular block of Larch timber in three-quarter view, filling the cell, same shape and size as the others, long face and end grain visible: russet orange-brown with crisp closely spaced dark rings"
+  },
+  "wood-maple": {
+   "key": "wood:#ecdcb8:plain",
+   "prompt": "rectangular block of Maple timber in three-quarter view, filling the cell, same shape and size as the others, long face and end grain visible: pale cream with a tight smooth satiny grain and thin fine brown ring lines"
+  },
+  "wood-oak-red": {
+   "key": "wood:#c98f6a:ray",
+   "prompt": "rectangular block of Oak, red timber in three-quarter view, filling the cell, same shape and size as the others, long face and end grain visible: reddish-tan with coarse open pores and short dark ray flecks"
+  },
+  "wood-oak-white": {
+   "key": "wood:#bfa06a:raylong",
+   "prompt": "rectangular block of Oak, white timber in three-quarter view, filling the cell, same shape and size as the others, long face and end grain visible: olive tan-brown with long pale ray flecks"
+  },
+  "wood-pine-white": {
+   "key": "wood:#eedfb5:softknot",
+   "prompt": "rectangular block of Pine, white timber in three-quarter view, filling the cell, same shape and size as the others, long face and end grain visible: creamy pale yellow, very soft faint rings, one small round red-brown knot"
+  },
+  "wood-pine-red": {
+   "key": "wood:#e0b77c:knot",
+   "prompt": "rectangular block of Pine, red timber in three-quarter view, filling the cell, same shape and size as the others, long face and end grain visible: pale orange-yellow with reddish heartwood in the middle and one round knot"
+  },
+  "wood-pine-southern-yellow": {
+   "key": "wood:#e0aa4e:bold",
+   "prompt": "rectangular block of Pine, southern yellow timber in three-quarter view, filling the cell, same shape and size as the others, long face and end grain visible: strong golden yellow with bold wide dark orange-brown bands"
+  },
+  "wood-pine-western-yellow": {
+   "key": "wood:#e8cf9a:softknot",
+   "prompt": "rectangular block of Pine, western yellow timber in three-quarter view, filling the cell, same shape and size as the others, long face and end grain visible: light straw yellow with small brown resin dashes and one dark knot"
+  },
+  "wood-poplar-yellow": {
+   "key": "wood:#cfd0a0:green",
+   "prompt": "rectangular block of Poplar, yellow timber in three-quarter view, filling the cell, same shape and size as the others, long face and end grain visible: half creamy white and half olive-greenish heartwood, straight faint grain"
+  },
+  "wood-redcedar-eastern": {
+   "key": "wood:#a5485a:streak",
+   "prompt": "rectangular block of Redcedar, eastern timber in three-quarter view, filling the cell, same shape and size as the others, long face and end grain visible: deep purplish-red with cream-white streaks and small dark knots"
+  },
+  "wood-redcedar-western": {
+   "key": "wood:#a8643c:straight",
+   "prompt": "rectangular block of Redcedar, western timber in three-quarter view, filling the cell, same shape and size as the others, long face and end grain visible: cinnamon reddish-brown with very straight close even grain lines"
+  },
+  "wood-sassafras": {
+   "key": "wood:#b89a72:ring",
+   "prompt": "rectangular block of Sassafras timber in three-quarter view, filling the cell, same shape and size as the others, long face and end grain visible: light greyish tan-brown, straight open-pored ash-like ring lines"
+  },
+  "wood-spruce": {
+   "key": "wood:#f0e4c4:straight",
+   "prompt": "rectangular block of Spruce timber in three-quarter view, filling the cell, same shape and size as the others, long face and end grain visible: almost white, very straight fine close grain"
+  },
+  "wood-sweetgum": {
+   "key": "wood:#a8705a:plain",
+   "prompt": "rectangular block of Sweetgum timber in three-quarter view, filling the cell, same shape and size as the others, long face and end grain visible: reddish-brown with dark smoky irregular streaks, fine texture"
+  },
+  "wood-sycamore": {
+   "key": "wood:#dbb98e:lace",
+   "prompt": "rectangular block of Sycamore timber in three-quarter view, filling the cell, same shape and size as the others, long face and end grain visible: pinkish-tan covered in a lacy snakeskin pattern of ray flecks"
+  },
+  "wood-walnut-black": {
+   "key": "wood:#5a3b28:fine",
+   "prompt": "rectangular block of Walnut, black timber in three-quarter view, filling the cell, same shape and size as the others, long face and end grain visible: dark chocolate-brown with one strip of pale sapwood"
+  },
+  "wood-willow-black": {
+   "key": "wood:#cdb598:plain",
+   "prompt": "rectangular block of Willow, black timber in three-quarter view, filling the cell, same shape and size as the others, long face and end grain visible: pale greyish-tan with a slight brown tint, plain soft grain"
+  },
+  "prod-chips-shavings-or-mulch": {
+   "key": "prod:chips",
+   "prompt": "Chips, shavings or mulch: heap of loose tan wood chips and curled shavings"
+  },
+  "prod-corrugated-paper-packaging": {
+   "key": "prod:corrugated",
+   "prompt": "Corrugated paper packaging: brown cardboard sheet, edge on, showing the wavy fluted layer between flat liners"
+  },
+  "prod-crosstie": {
+   "key": "prod:crosstie",
+   "prompt": "Crosstie: dark brown heavy rectangular railway sleeper with cracked end grain and a rail plate mark"
+  },
+  "prod-finger-joint-material": {
+   "key": "prod:fingerjoint",
+   "prompt": "Finger joint material: board made of two pieces joined by a zigzag of interlocking finger-shaped cuts"
+  },
+  "prod-glued-laminated-timber": {
+   "key": "prod:glulam",
+   "prompt": "Glued laminated timber: thick curved wooden beam made of stacked wide boards with visible glue lines"
+  },
+  "prod-laminated-veneer-lumber": {
+   "key": "prod:lvl",
+   "prompt": "Laminated veneer lumber: beam whose edge shows many very thin parallel veneer layers all in one direction"
+  },
+  "prod-medium-density-fiberboard": {
+   "key": "prod:mdf",
+   "prompt": "Medium density fiberboard: smooth plain uniform light-brown panel corner with no grain"
+  },
+  "prod-molding-and-millwork": {
+   "key": "prod:molding",
+   "prompt": "Molding and millwork: length of crown moulding with a curved profile showing at its cut end"
+  },
+  "prod-oriented-strand-board": {
+   "key": "prod:osb",
+   "prompt": "Oriented strand board: panel corner of large flat overlapping wood strands in many directions, yellow-brown"
+  },
+  "prod-paperboard-packaging": {
+   "key": "prod:paperboard",
+   "prompt": "Paperboard packaging: thin smooth folding carton box, plain, like a cereal box, one flap open"
+  },
+  "prod-particle-board": {
+   "key": "prod:particle",
+   "prompt": "Particle board: panel corner whose cut edge shows small coarse crumb-like wood particles"
+  },
+  "prod-pellets": {
+   "key": "prod:pellets",
+   "prompt": "Pellets: heap of small short tan cylinders of compressed sawdust"
+  },
+  "prod-pole-or-piling": {
+   "key": "prod:pole",
+   "prompt": "Pole or piling: long round peeled greenish-brown timber pole, lying diagonally, end grain showing"
+  },
+  "prod-primed-boards": {
+   "key": "prod:primed",
+   "prompt": "Primed boards: board with smooth flat white primer, bare wood showing at its end"
+  },
+  "prod-plywood": {
+   "key": "prod:plywood",
+   "prompt": "Plywood: sheet corner with edge showing five crossed veneer layers, light and dark alternating"
+  },
+  "prod-tongue-and-groove": {
+   "key": "prod:tg",
+   "prompt": "Tongue and groove: two flooring boards about to join, a tongue on one edge and a groove on the other"
+  },
+  "prod-treated-dimensional-lumber": {
+   "key": "prod:treated",
+   "prompt": "Treated dimensional lumber: greenish lumber board with rows of small incision marks"
+  },
+  "prod-untreated-dimensional-lumber": {
+   "key": "prod:lumber",
+   "prompt": "Untreated dimensional lumber: three clean pale yellow two-by-four boards stacked"
+  },
+  "prod-veneer": {
+   "key": "prod:veneer",
+   "prompt": "Veneer: very thin curling sheet of wood peeling off a log"
+  },
+  "seed-black-bean": {
+   "key": "seed:bean:#1c1a1e",
+   "prompt": "Black bean: small pile of glossy black kidney-shaped beans, each with a small white eye"
+  },
+  "seed-chickpea": {
+   "key": "seed:chickpea:#e2c79a",
+   "prompt": "Chickpea: small pile of round cream chickpeas with a pointed beak and a crease"
+  },
+  "seed-dent-corn": {
+   "key": "seed:kernel:#e3b23c:dent",
+   "prompt": "Dent corn: three large yellow wedge-shaped corn kernels with a clear dent in the top"
+  },
+  "seed-durum-wheat": {
+   "key": "seed:grain:#d9a441:long",
+   "prompt": "Durum wheat: small pile of long, glassy, translucent amber wheat kernels with a crease"
+  },
+  "seed-lentil": {
+   "key": "seed:lens:#a8875a",
+   "prompt": "Lentil: small pile of flat, lens-shaped, greenish-brown lentils"
+  },
+  "seed-lima-bean": {
+   "key": "seed:bean:#efe9d8:flat",
+   "prompt": "Lima bean: three large flat pale cream-green lima beans with faint lines"
+  },
+  "seed-pinto-bean": {
+   "key": "seed:bean:#d9b99a:speckle",
+   "prompt": "Pinto bean: small pile of tan-pink beans with reddish-brown speckles"
+  },
+  "seed-popcorn": {
+   "key": "seed:kernel:#e3a52c:small",
+   "prompt": "Popcorn: small glossy rounded teardrop golden kernels beside one fluffy popped piece"
+  },
+  "seed-red-bean": {
+   "key": "seed:bean:#8a2a2a",
+   "prompt": "Red bean: small pile of small oval dark red beans with a white eye"
+  },
+  "seed-red-wheat": {
+   "key": "seed:grain:#a8643c",
+   "prompt": "Red wheat: small pile of plump reddish-brown wheat kernels with a crease"
+  },
+  "seed-sudangrass": {
+   "key": "seed:grain:#b9844a:hull",
+   "prompt": "Sudangrass: small pile of oval sudangrass seeds, tan-brown, partly covered by shiny straw-brown hulls"
+  },
+  "seed-sweet-corn": {
+   "key": "seed:kernel:#e9cf6a:wrinkled",
+   "prompt": "Sweet corn: three pale yellow, shrunken, very wrinkled translucent corn kernels"
+  },
+  "seed-white-bean": {
+   "key": "seed:bean:#f2efe6",
+   "prompt": "White bean: small pile of small oval pure white beans"
+  },
+  "seed-white-wheat": {
+   "key": "seed:grain:#e6cf9a",
+   "prompt": "White wheat: small pile of plump pale cream-tan wheat kernels with a crease"
+  },
+  "veg-broccoli": {
+   "key": "veg:broccoli",
+   "prompt": "Broccoli: broccoli head with thick stalk and a domed dark green flower head"
+  },
+  "veg-cabbage": {
+   "key": "veg:cabbage",
+   "prompt": "Cabbage: Smooth leaves wrapped into a dense, firm head."
+  },
+  "veg-cantaloupe": {
+   "key": "veg:cantaloupe",
+   "prompt": "Cantaloupe: Melon with a strongly netted rind and orange flesh."
+  },
+  "veg-carrot": {
+   "key": "veg:carrot",
+   "prompt": "Carrot: Tapered taproot, typically orange."
+  },
+  "veg-cauliflower": {
+   "key": "veg:cauliflower",
+   "prompt": "Cauliflower: Dense, usually white head of undeveloped flower buds, called the curd."
+  },
+  "veg-chili-pepper": {
+   "key": "veg:chili",
+   "prompt": "Chili pepper: two long tapering glossy red chilli peppers with green stems"
+  },
+  "veg-cotton": {
+   "key": "veg:cotton",
+   "prompt": "Cotton: cotton plant branch with open bolls of fluffy white fibre in brown bracts"
+  },
+  "veg-cranberry": {
+   "key": "veg:cranberry",
+   "prompt": "Cranberry: low trailing vine with tiny oval leaves and round red berries"
+  },
+  "veg-cucumber": {
+   "key": "veg:cucumber",
+   "prompt": "Cucumber: Creeping vine with thin, spiraling tendrils and long, cylindrical fruits."
+  },
+  "veg-hops": {
+   "key": "veg:hops",
+   "prompt": "Hops: hop vine with lobed leaves and hanging papery green cones"
+  },
+  "veg-lettuce": {
+   "key": "veg:lettuce",
+   "prompt": "Lettuce: loose-leaf green lettuce head with frilled leaves"
+  },
+  "veg-onion": {
+   "key": "veg:onion",
+   "prompt": "Onion: Hollow, tubular leaves rising from a bulb."
+  },
+  "veg-peanut": {
+   "key": "veg:peanut",
+   "prompt": "Peanut: low plant with four-leaflet leaves and a small yellow flower, pegs going down to tan shelled pods underground"
+  },
+  "veg-potato": {
+   "key": "veg:potato",
+   "prompt": "Potato: potato plant with leaves above and several tan tubers on its roots below"
+  },
+  "veg-spinach": {
+   "key": "veg:spinach",
+   "prompt": "Spinach: spinach plant: rosette of dark green spoon-shaped leaves with pinkish roots"
+  },
+  "veg-squash": {
+   "key": "veg:squash",
+   "prompt": "Squash: yellow crookneck squash with a big yellow flower and a lobed leaf"
+  },
+  "veg-strawberry": {
+   "key": "veg:strawberry",
+   "prompt": "Strawberry: Low plant whose red fruit is dotted with seed-like achenes."
+  },
+  "veg-sugar-beet": {
+   "key": "veg:sugarbeet",
+   "prompt": "Sugar beet: large white cone-shaped root with a crease, topped by a rosette of green leaves"
+  },
+  "veg-sweet-potato": {
+   "key": "veg:sweetpotato",
+   "prompt": "Sweet potato: vine with heart-shaped leaves above two orange-pink tapered storage roots"
+  },
+  "veg-tobacco": {
+   "key": "veg:tobacco",
+   "prompt": "Tobacco: tall plant with very large oval leaves and a top cluster of pink tubular flowers"
+  },
+  "veg-tomato": {
+   "key": "veg:tomato",
+   "prompt": "Tomato: Hairy plant with divided leaves and fleshy fruits."
+  },
+  "veg-watermelon": {
+   "key": "veg:watermelon",
+   "prompt": "Watermelon: Trailing vine with lobed leaves and large melons."
+  },
+  "grass-annual-bluegrass": {
+   "key": "grass:tuft:#e9efd8",
+   "prompt": "the whole plant with roots cut off at the base, Annual bluegrass (Poa annua): Light green, low-growing grass with boat-shaped leaf tips and whitish seedheads, even in closely mown turf."
+  },
+  "grass-crabgrass": {
+   "key": "grass:finger:#8a6a8a::wide",
+   "prompt": "the whole plant with roots cut off at the base, Crabgrass (Digitaria spp.): low spreading grass with wide blades; each seedhead is four to six thin finger-like spikes spreading from near one point like a bird foot"
+  },
+  "grass-nutsedge": {
+   "key": "grass:sedge:#c9b24f",
+   "prompt": "the whole plant with roots cut off at the base, Nutsedge (Cyperus spp.): Glossy yellow-green, grass-like leaves in three ranks on a triangular stem; spreads by tubers."
+  },
+  "grass-barnyardgrass": {
+   "key": "grass:coarse:#7b5a6e::purplebase",
+   "prompt": "the whole plant with roots cut off at the base, Barnyardgrass (Echinochloa crus-galli): Coarse summer grass with flattened stems, often purple at the base, and no ligule where the blade meets the sheath."
+  },
+  "grass-brome-downy": {
+   "key": "grass:droop:#a8707a::hairy",
+   "prompt": "the whole plant with roots cut off at the base, Brome, downy (Bromus tectorum): Softly hairy winter annual grass with drooping, one-sided seedheads bearing long awns; also called cheatgrass."
+  },
+  "grass-cheat": {
+   "key": "grass:droop:#d9c98a:plump",
+   "prompt": "the whole plant with roots cut off at the base, Cheat (Bromus secalinus): Winter annual brome of grain fields with an open, drooping seedhead and awns shorter than those of downy brome."
+  },
+  "grass-crabgrass-large": {
+   "key": "grass:finger:#8a6a8a::wide hairy",
+   "prompt": "the whole plant with roots cut off at the base, Crabgrass, large (Digitaria sanguinalis): Hairy summer annual grass that roots at the nodes and bears a seedhead of finger-like spikes."
+  },
+  "grass-foxtail-giant": {
+   "key": "grass:foxtail:#9db35f:nod:hairy",
+   "prompt": "the whole plant with roots cut off at the base, Foxtail, giant (Setaria faberi): Large, nodding, bristly seedhead; the upper leaf surface is covered with short hairs."
+  },
+  "grass-foxtail-green": {
+   "key": "grass:foxtail:#86b04a",
+   "prompt": "the whole plant with roots cut off at the base, Foxtail, green (Setaria viridis): Soft green, bristly, bottlebrush seedhead held nearly upright; leaves are hairless."
+  },
+  "grass-foxtail-yellow": {
+   "key": "grass:foxtail:#d9b23a::yellowhair",
+   "prompt": "the whole plant with roots cut off at the base, Foxtail, yellow (Setaria pumila): Upright seedhead with yellow bristles; long wispy hairs sit on the leaf near its base."
+  },
+  "grass-goatgrass-jointed": {
+   "key": "grass:joint:#b9a56a",
+   "prompt": "the whole plant with roots cut off at the base, Goatgrass, jointed (Aegilops cylindrica): Winter annual grass resembling wheat, with a narrow cylindrical spike that breaks apart into joints."
+  },
+  "grass-johnsongrass": {
+   "key": "grass:panicle:#7b4a5e:tall:midrib rhizome wide",
+   "prompt": "the whole plant with roots cut off at the base, Johnsongrass (Sorghum halepense): Tall perennial grass with thick scaly rhizomes, a prominent white midrib and an open purplish seedhead."
+  },
+  "grass-oat-wild": {
+   "key": "grass:oat:#c9b98a:dark",
+   "prompt": "the whole plant with roots cut off at the base, Oat, wild (Avena fatua): Looks like cultivated oat, with an open drooping seedhead and dark, hairy seeds bearing a bent, twisted awn."
+  },
+  "grass-onion-garlic-wild": {
+   "key": "grass:onion:#b8c8a0",
+   "prompt": "the whole plant with roots cut off at the base, Onion/garlic, wild (Allium spp.): Slender, waxy leaves with an onion or garlic odor growing from underground bulbs."
+  },
+  "grass-quackgrass": {
+   "key": "grass:spike:#8fae6a::rhizome auricle",
+   "prompt": "the whole plant with roots cut off at the base, Quackgrass (Elymus repens): grass with a slender upright two-rowed spike, clasping auricles on the stem, and long pale sharp-tipped creeping rhizomes at the base"
+  },
+  "grass-sandbur-field": {
+   "key": "grass:bur:#c9b56a",
+   "prompt": "the whole plant with roots cut off at the base, Sandbur, field (Cenchrus spinifex): Grass whose seedhead is a row of sharp, spiny burs."
+  },
+  "grass-barley": {
+   "key": "grass:awned:#d9c06a::auricle",
+   "prompt": "the whole plant with roots cut off at the base, Barley (Hordeum vulgare): Cereal grain whose head carries very long awns; long clasping auricles wrap the stem."
+  },
+  "grass-bermudagrass": {
+   "key": "grass:finger:#8fa86a:low:stolon",
+   "prompt": "the whole plant with roots cut off at the base, Bermudagrass (Cynodon dactylon): Low, creeping warm-season grass spreading by stolons and rhizomes, with a seedhead of three to seven fingers."
+  },
+  "grass-cereal-rye": {
+   "key": "grass:awned:#8fa8a0:slim",
+   "prompt": "the whole plant with roots cut off at the base, Cereal rye (Secale cereale): Tall cereal with blue-green leaves and a long, slender head."
+  },
+  "grass-corn": {
+   "key": "grass:corn:#d9b84a",
+   "prompt": "the whole plant with roots cut off at the base, Corn (Zea mays): Tall leafy stalk with a tassel at the top and ears on the stalk."
+  },
+  "grass-kentucky-bluegrass": {
+   "key": "grass:panicle:#9ab07a:low",
+   "prompt": "the whole plant with roots cut off at the base, Kentucky bluegrass (Poa pratensis): Fine-leaved, sod-forming grass with boat-shaped leaf tips and an open seedhead."
+  },
+  "grass-oat": {
+   "key": "grass:oat:#d9c98a",
+   "prompt": "the whole plant with roots cut off at the base, Oat (Avena sativa): Cereal with a loose, open panicle of spikelets."
+  },
+  "grass-orchardgrass": {
+   "key": "grass:clump:#a8b07a",
+   "prompt": "the whole plant with roots cut off at the base, Orchardgrass (Dactylis glomerata): Cool-season bunchgrass with shoots flattened at the base."
+  },
+  "grass-rice": {
+   "key": "grass:droop:#e3b23c:rice:water",
+   "prompt": "the whole plant with roots cut off at the base, Rice (Oryza sativa): Grass of flooded fields that bears its grain in a panicle."
+  },
+  "grass-sorghum": {
+   "key": "grass:head:#a8552f",
+   "prompt": "the whole plant with roots cut off at the base, Sorghum (Sorghum bicolor): Grass topped with a head (panicle) of grain."
+  },
+  "grass-sugarcane": {
+   "key": "grass:cane:#8fae6a",
+   "prompt": "the whole plant with roots cut off at the base, Sugarcane (Saccharum spp.): Very tall perennial grass with thick, juicy stalks."
+  },
+  "grass-tall-fescue": {
+   "key": "grass:panicle:#9ab07a:coarse:wide",
+   "prompt": "the whole plant with roots cut off at the base, Tall fescue (Festuca arundinacea): coarse clump of wide dark green ribbed leaves with two tall stems bearing narrow open branching seedheads"
+  },
+  "grass-timothy": {
+   "key": "grass:cattail:#b9c08a",
+   "prompt": "the whole plant with roots cut off at the base, Timothy (Phleum pratense): Bunchgrass with a dense, cylindrical, cattail-like head and a swollen bulb-like stem base."
+  },
+  "grass-wheat": {
+   "key": "grass:wheat:#d9b96a",
+   "prompt": "the whole plant with roots cut off at the base, Wheat (Triticum aestivum): Cereal grass with a compact spike, bearded or beardless, and short hairy auricles."
+  },
+  "herb-broadleaf-plantain": {
+   "key": "herb:rosette:broad:#8a8f5a:spike",
+   "prompt": "the whole plant with roots cut off at the base, Broadleaf plantain (Plantago major): flat rosette of very broad oval leaves with strong parallel veins; several long, thin, pencil-like green-brown seed spikes, seeds along most of their length"
+  },
+  "herb-buckhorn-plantain": {
+   "key": "herb:rosette:narrow:#7a6a4a:knob",
+   "prompt": "the whole plant with roots cut off at the base, Buckhorn plantain (Plantago lanceolata): rosette of long narrow lance-shaped ribbed leaves; tall bare leafless stalks each topped by one short, dark brown, egg-shaped head with a ring of tiny white stamens"
+  },
+  "herb-chickweed": {
+   "key": "herb:mat:small:#ffffff:star",
+   "prompt": "the whole plant with roots cut off at the base, Chickweed (Stellaria media): low sprawling mat with small oval opposite leaves and tiny white star flowers, each looking like ten very narrow petals because five petals are split almost to the base"
+  },
+  "herb-clovers": {
+   "key": "herb:mat:tri:#f3f0e6:ball",
+   "prompt": "the whole plant with roots cut off at the base, Clovers (Trifolium spp.): low clover with leaves of three round leaflets marked with a pale crescent and round pure white flower heads, no pink"
+  },
+  "herb-dandelion": {
+   "key": "herb:rosette:toothed:#f0c531:puff",
+   "prompt": "the whole plant with roots cut off at the base, Dandelion (Taraxacum officinale): Rosette of deeply toothed leaves on a thick taproot; yellow flower heads become white puffballs."
+  },
+  "herb-henbit": {
+   "key": "herb:upright:scallop:#b565a7:whorl",
+   "prompt": "the whole plant with roots cut off at the base, Henbit (Lamium amplexicaule): Square stems with rounded, scalloped leaves that clasp the upper stem, and pink-purple tubular flowers."
+  },
+  "herb-oxalis": {
+   "key": "herb:mat:heart3:#f0d23c:five",
+   "prompt": "the whole plant with roots cut off at the base, Oxalis (Oxalis spp.): Three heart-shaped leaflets like a shamrock, with small yellow five-petaled flowers and upright seed capsules."
+  },
+  "herb-purslane": {
+   "key": "herb:mat:paddle:#e8cf45:five",
+   "prompt": "the whole plant with roots cut off at the base, Purslane (Portulaca oleracea): Mat of smooth, reddish, fleshy stems with thick paddle-shaped leaves."
+  },
+  "herb-poison-ivy": {
+   "key": "herb:vine:three:#e8e4c9:berry",
+   "prompt": "the whole plant with roots cut off at the base, Poison ivy (Toxicodendron radicans): Woody vine or shrub with alternate leaves of three leaflets, the middle one on a longer stalk; white berries."
+  },
+  "herb-amaranth-palmer": {
+   "key": "herb:upright:diamond:#7c9a4d:longspike",
+   "prompt": "the whole plant with roots cut off at the base, Amaranth, Palmer (Amaranthus palmeri): tall smooth pigweed with diamond-shaped leaves on very long leaf stalks and one extremely long, thin, snaking central seedhead spike, taller than the leafy part"
+  },
+  "herb-bindweed-field": {
+   "key": "herb:vine:arrow:#f4e9ee:funnel",
+   "prompt": "the whole plant with roots cut off at the base, Bindweed, field (Convolvulus arvensis): Twining perennial vine with arrowhead-shaped leaves and white to pink funnel-shaped flowers."
+  },
+  "herb-buckwheat-wild": {
+   "key": "herb:vine:heart:#cfd8b0:tiny",
+   "prompt": "the whole plant with roots cut off at the base, Buckwheat, wild (Fallopia convolvulus): Twining annual vine with heart- to arrow-shaped leaves, a papery sheath at each node and tiny greenish flowers."
+  },
+  "herb-carrot-wild": {
+   "key": "herb:upright:ferny:#ffffff:umbel",
+   "prompt": "the whole plant with roots cut off at the base, Carrot, wild (Daucus carota): Finely divided, ferny leaves and a flat white flower cluster that curls into a \"bird's nest\" as seed sets; Queen Anne's lace."
+  },
+  "herb-cocklebur-common": {
+   "key": "herb:upright:rough:#8a7a3a:bur",
+   "prompt": "the whole plant with roots cut off at the base, Cocklebur, common (Xanthium strumarium): Rough, sandpapery leaves on purple-spotted stems, with oval burs covered in hooked prickles."
+  },
+  "herb-crownvetch-trailing": {
+   "key": "herb:mat:pinnate:#e7a9c9:crown",
+   "prompt": "the whole plant with roots cut off at the base, Crownvetch, trailing (Securigera varia): Trailing perennial legume with many small paired leaflets and pink-and-white flowers in crown-like clusters."
+  },
+  "herb-dock-curly": {
+   "key": "herb:rosette:wavy:#8b4a2c:tallseed",
+   "prompt": "the whole plant with roots cut off at the base, Dock, curly (Rumex crispus): Long leaves with wavy, crisped edges on a thick taproot, and a tall rusty-brown seed stalk."
+  },
+  "herb-dodder": {
+   "key": "herb:vine:none:#e9a53a:thread",
+   "prompt": "the whole plant with roots cut off at the base, Dodder (Cuscuta spp.): Leafless, yellow-orange, thread-like stems twining over other plants; a parasite."
+  },
+  "herb-groundcherry": {
+   "key": "herb:upright:broad:#e9d25a:lantern",
+   "prompt": "the whole plant with roots cut off at the base, Groundcherry (Physalis spp.): Yellow bell-shaped flowers followed by a berry enclosed in a papery lantern-like husk."
+  },
+  "herb-groundsel-cressleaf": {
+   "key": "herb:upright:lobed:#f2cf2e:daisy",
+   "prompt": "the whole plant with roots cut off at the base, Groundsel, cressleaf (Packera glabella): Winter annual with a hollow, succulent stem, deeply lobed leaves and clusters of yellow daisy-like flowers; butterweed."
+  },
+  "herb-hairy-galinsoga": {
+   "key": "herb:upright:toothedpair:#ffffff:tinydaisy",
+   "prompt": "the whole plant with roots cut off at the base, Hairy galinsoga (Galinsoga quadriradiata): Hairy plant with opposite, toothed leaves and tiny flower heads of five small white rays around a yellow center."
+  },
+  "herb-hemlock-poison": {
+   "key": "herb:upright:ferny:#ffffff:umbelspot",
+   "prompt": "the whole plant with roots cut off at the base, Hemlock, poison (Conium maculatum): Tall biennial with smooth, hollow, purple-spotted stems, ferny leaves and white umbrella-shaped flower clusters."
+  },
+  "herb-horsenettle": {
+   "key": "herb:upright:spiny:#e7e0f5:starberry",
+   "prompt": "the whole plant with roots cut off at the base, Horsenettle (Solanum carolinense): Perennial with spines on stems and leaf midribs, white to violet star-shaped flowers and yellow berries."
+  },
+  "herb-horseweed": {
+   "key": "herb:upright:crowded:#f3f1e4:tinyheads",
+   "prompt": "the whole plant with roots cut off at the base, Horseweed (marestail) (Conyza canadensis): Single erect stem crowded with many narrow leaves, branching at the top into many tiny white flower heads."
+  },
+  "herb-jimsonweed": {
+   "key": "herb:upright:coarse:#efe6f7:trumpet",
+   "prompt": "the whole plant with roots cut off at the base, Jimsonweed (Datura stramonium): Foul-smelling plant with large, coarsely toothed leaves, white to purple trumpet flowers and a spiny seed capsule."
+  },
+  "herb-knapweed-russian": {
+   "key": "herb:upright:narrowgray:#c07ab8:thistle",
+   "prompt": "the whole plant with roots cut off at the base, Knapweed, Russian (Rhaponticum repens): Creeping-rooted perennial with pink-purple thistle-like heads whose bracts have papery tips and no spines."
+  },
+  "herb-knotweed-prostrate": {
+   "key": "herb:mat:tinyblue:#e9e3d2:tiny",
+   "prompt": "the whole plant with roots cut off at the base, Knotweed, prostrate (Polygonum aviculare): Tough, wiry mat of small blue-green leaves with a papery sheath at each node; common on compacted soil."
+  },
+  "herb-kochia": {
+   "key": "herb:bush:narrow:#b5523c:none",
+   "prompt": "the whole plant with roots cut off at the base, Kochia (Bassia scoparia): Bushy annual with narrow hairy leaves that often turns red in autumn and breaks off as a tumbleweed."
+  },
+  "herb-kudzu": {
+   "key": "herb:vine:three:#8a4aa0:cluster",
+   "prompt": "the whole plant with roots cut off at the base, Kudzu (Pueraria montana var. lobata): Fast-growing perennial vine with hairy stems, large leaves of three leaflets and hanging purple flower clusters."
+  },
+  "herb-lambsquarters-common": {
+   "key": "herb:upright:goosefoot:#dfe6dc:mealy",
+   "prompt": "the whole plant with roots cut off at the base, Lambsquarters, common (Chenopodium album): Triangular to egg-shaped, toothed leaves with a white mealy coating, heaviest on the new growth."
+  },
+  "herb-lettuce-prickly": {
+   "key": "herb:upright:clasp:#e9d86a:tinyheads",
+   "prompt": "the whole plant with roots cut off at the base, Lettuce, prickly (Lactuca serriola): Milky sap, leaves that twist to stand on edge, and a row of prickles along the underside of the midrib."
+  },
+  "herb-mallow-common": {
+   "key": "herb:mat:round:#f2e6f0:five",
+   "prompt": "the whole plant with roots cut off at the base, Mallow, common (Malva neglecta): Round, crinkled, shallowly lobed leaves on long stalks; the fruit looks like a tiny wheel of cheese."
+  },
+  "herb-milkweed-common": {
+   "key": "herb:upright:pairbroad:#c98aa8:pod",
+   "prompt": "the whole plant with roots cut off at the base, Milkweed, common (Asclepias syriaca): Broad opposite leaves, milky sap, ball-shaped clusters of pink-purple flowers and warty pods of silky-tufted seeds."
+  },
+  "herb-morning-glory": {
+   "key": "herb:vine:heart:#6a7fd0:funnel",
+   "prompt": "the whole plant with roots cut off at the base, Morning glory (Ipomoea spp.): Twining annual vine with heart-shaped or three-lobed leaves and funnel-shaped flowers."
+  },
+  "herb-mustard-wild": {
+   "key": "herb:upright:lobed:#f2d21f:four",
+   "prompt": "the whole plant with roots cut off at the base, Mustard, wild (Sinapis arvensis): Bristly lower leaves with deep lobes, yellow four-petaled flowers and slender beaked seedpods."
+  },
+  "herb-nightshade-black": {
+   "key": "herb:upright:broad:#ffffff:blackberry",
+   "prompt": "the whole plant with roots cut off at the base, Nightshade, black (Solanum nigrum): Oval leaves, small white star-shaped flowers and clusters of berries that turn from green to black."
+  },
+  "herb-nightshade-silverleaf": {
+   "key": "herb:upright:silver:#8f6ad0:starberry",
+   "prompt": "the whole plant with roots cut off at the base, Nightshade, silverleaf (Solanum elaeagnifolium): Silvery-white, wavy-edged leaves, purple star-shaped flowers and yellow berries; often prickly."
+  },
+  "herb-pennycress-field": {
+   "key": "herb:upright:clasp:#ffffff:penny",
+   "prompt": "the whole plant with roots cut off at the base, Pennycress, field (Thlaspi arvense): Flat, round, notched seedpods like small coins; crushed plants smell of garlic."
+  },
+  "herb-pigweed-redroot": {
+   "key": "herb:upright:diamond:#7c9a4d:stubby",
+   "prompt": "the whole plant with roots cut off at the base, Pigweed, redroot (Amaranthus retroflexus): Hairy upper stem, a pink to red taproot and short, thick, bristly seedhead spikes."
+  },
+  "herb-puncturevine": {
+   "key": "herb:mat:pinnate:#f0d23c:goathead",
+   "prompt": "the whole plant with roots cut off at the base, Puncturevine (Tribulus terrestris): Prostrate mat with small paired leaflets, yellow flowers and hard burs armed with sharp spines (goatheads)."
+  },
+  "herb-ragweed-common": {
+   "key": "herb:upright:ferny:#a8b85a:greenspike",
+   "prompt": "the whole plant with roots cut off at the base, Ragweed, common (Ambrosia artemisiifolia): Hairy plant with finely divided, ferny leaves and slender spikes of small green flowers that shed allergenic pollen."
+  },
+  "herb-ragweed-giant": {
+   "key": "herb:upright:threelobe:#a8b85a:greenspike",
+   "prompt": "the whole plant with roots cut off at the base, Ragweed, giant (Ambrosia trifida): Very tall annual with large, rough, opposite leaves cut into three (sometimes five) lobes."
+  },
+  "herb-shepherd-s-purse": {
+   "key": "herb:rosette:lobed:#ffffff:heartpod",
+   "prompt": "the whole plant with roots cut off at the base, Shepherd's-purse (Capsella bursa-pastoris): Rosette of lobed leaves and a thin stalk lined with flat, heart-shaped to triangular seedpods."
+  },
+  "herb-sicklepod": {
+   "key": "herb:upright:pairs3:#f0cf2e:sickle",
+   "prompt": "the whole plant with roots cut off at the base, Sicklepod (Senna obtusifolia): Legume with leaves of about three pairs of rounded leaflets, widest near the tip, and long, curved, sickle-shaped pods."
+  },
+  "herb-smartweed": {
+   "key": "herb:upright:lance:#e58aa8:pinkspike",
+   "prompt": "the whole plant with roots cut off at the base, Smartweed (Persicaria spp.): Swollen nodes wrapped in a papery sheath, lance-shaped leaves often marked with a dark blotch, and pink flower spikes."
+  },
+  "herb-sowthistle": {
+   "key": "herb:upright:prickly:#f2cf2e:dandelion",
+   "prompt": "the whole plant with roots cut off at the base, Sowthistle (Sonchus spp.): Milky sap, prickly-edged leaves that clasp the stem and yellow dandelion-like flower heads."
+  },
+  "herb-spurge-leafy": {
+   "key": "herb:upright:narrow:#c9d64a:bracts",
+   "prompt": "the whole plant with roots cut off at the base, Spurge, leafy (Euphorbia esula): Deep-rooted perennial with milky sap, narrow leaves and paired yellow-green bracts beneath the flowers."
+  },
+  "herb-spurge-prostrate": {
+   "key": "herb:mat:tinyspot:#d9d2c0:tiny",
+   "prompt": "the whole plant with roots cut off at the base, Spurge, prostrate (Euphorbia prostrata): Flat mat of branching stems with milky sap and tiny, opposite, rounded leaves that lack the central maroon spot of spotted spurge."
+  },
+  "herb-sunflower-common": {
+   "key": "herb:upright:coarse:#f2b91f:sunflower",
+   "prompt": "the whole plant with roots cut off at the base, Sunflower, common (Helianthus annuus): Rough, hairy plant with large heart-shaped leaves and yellow-rayed heads with dark centers."
+  },
+  "herb-tansymustard-pinnate": {
+   "key": "herb:upright:ferny:#eee07a:four",
+   "prompt": "the whole plant with roots cut off at the base, Tansymustard, pinnate (Descurainia pinnata): Finely dissected, lacy gray-green leaves, tiny yellow (sometimes whitish) flowers and short pods slightly wider at the tip, like a club."
+  },
+  "herb-thistle-bull": {
+   "key": "herb:upright:spiny:#b04aa0:bigthistle",
+   "prompt": "the whole plant with roots cut off at the base, Thistle, bull (Cirsium vulgare): Biennial with spiny-winged stems, prickly leaves and large purple heads above spine-tipped bracts."
+  },
+  "herb-thistle-canada": {
+   "key": "herb:upright:spinysmall:#b98ad0:smallthistle",
+   "prompt": "the whole plant with roots cut off at the base, Thistle, Canada (Cirsium arvense): Perennial that spreads by creeping roots into patches, with small lavender heads and spineless bracts."
+  },
+  "herb-thistle-russian": {
+   "key": "herb:bush:spine:#c9b9a0:none",
+   "prompt": "the whole plant with roots cut off at the base, Thistle, Russian (Salsola tragus): Bushy, red-striped plant whose leaves become short and spine-tipped; breaks off as a tumbleweed."
+  },
+  "herb-velvetleaf": {
+   "key": "herb:upright:heartbig:#f0b53a:cupcapsule",
+   "prompt": "the whole plant with roots cut off at the base, Velvetleaf (Abutilon theophrasti): Large, heart-shaped, velvety leaves, yellow-orange flowers and a cup-shaped seed capsule ringed with beaks."
+  },
+  "herb-waterhemp": {
+   "key": "herb:upright:lance:#7c9a4d:slimspike",
+   "prompt": "the whole plant with roots cut off at the base, Waterhemp (Amaranthus tuberculatus): hairless glossy plant with long narrow lance leaves on a reddish stem and many slender, thin, widely spaced seedhead spikes"
+  },
+  "herb-alfalfa": {
+   "key": "herb:upright:tri:#7a5ac0:cluster",
+   "prompt": "the whole plant with roots cut off at the base, Alfalfa (Medicago sativa): Perennial forage legume with three narrow leaflets toothed at the tip, purple flower clusters and coiled pods."
+  },
+  "herb-buckwheat": {
+   "key": "herb:upright:heart:#ffffff:cluster",
+   "prompt": "the whole plant with roots cut off at the base, Buckwheat (Fagopyrum sagittatum): Broadleaf grain crop with heart-shaped leaves, white flowers and dark, three-sided seeds."
+  },
+  "herb-canola": {
+   "key": "herb:upright:bluewaxy:#f2d21f:pods",
+   "prompt": "the whole plant with roots cut off at the base, Canola (Brassica napus): Oilseed crop with waxy blue-green leaves, bright yellow four-petaled flowers and slender pods of small round black seeds."
+  },
+  "herb-dry-bean": {
+   "key": "herb:upright:tri:#f3ead8:pods",
+   "prompt": "the whole plant with roots cut off at the base, Dry bean (Phaseolus vulgaris): low bush bean plant with leaves of three broad leaflets and long smooth straw-coloured dry pods, one split open showing beans"
+  },
+  "herb-flax": {
+   "key": "herb:upright:narrow:#6a9ae0:five",
+   "prompt": "the whole plant with roots cut off at the base, Flax (Linum usitatissimum): Slender stems with narrow leaves, sky-blue five-petaled flowers and round capsules of flat, glossy brown seeds."
+  },
+  "herb-pea": {
+   "key": "herb:vine:pairs:#ffffff:pods",
+   "prompt": "the whole plant with roots cut off at the base, Pea (Pisum sativum): Vine with tendrils, large leaf-like stipules and pods."
+  },
+  "herb-red-clover": {
+   "key": "herb:upright:tri:#c0508a:ball",
+   "prompt": "the whole plant with roots cut off at the base, Red clover (Trifolium pratense): upright hairy clover with leaves of three oval leaflets each marked with a pale V and round rose-pink flower heads sitting just above the leaves"
+  },
+  "herb-safflower": {
+   "key": "herb:upright:spiny:#f08a2a:bigthistle",
+   "prompt": "the whole plant with roots cut off at the base, Safflower (Carthamus tinctorius): Thistle-like oilseed crop with spiny leaves and yellow to orange flower heads."
+  },
+  "herb-soybean": {
+   "key": "herb:upright:tri:#c9b98a:hairypod",
+   "prompt": "the whole plant with roots cut off at the base, Soybean (Glycine max): bushy plant with leaves of three oval leaflets and clusters of short fuzzy tan-green pods with bumps of two to four seeds on the stem"
+  },
+  "herb-sweetclover": {
+   "key": "herb:upright:tri:#ffffff:slimspike",
+   "prompt": "the whole plant with roots cut off at the base, Sweetclover (Melilotus albus): Tall, sweet-smelling legume with three leaflets and narrow spikes of small white flowers."
+  }
+ }
+}

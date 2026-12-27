@@ -23,4 +23,6 @@ description: Get game art (sprites, reel symbols, item icons, backgrounds, menu 
 
 Plant sprites: `art/plant-sprites.json` makes one 96 px pixel sprite per plant in `art/plant-sprites/`; run `python scripts/plant_sprites.py` afterwards to pack them into the sheet the game loads. Look for sprites with a pale box behind them, which means the sheet was not really transparent.
 
+ID items (tools, pests, weeds, wood and so on): `art/id-items.json` makes one 128 px sprite per art key of `identart.mjs` in `art/id-items/`; run `python scripts/id_sprites.py` afterwards. An item with no picture falls back to its drawn illustration. The image filter sometimes refuses a harmless sheet: ask again with `--single`.
+
 New games: `art/` manifests are not published; only `site/` is. If Codex is not found, set `CODEX_BIN` to its executable.
