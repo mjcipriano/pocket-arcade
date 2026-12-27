@@ -1,0 +1,62 @@
+{
+ "out": "../../site/games/decked-out-garden/plates",
+ "style": "Counted cross-stitch embroidery photographed straight on: the whole picture is built from small X-shaped cotton stitches on cream aida cloth with a simple stitched border, bright cottage colours, visible thread texture. One subject filling most of the panel, no text.",
+ "sheet": true,
+ "defaults": {
+  "size": [
+   480,
+   480
+  ],
+  "transparent": false
+ },
+ "images": {
+  "F178~stitch": {
+   "prompt": "Shasta Daisy. Shasta Daisy (Leucanthemum × superbum): single large white daisy with a flat yellow disc; dark green narrow toothed leaves. Field marks: one large head per stem; white rays round a yellow disc; toothed dark leaves."
+  },
+  "F126~stitch": {
+   "prompt": "Cornflower, Bachelor’s Button. Cornflower, Bachelor’s Button (Centaurea cyanus): true-blue head, outer florets flared and deeply toothed, violet inner florets; scaly oval base. Field marks: fringed trumpet-shaped outer florets; scaly bracts under the head; narrow grey-green leaves."
+  },
+  "N158~stitch": {
+   "prompt": "English lavender. English lavender (Lavandula angustifolia): several long bare stalks each with a compact blunt violet flower spike; narrow gray-green leaves at the base only. Field marks: upright violet flower spikes on bare stalks; narrow silvery aromatic leaves."
+  },
+  "F222~stitch": {
+   "prompt": "Marigold. Marigold (Tagetes spp.): dense ruffled golden-orange pompom head on a swollen green cup; ferny leaves with toothed narrow leaflets. Field marks: ruffled pompom head; aromatic ferny leaves."
+  },
+  "F203~stitch": {
+   "prompt": "Fairy primrose. Fairy primrose (Primula malacoides): slender hairy stalk with several separate whorls of small lilac-pink yellow-eyed notched flowers; rounded scalloped basal leaves. Field marks: small flowers in tiers up the stalk; soft scalloped basal leaves."
+  },
+  "F182~stitch": {
+   "prompt": "Alyssum. Alyssum (Lobularia maritima): low domed clusters of tiny four-petalled white flowers; small narrow leaves. Field marks: tiny four-petalled flowers in domed clusters; low mound."
+  },
+  "N108~stitch": {
+   "prompt": "Columbine. Columbine (Aquilegia × hybrida): nodding flower with five blue spurred petals and long hooked spurs pointing backward, white inner cup, yellow stamens; round-lobed leaflets in threes. Field marks: backward-pointing spurs behind the petals; lobed compound leaves."
+  },
+  "F110~stitch": {
+   "prompt": "Snapdragon. Snapdragon (Antirrhinum majus): one upright raceme of peach flowers opening from the bottom, tight green buds at the tip; each flower has two closed lips like a dragon mouth with a yellow palate; narrow lance-shaped leaves."
+  },
+  "F137~stitch": {
+   "prompt": "Cyclamen. Cyclamen (Cyclamen × persicum): pink petals flung straight back like a shuttlecock above a nodding bare stalk; round heart-shaped leaves with silver marbling. Field marks: petals swept sharply upward; heart-shaped leaves marbled with silver."
+  },
+  "GS10~stitch": {
+   "prompt": "Sweet William. Sweet William (Dianthus barbatus): dense flat-topped head of small pink and white-eyed flowers with toothed petals; bristly narrow bracts between; paired lance leaves. Field marks: dense flat head of fringed flowers; opposite leaves."
+  },
+  "F142~stitch": {
+   "prompt": "Annual larkspur. Annual larkspur (Consolida ajacis): open slender spire of violet-blue flowers, each with one backward spur; thread-like divided leaves. Field marks: spurred flowers on an airy raceme; finely cut ferny leaves."
+  },
+  "F163~stitch": {
+   "prompt": "English Ivy. English Ivy (Hedera helix): trailing stems with dark green leaves of three to five pointed lobes and pale veins. Field marks: lobed leaves on juvenile stems; clinging aerial rootlets."
+  },
+  "F144~stitch": {
+   "prompt": "Carnation. Carnation (Dianthus caryophyllus): ruffled pink flower with zigzag fringed petal edges rising from a long green tubular calyx; narrow blue-gray paired leaves at swollen joints. Field marks: fringed petal edges; narrow blue-green leaves paired at swollen nodes."
+  },
+  "F170~stitch": {
+   "prompt": "Hyacinth. Hyacinth (Hyacinthus orientalis): dense fat column of violet waxy star-shaped bells with curled-back lobes on a thick fleshy stalk; strap leaves. Field marks: dense column of waxy tubular bells with curled-back lobes; thick fleshy stalk; strap leaves; bulb."
+  },
+  "GS30~stitch": {
+   "prompt": "Poppy group. Poppy group (Papaver spp.): depict corn or Iceland poppy: scarlet crinkled bowl of four petals with dark stamens; one hairy nodding bud and one ribbed capsule with a flat lid."
+  },
+  "F131~stitch": {
+   "prompt": "Clematis. Clematis (Clematis hybrid): violet flower with 6 to 8 broad pointed flat sepals, each with a central rib, and a cream boss of stamens; leaflets in threes on a slender vine. Field marks: four to eight broad pointed sepals round a boss of stamens; opposite leaves on twining stalks."
+  }
+ }
+}

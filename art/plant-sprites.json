@@ -1,0 +1,1762 @@
+{
+ "out": "plant-sprites",
+ "sheet": true,
+ "grid": 4,
+ "style": "cosy farming-game pixel art sprite on a coarse even grid about 64 squares tall, hard square pixels, no anti-aliasing, dark green outline, 3 shades per colour, light from the upper left, side view, the plant growing upright from its base with no pot, no soil and no ground, botanically recognisable habit with its flowers, leaf shape or fruit drawn a little oversized",
+ "defaults": {
+  "size": [
+   96,
+   96
+  ],
+  "transparent": true,
+  "pad": 0
+ },
+ "images": {
+  "F101": {
+   "prompt": "the whole growing plant: Bromeliad (Aechmea fasciata): wide vase-shaped rosette of gray-green leaves with silver crossbands; one spiky pink bract head with small violet flowers rising from the cup. Field marks: silver-banded strap leaves forming a cup; long-lasting pink bracted flower head."
+  },
+  "F102": {
+   "prompt": "the whole growing plant: Floss Flower (Ageratum houstonianum): dense flat-topped clusters of powder-blue thread-like fluffy flowers; oval heart-based leaves. Field marks: fuzzy button clusters with no ray florets; soft toothed leaves in pairs."
+  },
+  "F103": {
+   "prompt": "the whole growing plant: Amazon elephant ear (Alocasia × amazonica): shield-shaped nearly black-green glossy leaves with bold white veins and wavy white edge, pointing downward. Field marks: arrow-shaped dark leaf with a deeply cut base; bold pale veins."
+  },
+  "F104": {
+   "prompt": "the whole growing plant: Aloe plant (Aloe vera): upright rosette of thick, pointed, pale gray-green succulent leaves with small white teeth along the edges. Field marks: thick tapering leaves; small teeth along the margins."
+  },
+  "F105": {
+   "prompt": "the whole growing plant: Peruvian Lily (Alstroemeria hybrid): peach trumpet-like flowers, two upper inner tepals yellow with dark maroon dashes; narrow lance leaves twisted at the base. Field marks: six tepals, the inner ones narrower and streaked; two-sided symmetry; loose umbel; leaves twist on their stalks."
+  },
+  "F106": {
+   "prompt": "the whole growing plant: Wind Flower (Anemone coronaria): one scarlet poppy-like flower on a bare stem, 6-8 rounded petals, black button centre with a ring of black stamens; ruff of finely cut leaves below the flower. Field marks: ring of petal-like sepals round a dark centre; ruffled divided leaves."
+  },
+  "F107": {
+   "prompt": "the whole growing plant: Dill (Anethum graveolens): hollow green stem; umbels like open umbrellas of small yellow umbellets; blue-green thread-fine feathery foliage. Field marks: flat umbrella clusters of tiny yellow flowers; threadlike leaves."
+  },
+  "F108": {
+   "prompt": "the whole growing plant: Angelonia (Angelonia hybrid): small purple flowers like tiny snapdragons with an open cupped throat and five lobes, no closed mouth. Field marks: open-faced two-lipped blooms in pairs up the spike; narrow toothed leaves."
+  },
+  "F109": {
+   "prompt": "the whole growing plant: Flamingo Plant (Anthurium × andraeanum): glossy red heart-shaped spathe with a cream-yellow straight spadix; glossy green heart-shaped leaves. Field marks: glossy heart-shaped spathe; projecting finger-like spadix; heart-shaped leaves."
+  },
+  "F110": {
+   "prompt": "the whole growing plant: Snapdragon (Antirrhinum majus): one upright raceme of peach flowers opening from the bottom, tight green buds at the tip; each flower has two closed lips like a dragon mouth with a yellow palate; narrow lance-shaped leaves."
+  },
+  "F111": {
+   "prompt": "the whole growing plant: Zebra Plant (Aphelandra squarrosa): large dark green oval leaves with crisp white veins, topped by a four-sided pyramid of golden yellow bracts. Field marks: dark leaves in pairs striped with white veins; yellow bract spike at the stem tip."
+  },
+  "F112": {
+   "prompt": "the whole tree with trunk and crown: Norfolk Island Pine (Araucaria heterophylla): small symmetrical evergreen tree with well-spaced flat tiers of horizontal branches, covered in short soft curved bright green needles. Field marks: horizontal branches in regular tiers; soft awl-shaped needles."
+  },
+  "F113": {
+   "prompt": "the whole growing plant: Fox Tail Fern (Asparagus densiflorus): several stiff upright bottlebrush-like fluffy green plumes, thickest in the middle and tapering to the tip. Field marks: dense cylindrical plumes of fine branchlets; an asparagus relative, not a true fern."
+  },
+  "F114": {
+   "prompt": "the whole growing plant: Aster (Aster amellus): lance-shaped untoothed leaves; clear lavender-violet rays in one ring. Field marks: yellow disc ringed by narrow violet rays; several heads on a branched stem."
+  },
+  "F115": {
+   "prompt": "the whole growing plant: Astilbe (Astilbe hybrid): fluffy feathery pink plume made of tiny flowers; glossy toothed ferny leaflets. Field marks: airy branched plume; leaves divided into toothed leaflets in threes."
+  },
+  "F116": {
+   "prompt": "the whole growing plant: Wax begonia (Begonia Semperflorens-Cultorum Group): small pink flowers with two large rounded and two narrow petals, bright yellow centre; glossy bronze-green rounded leaves; succulent stem. Field marks: small flowers with yellow stamens; round glossy waxy leaves, slightly lopsided."
+  },
+  "F117": {
+   "prompt": "the whole growing plant: Tuberous Begonia (Begonia × tuberhybrida): large peach fully double camellia-like bloom; asymmetrical pointed leaf like an angel wing. Field marks: large rose-like double flowers; pointed lopsided toothed leaves; tuber."
+  },
+  "F118": {
+   "prompt": "the whole growing plant: Caladium (Caladium × hortulanum): thin arrow-heart-shaped leaves, pink in the middle with red veins and a green border, on slender stalks rising straight from the soil. Field marks: papery heart-shaped leaves; coloured centre and veins."
+  },
+  "F119": {
+   "prompt": "the whole growing plant: Rattlesnake plant (Calathea insignis): stiff upright lance-shaped wavy pale green leaves with dark green oval blotches alternating large and small beside the midrib; maroon undersides. Field marks: long narrow upright wavy-edged leaves; alternating large and small dark marks; purple beneath."
+  },
+  "F120": {
+   "prompt": "the whole growing plant: Million Bells (Calibrachoa hybrid): mound of many small purple petunia-like trumpets with yellow throats spilling over the pot; tiny leaves. Field marks: small petunia-like trumpets; trailing mound."
+  },
+  "F121": {
+   "prompt": "the whole growing plant: China Aster (Callistephus chinensis): full pink double daisy with many narrow rays and a small yellow centre; leafy green bracts beneath. Field marks: layered ray florets round a yellow disc; coarsely toothed leaves."
+  },
+  "F122": {
+   "prompt": "the whole growing plant: Bell Flower (Campanula hybrid): several upright violet-blue cup-shaped bells along a stem; softly toothed leaves. Field marks: bell of fused petals with five pointed lobes."
+  },
+  "F123": {
+   "prompt": "the whole growing plant: Canna (Canna × generalis): scarlet canna with large floppy irregular petal-like stamens; broad banana-like leaf wrapping the stem. Field marks: broad paddle leaves sheathing the stem; flamboyant irregular flowers at the top; rhizome."
+  },
+  "F124": {
+   "prompt": "the whole growing plant: Ornamental Pepper (Capsicum annuum): bushy plant with upright glossy cone-shaped peppers in yellow, orange, red and purple standing above small dark leaves. Field marks: pointed or rounded fruits held above compact leaves."
+  },
+  "F125": {
+   "prompt": "the whole growing plant: Cockscomb (Celosia argentea): crimson velvety crest folded like a brain or rooster comb on a thick stem; lance leaves. Field marks: velvety folded crest (other cultivars carry flame-shaped plumes)."
+  },
+  "F126": {
+   "prompt": "the whole growing plant: Cornflower, Bachelor’s Button (Centaurea cyanus): true-blue head, outer florets flared and deeply toothed, violet inner florets; scaly oval base. Field marks: fringed trumpet-shaped outer florets; scaly bracts under the head; narrow grey-green leaves."
+  },
+  "F127": {
+   "prompt": "the whole growing plant: Parlor Palm (Chamaedorea elegans): clump of slim green stems with arching feathery palm fronds of narrow, evenly spaced leaflets. Field marks: arching feather leaves; many narrow leaflets."
+  },
+  "F128": {
+   "prompt": "the whole growing plant: Waxflower (Chamelaucium uncinatum): small five-petalled waxy pink flowers with a dark pink central cup; short needle leaves on fine woody twigs. Field marks: small waxy round-petalled flowers with a dark cup; fine needle-like leaves."
+  },
+  "F129": {
+   "prompt": "the whole growing plant: Spider Plant (Chlorophytum comosum): fountain of narrow arching green leaves with one white central stripe; long pale runners carrying baby plantlets. Field marks: arching strap leaves, often striped white (centre stripe shown, as in ‘Vittatum’); plantlets on long runners."
+  },
+  "F130": {
+   "prompt": "the whole growing plant: Chrysanthemum (Chrysanthemum × morifolium): golden double chrysanthemum with incurved many layered florets; leaf with rounded deep lobes. Field marks: head of many layered florets; pinnately lobed leaves, alternate."
+  },
+  "F131": {
+   "prompt": "the whole growing plant: Clematis (Clematis hybrid): violet flower with 6 to 8 broad pointed flat sepals, each with a central rib, and a cream boss of stamens; leaflets in threes on a slender vine. Field marks: four to eight broad pointed sepals round a boss of stamens; opposite leaves on twining stalks."
+  },
+  "F132": {
+   "prompt": "the whole growing plant: Croton (Codiaeum variegatum var. pictum): thick glossy leaves splashed with yellow, orange, red and green, with coloured midribs and veins. Field marks: leathery leaves; yellow, red and orange variegation."
+  },
+  "F133": {
+   "prompt": "the whole growing plant: Taro (Colocasia esculenta): large matte heart-shaped green leaves hanging downward, the stalk attached to the underside inside the edge, on tall upright stalks. Field marks: large heart-shaped leaf; stalk joins inside the blade, not at the edge."
+  },
+  "F134": {
+   "prompt": "the whole growing plant: Ti Plant (Cordyline fruticosa): upright cane topped with a spiral tuft of long broad lance leaves striped hot pink and burgundy. Field marks: long colourful leaves tufted at the tips of upright stems."
+  },
+  "F135": {
+   "prompt": "the whole growing plant: Jade Plant (Crassula argentea): small tree-like succulent with thick brown-gray trunk and plump, glossy, oval jade-green leaves with thin red edges. Field marks: thick oval leaves in pairs; branching fleshy stems."
+  },
+  "F136": {
+   "prompt": "the whole growing plant: Sago Palm (Cycas revoluta): short shaggy trunk with a rosette of stiff, dark, glossy feather fronds with very narrow, sharp, downward-curled leaflets. Field marks: a cycad, not a palm."
+  },
+  "F137": {
+   "prompt": "the whole growing plant: Cyclamen (Cyclamen × persicum): pink petals flung straight back like a shuttlecock above a nodding bare stalk; round heart-shaped leaves with silver marbling. Field marks: petals swept sharply upward; heart-shaped leaves marbled with silver."
+  },
+  "F138": {
+   "prompt": "the whole growing plant: Cymbidium Orchid (Cymbidium): arching spray of ivory orchids with a red-spotted lip; long narrow grassy leaves rising from egg-shaped pseudobulbs. Field marks: arching spray of flowers; narrow strap leaves; pseudobulbs."
+  },
+  "F139": {
+   "prompt": "the whole growing plant: Lemongrass (herb) (Cymbopogon): dense fountain of long, narrow, gray-green grass blades with drooping tips and pale swollen bases; no flowers. Field marks: long blades in a dense clump; pale swollen stem bases; lemon scent."
+  },
+  "F140": {
+   "prompt": "the whole growing plant: Dahlia (Dahlia hybrid): deep red fully double decorative dahlia with precise overlapping spiralled petals; opposite divided leaves with oval toothed leaflets. Field marks: fully double head in geometric layers; opposite compound toothed leaves; tuberous roots."
+  },
+  "F141": {
+   "prompt": "the whole growing plant: Ice Plant (Delosperma): mat of small finger-like succulent leaves covered in shiny magenta daisy-like flowers with very many narrow petals and pale centres. Field marks: low mat of fleshy leaves; flowers with many narrow shimmering petals."
+  },
+  "F142": {
+   "prompt": "the whole growing plant: Annual larkspur (Consolida ajacis): open slender spire of violet-blue flowers, each with one backward spur; thread-like divided leaves. Field marks: spurred flowers on an airy raceme; finely cut ferny leaves."
+  },
+  "F143": {
+   "prompt": "the whole growing plant: Dendrobium Orchid (Dendrobium): arching spray of purple-magenta flat orchids with a white-and-purple lip, along a bare stem, coming from an upright jointed cane. Field marks: sprays of flat-faced orchid flowers; jointed cane-like stems."
+  },
+  "F144": {
+   "prompt": "the whole growing plant: Carnation (Dianthus caryophyllus): ruffled pink flower with zigzag fringed petal edges rising from a long green tubular calyx; narrow blue-gray paired leaves at swollen joints. Field marks: fringed petal edges; narrow blue-green leaves paired at swollen nodes."
+  },
+  "F145": {
+   "prompt": "the whole growing plant: Red Edge Dracaena (Dracaena marginata): two or three thin bare gray canes each topped with a spiky tuft of very narrow green leaves with dark red edges. Field marks: long narrow leaves edged in red; tufts on slender canes."
+  },
+  "F146": {
+   "prompt": "the whole growing plant: Barrel Cactus (Echinocactus): round, ribbed green globe with rows of strong golden-yellow spines and a woolly yellowish crown. Field marks: ribbed barrel; rows of spines from evenly spaced areoles; golden spines shown, as in the golden barrel."
+  },
+  "F147": {
+   "prompt": "the whole growing plant: Golden Pothos (Epipremnum aureum): trailing vine with glossy heart-shaped green leaves irregularly marbled with golden yellow. Field marks: thick waxy heart-shaped leaves streaked with yellow; trailing or climbing stems."
+  },
+  "F148": {
+   "prompt": "the whole growing plant: Winter Heath (Erica carnea): low bushy plant with short needle leaves in whorls and dense one-sided spikes of tiny pink urn-shaped flowers with protruding dark brown anthers. Field marks: tiny urn-shaped flowers along low shoots; narrow needle-like evergreen leaves."
+  },
+  "F149": {
+   "prompt": "the whole tree with trunk and crown: Silver Dollar Eucalyptus (Eucalyptus polyanthemos): young plant with slender branches of round coin-like silvery gray-green leaves, each on a distinct stalk and alternating. Field marks: rounded silvery blue-green leaves, each on its own stalk, alternate on juvenile shoots."
+  },
+  "F150": {
+   "prompt": "the whole growing plant: Poinsettia (Euphorbia pulcherrima): large scarlet pointed leafy bracts in a star around tiny green-and-yellow cup-like flowers; dark green lobed leaves lower down. Field marks: red bracts are modified leaves; tiny yellow true flowers in the centre."
+  },
+  "F151": {
+   "prompt": "the whole growing plant: Lisianthus (Eustoma grandiflorum): purple ruffled rose-like cup flowers with a visible green-yellow centre; furled spiral buds; blue-green oval clasping leaves. Field marks: rose-like cupped flowers; pointed spiral buds; smooth blue-green leaves in pairs."
+  },
+  "F152": {
+   "prompt": "the whole growing plant: Persian violet (Exacum affine): small rounded bush with many lavender-blue five-petalled flowers and a cluster of bright yellow anthers; small shiny oval leaves. Field marks: bushy plant of small glossy leaves in pairs; violet flowers with prominent yellow anthers."
+  },
+  "F153": {
+   "prompt": "the whole tree with trunk and crown: Benjamin Fig (Ficus benjamina): small indoor tree with a slim gray trunk and dense arching twigs of small glossy oval leaves with long pointed tips; upright leafy crown. Field marks: pointed glossy leaves; slender drooping branchlets."
+  },
+  "F154": {
+   "prompt": "the whole growing plant: Rubber Plant (Ficus elastica): single upright stem with large, thick, very glossy, dark green oval leaves with a strong midrib; one pointed red sheath at the tip. Field marks: large thick glossy leaves; new leaf in a narrow sheath."
+  },
+  "F155": {
+   "prompt": "the whole growing plant: Fiddle Leaf Fig (Ficus lyrata): upright stem with very large, leathery, wavy, violin-shaped leaves with bold pale yellow-green veins. Field marks: large leaf broad near the tip and narrowed at the waist like a violin."
+  },
+  "F156": {
+   "prompt": "the whole growing plant: Strawberry Plant (Fragaria × ananassa): leaves of three toothed leaflets, white five-petalled flowers with yellow centres, ripe red strawberries hanging over the rim, one runner. Field marks: three toothed leaflets; red fruit with seeds on the surface; runners."
+  },
+  "F157": {
+   "prompt": "the whole growing plant: Freesia (Freesia × hybrida): arching stem bent nearly horizontal with yellow funnel flowers all standing upright on its upper side, graded down to small green buds. Field marks: one-sided row of funnels bent away from the stem tip; narrow sword leaves."
+  },
+  "F158": {
+   "prompt": "the whole growing plant: Gardenia (Gardenia jasminoides): creamy-white flower with about six to many waxy petals in a pinwheel; glossy dark oval leaves with strong veins. Field marks: waxy white pinwheel flower; glossy dark leathery leaves in pairs."
+  },
+  "F159": {
+   "prompt": "the whole growing plant: Gerbera Daisy (Gerbera jamesonii): large peach daisy, long outer rays, shorter inner ring, dark or cream centre; bare hairy stalk with no leaves. Field marks: large daisy on a leafless stalk; two rings of rays; basal rosette."
+  },
+  "F160": {
+   "prompt": "the whole growing plant: Gladiolus (Gladiolus × hortulanus): tall spike of ruffled coral-red funnel flowers all facing one side, largest at the bottom, green sheathed buds at the tip; sword leaves. Field marks: A tall one-sided flower spike emerges from swordlike foliage above a corm.."
+  },
+  "F161": {
+   "prompt": "the whole growing plant: Globe Amaranths (Gomphrena hybrid): round magenta-pink clover-like papery globes, each with two small leaves directly beneath; softly hairy lance leaves. Field marks: papery clover-like globes; opposite leaves."
+  },
+  "F162": {
+   "prompt": "the whole growing plant: Baby’s Breath (Gypsophila elegans): open airy spray of small five-petalled white flowers on very fine forked stems; narrow paired gray-green leaves. Field marks: Fine forked stems carry many tiny white flowers, useful as floral filler.."
+  },
+  "F163": {
+   "prompt": "the whole growing plant: English Ivy (Hedera helix): trailing stems with dark green leaves of three to five pointed lobes and pale veins. Field marks: lobed leaves on juvenile stems; clinging aerial rootlets."
+  },
+  "F164": {
+   "prompt": "the whole growing plant: Sunflower (Helianthus annuus): large golden-rayed head with a broad brown spiral-patterned disc; rough heart-shaped alternate leaves; thick hairy stem. Field marks: A broad disk of small florets is surrounded by a ring of yellow rays.."
+  },
+  "F165": {
+   "prompt": "the whole growing plant: Daylily (Hemerocallis): clump of long narrow arching leaves with tall branched stalks of peach six-parted trumpet flowers and several buds. Field marks: funnel-shaped flowers that last a day, on branched stalks with many buds; arching fans of leaves."
+  },
+  "F166": {
+   "prompt": "the whole growing plant: Hibiscus (Hibiscus spp.): five overlapping broad pink petals with a darker red eye and one long projecting column tipped with stamens; toothed leaves. Field marks: five broad petals; long column of joined stamens."
+  },
+  "F167": {
+   "prompt": "the whole growing plant: Amaryllis (Hippeastrum hybrid): thick bare stalk with three or four huge red trumpet flowers facing outward; big bulb half above the soil; strap leaves. Field marks: two to six large trumpet flowers in an umbel on one stout hollow stalk; bulb."
+  },
+  "F168": {
+   "prompt": "the whole growing plant: Hosta (Hosta): mound of broad heart-shaped blue-green leaves with deep parallel curved veins; tall stalk of pale lavender bell flowers. Field marks: Strongly ribbed blades grow in a basal mound; flower stalks rise above it.."
+  },
+  "F169": {
+   "prompt": "the whole growing plant: Wax Plant (Hoya carnosa): trailing vine with thick waxy oval leaves and a ball-shaped umbel of pale pink star flowers, each with a small red-centred star on top. Field marks: paired fleshy leaves; rounded clusters of waxy star flowers."
+  },
+  "F170": {
+   "prompt": "the whole growing plant: Hyacinth (Hyacinthus orientalis): dense fat column of violet waxy star-shaped bells with curled-back lobes on a thick fleshy stalk; strap leaves. Field marks: dense column of waxy tubular bells with curled-back lobes; thick fleshy stalk; strap leaves; bulb."
+  },
+  "F171": {
+   "prompt": "the whole growing plant: Big Leaf Hydrangea (Hydrangea macrophylla): big round blue mophead of flat four-sepalled florets; large oval coarsely toothed opposite leaves. Field marks: rounded mophead of four-parted florets; large toothed leaves in pairs."
+  },
+  "F172": {
+   "prompt": "the whole growing plant: Polka-dot plant (Hypoestes phyllostachya): bushy plant with thin oval pointed green leaves covered in pink splashes and spots. Field marks: leaves in pairs, freckled with small contrasting spots."
+  },
+  "F173": {
+   "prompt": "the whole growing plant: New Guinea Impatiens (Impatiens hawkeri): large flat pink five-petalled flower with a thin curved spur; whorl of long pointed dark bronze-green leaves with a red midrib. Field marks: flat five-petalled flower; long pointed leaves in pairs or whorls on fleshy stems."
+  },
+  "F174": {
+   "prompt": "the whole growing plant: Sweet potato vine (Ipomoea batatas): trailing vines with chartreuse lime-green leaves shaped like a maple with three to five pointed lobes. Field marks: thin heart-shaped or lobed ornamental leaves (lobed form shown); trailing stems from tuberous roots."
+  },
+  "F175": {
+   "prompt": "the whole growing plant: Dutch iris (Iris × hollandica): blue flower with three narrow upright standards, three falls each with a clean yellow blaze and no fuzzy beard; narrow channelled leaves. Field marks: three upright standards; three spreading falls with a yellow signal."
+  },
+  "F176": {
+   "prompt": "the whole growing plant: Shrimp Plant (Justicia brandegeana): drooping curved spike of overlapping heart-shaped coppery-pink bracts like a shrimp tail; slender white two-lipped flowers poking out; soft oval leaves. Field marks: overlapping shrimp-coloured bracts in an arching spike; small white tubular flowers peep out."
+  },
+  "F177": {
+   "prompt": "the whole growing plant: Florist kalanchoe (Kalanchoe blossfeldiana): compact plant with domed clusters of small red four-petalled flowers above thick, glossy, scalloped green leaves. Field marks: clusters of small four-petalled flowers; fleshy scalloped leaves."
+  },
+  "F178": {
+   "prompt": "the whole growing plant: Shasta Daisy (Leucanthemum × superbum): single large white daisy with a flat yellow disc; dark green narrow toothed leaves. Field marks: one large head per stem; white rays round a yellow disc; toothed dark leaves."
+  },
+  "F179": {
+   "prompt": "the whole growing plant: Blazing stars (Liatris spicata): tall wand densely packed with fluffy purple thread-like heads, open at the top and still in bud at the bottom; narrow grassy leaves. Field marks: fuzzy purple spike opening from the top down; grass-like leaves."
+  },
+  "F180": {
+   "prompt": "the whole growing plant: Asiatic or Oriental Lily (Lilium hybrid): peach-orange outward-facing lily with six recurved tepals, a few dark freckles, six long stamens with rust anthers; short lance leaves scattered up the stem. Field marks: six tepals and six prominent stamens; leaves all the way up the stem; scaly bulb."
+  },
+  "F181": {
+   "prompt": "the whole growing plant: Statice (Limonium sinuatum): flat one-sided clusters of papery violet calyces each holding a tiny white flower; stem with ruffled green wings. Field marks: papery coloured calyces that keep their colour dry; winged stems."
+  },
+  "F182": {
+   "prompt": "the whole growing plant: Alyssum (Lobularia maritima): low domed clusters of tiny four-petalled white flowers; small narrow leaves. Field marks: tiny four-petalled flowers in domed clusters; low mound."
+  },
+  "F183": {
+   "prompt": "the whole growing plant: Rock Trumpet (Mandevilla spp.): twining vine on a small wooden support with large pink five-lobed trumpets with a yellow throat; oval glossy leaves. Field marks: large trumpet flowers; twining vine; glossy opposite leaves."
+  },
+  "F184": {
+   "prompt": "the whole growing plant: Red-veined prayer plant (Maranta leuconeura): low spreading oval leaves, velvety dark green with a bright red midrib and arching red side veins, a jagged light-green band along the midrib and dark blotches between veins."
+  },
+  "F185": {
+   "prompt": "the whole growing plant: Stock (Matthiola incana): thick upright spike of ruffled double pink flowers; soft gray-green blunt lance leaves. Field marks: dense upright spike of four-petalled flowers (doubles are common); grey-green leaves."
+  },
+  "F186": {
+   "prompt": "the whole growing plant: Swiss cheese plant (Monstera deliciosa): large glossy heart-shaped leaves with deep splits from the margin and enclosed oval holes near the midrib, on long stalks."
+  },
+  "F187": {
+   "prompt": "the whole growing plant: Daffodil or Narcissus (Narcissus hybrid): golden flower with a frilled orange-yellow trumpet and six petals, facing sideways on a bent neck with a papery sheath; flat strap leaves. Field marks: central trumpet ringed by six segments; strap leaves; bulb."
+  },
+  "F188": {
+   "prompt": "the whole growing plant: Boston Fern (Nephrolepis exaltata): full fountain of long, narrow, arching bright green fronds, each with many small closely set leaflets on both sides. Field marks: Long arching fronds are divided into rows of small pinnae.."
+  },
+  "F189": {
+   "prompt": "the whole growing plant: Basil (Ocimum basilicum): bushy herb with bright green, glossy, cupped oval leaves in opposite pairs, each pair at right angles to the next; no flowers. Field marks: opposite aromatic leaves; square young stems."
+  },
+  "F190": {
+   "prompt": "the whole growing plant: Cactus (prickly pear) (Opuntia): upright stack of flat oval blue-green pads with evenly spaced spots of spines, one yellow flower and red fruits on the pad edge. Field marks: flat jointed pads; clusters of tiny barbed glochids."
+  },
+  "F191": {
+   "prompt": "the whole growing plant: Peony (Paeonia): one large pink double bowl-shaped bloom with many layered ruffled petals, one round unopened bud, and dark green leaves divided into broad pointed leaflets."
+  },
+  "F192": {
+   "prompt": "the whole growing plant: Ladyslipper Orchid (Paphiopedilum hybrid): single flower with a yellow glossy pouch, two spotted side petals and one large striped upright sepal; mottled strap leaves at the base. Field marks: lower petal forms a slipper-like pouch; broad dorsal sepal."
+  },
+  "F193": {
+   "prompt": "the whole growing plant: Ivy Geranium (Pelargonium peltatum): trailing plant with shiny five-pointed ivy-like leaves and loose clusters of pink five-petalled flowers. Field marks: fleshy ivy-shaped leaves with the stalk attached inside the blade; trailing brittle stems; clusters of flowers."
+  },
+  "F194": {
+   "prompt": "the whole growing plant: Zonal Geranium (Pelargonium × hortorum): ball-shaped cluster of scarlet five-petalled flowers on a long bare stalk; round scalloped leaf with a dark horseshoe-shaped ring. Field marks: rounded umbel on a long stalk; round scalloped leaf with a dark zone."
+  },
+  "F195": {
+   "prompt": "the whole growing plant: Pentas star flower (Pentas hybrid): domed cluster of small pink five-pointed star flowers; oval, deeply veined, hairy opposite leaves. Field marks: domed clusters of five-pointed stars; opposite veined leaves."
+  },
+  "F196": {
+   "prompt": "the whole growing plant: Peperomia (Peperomia sp.): compact plant with thick rounded green leaves and several slender upright cream rat-tail flower spikes. Field marks: fleshy leaves; thin tail-like flower spikes."
+  },
+  "F197": {
+   "prompt": "the whole growing plant: Parsley (Petroselinum crispum): dense mound of bright green tightly curled and divided leaves on green stalks. Field marks: leaves divided into toothed triangular leaflets; leafy rosette."
+  },
+  "F198": {
+   "prompt": "the whole growing plant: Petunia (Petunia × hybrida): broad flaring purple trumpet with darker veins and a wavy five-lobed rim; soft oval hairy leaves. Field marks: broad funnel of fused petals; soft, often sticky leaves."
+  },
+  "F199": {
+   "prompt": "the whole growing plant: Moth orchid (Phalaenopsis): one long arching leafless spray of flat pink flowers, each with two broad rounded side petals, three narrower sepals and a small darker three-lobed lip; a few broad, thick, strap-shaped basal leaves."
+  },
+  "F200": {
+   "prompt": "the whole growing plant: Heartleaf philodendron (Philodendron hederaceum): trailing vine with thin, matte-glossy, solid deep green heart-shaped leaves with long slender pointed tips; no yellow marks. Field marks: thin smooth heart-shaped leaves with a deep base and a long drawn-out tip; slender stems."
+  },
+  "F201": {
+   "prompt": "the whole growing plant: Aluminum Plant (Pilea cadierei): bushy plant with oval pointed dark green leaves with raised metallic silver patches in rows between the veins. Field marks: small toothed leaves in pairs; raised silver patches between three main veins."
+  },
+  "F202": {
+   "prompt": "the whole growing plant: Portulaca / Moss rose (Portulaca oleracea): spreading reddish succulent stems with small flat spoon-shaped leaves and bright yellow five-petalled flowers. Field marks: low fleshy stems; flat paddle-shaped leaves (this entry is ornamental purslane;  true moss rose has narrow cylindrical leaves); bright open flowers."
+  },
+  "F203": {
+   "prompt": "the whole growing plant: Fairy primrose (Primula malacoides): slender hairy stalk with several separate whorls of small lilac-pink yellow-eyed notched flowers; rounded scalloped basal leaves. Field marks: small flowers in tiers up the stalk; soft scalloped basal leaves."
+  },
+  "F204": {
+   "prompt": "the whole growing plant: Protea (Protea sp.): king protea: large goblet of overlapping pointed pink bracts around a pale silky central dome; stiff oval leathery leaves. Field marks: cup of pointed bracts round a dome of tiny flowers; leathery leaves."
+  },
+  "F205": {
+   "prompt": "the whole growing plant: Buttercups (Ranunculus hybrids): peach ranunculus flower with a great many paper-thin petals packed in tight circles; divided toothed leaves. Field marks: many paper-thin petals in tight concentric rings; the same garden plant as Persian buttercup."
+  },
+  "F206": {
+   "prompt": "the whole growing plant: Azalea (Rhododendron simsii): pink funnel-shaped azalea flowers with darker freckles on the upper lobe and long curved stamens; small oval hairy leaves. Field marks: funnel blooms with eight to ten long curved stamens; spotted upper lobe; small leathery leaves."
+  },
+  "F207": {
+   "prompt": "the whole growing plant: Leatherleaf Fern (Rumohra adiantiformis): wide, triangular, glossy, dark green fronds divided two to three times into leathery blunt-toothed segments; stiff brown stalks. Field marks: tough triangular divided fronds."
+  },
+  "F208": {
+   "prompt": "the whole growing plant: African Violet (Saintpaulia ionantha): flat rosette of round fuzzy dark green leaves with a central cluster of violet flowers with yellow anthers. Field marks: stemless rosette of thick fuzzy long-stalked leaves; flowers on short stalks."
+  },
+  "F209": {
+   "prompt": "the whole growing plant: Salvia (Salvia splendens): upright spike of long scarlet tubular flowers in scarlet bell calyces; oval pointed toothed opposite leaves. Field marks: red tubes from red calyces in an upright spike; opposite toothed leaves."
+  },
+  "F210": {
+   "prompt": "the whole growing plant: Snake Plant (Sansevieria trifasciata): stiff, upright, thick sword leaves with dark and light gray-green zigzag cross-bands and yellow edges. Field marks: rigid sword-like leaves; horizontal bands."
+  },
+  "F211": {
+   "prompt": "the whole growing plant: Dwarf Schefflera (Heptapleurum arboricola): bushy plant whose long stalks end in umbrella-like circles of seven to nine glossy oval leaflets. Field marks: leaflets radiate like spokes from the tip of each stalk."
+  },
+  "F212": {
+   "prompt": "the whole growing plant: Christmas Cactus (Schlumbergera bridgesii): arching flat segmented green stems with gently rounded scalloped edges, no sharp points, with hanging magenta tiered flowers at the tips. Field marks: flattened jointed stems with scalloped edges; flowers hang down from the tips."
+  },
+  "F213": {
+   "prompt": "the whole growing plant: Hens and Chicks (Sempervivum hybrid): shallow pot crowded with one large, symmetrical, pointed-leaf green rosette with red tips and many small rosettes around it. Field marks: parent rosette ringed by smaller offset rosettes."
+  },
+  "F214": {
+   "prompt": "the whole growing plant: Dusty Miller (Senecio cineraria): mounded plant with felted, silvery-white, deeply lobed lacy leaves; no flowers. Field marks: pinnately lobed leaves silvered by dense pale hairs."
+  },
+  "F215": {
+   "prompt": "the whole growing plant: String of pearls (Curio rowleyanus): many threadlike stems trailing over the pot rim, strung with small round pea-like green leaves, each with a tiny point and one thin translucent stripe."
+  },
+  "F216": {
+   "prompt": "the whole growing plant: Coleus (Solenostemon scutellarioides): upright plant with toothed oval leaves, burgundy-red centres, a pink vein pattern and a lime-green edge. Field marks: scalloped leaves in pairs on square stems; striking multicolour pattern."
+  },
+  "F217": {
+   "prompt": "the whole growing plant: Solidago (Solidago hybrid): arching golden plume with tiny heads mostly along the upper side of each branch; narrow lance leaves. Field marks: arching plumes of tiny golden heads."
+  },
+  "F218": {
+   "prompt": "the whole growing plant: Peace Lily (Spathiphyllum): arching glossy dark green lance leaves with several white hooded spathes on tall stalks, each behind a bumpy cream spadix. Field marks: white hood-like spathe behind a pale spadix; glossy basal leaves."
+  },
+  "F219": {
+   "prompt": "the whole growing plant: Stephanotis (Stephanotis floribunda): twining vine on a hoop with thick glossy oval leaves and clusters of waxy white tubular star flowers. Field marks: waxy white tubular flowers; thick opposite leaves; twining stem."
+  },
+  "F220": {
+   "prompt": "the whole growing plant: Bird of Paradise (Strelitzia reginae): horizontal beak-like green and red-edged bract with upright pointed orange sepals and one blue arrow-shaped petal; long-stalked paddle leaf. Field marks: orange sepals and blue arrow-shaped petals; stiff boat-shaped bract; paddle leaves."
+  },
+  "F221": {
+   "prompt": "the whole growing plant: Arrowhead plant (Syngonium podophyllum): climbing plant with arrowhead-shaped leaves with pale whitish-green centres on long slender stalks. Field marks: arrow-shaped young leaves on long stalks."
+  },
+  "F222": {
+   "prompt": "the whole growing plant: Marigold (Tagetes spp.): dense ruffled golden-orange pompom head on a swollen green cup; ferny leaves with toothed narrow leaflets. Field marks: ruffled pompom head; aromatic ferny leaves."
+  },
+  "F223": {
+   "prompt": "the whole growing plant: Air Plant (Tillandsia spp.): rosette of thin, curling, silvery-gray leaves with a small violet and red flower spike, sitting on a small piece of driftwood on the shelf, no pot and no soil. Field marks: many species: slender silvery scaly leaves; the gray kinds grow without soil."
+  },
+  "F224": {
+   "prompt": "the whole growing plant: Inch Plant (Tradescantia zebrina): trailing stems with pointed oval leaves striped silver, green and purple, glossy purple beneath. Field marks: pointed leaves with silvery lengthwise stripes; purple stems; trailing."
+  },
+  "F225": {
+   "prompt": "the whole growing plant: Tulip (Tulipa): one smooth red tulip cup of six tepals on a bare stem; two or three broad blue-green lance leaves. Field marks: upright cup of six tepals; broad smooth leaves; bulb."
+  },
+  "F226": {
+   "prompt": "the whole growing plant: Garden verbena (Verbena × hybrida): rounded flat-topped cluster of small purple five-lobed flowers with notched lobes and a pale eye; deeply toothed gray-green leaves. Field marks: flat-topped heads of five-lobed flowers; opposite toothed leaves."
+  },
+  "F227": {
+   "prompt": "the whole growing plant: Pansy (Viola × wittrockiana): large flat purple and yellow flower with a dark face blotch: two upper, two side and one lower petal; oval scalloped leaves. Field marks: five overlapping petals; dark face blotches and guide lines."
+  },
+  "F228": {
+   "prompt": "the whole growing plant: Calla Lily (Zantedeschia hybrid): one smooth ivory funnel-shaped spathe with a flared pointed rim around a yellow finger-like spadix; arrow-shaped leaf. Field marks: funnel spathe wrapped round a yellow spadix; long-stalked arrow-shaped leaves."
+  },
+  "F229": {
+   "prompt": "the whole growing plant: Zinnia (Zinnia): pink flower with many stiff overlapping rows of rounded rays around a small ring of tiny yellow star florets; opposite clasping oval leaves. Field marks: stiff layered rays; opposite stalkless rough leaves."
+  },
+  "N101": {
+   "prompt": "the whole growing plant: Glossy Abelia (Abelia × grandiflora): clusters of small white-pink funnel flowers with coppery-pink star-shaped sepals; small shiny pointed leaves on reddish arching twigs. Field marks: arching stems; small glossy opposite leaves; tubular flowers with persistent pinkish calyces."
+  },
+  "N102": {
+   "prompt": "the whole tree with trunk and crown: Japanese Maple (Acer palmatum): deep red leaves cut into seven slender, finely toothed, pointed lobes like a hand; pairs of small red wide-spreading winged seeds. Field marks: deeply cut palmate leaf with five to nine slender lobes; opposite; small paired winged keys."
+  },
+  "N103": {
+   "prompt": "the whole tree with trunk and crown: Red Maple (Acer rubrum): opposite leaves with three main shallow lobes, sharp V-shaped notches and toothed edges, scarlet, on red stalks; pairs of red winged fruits. Field marks: Opposite leaves have toothed lobes; the paired winged fruit often ripens in spring.."
+  },
+  "N104": {
+   "prompt": "the whole tree with trunk and crown: Sugar Maple (Acer saccharum): golden-orange opposite leaves with five lobes, rounded U-shaped notches, smooth edges with a few large pointed teeth; paired horseshoe-shaped keys. Field marks: five lobes with smooth edges and U-shaped sinuses; opposite; paired keys."
+  },
+  "N105": {
+   "prompt": "the whole growing plant: Chinese Evergreen (Aglaonema commutatum): clump of oval pointed green leaves with irregular silver-gray bands along the side veins; small red berries at the base. Field marks: broad leaves with silvery patches beside the midrib; short upright cane."
+  },
+  "N106": {
+   "prompt": "the whole growing plant: Carpet Bugle (Ajuga reptans): low rosettes of glossy bronze-green spoon-shaped leaves joined by runners, with short upright spikes of blue two-lipped flowers. Field marks: ground-hugging rosettes linked by runners; short spikes of blue two-lipped flowers."
+  },
+  "N107": {
+   "prompt": "the whole tree with trunk and crown: Downy Serviceberry (Amelanchier arborea): loose drooping clusters of white flowers with five narrow strap petals; oval finely toothed leaves; a few red-purple round fruits. Field marks: white flower clusters in early spring; small berry-like pomes; finely toothed leaves; smooth gray bark."
+  },
+  "N108": {
+   "prompt": "the whole growing plant: Columbine (Aquilegia × hybrida): nodding flower with five blue spurred petals and long hooked spurs pointing backward, white inner cup, yellow stamens; round-lobed leaflets in threes. Field marks: backward-pointing spurs behind the petals; lobed compound leaves."
+  },
+  "N111": {
+   "prompt": "the whole growing plant: Mentor Barberry (Berberis × mentorensis): twigs with straight three-pronged spines beneath tufts of small oval dark leaves; small hanging yellow globe flowers. Field marks: clustered leathery leaves on short shoots, smooth-edged or with a few tiny teeth; sharp three-parted spines on the stems; small yellow flowers."
+  },
+  "N112": {
+   "prompt": "the whole tree with trunk and crown: River Birch (Betula nigra): branch with triangular doubly toothed leaves wedge-shaped at the base, small upright cone-like catkins, and curling salmon-pink papery bark on the main stem. Field marks: peeling cinnamon and salmon bark in papery curls; doubly toothed wedge-based leaves."
+  },
+  "N113": {
+   "prompt": "the whole growing plant: Butterfly Bush (Buddleia davidii): long cone-shaped dense purple flower spike of tiny orange-eyed flowers; long gray-green toothed opposite leaves with whitish undersides. Field marks: long tapered flower panicles at the stem tips; opposite lance leaves, pale beneath."
+  },
+  "N114": {
+   "prompt": "the whole growing plant: Littleleaf Boxwood (Buxus microphylla): dense twig with very small, opposite, rounded, glossy, untoothed leaves with a slight notch at the tip. Field marks: Small rounded evergreen leaves occur in opposite pairs on dense twigs.."
+  },
+  "N115": {
+   "prompt": "the whole growing plant: Common Camellia (Camellia japonica): large formal double pink flower with overlapping petals; shiny dark oval finely toothed alternate leaves; one round bud. Field marks: large flowers, layered on many cultivars (double form shown); glossy evergreen finely toothed leaves."
+  },
+  "N116": {
+   "prompt": "the whole tree with trunk and crown: Blue Atlas Cedar (Cedrus atlantica ‘Glauca’): branch with silvery-blue short needles in star-shaped tufts on stubby spurs; upright, smooth, barrel-shaped pale brown cones sitting on top of the branch. Field marks: stiff blue needles in tufts on short spurs; evergreen; upright barrel-shaped cones."
+  },
+  "N117": {
+   "prompt": "the whole tree with trunk and crown: Eastern redbud (Cercis canadensis): bare branch crowded with small magenta-pink pea-like flowers directly on the bark, with a few smooth heart-shaped leaves and flat reddish pods. Field marks: heart-shaped leaves with smooth edges; pink pea flowers on bare branches and trunk; flat pods."
+  },
+  "N118": {
+   "prompt": "the whole growing plant: Japanese (Flowering) Quince (Chaenomeles speciosa): thorny branch with scarlet five-petalled cup flowers with yellow stamens, small glossy leaves, and one hard yellow-green apple-like fruit. Field marks: early flowers on thorny woody stems; firm fragrant yellow-green fruits."
+  },
+  "N120": {
+   "prompt": "the whole tree with trunk and crown: Flowering Dogwood (Cornus florida): branch with four broad white bracts, each with a brownish notch at its tip, around a small tight yellow-green flower cluster; opposite oval leaves with veins curving to the tip; glossy red berries in a tight bunch. Field marks: Four showy notched bracts surround a compact cluster of small true flowers.."
+  },
+  "N121": {
+   "prompt": "the whole growing plant: Bearberry Cotoneaster (Cotoneaster dammeri): flat arching stem with tiny shiny dark oval alternate leaves and scattered bright red round berries. Field marks: low arching evergreen shoots; small oval leaves; red pomes."
+  },
+  "N122": {
+   "prompt": "the whole tree with trunk and crown: Washington Hawthorn (Crataegus phaenopyrum): zigzag twig with long slender straight thorns, small triangular lobed toothed leaves, and big clusters of small glossy red berries. Field marks: thorny twigs; small lobed toothed leaves; white flower clusters; persistent red pomes."
+  },
+  "N123": {
+   "prompt": "the whole growing plant: Bermudagrass (Cynodon dactylon): whole grass plant with thin creeping runners rooting at nodes, short narrow gray-green blades and seed heads of four or five thin fingers radiating from one point. Field marks: creeping stolons and rhizomes; seed head of several finger-like spikes."
+  },
+  "N124": {
+   "prompt": "the whole growing plant: Spotted Dumb Cane (Dieffenbachia maculata): thick upright green cane with large oval pointed leaves densely speckled and blotched with creamy white. Field marks: large pale-mottled leaves; thick cane-like stems."
+  },
+  "N125": {
+   "prompt": "the whole growing plant: Striped Dracaena (Dracaena deremensis ‘Warneckii’): upright cane densely clothed with stiff sword-shaped dark green leaves with two crisp white stripes along the edges of a gray-green centre. Field marks: narrow stiff pointed leaves with cream stripes running lengthwise; upright canes."
+  },
+  "N126": {
+   "prompt": "the whole growing plant: Corn Plant (Dracaena fragrans ‘Massangeana’): thick woody cane topped with broad arching corn-like leaves with one wide yellow stripe down the middle. Field marks: broad arching leaves with a yellow central stripe; stout cane."
+  },
+  "N127": {
+   "prompt": "the whole growing plant: Purple coneflower (Echinacea purpurea): two flower heads with drooping rose-pink rays around a raised, spiky orange-brown cone, on stiff stems with rough, lance-shaped, toothed dark green leaves."
+  },
+  "N128": {
+   "prompt": "the whole growing plant: Pothos (Epipremnum spp.): climbing stem with glossy plain-green heart-shaped leaves and short brown aerial roots at the nodes. Field marks: simple heart-shaped juvenile leaves; climbing stems with aerial roots."
+  },
+  "N129": {
+   "prompt": "the whole growing plant: Winged Euonymus (Euonymus alatus): square twig with four thin, flat, corky brown wings, opposite finely toothed bright crimson leaves, and small purplish capsules opening to orange seeds. Field marks: corky wings along the twigs; opposite leaves; brilliant red autumn colour; capsules split to show orange-coated seeds."
+  },
+  "N130": {
+   "prompt": "the whole growing plant: Wintercreeper (Euonymus fortunei): trailing evergreen stem with small opposite oval scalloped dark leaves with pale veins, tiny rootlets, and pinkish-white capsules split to show orange seeds. Field marks: evergreen opposite scalloped leaves; creeping or climbing stems; pale capsules split to show orange-coated seeds."
+  },
+  "N131": {
+   "prompt": "the whole tree with trunk and crown: White Ash (Fraxinus americana): opposite pinnate leaf with seven stalked oval leaflets, whitish beneath; hanging bunch of single paddle-shaped winged seeds. Field marks: opposite pinnate leaves, usually seven stalked leaflets, pale beneath; single-winged keys; diamond-ridged bark."
+  },
+  "N132": {
+   "prompt": "the whole growing plant: Fescue (Festuca spp.): dense tuft of very fine, stiff, thread-like blue-green blades with slim upright narrow branched seed heads; no runners. Field marks: tufted grass; fine or coarse blades by species; branched seed panicle."
+  },
+  "N134": {
+   "prompt": "the whole growing plant: Decora Rubber Plant (Ficus elastica ‘Decora’): stem with very broad, thick, glossy dark green oval leaves, reddish midrib beneath, and a long pointed red sheath at the tip. Field marks: very broad glossy leathery leaves; reddish sheath over the new leaf."
+  },
+  "N135": {
+   "prompt": "the whole growing plant: Border Forsythia (Forsythia × intermedia): arching bare stem lined with bright yellow flowers with four narrow strap-like petals joined at the base; a few leaf buds. Field marks: four-lobed yellow flowers along bare arching stems before the leaves; opposite leaves."
+  },
+  "N136": {
+   "prompt": "the whole growing plant: Common Blanketflower (Gaillardia aristata): daisy-like flowers with yellow three-toothed petal tips, red bases and a domed red-brown centre; hairy gray-green lobed leaves. Field marks: yellow rays, often red toward the base, round a raised dark disc."
+  },
+  "N138": {
+   "prompt": "the whole tree with trunk and crown: Ginkgo (Ginkgo biloba): woody branch with short spur shoots carrying clusters of clear yellow fan-shaped leaves on long stalks, veins forking repeatedly from the base with no midrib, many leaves with one central notch."
+  },
+  "N139": {
+   "prompt": "the whole tree with trunk and crown: Thornless Honeylocust (Gleditsia triacanthos var. inermis): thornless zigzag twig with ferny leaves of many tiny oval leaflets, some leaves divided once and some twice; no thorns and no pods. Field marks: fine once- or twice-compound leaves with small leaflets; no trunk thorns on this selection; most thornless selections set few or no pods."
+  },
+  "N141": {
+   "prompt": "the whole growing plant: Lenten Rose (Helleborus orientalis): nodding cup flowers of five rounded greenish-cream sepals speckled with maroon, with many yellow stamens; dark leathery toothed hand-like leaves. Field marks: nodding flowers of five persistent sepals; leathery leaves divided like fingers."
+  },
+  "N143": {
+   "prompt": "the whole growing plant: Octopus tree (Heptapleurum actinophyllum): long stalk ending in a large umbrella-like wheel of about ten to twelve long, glossy, drooping oval leaflets. Field marks: long leaflets radiating from one point like an umbrella."
+  },
+  "N145": {
+   "prompt": "the whole growing plant: Coral Bells, Alumroot (Heuchera): mound of rounded, scalloped, maroon-red lobed leaves with silver veining; thin wiry stems with airy tiny coral bell flowers. Field marks: mound of rounded lobed basal leaves; wiry stalks of tiny bell-shaped flowers."
+  },
+  "N146": {
+   "prompt": "the whole growing plant: Rose of Sharon (Hibiscus syriacus): upright woody stem with lavender-purple five-petalled flowers with a crimson eye and cream column; three-lobed coarsely toothed leaves. Field marks: upright woody hibiscus; five petals round a central staminal column; three-lobed toothed leaves."
+  },
+  "N147": {
+   "prompt": "the whole growing plant: Plantain Lily (Hosta × hybrida): clump of broad ribbed green leaves with creamy white margins; tall stalk of pale lavender funnel flowers. Field marks: mound of broad leaves with arching parallel veins; funnel flowers on stalks above the leaves."
+  },
+  "N149": {
+   "prompt": "the whole growing plant: Oakleaf hydrangea (Hydrangea quercifolia): one long cone-shaped cluster of ivory four-petalled florets, large opposite leaves with five to seven pointed oak-like lobes and toothed edges, and a stem with peeling cinnamon bark."
+  },
+  "N150": {
+   "prompt": "the whole growing plant: Chinese Holly (Ilex cornuta): glossy dark leaf almost rectangular, with one strong spine at each of the four corners and one at the down-turned tip; clusters of large red berries. Field marks: glossy rectangular leaf with stiff horn-like spines at the corners and tip; red berries."
+  },
+  "N151": {
+   "prompt": "the whole growing plant: Japanese Holly (Ilex crenata): twig with small, glossy, oval, alternate leaves with tiny scalloped teeth, and small round black berries. Field marks: small alternate leaves scalloped toward the tip; black fruits; boxwood looks similar but is opposite."
+  },
+  "N152": {
+   "prompt": "the whole growing plant: Meserve Holly (Ilex × meserveae): purple-stemmed twig with blue-green, wavy, small spiny-edged leaves and bright red berries. Field marks: blue-green glossy leaves with spiny margins; purplish stems; red berries."
+  },
+  "N153": {
+   "prompt": "the whole growing plant: Impatiens (Impatiens hybrid): flat rounded five-petalled pink flowers, each with a long thin curved spur; juicy translucent stems; oval toothed leaves. Field marks: flat five-petalled flowers with a slender spur behind; fleshy stems; leaves alternate or whorled by type; ripe capsules spring open."
+  },
+  "N154": {
+   "prompt": "the whole growing plant: Sweetspire (Itea virginica): arching stem with long, narrow, drooping bottlebrush-like clusters of tiny white star flowers; oval finely toothed leaves, some turning crimson. Field marks: long drooping racemes of small white flowers; finely toothed leaves; red-purple autumn colour."
+  },
+  "N155": {
+   "prompt": "the whole tree with trunk and crown: Chinese Juniper (Juniperus chinensis): branch showing both kinds of leaf: soft cord-like scale-covered shoots and short sharp needle shoots; round powdery blue berry-like cones. Field marks: foliage mixes prickly awl-shaped juvenile leaves with scale-like adult leaves; blue berry-like cones on female plants; many nursery selections are low and spreading."
+  },
+  "N156": {
+   "prompt": "the whole growing plant: Creeping Juniper (Juniperus horizontalis): long flat trailing stem with many short upright blue-green feathery shoots of tiny scale leaves. Field marks: long trailing branches forming a low carpet; blue-green scale-like foliage."
+  },
+  "N157": {
+   "prompt": "the whole tree with trunk and crown: Crape Myrtle (Lagerstroemia indica): large cone of crinkled, crepe-paper-like ruffled pink flowers; oval smooth leaves; stem with smooth mottled cinnamon and cream bark. Field marks: crinkled-petal flowers in large summer panicles; smooth mottled bark shedding in flakes."
+  },
+  "N158": {
+   "prompt": "the whole growing plant: English lavender (Lavandula angustifolia): several long bare stalks each with a compact blunt violet flower spike; narrow gray-green leaves at the base only. Field marks: upright violet flower spikes on bare stalks; narrow silvery aromatic leaves."
+  },
+  "N160": {
+   "prompt": "the whole tree with trunk and crown: Sweet Gum (Liquidambar styraciflua): red and purple star-shaped leaf with five pointed finely toothed lobes; one round, woody, spiky brown fruit ball hanging on a long stalk. Field marks: star-shaped leaf with five to seven pointed toothed lobes; prickly woody fruit balls."
+  },
+  "N161": {
+   "prompt": "the whole tree with trunk and crown: Tuliptree (Liriodendron tulipifera): leaves with a wide squared-off notched tip and four lobes, golden; one upright tulip-shaped yellow-green flower with an orange band. Field marks: four-lobed leaf with the tip cut straight across; green-orange tulip-like flowers; tall straight trunk."
+  },
+  "N162": {
+   "prompt": "the whole growing plant: Lilyturf (Liriope spp.): grassy clump of narrow dark strap leaves with upright spikes of tiny lavender bead-like flowers. Field marks: clump of dark strap leaves; upright spikes of small purple or white flowers."
+  },
+  "N163": {
+   "prompt": "the whole growing plant: Hall’s Japanese Honeysuckle (Lonicera japonica ‘Halliana’): twining stem with paired long two-lipped flowers, some white and some yellow side by side, long protruding stamens; oval opposite leaves. Field marks: paired tubular flowers turning from white to yellow; twining stems; opposite leaves."
+  },
+  "N164": {
+   "prompt": "the whole tree with trunk and crown: Southern Magnolia (Magnolia grandiflora): one huge creamy white cup-shaped flower with thick petals and a cone-like centre; large, glossy, thick leaves with rusty-brown felt beneath. Field marks: large thick glossy evergreen leaves, often rusty-felted beneath; huge creamy cup-shaped flowers."
+  },
+  "N165": {
+   "prompt": "the whole tree with trunk and crown: Chinese (Saucer) Magnolia (Magnolia × soulangeana): bare gray branch with large upright goblet flowers, deep pink outside at the base and white inside; fuzzy gray buds; no leaves. Field marks: large pink-and-white goblet flowers on bare branches before the leaves; smooth gray bark."
+  },
+  "N166": {
+   "prompt": "the whole growing plant: Oregon Grape (Mahonia aquifolium): shiny pinnate leaves of five to nine spiny holly-like leaflets, clusters of small bright yellow flowers, and dusty blue berries. Field marks: compound leaves of glossy holly-like spiny leaflets; yellow flower clusters; blue grape-like fruits."
+  },
+  "N167": {
+   "prompt": "the whole tree with trunk and crown: Flowering Crabapple (Malus spp.): branch with clusters of five-petalled pink blossom and dark pink buds, small oval toothed leaves, and a few tiny red apples. Field marks: clusters of five-petalled spring flowers; small apple-like pomes; toothed leaves; flower and fruit colour vary by cultivar."
+  },
+  "N168": {
+   "prompt": "the whole growing plant: Miscanthus grass (Miscanthus sinensis): tall arching green blades with a silvery-white centre stripe, topped with silky silver finger-like fan plumes. Field marks: arching blades with a pale silver midrib; feathery fan-shaped plumes; tall clump."
+  },
+  "N169": {
+   "prompt": "the whole growing plant: Bayberry (Myrica pensylvanica): twig with dull green blunt leaves widest above the middle and tight clusters of small round waxy gray-white berries on the stem below the leaves. Field marks: aromatic leaves widest above the middle; small fruits coated in gray wax, clustered on the stems."
+  },
+  "N170": {
+   "prompt": "the whole growing plant: Heavenly Bamboo (Nandina domestica): slender upright cane with lacy leaves divided into many small pointed smooth leaflets tinged red; big hanging cone of bright red berries. Field marks: unbranched cane-like stems; leaves divided two or three times into pointed smooth-edged leaflets; large clusters of red berries."
+  },
+  "N171": {
+   "prompt": "the whole tree with trunk and crown: Blackgum (Nyssa sylvatica): branch with glossy scarlet oval untoothed leaves widest above the middle and small dark blue oval fruits in twos and threes on long stalks. Field marks: glossy smooth-edged leaves widest above the middle; brilliant scarlet in autumn; dark oval fruits; blocky bark."
+  },
+  "N172": {
+   "prompt": "the whole growing plant: Japanese Spurge (Pachysandra terminalis): low plant with whorls of glossy spoon-shaped leaves toothed near the tip and a short upright white flower spike. Field marks: leaves toothed toward the tip, clustered at the shoot ends; short white flower spikes."
+  },
+  "N174": {
+   "prompt": "the whole growing plant: Boston Ivy (Parthenocissus tricuspidata): climbing vine on a brick fragment with shiny three-lobed scarlet leaves and branched tendrils ending in small round sticky discs. Field marks: three-lobed glossy leaves; tendrils tipped with adhesive pads; scarlet in autumn."
+  },
+  "N176": {
+   "prompt": "the whole growing plant: Fountain grass (Cenchrus setaceus): fountain of narrow arching leaves with long, slender, soft, nodding rosy-purple foxtail plumes. Field marks: arching clump of narrow blades; long slender nodding bottlebrush plumes, often purplish-pink."
+  },
+  "N179": {
+   "prompt": "the whole growing plant: Garden Phlox (Phlox paniculata): upright stem topped with a large domed cluster of flat five-lobed pink flowers with a darker eye; smooth lance-shaped opposite leaves. Field marks: rounded clusters of five-lobed flowers; opposite lance leaves on upright stems."
+  },
+  "N180": {
+   "prompt": "the whole growing plant: Moss Pink (Phlox subulata): low cushion of short stiff needle-like leaves almost hidden under many small flat pink flowers with five notched petals. Field marks: dense mat of narrow pointed leaves; covered in low five-petalled flowers in spring."
+  },
+  "N181": {
+   "prompt": "the whole tree with trunk and crown: Norway Spruce (Picea abies): branch with hanging curtain-like branchlets of short dark green needles all round the twig, and very long, slender, cylindrical hanging light brown cones. Field marks: very long hanging cones; secondary branchlets droop like curtains; dark green four-sided needles."
+  },
+  "N182": {
+   "prompt": "the whole tree with trunk and crown: Colorado blue spruce (Picea pungens): stiff branch with silvery-blue, sharp, single four-sided needles standing out all around the twig, and two hanging light-brown cones with thin papery wavy-edged scales."
+  },
+  "N183": {
+   "prompt": "the whole growing plant: Lily-of-the-Valley Bush (Pieris japonica): whorl of shiny narrow leaves with bronze-red new growth, and long drooping chains of tiny white urn-shaped flowers. Field marks: drooping strings of small white urn-shaped flowers; evergreen leaves clustered at the shoot tips."
+  },
+  "N184": {
+   "prompt": "the whole tree with trunk and crown: Mugo Pine (Pinus mugo): short upturned branches with stiff dark green short needles in pairs, small rounded woody cones and brown resinous buds. Field marks: low spreading shrubby pine; short needles in bundles of two."
+  },
+  "N185": {
+   "prompt": "the whole tree with trunk and crown: Eastern White Pine (Pinus strobus): branch with long, soft, thin blue-green needles in bundles of five, and long, slender, slightly curved hanging cones with white resin. Field marks: soft slender needles in bundles of five; long narrow curved cones."
+  },
+  "N186": {
+   "prompt": "the whole tree with trunk and crown: Japanese Black Pine (Pinus thunbergiana): branch with long, stiff, dark green needles in pairs, prominent silky white pointed buds, and small brown cones. Field marks: stiff dark green needles in pairs; pale silvery terminal buds."
+  },
+  "N187": {
+   "prompt": "the whole tree with trunk and crown: London Planetree (Platanus × acerifolia): maple-like alternate leaves with three to five coarsely toothed lobes; two bristly round fruit balls on one hanging stalk; cream, olive and gray jigsaw-patterned bark. Field marks: maple-like lobed leaves; patchy exfoliating bark; fruit balls usually in pairs."
+  },
+  "N188": {
+   "prompt": "the whole growing plant: Kentucky Bluegrass (Poa pratensis): tuft of grass with underground rhizomes, smooth flat blades with boat-shaped tips, and an open pyramid-shaped airy seed head. Field marks: blade tip folded like the bow of a boat; two pale lines beside the midrib; spreads by rhizomes; open seed panicle."
+  },
+  "N189": {
+   "prompt": "the whole tree with trunk and crown: Southern Yew (Podocarpus macrophyllus): upright branch densely covered all round with long, narrow, flat, dark green leaves with one clear midrib; blue-green seed on a swollen purple-red base. Field marks: long flat leathery evergreen leaves all round the shoots; upright dense habit."
+  },
+  "N190": {
+   "prompt": "the whole growing plant: Shrubby Cinquefoil (Potentilla fruticosa): twiggy stem with bright yellow buttercup-like five-petalled flowers and small gray-green leaves of five narrow leaflets. Field marks: five rounded yellow petals; small pinnate leaves of about five narrow leaflets; fine twiggy shrub."
+  },
+  "N191": {
+   "prompt": "the whole growing plant: Cherry Laurel (Prunus laurocerasus): large, thick, glossy, oblong leaves with tiny teeth and upright candle-like spikes of small white flowers. Field marks: large glossy evergreen leaves; upright racemes of small white flowers."
+  },
+  "N192": {
+   "prompt": "the whole tree with trunk and crown: Kwanzan Japanese Flowering Cherry (Prunus serrulata): dark branch with horizontal bark lines, dense hanging bunches of big ruffled double pink blossoms on long stalks, and new bronze toothed leaves. Field marks: hanging clusters of double pink blossoms; glossy bark with horizontal lenticels."
+  },
+  "N193": {
+   "prompt": "the whole growing plant: Firethorn (Pyracantha coccinea): thorny twig packed with large clusters of small orange-red berries and small narrow glossy leaves. Field marks: sharp thorns; dense clusters of orange-red pomes; small glossy leaves."
+  },
+  "N194": {
+   "prompt": "the whole tree with trunk and crown: White Oak (Quercus alba): leaves with seven to nine rounded finger-like lobes and no points; oval acorn with a shallow warty cap covering a quarter. Field marks: rounded lobes without bristle tips; pale scaly bark."
+  },
+  "N195": {
+   "prompt": "the whole tree with trunk and crown: Pin Oak (Quercus palustris): red leaves with five to seven narrow pointed bristle-tipped lobes and very deep, wide U-shaped gaps almost to the midrib; small round acorns with thin saucer caps. Field marks: deep sinuses between bristle-tipped lobes; small acorn in a thin saucer cup; lower branches sweep downward."
+  },
+  "N196": {
+   "prompt": "the whole tree with trunk and crown: Red Oak (Quercus rubra): broad leaves with seven to eleven bristle-tipped lobes cut only halfway to the midrib, russet red; large barrel-shaped acorn with a flat beret-like cap. Field marks: broad bristle-tipped lobes cut less than halfway; large acorn in a shallow saucer cap."
+  },
+  "N197": {
+   "prompt": "the whole growing plant: Exbury Hybrid Azalea (Rhododendron Hybrid): leafless-to-new-leaf twig with a round cluster of peach-orange funnel flowers with long curved stamens and a yellow blotch; thin soft bright green leaves. Field marks: deciduous azalea; showy clusters of funnel-shaped flowers with long stamens."
+  },
+  "N198": {
+   "prompt": "the whole growing plant: Catawba hybrid rhododendron (Rhododendron catawbiense hybrids): domed truss of lilac-purple bell-shaped flowers with green-brown freckles above a whorl of large, oblong, leathery dark leaves. Field marks: large leathery evergreen leaves clustered below rounded trusses of flowers."
+  },
+  "N199": {
+   "prompt": "the whole growing plant: Landscape rose (Rosa spp.): stem with clusters of simple open pink roses with yellow stamens, glossy leaves of five to seven toothed leaflets, curved prickles and a few orange hips. Field marks: compound leaves of toothed leaflets; prickly stems; clusters of flowers."
+  },
+  "N200": {
+   "prompt": "the whole growing plant: Black-eyed Susan (Rudbeckia fulgida): golden-yellow daisies with a dark brown domed centre; rough hairy dark green oval leaves. Field marks: golden rays round a prominent dark central disc; rough hairy leaves, the lower ones toothed."
+  },
+  "N201": {
+   "prompt": "the whole growing plant: Meadow Sage (Salvia nemorosa): several narrow, upright, dense spikes of violet-purple two-lipped flowers with purplish bracts; wrinkled gray-green opposite leaves. Field marks: dense upright spikes of small two-lipped flowers; wrinkled opposite leaves."
+  },
+  "N202": {
+   "prompt": "the whole growing plant: Sedum (Sedum spp.): depict showy stonecrop (Hylotelephium spectabile): thick upright stem, fleshy pale blue-green oval leaves and a flat head of tiny pink star flowers."
+  },
+  "N203": {
+   "prompt": "the whole growing plant: Bumalda Spirea (Spiraea × bumalda): twiggy stems with flat clusters of tiny fuzzy rosy-pink flowers and narrow sharply toothed leaves. Field marks: flat-topped clusters of tiny pink flowers; toothed lance leaves; low twiggy mound."
+  },
+  "N204": {
+   "prompt": "the whole growing plant: Common Lilac (Syringa vulgaris): large cone-shaped cluster of small four-petalled lilac flowers; smooth heart-shaped opposite leaves. Field marks: cone-shaped clusters of fragrant four-lobed tubular flowers; opposite heart-shaped leaves."
+  },
+  "N205": {
+   "prompt": "the whole tree with trunk and crown: Bald Cypress (Taxodium distichum): feathery bright green twigs with soft flat needles in two rows, alternate; round, wrinkled, ball-like green-brown cones. Field marks: soft flat needles in two ranks on deciduous twigs; round cones; buttressed base, knees in wet sites."
+  },
+  "N206": {
+   "prompt": "the whole tree with trunk and crown: Yew (Taxus spp.): depict English yew (Taxus baccata): twig with flat dark needles in two rows and red fleshy cups each open at the end showing one seed."
+  },
+  "N207": {
+   "prompt": "the whole tree with trunk and crown: American Arborvitae (Thuja occidentalis): flat, fan-like vertical sprays of tiny scale leaves and small, oblong, upright light-brown cones with few scales. Field marks: flattened fans of scale-like leaves; small oblong upright cones."
+  },
+  "N208": {
+   "prompt": "the whole tree with trunk and crown: Littleleaf Linden (Tilia cordata): small, neat, round heart-shaped toothed leaves with lopsided bases; clusters of small round nutlets and pale yellow flowers hanging from one long papery strap-like bract. Field marks: small heart-shaped leaves with an uneven base; fruit clusters hanging from a strap-shaped bract."
+  },
+  "N209": {
+   "prompt": "the whole tree with trunk and crown: Canadian Hemlock (Tsuga canadensis): fine branch with short, flat, blunt needles in two rows, two white lines on the undersides; tiny oval hanging brown cones at the twig tips. Field marks: short flat needles with two pale bands beneath; small hanging cones; nodding leader."
+  },
+  "N211": {
+   "prompt": "the whole growing plant: American Cranberrybush Viburnum (Viburnum trilobum): opposite maple-like leaves with three pointed lobes, a flat flower cluster with large white outer flowers, and hanging clusters of translucent red berries. Field marks: opposite three-lobed maple-like leaves; flat flower clusters; red fruits."
+  },
+  "N212": {
+   "prompt": "the whole growing plant: Burkwood Viburnum (Viburnum × burkwoodii): rounded clusters of waxy white tubular flowers with pink buds; glossy dark opposite oval leaves, pale and hairy beneath. Field marks: pink buds opening to fragrant rounded white clusters; opposite glossy leaves."
+  },
+  "N213": {
+   "prompt": "the whole growing plant: Periwinkle (Vinca minor): trailing stem with small, shiny, narrow oval opposite leaves and single violet-blue flowers with five squared-off pinwheel lobes. Field marks: small glossy opposite evergreen leaves on trailing stems; blue pinwheel flowers."
+  },
+  "N215": {
+   "prompt": "the whole growing plant: Weigela (Weigela florida): arching branch with clusters of rosy-pink funnel flowers along it, and pointed oval toothed opposite leaves. Field marks: pink trumpet-shaped flowers along arching stems; opposite toothed leaves."
+  },
+  "N216": {
+   "prompt": "the whole growing plant: Chinese wisteria (Wisteria sinensis): thick twining woody vine with long, dense hanging clusters of violet-blue pea flowers and pinnate leaves of about eleven leaflets. Field marks: long hanging clusters of pea flowers; twining woody stems; pinnate leaves."
+  },
+  "N217": {
+   "prompt": "the whole growing plant: Adam’s needle (Yucca filamentosa): rosette of stiff sword-shaped leaves with curling white threads along the edges, and a tall stalk of hanging creamy white bells. Field marks: stiff sword leaves with curly white threads peeling from the edges; tall stalk of nodding white bells."
+  },
+  "T1": {
+   "prompt": "the whole tree with trunk and crown: Allegheny Chinkapin (Castanea pumila): shrub twig with narrow, coarsely toothed leaves woolly-white beneath, and small prickly burs in a row, one open with a single round brown nut. Field marks: lance-shaped leaf, bristle-tipped teeth; alternate; spiny bur."
+  },
+  "T2": {
+   "prompt": "the whole tree with trunk and crown: American beech (Fagus grandifolia): alternate elliptic leaves with straight parallel side veins, each vein ending in one small coarse tooth; long slender cigar-shaped pointed buds; small prickly four-part burs, one open showing three-sided nuts. Bark: perfectly smooth pale gray."
+  },
+  "T3": {
+   "prompt": "the whole tree with trunk and crown: American Elm (Ulmus americana): leaves with strongly lopsided bases and saw-edged double teeth; clusters of small flat oval papery seeds fringed with hairs, notched at the tip, on long stalks. Bark: gray interlacing flat ridges. Field marks: ovate leaf, doubly toothed; alternate; round papery winged seed; furrowed bark; gold in autumn."
+  },
+  "T4": {
+   "prompt": "the whole tree with trunk and crown: American Holly (Ilex opaca): stiff, dull green leaves with several sharp spines on wavy edges, and bright red berries. Bark: smooth light gray. Field marks: elliptic leaf, spiny margin; alternate; red berry-like fruit; smooth gray bark."
+  },
+  "T5": {
+   "prompt": "the whole tree with trunk and crown: American Hornbeam (Carpinus caroliniana): thin oval double-toothed leaves; hanging clusters of small nuts each on a three-lobed leafy green bract. Bark: smooth blue-gray, sinewy and rippled like muscle. Field marks: ovate leaf, doubly toothed; alternate; nutlets on three-lobed leafy bracts; smooth fluted \"muscle\" bark; orange in autumn."
+  },
+  "T6": {
+   "prompt": "the whole tree with trunk and crown: American Sycamore (Platanus occidentalis): very broad maple-like leaves with three to five shallow lobes wider than long; one single round brown ball hanging on a long stalk. Bark: brown plates flaking to reveal white and olive patches. Field marks: broad shallow lobes, coarse teeth; alternate; ball-shaped fruit head on a long stalk; mottled flaking bark."
+  },
+  "T7": {
+   "prompt": "the whole tree with trunk and crown: Ash (Fraxinus spp.): depict green ash (Fraxinus pennsylvanica): opposite leaves of seven leaflets; hanging clusters of narrow single-winged paddle seeds. Bark: tight diamond-patterned ridges."
+  },
+  "T9": {
+   "prompt": "the whole tree with trunk and crown: Basswood (Tilia spp.): depict white basswood (Tilia heterophylla): large lopsided heart-shaped leaves with whitish undersides; small round nutlets hanging from a long papery strap-like bract. Bark: long gray flat-topped ridges."
+  },
+  "T10": {
+   "prompt": "the whole tree with trunk and crown: Black Birch (Betula lenta): finely sharp-toothed oval leaves with heart-shaped bases, golden, two per spur; upright oval catkins. Bark: dark, almost black, smooth, with horizontal lines, not peeling. Field marks: ovate leaf, doubly toothed; alternate; catkins; dark bark with horizontal lenticels; gold in autumn."
+  },
+  "T11": {
+   "prompt": "the whole tree with trunk and crown: Black Cherry (Prunus serotina): glossy narrow leaves with tiny incurved teeth and rusty hairs beside the midrib below; drooping string of small dark red to black cherries. Bark: black broken \"burnt cornflake\" scales. Field marks: lance-shaped leaf, finely toothed; alternate; black berry-like fruit in hanging rows; scaly bark."
+  },
+  "T12": {
+   "prompt": "the whole tree with trunk and crown: Black Locust (Robinia pseudoacacia): leaves of about eleven to fifteen smooth oval leaflets with rounded tips; pair of short thorns at each leaf base; hanging clusters of white pea flowers; flat brown pods. Bark: deep, rope-like, furrowed. Field marks: pinnate leaf, about 11 leaflets; alternate; flat pods; furrowed bark."
+  },
+  "T13": {
+   "prompt": "the whole tree with trunk and crown: Black Oak (Quercus velutina): glossy leaves with five to seven bristle-tipped lobes and medium-deep gaps; acorn with a deep bowl-shaped cap whose loose scales form a fringe at the rim. Bark: nearly black, blocky, with an orange inner layer in the cracks. Field marks: bristle-tipped lobes; alternate; acorn, cup covers half, cup scales loose at the rim; dark blocky bark."
+  },
+  "T14": {
+   "prompt": "the whole tree with trunk and crown: Black walnut (Juglans nigra): alternate pinnately compound leaves, each with about seventeen narrow, pointed, finely toothed leaflets and a small or missing end leaflet; round smooth green husked fruits, one cut open to show a dark deeply grooved nut. Bark: dark brown interlacing diamond ridges."
+  },
+  "T15": {
+   "prompt": "the whole tree with trunk and crown: Black Willow (Salix nigra): long, very narrow, finely toothed leaves with tapering, slightly curved tips, green on both sides, small leafy stipules; slender catkins. Bark: dark brown, deeply furrowed, shaggy. Field marks: narrow willow-like leaf, finely toothed; alternate; catkins; furrowed bark."
+  },
+  "T17": {
+   "prompt": "the whole tree with trunk and crown: Blackjack Oak (Quercus marilandica): thick, leathery, dark leaves very wide at the end with three shallow lobes, like a duck foot or bell, narrow rounded base, rusty beneath; acorn half enclosed. Bark: black, small square blocks. Field marks: club-shaped, three shallow lobes at the tip; alternate; acorn, cup covers half; dark blocky bark."
+  },
+  "T18": {
+   "prompt": "the whole tree with trunk and crown: Bluejack Oak (Quercus incana): narrow, oval, unlobed, untoothed blue-gray-green leaves with one tiny bristle at the tip, woolly-white beneath; small round acorns in shallow caps. Bark: dark gray-black, square blocks. Field marks: lance-shaped leaf, bristle at the tip; alternate; acorn, cup covers a quarter; dark blocky bark."
+  },
+  "T19": {
+   "prompt": "the whole tree with trunk and crown: Boxelder (Acer negundo): opposite leaves of three to five coarsely toothed, maple-like leaflets on a green twig; long hanging chains of paired winged seeds in narrow V shapes. Bark: light gray-brown shallow furrows. Field marks: pinnate leaf, about 5 leaflets; opposite; paired winged keys, at a narrow angle; furrowed bark."
+  },
+  "T20": {
+   "prompt": "the whole tree with trunk and crown: Buckeye (Aesculus spp.): depict yellow or Ohio buckeye: opposite leaves with five toothed leaflets fanned from one point; leathery round tan husk split open to show shiny brown nuts with a pale eye spot. Bark: gray, scaly plates."
+  },
+  "T21": {
+   "prompt": "the whole tree with trunk and crown: Catalpa (Catalpa bignonioides): very large, heart-shaped, untoothed leaves in opposite pairs or threes; frilly white bell flowers with yellow and purple spots; long thin hanging bean-like pods. Bark: thin brown scales. Field marks: heart-shaped leaf, smooth margin; opposite; long bean-like capsules."
+  },
+  "T22": {
+   "prompt": "the whole tree with trunk and crown: Cherrybark Oak (Quercus pagoda): leaves with five to eleven shallow, evenly spaced, bristle-tipped lobes pointing outward at right angles like a pagoda, pale beneath; small round acorns. Bark: dark, scaly, like black cherry. Field marks: many short bristle-tipped lobes; alternate; acorn, cup covers a third; scaly bark."
+  },
+  "T23": {
+   "prompt": "the whole tree with trunk and crown: Chestnut Oak (Quercus montana): leaves widest above the middle with many regular, shallow, rounded teeth and no bristles; large glossy oval acorn in a thin deep cap. Bark: dark gray-brown with deep V-shaped hard ridges. Field marks: widest above the middle leaf, rounded teeth; alternate; acorn, cup covers half; furrowed bark."
+  },
+  "T24": {
+   "prompt": "the whole tree with trunk and crown: Chinaberry (Melia azedarach): large lacy leaves divided twice into pointed toothed leaflets; loose clusters of small fragrant lilac flowers with dark purple tubes; hanging bunches of round yellow marble-like fruits. Bark: reddish-brown, shallow furrows. Field marks: twice-compound feathery leaf; alternate; yellow berry-like fruit."
+  },
+  "T25": {
+   "prompt": "the whole tree with trunk and crown: Cucumbertree (Magnolia acuminata): large, oval, pointed, untoothed thin leaves; small greenish-yellow upright flower; knobby, cucumber-like fruit, green turning dark red with orange-red seeds. Bark: gray-brown, narrow flaky ridges. Field marks: elliptic leaf, smooth margin; alternate; small cucumber-like fruit; scaly bark."
+  },
+  "T26": {
+   "prompt": "the whole tree with trunk and crown: Eastern Cottonwood (Populus deltoides): triangular golden leaves with flat bases, coarse curved teeth and long flattened stalks; hanging string of green capsules bursting with white cottony fluff. Bark: ash-gray, very deep furrows. Field marks: triangular leaf, coarse teeth; alternate; capsules releasing cottony seed; furrowed bark; gold in autumn."
+  },
+  "T28": {
+   "prompt": "the whole tree with trunk and crown: Eastern Hophornbeam (Ostrya virginiana): thin oval double-toothed leaves; hanging clusters of flattened papery cream-green sacs that look like hops. Bark: gray-brown, narrow loose shreddy vertical strips. Field marks: ovate leaf, doubly toothed; alternate; papery hop-like fruit clusters; shreddy bark in thin strips."
+  },
+  "T30": {
+   "prompt": "the whole tree with trunk and crown: Eastern Redcedar (Juniperus virginiana): branchlets of tiny dark scale leaves pressed flat into thin four-sided cords, with some prickly needle shoots; small round frosted blue berry-like cones. Bark: red-brown, thin fibrous peeling strips. Field marks: scale leaves on cord-like twigs; blue berry-like cones; fibrous reddish bark; scale leaves in opposite pairs; prickly awl leaves on young growth."
+  },
+  "T33": {
+   "prompt": "the whole tree with trunk and crown: Hazel Alder (Alnus serrulata): oval leaves widest above the middle, finely toothed, with straight veins; small dark egg-shaped woody cones standing upright and short catkins. Bark: smooth gray-brown. Field marks: widest above the middle leaf, finely toothed; alternate; small woody cone-like fruits; smooth gray bark."
+  },
+  "T34": {
+   "prompt": "the whole tree with trunk and crown: Honeylocust (Gleditsia triacanthos): zigzag twig with leaves of many small oval leaflets, some divided once and some twice; long, flat, twisted, leathery red-brown pods. Bark: gray-brown with clusters of long branched reddish thorns. Field marks: small oval leaflets on once- or twice-divided leaves; alternate; long twisted flat pods; thorns on the trunk; gold in autumn; pinnate and twice-compound leaves on the same tree."
+  },
+  "T35": {
+   "prompt": "the whole tree with trunk and crown: Laurel Oak (Quercus laurifolia): narrow, diamond-shaped to oval, shiny leaves, widest in the middle, untoothed and unlobed; small nearly round acorn with a thin saucer cap. Bark: dark brown, moderately smooth with flat ridges. Field marks: elliptic leaf, smooth margin; alternate; acorn, cup covers a quarter."
+  },
+  "T36": {
+   "prompt": "the whole tree with trunk and crown: Leyland Cypress (× Cuprocyparis leylandii): flat, feathery, gray-green sprays of tiny scale leaves; a few small, round, shiny brown cones with about eight scales each with a small point. Bark: thin red-brown stringy strips. Field marks: flat sprays of scale leaves; small cone."
+  },
+  "T37": {
+   "prompt": "the whole tree with trunk and crown: Live Oak (Quercus virginiana): thick, stiff, shiny, dark oval leaves with smooth rolled-under edges and pale fuzzy undersides; long narrow dark acorns on long stalks. Bark: dark red-brown, deeply grooved small blocks. Field marks: elliptic leaf, edges rolled under; alternate; acorn, cup covers a third; dark blocky bark."
+  },
+  "T38": {
+   "prompt": "the whole tree with trunk and crown: Loblolly Pine (Pinus taeda): yellow-green needles about 15 cm long in bundles of three; oval cone sitting directly on the branch with no stalk, dull brown, a sharp prickle on every scale. Bark: large flat red-brown scaly plates. Field marks: needles in 3s, long; large stalkless cone, prickly; bark in broad plates; dull stalkless cone."
+  },
+  "T39": {
+   "prompt": "the whole tree with trunk and crown: Longleaf pine (Pinus palustris): branch tip with a big fountain-like tuft of extremely long flexible green needles in bundles of three, one thick silvery-white bud, and one very large brown cone with a small prickle on each scale. Bark: broad flat orange-brown scaly plates."
+  },
+  "T40": {
+   "prompt": "the whole tree with trunk and crown: Mimosa (Albizia julibrissin): fern-like leaves divided twice into hundreds of tiny leaflets; round, fluffy pink powder-puff flowers of silky threads; flat straw-coloured pods. Bark: smooth light gray-brown. Field marks: twice-compound feathery leaf; alternate; pink powder-puff flowers; smooth gray bark."
+  },
+  "T41": {
+   "prompt": "the whole tree with trunk and crown: Mockernut Hickory (Carya tomentosa): leaves of seven to nine broad toothed leaflets on a hairy stalk, golden; very large blunt bud; round nut in a thick husk splitting to the base in four. Bark: gray, tight, shallow interlacing ridges. Field marks: pinnate leaf, about 9 leaflets; alternate; nut in a thick four-part husk; interlacing ridged bark; gold in autumn; seven to nine leaflets on a stout hairy stalk; very large buds."
+  },
+  "T42": {
+   "prompt": "the whole tree with trunk and crown: Mulberry (Morus spp.): depict white mulberry (Morus alba): shiny leaves, some unlobed and heart-shaped, some with two to five lobes, blunt teeth, on one twig; purple, blackberry-like fruits. Bark: orange-brown furrowed."
+  },
+  "T44": {
+   "prompt": "the whole tree with trunk and crown: Overcup Oak (Quercus lyrata): leaves with irregular rounded lobes, the middle pair wide and squared, narrow base, whitish beneath; acorn almost completely enclosed by its rough cap. Bark: light gray-brown, thick shaggy plates. Field marks: rounded lobes, deep irregular sinuses; alternate; acorn, cup covers most; pale gray scaly bark."
+  },
+  "T45": {
+   "prompt": "the whole tree with trunk and crown: Paulownia (Paulownia tomentosa): huge, soft, hairy, heart-shaped opposite leaves; upright cone of pale violet foxglove-like trumpet flowers and pointed egg-shaped woody capsules. Bark: smooth gray-brown with pale cracks. Field marks: heart-shaped leaf, smooth margin; opposite; upright woody capsules; smooth gray bark."
+  },
+  "T46": {
+   "prompt": "the whole tree with trunk and crown: Pecan (Carya illinoinensis): leaves of eleven to fifteen narrow, sickle-shaped, toothed leaflets; long oblong nuts in thin four-winged green husks, one open showing a smooth brown striped nut. Bark: gray-brown flat scaly ridges. Field marks: pinnate leaf, about 13 leaflets; alternate; long nut in a thin husk."
+  },
+  "T47": {
+   "prompt": "the whole tree with trunk and crown: Persimmon (Diospyros virginiana): glossy oval untoothed leaves with dark spots; round orange plum-like fruits with a stiff four-lobed cap. Bark: nearly black, thick small square blocks like alligator skin. Field marks: ovate leaf, smooth margin; alternate; orange fruit with a four-lobed cap; dark blocky bark."
+  },
+  "T48": {
+   "prompt": "the whole tree with trunk and crown: Pignut Hickory (Carya glabra): leaves of five smooth, narrow toothed leaflets, golden, on a hairless stalk; small pear-shaped nut in a thin husk only partly split. Bark: gray, tight interlacing ridges. Field marks: pinnate leaf, about 5 leaflets; alternate; nut in a thin pear-shaped husk; interlacing ridged bark; gold in autumn."
+  },
+  "T49": {
+   "prompt": "the whole tree with trunk and crown: Pitch Pine (Pinus rigida): stiff, twisted yellow-green needles, 7 to 12 cm, in bundles of three, some tufts growing straight from the trunk; egg-shaped cone with short stiff prickles, broad flat base. Bark: thick red-brown plates with a needle tuft sprouting from it. Field marks: sprouts on the trunk; needles in 3s, medium; medium cone, prickly; bark in broad plates."
+  },
+  "T50": {
+   "prompt": "the whole tree with trunk and crown: Pond Pine (Pinus serotina): long flexible needles in bundles of three; round, top-shaped, tightly closed shiny yellow-brown cones held on the branch in clusters. Bark: dark red-gray irregular plates with a small needle tuft. Field marks: sprouts on the trunk; needles in 3s, long; medium cone, stays closed; bark in broad plates."
+  },
+  "T51": {
+   "prompt": "the whole tree with trunk and crown: Pondcypress (Taxodium ascendens): upright, thin, string-like green-to-orange twigs with tiny awl-shaped needles pressed close to the shoot, not spread; small round wrinkled cones. Bark: brown-gray, fibrous, vertical ridges. Field marks: short needles pressed upward; small cone; fibrous reddish bark; orange in autumn."
+  },
+  "T52": {
+   "prompt": "the whole tree with trunk and crown: Post Oak (Quercus stellata): leathery leaves with five rounded lobes, the middle two large, square and opposite like a cross; rough above and hairy beneath; small acorn with a bowl-shaped cap. Bark: gray-brown scaly ridges. Field marks: rounded lobes in a cross; alternate; acorn, cup covers a third; furrowed bark."
+  },
+  "T55": {
+   "prompt": "the whole tree with trunk and crown: Sassafras (Sassafras albidum): one twig bearing all three leaf shapes, unlobed oval, two-lobed mitten and three-lobed, all with smooth untoothed edges, turning yellow to orange; small dark-blue oval fruits on bright red club-shaped stalks. Bark: reddish-brown and deeply furrowed."
+  },
+  "T56": {
+   "prompt": "the whole tree with trunk and crown: Sawtooth Oak (Quercus acutissima): narrow, shiny, chestnut-like leaves with straight parallel veins each ending in a hair-like bristle; acorn in a cap covered in long, curly, shaggy scales. Bark: ash-gray, deep furrows. Field marks: lance-shaped leaf, bristle-tipped teeth; alternate; acorn, cup covers half, shaggy cup scales; furrowed bark."
+  },
+  "T57": {
+   "prompt": "the whole tree with trunk and crown: Scarlet Oak (Quercus coccinea): shiny scarlet leaves with seven narrow, bristle-tipped lobes and very deep, almost circular C-shaped gaps; acorn half covered by a smooth shiny cap, with fine rings round its tip. Bark: dark gray, shallow ridges. Field marks: bristle-tipped lobes, deep C-shaped sinuses; alternate; acorn, cup covers half; red in autumn."
+  },
+  "T58": {
+   "prompt": "the whole tree with trunk and crown: Shortleaf Pine (Pinus echinata): slender, flexible dark blue-green needles 7 to 12 cm, in bundles of two and three; many small egg-shaped cones with tiny prickles. Bark: red-brown flat plates dotted with tiny resin holes. Field marks: needles in 2s and 3s, medium; small cone, prickly; bark plates with resin pits."
+  },
+  "T59": {
+   "prompt": "the whole tree with trunk and crown: Silver Maple (Acer saccharinum): opposite leaves with five deeply cut, narrow, sharply toothed lobes, bright silvery-white beneath; large pairs of widely spread curved winged seeds. Bark: gray, long thin peeling flakes. Field marks: five lobes, deep narrow sinuses; opposite; paired winged keys, spread at about a right angle; pale gray scaly bark."
+  },
+  "T60": {
+   "prompt": "the whole tree with trunk and crown: Slash Pine (Pinus elliottii): long, stiff, shiny dark green needles in bundles of two and three; glossy chocolate-brown cone on a distinct short stalk, small prickles. Bark: large, flat, orange-brown papery plates. Field marks: needles in 2s and 3s, long; large cone, prickly; bark in broad plates; glossy stalked cone."
+  },
+  "T61": {
+   "prompt": "the whole tree with trunk and crown: Sourwood (Oxydendrum arboreum): shiny, finely toothed, narrow oval scarlet leaves; one-sided drooping sprays of tiny white urn-shaped flowers like lily-of-the-valley. Bark: gray, thick, deeply furrowed blocky ridges. Field marks: lance-shaped leaf, finely toothed; alternate; small urn-shaped flowers; furrowed bark; red in autumn."
+  },
+  "T63": {
+   "prompt": "the whole tree with trunk and crown: Southern Red Oak (Quercus falcata): leaves with a rounded bell-shaped base and one long, narrow, slightly curved end lobe with a few bristle-tipped side lobes, tawny-gray beneath; small round acorns with a thin cap. Bark: dark, rough ridges. Field marks: bell-shaped base, long end lobe; alternate; acorn, cup covers a quarter; furrowed bark."
+  },
+  "T64": {
+   "prompt": "the whole tree with trunk and crown: Spruce Pine (Pinus glabra): soft, slender, slightly twisted dark green needles in pairs only, about 7 cm; small, short, egg-shaped cones with almost no prickles. Bark: gray, tight, narrow furrows like an oak. Field marks: needles in 2s, medium, soft; small cone; furrowed bark."
+  },
+  "T66": {
+   "prompt": "the whole tree with trunk and crown: Sugarberry (Celtis laevigata): narrow, long-pointed, mostly untoothed lopsided leaves with three main veins from the base; small round orange-red berries on short stalks. Bark: smooth light gray with scattered corky warts. Field marks: lance-shaped leaf, smooth margin, three veins from the base; alternate; orange berry-like fruit; smooth bark with corky warts."
+  },
+  "T67": {
+   "prompt": "the whole growing plant: Sumac (Rhus spp.): depict smooth sumac (Rhus glabra): scarlet leaves of about fifteen narrow toothed leaflets; upright, dense, cone-shaped cluster of fuzzy dark red berries. Bark: smooth gray-brown with small raised dots."
+  },
+  "T68": {
+   "prompt": "the whole tree with trunk and crown: Sweetbay (Magnolia virginiana): smooth oval untoothed leaves, shiny green above and bright silvery-white beneath; one small cup-shaped creamy white flower; small cone-like fruit with red seeds. Bark: smooth gray. Field marks: elliptic leaf, smooth margin, pale beneath; alternate; creamy cup-shaped flowers; smooth gray bark."
+  },
+  "T70": {
+   "prompt": "the whole tree with trunk and crown: Table Mountain Pine (Pinus pungens): short, stiff, twisted, sharp needles in pairs; heavy, egg-shaped cones in rings round the branch, armed with very stout, hooked, claw-like spines. Bark: dark red-brown scaly plates. Field marks: needles in 2s, short; medium stalkless cone, stout spines; bark in broad plates."
+  },
+  "T71": {
+   "prompt": "the whole tree with trunk and crown: Turkey Oak (Quercus laevis): scarlet leaf like a turkey footprint, with three to five long, narrow, spreading, bristle-tipped lobes and a wedge-shaped base; acorn with a bowl-shaped cap. Bark: blue-gray to black, rough blocks. Field marks: few long narrow bristle-tipped lobes; alternate; acorn, cup covers a third; dark blocky bark; red in autumn."
+  },
+  "T72": {
+   "prompt": "the whole tree with trunk and crown: Virginia Pine (Pinus virginiana): short, stiff, strongly twisted needles in pairs, 4 to 7 cm; many small narrow cones with tiny prickles staying on the twigs. Bark: thin, orange-brown, small scales. Field marks: needles in 2s, short, twisted; small stalkless cone, prickly; scaly bark."
+  },
+  "T73": {
+   "prompt": "the whole tree with trunk and crown: Water Oak (Quercus nigra): small, stiff leaves shaped like a spatula or teardrop, narrow at the base and wide and rounded, faintly three-lobed at the tip; small, dark, nearly round acorn with a thin saucer cap. Bark: gray-black, mostly smooth. Field marks: spatula-shaped leaf, smooth margin; alternate; acorn, cup covers a third."
+  },
+  "T75": {
+   "prompt": "the whole tree with trunk and crown: Willow Oak (Quercus phellos): narrow, straight-edged, willow-like leaves with one tiny bristle at the tip and no teeth; tiny round acorns with a thin saucer cap. Bark: gray, smooth becoming shallowly furrowed. Field marks: narrow willow-like leaf, bristle at the tip; alternate; acorn, cup covers a quarter."
+  },
+  "T76": {
+   "prompt": "the whole tree with trunk and crown: Winged Elm (Ulmus alata): small narrow double-toothed leaves; twig with two broad, thin, corky wings on opposite sides; small oval flat reddish seeds with hairy edges. Bark: light brown, narrow flat ridges. Field marks: lance-shaped leaf, doubly toothed; alternate, corky winged twigs; small oval hairy winged seed; furrowed bark."
+  },
+  "T77": {
+   "prompt": "the whole growing plant: Yaupon (Ilex vomitoria): small, stiff, glossy oval leaves with evenly scalloped edges, on pale gray twigs; masses of translucent red berries. Bark: smooth pale gray with white patches. Field marks: elliptic leaf, rounded teeth; alternate; red berry-like fruit; smooth gray bark."
+  },
+  "A01": {
+   "prompt": "the whole tree with trunk and crown: Weeping fig ‘Exotica’ (Ficus benjamina ‘Exotica’): hanging basket-like weeping form: long slender branches drooping well below the pot rim, with narrow glossy long-pointed wavy leaves. Field marks: named selection of weeping fig: slender hanging branches, pointed glossy leaves."
+  },
+  "A02": {
+   "prompt": "the whole growing plant: Baby rubber plant (Peperomia obtusifolia): upright bushy plant with thick, cupped, plain dark green spoon-shaped rounded leaves on reddish stems; two thin greenish flower spikes. Field marks: thick blunt-tipped leaves; upright compact plant; thin flower spikes."
+  },
+  "A03": {
+   "prompt": "the whole growing plant: Swedish ivy (Plectranthus verticillatus): trailing plant with round, glossy, bright green scalloped leaves like coins in pairs, and a small pale lilac-white flower spike. Field marks: rounded scalloped leaves in pairs; trailing square stems."
+  },
+  "A04": {
+   "prompt": "the whole growing plant: Thanksgiving cactus (Schlumbergera truncata): arching flat segmented stems with two to four sharp claw-like teeth on each segment edge; pink flowers with swept-back petals held horizontally. Field marks: flattened stem segments with pointed teeth on the sides; flowers held out sideways."
+  },
+  "A05": {
+   "prompt": "the whole growing plant: Madagascar periwinkle (Catharanthus roseus): bushy upright plant with glossy oval leaves with a white midrib and flat rose-pink five-petalled flowers with a deep red eye. Field marks: flat five-petalled pinwheel flowers with a darker eye; glossy leaves in pairs with a pale midrib."
+  },
+  "A06": {
+   "prompt": "the whole growing plant: Echeveria (Echeveria spp.): tight symmetrical rosette of plump blue-gray spoon-shaped leaves with small pointed pink tips; arching stalk of coral bell flowers. Field marks: fleshy overlapping leaves in a compact rosette; flowers on a separate stalk."
+  },
+  "A07": {
+   "prompt": "the whole growing plant: Hybrid tea rose (Rosa Hybrid Tea Group): pot rose with one long upright stem and one large, elegant, high-centred red bloom; leaflets toothed; prickles. Field marks: prominent high-centred bloom on a long stem; toothed compound leaves."
+  },
+  "A08": {
+   "prompt": "the whole growing plant: Common daffodil (Narcissus pseudonarcissus): several yellow daffodils with long flared trumpets in a pot with blue-green strap leaves. Field marks: long yellow trumpet projecting beyond six spreading tepals."
+  },
+  "A09": {
+   "prompt": "the whole growing plant: Florist gloxinia (Sinningia speciosa): large purple velvety upright bell flowers with white rims above a rosette of big fuzzy oval leaves. Field marks: large velvety bell flowers; hairy leaves; tuber."
+  },
+  "A10": {
+   "prompt": "the whole growing plant: Grape ivy (Cissus alata): trailing vine with toothed glossy leaves of three diamond-shaped leaflets and thin forked curling tendrils. Field marks: glossy leaves of three leaflets; climbing tendrils."
+  },
+  "A11": {
+   "prompt": "the whole growing plant: Cattleya orchid (Cattleya hybrids): one or two large lavender orchids with frilled broad petals and a ruffled purple lip with a yellow throat; stout pseudobulbs each with one thick upright leaf; slatted basket or pot. Field marks: large bloom with a showy ruffled lip; thick leaf on a pseudobulb."
+  },
+  "A12": {
+   "prompt": "the whole growing plant: Macho fern (Nephrolepis biserrata): huge arching bold fronds with large, broad, well-separated sword-shaped leaflets, clearly larger and coarser than a Boston fern. Field marks: long arching fronds; conspicuously large pinnae."
+  },
+  "A13": {
+   "prompt": "the whole growing plant: Asparagus lace fern (Asparagus setaceus): wiry stems with flat, horizontal, triangular, cloud-like layers of extremely fine lacy bright green branchlets. Field marks: flat triangular sprays of threadlike branchlets."
+  },
+  "A14": {
+   "prompt": "the whole growing plant: Polyanthus primrose (Primula × polyantha): rosette of crinkled oblong green leaves with a stout stalk holding a cluster of pink primroses with yellow star eyes. Field marks: cluster of primrose flowers on one stalk; rosette of wrinkled leaves."
+  },
+  "A15": {
+   "prompt": "the whole growing plant: Crown of thorns (Euphorbia milii): thick gray stems covered in long sharp spines, with bright green oval leaves near the tips and pairs of round red bracts. Field marks: thorny stems; oval leaves; pairs of colourful bracts."
+  },
+  "A16": {
+   "prompt": "the whole growing plant: Emerald ripple peperomia (Peperomia caperata): mound of small heart-shaped dark green leaves with very deep corrugated ridges, on pinkish stalks; slender cream upright spikes. Field marks: deeply corrugated heart-shaped leaves; low mound."
+  },
+  "A17": {
+   "prompt": "the whole growing plant: Sprengeri asparagus (Asparagus aethiopicus ‘Sprengeri’): loose cascading arching stems with flat, glossy, bright green needles in small clusters and a few red berries. Field marks: arching sprays of needle-like cladodes; cascading habit."
+  },
+  "A18": {
+   "prompt": "the whole growing plant: Cape jasmine ‘Fortuniana’ (Gardenia jasminoides ‘Fortuniana’): glossy bush with large, pure white, fully double rose-like flowers and dark shiny opposite leaves. Field marks: fragrant double white flowers; leathery opposite leaves."
+  },
+  "A19": {
+   "prompt": "the whole growing plant: Golden Peruvian lily (Alstroemeria aurea): upright leafy stems with clusters of golden-orange lily-like flowers, upper inner tepals streaked with dark red. Field marks: orange or yellow two-sided flowers; fine dark streaks on the narrower inner tepals."
+  },
+  "A20": {
+   "prompt": "the whole growing plant: Jackman clematis (Clematis Jackmanii Group): vine on a small trellis with large flat velvety deep violet flowers, mostly with four broad sepals and a pale greenish stamen tuft. Field marks: large violet flowers, usually four broad sepals; leaf stalks clasp supports."
+  },
+  "A21": {
+   "prompt": "the whole growing plant: Watermelon peperomia (Peperomia argyreia): round leaves with alternating silver and dark green curved stripes like a watermelon rind, on red stalks attached inside the leaf. Field marks: silver bands curving from stalk to tip on rounded leaves; reddish leaf stalks."
+  },
+  "A22": {
+   "prompt": "the whole growing plant: Easter lily (Lilium longiflorum): upright leafy stem with several long, pure white, horizontal trumpet flowers with yellow anthers. Field marks: long white trumpet flowers facing outward; leafy stem."
+  },
+  "A23": {
+   "prompt": "the whole growing plant: Monte Casino aster (Symphyotrichum pilosum var. pringlei): upright airy plant with many slim branches covered in tiny white daisies with yellow centres; small narrow leaves. Field marks: numerous small white daisy heads on slender branched stems."
+  },
+  "A24": {
+   "prompt": "the whole growing plant: Pincushion protea (Leucospermum hybrids): woody stems with rounded orange heads made of many long curved pin-like styles; short stiff leaves with toothed tips. Field marks: long projecting styles make the head look like a pincushion."
+  },
+  "A25": {
+   "prompt": "the whole growing plant: Variegated baby rubber plant (Peperomia obtusifolia ‘Variegata’): thick rounded spoon-shaped leaves with green-gray centres and broad irregular cream-yellow edges. Field marks: rounded fleshy leaves; irregular cream margins."
+  },
+  "A26": {
+   "prompt": "the whole growing plant: Mandaiana grape ivy (Cissus alata ‘Mandaiana’): trailing vine with large, thick, very glossy dark leaves of three broad leaflets, upright young shoots and few tendrils. Field marks: selection of grape ivy with large glossy three-part leaves."
+  },
+  "A27": {
+   "prompt": "the whole growing plant: Florist cineraria (Pericallis × hybrida): dome of many daisy flowers, purple with a white inner ring and dark centre, over large soft toothed heart-shaped leaves. Field marks: clusters of bright daisy-like heads; broad soft leaves."
+  },
+  "A28": {
+   "prompt": "the whole growing plant: Bearded iris (Iris Germanica Group): purple iris with three ruffled upright standards and three drooping falls, each with a fuzzy orange-yellow beard; flat fan of sword leaves. Field marks: fuzzy beard along each spreading fall; fans of sword-like leaves."
+  },
+  "A29": {
+   "prompt": "the whole growing plant: Azalea group (Rhododendron spp. (azaleas)): depict an evergreen florist azalea: compact shrub covered in ruffled pink funnel flowers with long stamens; small oval leaves."
+  },
+  "A30": {
+   "prompt": "the whole growing plant: Dumb cane group (Dieffenbachia spp.): depict Dieffenbachia seguine: thick cane with large oval pointed leaves, creamy-white centre blotches and green edges."
+  },
+  "A31": {
+   "prompt": "the whole growing plant: Chinese evergreen group (Aglaonema spp.): depict Aglaonema 'Silver Queen': short-stemmed clump of lance-shaped leaves heavily patterned with silver-gray and green edges."
+  },
+  "A32": {
+   "prompt": "the whole growing plant: Anthurium group (Anthurium spp.): depict Anthurium scherzerianum: scarlet oval spathe with a curly orange spiral spadix; narrow lance-shaped leathery leaves."
+  },
+  "A33": {
+   "prompt": "the whole growing plant: Rabbits-foot prayer plant (Maranta leuconeura var. kerchoveana): low spreading plant with oval pale gray-green leaves with a row of dark brown-green rabbit-track blotches on each side of the midrib and green veins. Field marks: short broad leaves on a low spreading plant; one row of dark blotches each side of the midrib; no red veins."
+  },
+  "A34": {
+   "prompt": "the whole growing plant: Annual garden zinnia (Zinnia elegans): upright pink zinnia plant with several solitary heads of flat rounded layered petals; rough oval leaves in clasping pairs. Field marks: solitary long-stemmed heads; opposite stalkless leaves."
+  },
+  "L01": {
+   "prompt": "the whole growing plant: Japanese anise tree (Illicium anisatum): branch with whorled, smooth, glossy oval leaves, pale creamy flowers with many narrow petals, and a flat, woody, eight-pointed star fruit. Field marks: glossy aromatic evergreen leaves clustered near the branch tips; star-shaped fruit of many pointed segments."
+  },
+  "L02": {
+   "prompt": "the whole growing plant: Japanese aucuba (Aucuba japonica): large, glossy, opposite toothed leaves heavily speckled with gold, on thick green stems; a few red oval berries. Field marks: opposite leathery leaves toothed toward the tip; often spotted with gold; green stems."
+  },
+  "L03": {
+   "prompt": "the whole growing plant: Japanese barberry (Berberis thunbergii): arching twig with single slender spines, clusters of small burgundy-red spoon-shaped leaves and hanging bright red oval berries. Field marks: small smooth-edged leaves in clusters; single spine at each node; red berries."
+  },
+  "L04": {
+   "prompt": "the whole growing plant: Sasanqua camellia (Camellia sasanqua): single to semi-double pink flower with loose, slightly wavy petals and a big boss of golden stamens; small dark finely toothed leaves. Field marks: small glossy leaves; open flowers in autumn round a boss of yellow stamens."
+  },
+  "L05": {
+   "prompt": "the whole growing plant: Cast-iron plant (Aspidistra elatior): clump of tall, broad, plain dark green lance-shaped blades, each rising on its own stalk directly from the ground; no trunk. Field marks: single leathery upright blades on long stalks straight from the rhizome."
+  },
+  "L06": {
+   "prompt": "the whole growing plant: Centipedegrass (Eremochloa ophiuroides): low grass with thick flat creeping leafy runners, short upright flattened shoots and single slender nail-like seed spikes. Field marks: low surface stolons like a centipede; short creased blades, hairy along the edge near the base, alternate along flattened runners; single slender seed spike."
+  },
+  "L07": {
+   "prompt": "the whole growing plant: Japanese cleyera (Ternstroemia gymnanthera): whorls of thick, glossy, spoon-shaped dark leaves with reddish stalks and bronze-red new leaves; small hanging cream flowers and red-green round fruits. Field marks: glossy leathery leaves clustered toward the shoot tips; bronze new growth."
+  },
+  "L08": {
+   "prompt": "the whole tree with trunk and crown: Japanese cedar (Cryptomeria japonica): rope-like branchlets covered in short, curved, forward-pointing needles in spirals; small round spiky brown cones. Field marks: awl-shaped leaves curving inward round the shoots; small round cones; reddish fibrous bark."
+  },
+  "L09": {
+   "prompt": "the whole tree with trunk and crown: Golden mop false cypress (Chamaecyparis pisifera ‘Golden Mop’): low mop-like mound of thin, thread-like, drooping bright golden-yellow branchlets; whole shrub shown. Field marks: threadlike golden branchlets hanging from a low rounded plant."
+  },
+  "L10": {
+   "prompt": "the whole growing plant: Indian hawthorn (Rhaphiolepis indica): whorls of thick, leathery, dark, bluntly toothed oval leaves below clusters of pale pink five-petalled flowers with red stamens. Field marks: leathery toothed leaves clustered beneath terminal sprays of five-petalled flowers."
+  },
+  "L11": {
+   "prompt": "the whole growing plant: Carissa holly (Ilex cornuta ‘Carissa’): compact mounded shrub branch with glossy, flat oval leaves each with only ONE spine at the tip and perfectly smooth sides; no berries. Field marks: glossy flat leaf with a single strong spine at the tip and smooth sides; compact mound wider than tall; rarely fruits."
+  },
+  "L12": {
+   "prompt": "the whole growing plant: Compact Japanese holly (Ilex crenata ‘Compacta’): dense rounded shrub with very small, dark, alternate, slightly scalloped leaves; whole dome-shaped plant plus foliage detail; no berries. Field marks: small alternate leaves scalloped toward the tip; a male clone, so it bears no fruit."
+  },
+  "L13": {
+   "prompt": "the whole growing plant: Dwarf Burford holly (Ilex cornuta ‘Burfordii Nana’): glossy, dark, puffy, convex leaves with one spine at the tip, and heavy clusters of large bright red berries. Field marks: glossy puckered leaf, usually with one tip spine; heavy crops of red berries; compact."
+  },
+  "L14": {
+   "prompt": "the whole growing plant: Dwarf yaupon holly (Ilex vomitoria ‘Nana’): tight mound with tiny gray-green oval leaves scalloped all round, pale gray twigs and purplish-red new tips; no berries. Field marks: small leaves scalloped all round, on very short shoots; dense mound; pale gray twigs and purplish new growth."
+  },
+  "L15": {
+   "prompt": "the whole growing plant: Heller holly (Ilex crenata ‘Helleri’): very low, wide, flat cushion of tiny, dull dark green oval leaves; whole low spreading plant shown. Field marks: tiny alternate evergreen leaves, about half an inch long; very low spreading mound."
+  },
+  "L16": {
+   "prompt": "the whole growing plant: Sky Pencil holly (Ilex crenata ‘Sky Pencil’): one very tall, thin, pencil-like column of upright branches with small, shiny, dark cupped leaves; whole plant shown, about ten times taller than wide. Field marks: strongly upright branches forming a narrow column; small rounded leaves; black fruits."
+  },
+  "L17": {
+   "prompt": "the whole tree with trunk and crown: Savannah holly (Ilex × attenuata ‘Savannah’): branch with light green, dull, medium-long leaves with a few small spines on each side, and large clusters of red berries. Field marks: light green leaves with several small spines; clusters of red berries."
+  },
+  "L18": {
+   "prompt": "the whole tree with trunk and crown: Weeping yaupon (Ilex vomitoria ‘Pendula’): weeping small tree with long hanging pale gray branches, tiny oval scalloped leaves and masses of red berries. Field marks: slender drooping pale gray twigs; small rounded leaves scalloped all round; red berries."
+  },
+  "L19": {
+   "prompt": "the whole growing plant: Star jasmine (Trachelospermum jasminoides): twining vine with pure white flowers whose five petals twist like a pinwheel; shiny dark oval opposite leaves. Field marks: fragrant white pinwheel-shaped flowers; glossy opposite leaves; twining stems."
+  },
+  "L20": {
+   "prompt": "the whole growing plant: Blue Rug juniper (Juniperus horizontalis ‘Wiltonii’): perfectly flat carpet of silver-blue scale-leaved trailing branches spreading over sandy ground. Field marks: flat trailing sprays of blue-green foliage hugging the soil."
+  },
+  "L21": {
+   "prompt": "the whole tree with trunk and crown: Shore juniper (Juniperus conferta): trailing coastal branches with sharp, bright gray-green needle leaves in threes, each with one white stripe, over sand dunes. Field marks: prickly needle leaves in threes, each with a white band; sprawling coastal branches."
+  },
+  "L22": {
+   "prompt": "the whole tree with trunk and crown: Andorra juniper (Juniperus horizontalis ‘Plumosa’): low, wide, layered shrub with feathery branches rising at an angle, soft gray-green needles with plum-purple tips. Field marks: ascending feather-like branchlets of short soft awl-shaped leaves; low mounded habit; purplish in winter."
+  },
+  "L23": {
+   "prompt": "the whole growing plant: Common lantana (Lantana camara): rounded flower heads with yellow buds in the middle and orange, peach and pink outer florets; rough, wrinkled, toothed opposite leaves. Field marks: rounded heads of small tubular flowers that change colour with age; rough toothed opposite leaves."
+  },
+  "L24": {
+   "prompt": "the whole growing plant: Big blue lilyturf (Liriope muscari): clump of dark arching strap leaves with thick upright spikes of violet grape-hyacinth-like flowers. Field marks: clump of strap leaves; upright spikes of purple bead-like flowers."
+  },
+  "L25": {
+   "prompt": "the whole growing plant: Chinese fringe flower (Loropetalum chinense): arching branch with clusters of fringe-like hot pink flowers of narrow ribbon petals, and small burgundy oval leaves. Field marks: flowers of four narrow ribbon-like petals, several together in fringed clusters; small oval leaves."
+  },
+  "L26": {
+   "prompt": "the whole growing plant: Leatherleaf mahonia (Mahonia bealei): stiff whorled pinnate leaves with pairs of broad, dull blue-green, holly-like spiny leaflets, topped by a spray of erect yellow flower spikes, with a few hanging clusters of waxy powder-blue berries."
+  },
+  "L27": {
+   "prompt": "the whole growing plant: Mondo grass (Ophiopogon japonicus): dense tuft of very thin, dark green, arching grass-like leaves; a few small bright blue berries half hidden inside. Field marks: very narrow dark arching blades in dense clumps; flowers hidden among the leaves."
+  },
+  "L28": {
+   "prompt": "the whole growing plant: Fragrant tea olive (Osmanthus fragrans): branch with stiff, glossy, finely toothed opposite leaves and clusters of tiny creamy-white four-lobed flowers at the leaf joints. Field marks: glossy opposite leaves; tiny intensely fragrant four-lobed flowers in the leaf axils."
+  },
+  "L29": {
+   "prompt": "the whole growing plant: Japanese pittosporum (Pittosporum tobira): whorls of thick, leathery, round-tipped leaves with rolled-under edges around a cluster of creamy white five-petalled star flowers. Field marks: spoon-shaped leathery leaves crowded at the shoot tips; fragrant white flowers."
+  },
+  "L30": {
+   "prompt": "the whole growing plant: Variegated Chinese privet (Ligustrum sinense ‘Variegatum’): slender branch with small oval opposite gray-green leaves with irregular creamy white edges, and small cones of white flowers. Field marks: small opposite leaves with irregular white edges; white flower clusters."
+  },
+  "L31": {
+   "prompt": "the whole tree with trunk and crown: Glossy privet (Ligustrum lucidum): large, shiny, pointed oval opposite leaves with big cone-shaped clusters of many blue-black berries. Field marks: large glossy opposite leaves; wide terminal flower panicles; clusters of blue-black fruits."
+  },
+  "L32": {
+   "prompt": "the whole growing plant: Rosemary (Salvia rosmarinus): upright woody stems with dense, narrow, needle-like leaves, dark green above and white beneath, and small pale blue two-lipped flowers. Field marks: narrow aromatic leaves with pale rolled-under edges; small pale blue two-lipped flowers."
+  },
+  "L33": {
+   "prompt": "the whole growing plant: Chinese snowball (Viburnum macrocephalum ‘Sterile’): very large, round, snowball-like heads of flat white five-petalled flowers; oval opposite leaves. Field marks: very large rounded heads of showy sterile white flowers; opposite leaves."
+  },
+  "L34": {
+   "prompt": "the whole tree with trunk and crown: Weeping willow (Salix babylonica): whole weeping willow by the water with long, thin yellow-green branches hanging like curtains to the ground. Field marks: long pendulous branches hanging in curtains; narrow finely toothed leaves."
+  },
+  "L35": {
+   "prompt": "the whole tree with trunk and crown: Japanese plum yew (Cephalotaxus harringtonia): branch with long, flat, dark, pointed needles in two V-shaped rows, and olive-shaped, plum-like green-brown seeds. Field marks: long flat needles in two ranks; olive-like fruit; shade-tolerant spreading shrub."
+  },
+  "L36": {
+   "prompt": "the whole growing plant: Emerald zoysiagrass (Zoysia ‘Emerald’): patch of very fine, dense, dark green, needle-like turf with a runner and rhizome shown, long hairs at the blade base and short slim seed spikes. Field marks: a fine-bladed hybrid zoysia: very fine stiff blades with long hairs near the base; dense turf spreading by stolons and rhizomes."
+  },
+  "L37": {
+   "prompt": "the whole growing plant: Hybrid bermudagrass (Cynodon dactylon × C. transvaalensis): patch of fine blue-green turf with thin runners and small seed heads of three or four short fingers. Field marks: fine-textured blades; stolons; sterile finger-like seed heads, so it is planted from sprigs or sod."
+  },
+  "L38": {
+   "prompt": "the whole growing plant: Boxwood group (Buxus spp.): depict littleleaf boxwood (Buxus microphylla) shown as a clipped dense green ball with a close twig of small, opposite, notched oval leaves."
+  },
+  "L39": {
+   "prompt": "the whole growing plant: Dwarf heavenly bamboo (Nandina domestica dwarf cultivars): compact dwarf clump of short upright canes with lacy, smooth-edged pointed leaflets in green, bronze and red; no berries. Field marks: compact cane-like stems; divided leaves with smooth-edged leaflets; often bronze new growth."
+  },
+  "L40": {
+   "prompt": "the whole growing plant: Catawba rhododendron (Rhododendron catawbiense): rounded trusses of lilac-purple bell flowers above whorls of large, oblong, smooth-edged leathery leaves. Field marks: broad leathery evergreen leaves; rounded terminal trusses of flowers."
+  },
+  "L41": {
+   "prompt": "the whole growing plant: Bayberry group (Morella spp.): depict southern bayberry (Morella caroliniensis): leathery, aromatic olive-green leaves widest above the middle and clusters of small, warty, silvery-gray wax-covered berries on the twig."
+  },
+  "W01": {
+   "prompt": "the whole tree with trunk and crown: Red alder (Alnus rubra): oval leaves with coarse blunt teeth whose edges are tightly rolled under, rusty veins beneath; small oval woody cones and long reddish catkins. Bark: smooth pale gray with white lichen patches. Field marks: ovate leaf, doubly toothed; alternate; small woody cone-like fruits; smooth gray bark."
+  },
+  "W02": {
+   "prompt": "the whole tree with trunk and crown: Bigtooth aspen (Populus grandidentata): broad oval golden leaves with few large, rounded, coarse teeth and flattened stalks; drooping catkin with tiny capsules and white fluff. Bark: smooth olive-gray with dark diamond marks. Field marks: ovate leaf, coarse teeth; alternate; capsules releasing cottony seed; pale smooth bark with dark scars; gold in autumn."
+  },
+  "W03": {
+   "prompt": "the whole tree with trunk and crown: Quaking aspen (Populus tremuloides): small, nearly round golden leaves with fine teeth, a short sharp tip and long flattened stalks; slender catkin with white fluff. Bark: smooth, creamy white-green with black eye-shaped scars. Field marks: nearly round leaf, finely toothed; alternate; capsules releasing cottony seed; pale smooth bark with dark scars; gold in autumn."
+  },
+  "W04": {
+   "prompt": "the whole tree with trunk and crown: Paper birch (Betula papyrifera): oval pointed double-toothed leaves with a rounded base, golden; slender hanging cylindrical catkins. Bark: chalk white, peeling in thin horizontal curls showing orange beneath, dark horizontal dashes. Field marks: ovate leaf, doubly toothed; alternate; catkins; white peeling bark; gold in autumn."
+  },
+  "W05": {
+   "prompt": "the whole tree with trunk and crown: Elm group (Ulmus spp.): depict slippery elm (Ulmus rubra): large, rough, sandpapery double-toothed leaves with lopsided bases; tight clusters of round, flat, papery, unfringed seeds. Bark: red-brown, coarse parallel ridges."
+  },
+  "W06": {
+   "prompt": "the whole tree with trunk and crown: Balsam fir (Abies balsamea): short, flat, blunt, shiny needles in two flat rows, two white bands beneath, leaving round smooth scars; upright purple-gray resinous barrel cones. Bark: smooth gray with raised resin blisters. Field marks: flat single needles in two ranks, pale bands beneath; medium upright cone; smooth bark with resin blisters."
+  },
+  "W07": {
+   "prompt": "the whole tree with trunk and crown: Douglas-fir (Pseudotsuga menziesii): soft flat green needles all round the twig, sharp-pointed reddish-brown buds; hanging oval cones with three-pronged bracts sticking out like mouse tails. Bark: thick, corky, deep red-brown furrows. Field marks: flat single needles all round the twig; medium hanging cone, bracts showing; furrowed bark."
+  },
+  "W08": {
+   "prompt": "the whole tree with trunk and crown: Western hemlock (Tsuga heterophylla): lacy flat sprays with short, blunt needles of clearly mixed lengths, white beneath; many tiny oval hanging cones at the tips. Bark: gray-brown, narrow scaly ridges. Field marks: flat single needles in two ranks, unequal lengths; small hanging cone, thin papery scales; scaly bark."
+  },
+  "W09": {
+   "prompt": "the whole tree with trunk and crown: Hickory group (Carya spp.): depict shagbark hickory (Carya ovata): golden leaves of five broad leaflets, the end three largest; round nut in a very thick four-part husk. Bark: long, loose, curling shaggy plates."
+  },
+  "W10": {
+   "prompt": "the whole tree with trunk and crown: Lodgepole pine (Pinus contorta): short, twisted, yellow-green needles in pairs; small, hard, lopsided, tightly closed prickly cones hugging the branch. Bark: thin, orange-gray, small loose scales. Field marks: needles in 2s, short, twisted; small stalkless cone, prickly, stays closed; scaly bark."
+  },
+  "W11": {
+   "prompt": "the whole tree with trunk and crown: Ponderosa pine (Pinus ponderosa): long yellow-green needles in bundles of three, in large tufts; big oval cone with outward-pointing sharp prickles. Bark: large, flat, cinnamon-orange jigsaw plates. Field marks: needles in 3s, long; large stalkless cone, prickly; orange-brown bark plates; cone prickles point outward."
+  },
+  "W12": {
+   "prompt": "the whole tree with trunk and crown: Red pine (Pinus resinosa): long, brittle, straight dark green needles in pairs; small, egg-shaped, smooth chestnut-brown cones with no prickles. Bark: reddish, flat, flaky plates. Field marks: needles in 2s, medium; small cone; bark in broad plates."
+  },
+  "W13": {
+   "prompt": "the whole tree with trunk and crown: Western redcedar (Thuja plicata): glossy, drooping, flat fern-like sprays of scale leaves with pale butterfly-shaped marks beneath; small, slim, upright bean-shaped cones with few scales. Bark: red-brown, long fibrous strips. Field marks: flat sprays of scale leaves; small upright cone; fibrous reddish bark; pale butterfly-shaped marks beneath the sprays."
+  },
+  "W14": {
+   "prompt": "the whole tree with trunk and crown: Red spruce (Picea rubens): shiny yellow-green, curved, four-sided sharp needles all round a hairy orange-brown twig; small, egg-shaped, hanging red-brown cones with stiff rounded scales. Bark: gray-brown, small round scales. Field marks: sharp four-sided needles on pegs; small hanging cone; scaly bark; yellow-green needles; hairy twigs; egg-shaped cone."
+  },
+  "W15": {
+   "prompt": "the whole tree with trunk and crown: Sitka spruce (Picea sitchensis): stiff, flat, very sharp blue-green needles sticking out all round the twig; hanging cones with thin, papery, wavy, toothed scales. Bark: thin gray-purple loose round scales. Field marks: sharp flattened needles on pegs; medium hanging cone, thin papery scales; scaly bark; thin notched cone scales."
+  },
+  "W16": {
+   "prompt": "the whole tree with trunk and crown: White spruce (Picea glauca): blue-green, four-sided, stiff needles crowded on the upper side of a smooth pale hairless twig; slim, cylindrical hanging cones with smooth, flexible, rounded scales. Bark: thin ash-gray scales. Field marks: sharp four-sided needles on pegs; small hanging cone; scaly bark; blue-green needles; hairless twigs; cigar-shaped cone."
+  },
+  "W17": {
+   "prompt": "the whole tree with trunk and crown: Sycamore group (Platanus spp.): depict California sycamore (Platanus racemosa): leaves with five deep, long, pointed lobes; a string of three to five bristly round fruit balls on one hanging stalk. Bark: patches of white, tan and gray."
+  },
+  "FT6": {
+   "prompt": "the whole tree with trunk and crown: Carolina ash (Fraxinus caroliniana): opposite leaves of five to seven stalked oval leaflets; hanging clusters of broad, flat, diamond-shaped winged seeds, some with three wings; swamp water behind. Field marks: opposite pinnate leaves; winged keys; small wetland tree."
+  },
+  "FT14": {
+   "prompt": "the whole tree with trunk and crown: Loblolly bay (Gordonia lasianthus): large white flower with five fringed, slightly cupped petals and a mass of golden stamens on a long red stalk; narrow, glossy, blunt-toothed leaves, one old leaf red. Field marks: showy white flowers with a boss of yellow stamens; glossy finely toothed evergreen leaves."
+  },
+  "FT21": {
+   "prompt": "the whole tree with trunk and crown: Red mulberry (Morus rubra): large, rough, dull, heart-shaped toothed leaves, one unlobed and one with three lobes; long, cylindrical dark red to purple berries. Field marks: rough leaves, lobed or unlobed; long blackberry-like fruit."
+  },
+  "FT22": {
+   "prompt": "the whole tree with trunk and crown: Sand pine (Pinus clausa): short, slender, dark green needles in pairs; tight clusters of small, closed, gray-brown egg-shaped cones; white sandy scrub ground behind. Field marks: short needles in pairs; small cones that often stay closed; tree of dry sand."
+  },
+  "FT24": {
+   "prompt": "the whole tree with trunk and crown: Shumard oak (Quercus shumardii): shiny leaves with seven to nine lobes, each ending in many bristle tips, deep rounded gaps; large, fat, egg-shaped acorn in a shallow, flat, saucer-like cap. Field marks: deeply cut leaf with pointed bristle-tipped lobes; large acorn in a shallow cup."
+  },
+  "FT28": {
+   "prompt": "the whole tree with trunk and crown: Southern redcedar (Juniperus virginiana var. silicicola): slender, drooping, thread-fine evergreen scale-leaved sprays with many tiny powder-blue berry-like cones; salt marsh behind. Field marks: fine evergreen sprays; small blue fleshy seed cones; southern coastal form of eastern redcedar."
+  },
+  "FT30": {
+   "prompt": "the whole tree with trunk and crown: Swamp tupelo (Nyssa biflora): whole tree standing in dark swamp water with a strongly swollen flared trunk base; branch with narrow, blunt, shiny untoothed leaves and pairs of small blue-black fruits. Field marks: swollen trunk base; narrow smooth-edged leaves; dark fruits; wetland tree."
+  },
+  "FT35": {
+   "prompt": "the whole tree with trunk and crown: Water hickory (Carya aquatica): leaves of nine to thirteen narrow, curved, sickle-shaped leaflets; flat, four-winged, wrinkled nuts in thin husks. Field marks: many narrow curved leaflets; flattened thin-husked nut; bottomland tree."
+  },
+  "FT37": {
+   "prompt": "the whole growing plant: Wax myrtle (Morella cerifera): branch of narrow, olive-green, wedge-shaped leaves with a few coarse teeth near the tip and yellow resin dots; tiny pale blue-gray waxy berries packed along the stem. Field marks: narrow evergreen leaves toothed toward the tip; aromatic when crushed; small waxy fruits on female plants."
+  },
+  "FS2": {
+   "prompt": "the whole tree with trunk and crown: Carolina cherry laurel (Prunus caroliniana): glossy, narrow oval pointed leaves with short dense spikes of tiny white flowers, and small shiny black oval fruits. Field marks: glossy evergreen leaves; narrow upright clusters of small white flowers; black fruits."
+  },
+  "FS4": {
+   "prompt": "the whole tree with trunk and crown: Florida maple (Acer floridanum): small opposite leaves with three to five blunt, rounded lobes and wavy edges, golden, whitish beneath; paired winged seeds. Field marks: small leaf with three to five blunt shallow lobes; opposite; paired keys."
+  },
+  "FS5": {
+   "prompt": "the whole tree with trunk and crown: Gum bumelia (Sideroxylon lanuginosum): thorny zigzag twig with clusters of small blunt oval leaves, tan and woolly beneath, tiny white flowers and single black oval berries. Field marks: small leaves clustered on short spurs, hairy beneath; thorny twigs."
+  },
+  "FS6": {
+   "prompt": "the whole tree with trunk and crown: Gumbo-limbo (Bursera simaruba): thick, shiny, coppery-red trunk with bark peeling in thin papery sheets over green; pinnate leaves of five to seven smooth pointed leaflets; small dark red three-angled fruits. Field marks: peeling copper-red papery bark over smooth green; pinnate leaves."
+  },
+  "FS7": {
+   "prompt": "the whole tree with trunk and crown: Pond apple (Annona glabra): shiny oval pointed leaves; one large, smooth, apple-like yellow-green fruit; one creamy flower with a red spot inside; mangrove water behind. Field marks: glossy pointed leaves; large smooth green-to-yellow fruit; wetland tree."
+  },
+  "FS8": {
+   "prompt": "the whole tree with trunk and crown: Redbay (Persea borbonia): smooth, shiny, narrow oval leaves with pale gray undersides; small dark blue round fruits on red-orange stalks. Field marks: aromatic leathery leaves, pale beneath; dark blue fruits."
+  },
+  "FS9": {
+   "prompt": "the whole tree with trunk and crown: Sea grape (Coccoloba uvifera): stout branch with large, almost circular, thick leathery green leaves with a bold red midrib and red side veins, and long hanging clusters of round green-to-purple grape-like fruits."
+  },
+  "NC1": {
+   "prompt": "the whole tree with trunk and crown: Kousa dogwood (Cornus kousa): branch with four creamy white sharply pointed bracts around a round green centre, and hanging pinkish-red bumpy raspberry-like fruits on long stalks; opposite leaves with curved veins. Field marks: four pointed bracts round the flower cluster; round raspberry-like fruit; veins curve to the leaf tip."
+  },
+  "NC5": {
+   "prompt": "the whole growing plant: Saffron crocus (Crocus sativus): crocus plant with corm, thin grassy leaves, a lilac six-petalled cup flower with purple veins and three long, drooping, thread-like crimson stigmas and yellow stamens. Field marks: lilac autumn flowers; three long red stigmas; grassy leaves; corm."
+  },
+  "NC9": {
+   "prompt": "the whole growing plant: False aralia ‘Castor’ (Plerandra elegantissima ‘Castor’): slim stalks ending in a circle of leathery dark bronze-green narrow leaflets with coarse blunt teeth; broader and fewer (about three) leaflets than the type. Field marks: narrow toothed dark leaflets radiating from the tip of a long stalk."
+  },
+  "NC15": {
+   "prompt": "the whole growing plant: Thorny olive (Elaeagnus pungens): thorny brown-speckled twig with wavy-edged oval leaves, green above and silvery with brown dots beneath; tiny hanging silvery-white bell flowers. Field marks: leathery leaves, silvery-scaly beneath; thorny shoots."
+  },
+  "NC19": {
+   "prompt": "the whole growing plant: Japanese euonymus (Euonymus japonicus): upright green stem with thick, very shiny, oval, bluntly toothed opposite leaves; round pink capsules opening to orange seeds. Field marks: thick glossy opposite evergreen leaves, finely toothed; stiff upright shrub; pink capsules split to show orange-coated seeds."
+  },
+  "NC23": {
+   "prompt": "the whole growing plant: Nerve plant (Fittonia albivenis): low creeping plant with small oval dark green leaves covered in a fine mosaic network of bright pink veins. Field marks: net of contrasting pale or pink veins over every leaf; low creeping plant."
+  },
+  "NC26": {
+   "prompt": "the whole growing plant: Hybrid fuchsia (Fuchsia × hybrida): hanging flowers with four swept-back bright pink sepals, a purple bell-shaped skirt of petals and long protruding pink stamens; opposite toothed leaves. Field marks: pendant flowers with flared sepals and contrasting inner petals; protruding stamens."
+  },
+  "NC29": {
+   "prompt": "the whole tree with trunk and crown: Norway maple (Acer platanoides): broad opposite golden leaves with five sharply pointed lobes, few long teeth, wider than long; paired keys with wings spread almost in a straight line. Field marks: five to seven lobes with a few long points; opposite; keys spread nearly flat; milky sap in the leaf stalk."
+  },
+  "NC46": {
+   "prompt": "the whole growing plant: Japanese boxwood (Buxus microphylla var. japonica): dense twig with small, opposite, light green, rounded leaves, clearly widest above the middle, with a notched tip. Field marks: small opposite leaves, widest above the middle and often notched; tightly packed evergreen shoots."
+  },
+  "NC47": {
+   "prompt": "the whole growing plant: Common boxwood (Buxus sempervirens): dense twig with small, opposite, dark green, oval leaves widest at or below the middle, longer than Japanese boxwood; tiny creamy-yellow flower clusters. Field marks: small opposite leathery leaves with rounded ends, about twice as long as broad; dense billowing evergreen shrub."
+  },
+  "NC68": {
+   "prompt": "the whole growing plant: Tahitian bridal veil (Gibasis pellucida): tangle of very thin purplish trailing stems with tiny pointed olive-green leaves and many tiny white three-petalled flowers. Field marks: fine trailing stems; small pointed leaves; sprays of tiny three-petalled white flowers."
+  },
+  "NC72": {
+   "prompt": "the whole growing plant: Purple velvet plant (Gynura aurantiaca): stems and jagged-toothed pointed leaves covered in vivid velvety purple hairs, with dark green showing beneath. Field marks: pointed coarsely toothed leaves covered in dense purple hairs."
+  },
+  "NC83": {
+   "prompt": "the whole tree with trunk and crown: Bradford pear (Pyrus calleryana ‘Bradford’): branch with dense rounded clusters of white five-petalled flowers with dark maroon anthers, and shiny broad oval finely scalloped leaves. Field marks: clusters of white spring flowers before the glossy leaves."
+  },
+  "NC99": {
+   "prompt": "the whole growing plant: Two-row stonecrop (Phedimus spurius): creeping red stems with small, fleshy, fan-shaped opposite leaves with scalloped tips and flat clusters of star-shaped pink flowers. Field marks: creeping stems; opposite fleshy leaves toothed near the tip; starry flower clusters."
+  },
+  "NC103": {
+   "prompt": "the whole tree with trunk and crown: Japanese yew (Taxus cuspidata): twig with flat dark green needles standing up in a V shape in irregular ranks, yellow-green beneath, with red cup-like fruits. Field marks: flat needles ending in an abrupt point, raised in a V along the twig; red fleshy cups on female plants."
+  },
+  "NC110": {
+   "prompt": "the whole tree with trunk and crown: Japanese zelkova (Zelkova serrata): alternate leaves with a pointed tip and single, large, curved, evenly spaced teeth, one per vein; stem bark gray with orange-brown flaking patches. Field marks: elm-like leaf with single coarse teeth; bark flaking to show orange patches."
+  },
+  "NC112": {
+   "prompt": "the whole growing plant: Evergreen candytuft (Iberis sempervirens): low woody stems with narrow, dark, blunt leaves and flat round clusters of white flowers whose outer petals are larger than the inner ones. Field marks: low woody evergreen mound; narrow dark leaves; flat heads of white four-petalled flowers."
+  },
+  "NC113": {
+   "prompt": "the whole tree with trunk and crown: Foster holly (Ilex × attenuata ‘Fosteri’): upright twig with narrow, small, glossy dark leaves with one to four small spines per side, and many bright red berries. Field marks: narrow evergreen leaves with a few small spines; red winter berries."
+  },
+  "NC116": {
+   "prompt": "the whole tree with trunk and crown: Nellie R. Stevens holly (Ilex ‘Nellie R. Stevens’): twig with broad, dark, very glossy, puffed leaves with two or three large spines on each side, and large orange-red berries. Field marks: broad glossy puckered leaves with a few conspicuous spines on each edge; dense pyramid; red berries."
+  },
+  "NC122": {
+   "prompt": "the whole growing plant: Spanish iris (Iris xiphium): blue iris with narrow upright standards and slim rounded falls with a small yellow-orange patch and no beard; bulb and few thin leaves. Field marks: three upright standards and three falls; narrow leaves; bulb."
+  },
+  "NC128": {
+   "prompt": "the whole growing plant: Japanese privet (Ligustrum japonicum): thick, glossy, rounded oval pointed opposite leaves with pale edges; upright cone of small white four-petalled flowers. Field marks: thick glossy opposite leaves; terminal clusters of small white flowers."
+  },
+  "NC129": {
+   "prompt": "the whole growing plant: Sea lavender group (Limonium spp.): depict Limonium perezii: broad flat branched clusters of papery purple calyces with tiny white flowers; large rounded basal leaf."
+  },
+  "NB5": {
+   "prompt": "the whole growing plant: Sweet olive group (Osmanthus spp.): depict Osmanthus heterophyllus: opposite, glossy, holly-like spiny leaves with small clusters of tiny white four-lobed flowers at the leaf bases."
+  },
+  "NB10": {
+   "prompt": "the whole growing plant: Chinese fountain grass (Cenchrus alopecuroides): dense clump of golden-green arching blades with short, fat, upright buff bottlebrush seed heads. Field marks: fountain of fine leaves; short dense buff bottlebrush seed heads held upright; yellow in autumn."
+  },
+  "NB22": {
+   "prompt": "the whole growing plant: Zabel cherry laurel (Prunus laurocerasus ‘Zabeliana’): spreading horizontal branch with long, very narrow, glossy willow-like leaves and slim upright spikes of small white flowers. Field marks: low spreading laurel; narrow glossy leaves; upright white flower racemes."
+  },
+  "GD4": {
+   "prompt": "the whole growing plant: Perennial baby's breath (Gypsophila paniculata): dense hazy cloud of very many tiny DOUBLE white pompom flowers on wiry repeatedly forking stems; far smaller and denser flowers than annual baby's breath. Field marks: cloud of tiny white flowers on wiry branching stems."
+  },
+  "GD5": {
+   "prompt": "the whole growing plant: Bells of Ireland (Moluccella laevis): tall spire crowded with bright green, veined, shell-shaped cups, each with a tiny white flower deep inside; a few small scalloped leaves. Field marks: green shell-like calyces whorled up the stem; tiny white flower inside each."
+  },
+  "GD6": {
+   "prompt": "the whole growing plant: Round-leaved thoroughwax (Bupleurum rotundifolium): rounded blue-green leaves completely encircling the stem so the stem passes through them; star-like yellow-green leafy bracts round tiny yellow flowers. Field marks: round leaves that the stem seems to pierce; small greenish-yellow umbels."
+  },
+  "GD7": {
+   "prompt": "the whole growing plant: Billy buttons (Craspedia spp.): three perfectly round bright yellow button-like balls on straight bare gray-green stems; no petals or leaves. Field marks: perfect golden sphere on a bare stem."
+  },
+  "GD15": {
+   "prompt": "the whole growing plant: Tall delphinium (Delphinium elatum): tall thick spire of blue flowers with a white central 'bee' and a spur behind each; palm-shaped deeply cut leaves. Field marks: deeply divided leaves."
+  },
+  "GD16": {
+   "prompt": "the whole growing plant: Green Trick dianthus (Dianthus barbatus ‘Green Trick’): round fuzzy bright green moss-like ball made of fine hair-like bracts, with no petals; narrow paired leaves. Field marks: green mossy ball with no visible petals."
+  },
+  "GD18": {
+   "prompt": "the whole tree with trunk and crown: Eucalyptus group (Eucalyptus spp.): depict silver-dollar style florist eucalyptus (Eucalyptus cinerea): stem with round silvery-blue stalkless leaves in opposite pairs."
+  },
+  "GD22": {
+   "prompt": "the whole growing plant: Tree asparagus fern (Asparagus virgatus): airy upright plume of very fine, soft, thread-like green needles on slender branching stems; no flowers. Field marks: upright stem with branching sprays of fine needle-like cladodes."
+  },
+  "GD26": {
+   "prompt": "the whole growing plant: Hydrangea group (Hydrangea spp.): depict a lacecap hydrangea: flat head with a ring of large pink four-sepalled florets round many tiny pink bead-like fertile flowers; toothed opposite leaves."
+  },
+  "GD27": {
+   "prompt": "the whole growing plant: Hypericum berry (Hypericum spp.): branched stem with clusters of smooth glossy red oval berries, each sitting on five small green sepals; oval opposite leaves. Field marks: clusters of glossy berry-like fruits; opposite leaves."
+  },
+  "GD28": {
+   "prompt": "the whole growing plant: Safari Sunset leucadendron (Leucadendron ‘Safari Sunset’): long stem topped by a tulip-like cup of pointed wine-red leathery bracts with a greenish-yellow centre; narrow leaves flushed red. Field marks: red-flushed bracts round a central cone; narrow leathery leaves."
+  },
+  "GD31": {
+   "prompt": "the whole growing plant: Broadleaf sea lavender (Limonium platyphyllum): wide, open, wiry branched spray misted with very tiny lavender flowers; no papery wings on the stem. Field marks: fine haze of tiny lavender flowers; broad basal leaves."
+  },
+  "GD38": {
+   "prompt": "the whole growing plant: Spray rose (Rosa Floribunda Group (spray forms)): one branching stem carrying five or six small pink roses at different stages; leaves of five toothed leaflets; a few prickles. Field marks: several small roses on one branched stem; toothed compound leaves."
+  },
+  "GD39": {
+   "prompt": "the whole growing plant: Israeli ruscus (Ruscus hypoglossum): thick upright green stem with large, glossy, broad oval pointed leaf-like blades with parallel veins, one tiny greenish flower in the middle of a few blades. Field marks: flat leaf-like shoots; tiny flower in the middle of each."
+  },
+  "GD40": {
+   "prompt": "the whole growing plant: Italian ruscus (Ruscus aculeatus): long gracefully arching spray with many small, narrow, glossy, sharply pointed bright green leaf-like blades; no flowers. Field marks: long arching stems; small glossy pointed leaf-like shoots, no flowers on them; the florist product is usually Danae racemosa, listed as Ruscus aculeatus."
+  },
+  "GD41": {
+   "prompt": "the whole growing plant: Safflower (Carthamus spp.): orange-yellow shaggy thistle tuft bursting from a rounded green head of spiny leafy bracts; oval spiny-edged leaves. Field marks: orange thistle tuft; overlapping spiny bracts."
+  },
+  "GD47": {
+   "prompt": "the whole growing plant: Sea holly (Eryngium): branched steel-blue stems with several egg-shaped thistle-like blue cones, each sitting on a star-shaped ruff of stiff, narrow, spiny silver-blue bracts."
+  },
+  "GD49": {
+   "prompt": "the whole growing plant: Spike speedwell (Veronica spicata): several slim tapering violet-blue spikes of tiny flowers with long stamens, opening from the bottom; narrow toothed opposite leaves. Field marks: slender tapering spike of tiny packed flowers."
+  },
+  "FN2": {
+   "prompt": "the whole growing plant: Copperleaf (Acalypha wilkesiana): large, oval, pointed, toothed leaves mottled coppery red, pink, bronze and green; thin, hanging, catkin-like red flower tassels. Field marks: broad toothed leaves patched with copper, pink and green; slender hanging flower tassels."
+  },
+  "FN3": {
+   "prompt": "the whole growing plant: Pineapple guava (Acca sellowiana): flower with thick, cupped petals, white outside and rosy inside, and a big tuft of long crimson stamens; gray-green opposite leaves, white felted beneath; one oblong green fruit. Field marks: flowers with a brush of conspicuous red stamens; opposite leaves, silvery beneath."
+  },
+  "FN6": {
+   "prompt": "the whole growing plant: Golden trumpet (Allamanda cathartica): large, golden-yellow, five-lobed trumpet flowers with wide rounded lobes; glossy pointed leaves in whorls of three or four on a vine. Field marks: large yellow trumpets; glossy narrow leaves in whorls; milky sap."
+  },
+  "FN10": {
+   "prompt": "the whole growing plant: Bismarck palm (Bismarckia nobilis): whole palm with one stout gray trunk and a full round crown of enormous stiff silver-blue fan-shaped leaves, each split about a third of the way into pointed segments."
+  },
+  "FN11": {
+   "prompt": "the whole growing plant: Bougainvillea: arching thorny woody stem with alternate oval pointed green leaves and clusters of three thin papery magenta bracts, each cluster surrounding three small slender cream tubular flowers."
+  },
+  "FN12": {
+   "prompt": "the whole growing plant: Snowbush (Breynia disticha): red zigzag stems with small round alternate leaves mottled white, pink, red and green. Field marks: slender zigzag stems; small leaves often marbled cream and pink."
+  },
+  "FN17": {
+   "prompt": "the whole growing plant: European fan palm (Chamaerops humilis): several short trunks in one clump, each with a head of small, stiff, gray-green fan leaves; leaf stalks lined with long, straight, needle-like yellow spines. Field marks: cluster of stems; stiff fan leaves; needle-like spines on the leaf stalks."
+  },
+  "FN18": {
+   "prompt": "the whole growing plant: Cocoplum (Chrysobalanus icaco): stiff, round, glossy leaves all held upright on the twig, with smooth, plum-sized purple-red fruits. Field marks: rounded leathery leaves; plum-like fruit, purple or white by form (purple shown)."
+  },
+  "FN19": {
+   "prompt": "the whole tree with trunk and crown: Satinleaf (Chrysophyllum oliviforme): oval pointed leaves, shiny dark green above, turned to show silky, shimmering copper-gold undersides; small dark purple oval fruit. Field marks: glossy leaf with a silky copper-coloured underside."
+  },
+  "FM2": {
+   "prompt": "the whole tree with trunk and crown: Silver buttonwood (Conocarpus erectus var. sericeus): branch with silky, silver-gray lance-shaped alternate leaves and small, round, reddish-brown button-like cone heads. Field marks: silky silver leaves; small button-like fruit heads."
+  },
+  "FM4": {
+   "prompt": "the whole growing plant: Mexican heather (Cuphea hyssopifolia): low twiggy mound with tiny, narrow, glossy opposite leaves in flat rows and many tiny six-petalled lavender-purple flowers. Field marks: tiny six-petalled purple flowers in the leaf axils; narrow opposite leaves on a finely branched mound."
+  },
+  "FM6": {
+   "prompt": "the whole growing plant: Cycas group (Cycas spp.): depict queen sago (Cycas circinalis / rumphii): whole plant with a rough dark trunk and a wide crown of long, glossy, arching feather leaves with soft flat narrow leaflets."
+  },
+  "FM8": {
+   "prompt": "the whole growing plant: Japanese holly fern (Cyrtomium falcatum): clump of arching fronds with large, thick, shiny, dark green, holly-like curved pointed leaflets, one frond showing scattered round brown spore dots beneath. Field marks: glossy leathery sickle-shaped leaflets lining each frond."
+  },
+  "FM10": {
+   "prompt": "the whole tree with trunk and crown: Loquat (Eriobotrya japonica): large, long, stiff, dark, deeply ribbed, toothed leaves, rusty-woolly beneath; clusters of pear-shaped yellow-orange fruits. Field marks: large deeply veined toothed leaves, fuzzy beneath; clusters of yellow fruits."
+  },
+  "FM15": {
+   "prompt": "the whole growing plant: Carolina jessamine (Gelsemium sempervirens): slender reddish vine with small, shiny, pointed opposite leaves and fragrant bright yellow funnel flowers with five rounded lobes. Field marks: yellow funnel-shaped flowers along slender twining stems; opposite lance leaves."
+  },
+  "FP3": {
+   "prompt": "the whole growing plant: Chinese hibiscus (Hibiscus rosa-sinensis): one large scarlet flower with five overlapping wavy petals and a very long projecting column with red-yellow stamens; glossy toothed leaves. Field marks: broad flower with a long projecting staminal column; glossy toothed leaves."
+  },
+  "FP7": {
+   "prompt": "the whole tree with trunk and crown: East Palatka holly (Ilex × attenuata ‘East Palatka’): narrow, dull, dark green oval leaves with smooth edges and one small tip spine; many clusters of bright red berries. Field marks: dull dark leaves with mostly smooth edges and a single tip spine; red berries."
+  },
+  "FP8": {
+   "prompt": "the whole growing plant: Yellow anise (Illicium parviflorum): upright shrub branch with stiff, light olive-green, blunt oval leaves held at an upward angle, and tiny, round, nodding yellow-green flowers. Field marks: olive-green aromatic evergreen leaves held upright; small yellow-green flowers."
+  },
+  "FP9": {
+   "prompt": "the whole growing plant: Florida anise (Illicium floridanum): dark maroon-red star-like flowers with 20 to 30 narrow, strap-like petals; long, smooth, pointed whorled leaves; one star-shaped green fruit. Field marks: dark red flowers with many narrow strap-like segments; aromatic evergreen leaves."
+  },
+  "FP10": {
+   "prompt": "the whole tree with trunk and crown: Hollywood juniper (Juniperus chinensis ‘Torulosa’): whole shrub with dramatically twisting, windswept, flame-like upright branches of rich green scale foliage. Field marks: irregular twisting upright branches; rich green scale foliage; sculptural habit."
+  },
+  "FP12": {
+   "prompt": "the whole tree with trunk and crown: Parson's juniper (Juniperus davurica ‘Parsonii’): wide, low, spreading shrub with thick, stiff, horizontal branches and gray-blue-green tufted foliage. Field marks: low spreading shoots; blue-green foliage mixing juvenile needles and adult scales."
+  },
+  "FQ4": {
+   "prompt": "the whole tree with trunk and crown: Mango (Mangifera indica): branch with long, narrow, leathery leaves, some new leaves coppery red; large mangoes flushed green, red and yellow hanging on long stalks. Field marks: long leathery leaves, reddish when they flush; branched flower clusters; large hanging drupes."
+  },
+  "FQ5": {
+   "prompt": "the whole tree with trunk and crown: Weeping bottlebrush (Melaleuca viminalis): drooping branches with scarlet, cylindrical, bottlebrush-like flower spikes tipped with new leaves; narrow gray-green leaves; small woody button capsules on the old stem. Field marks: cylindrical brushes of long red stamens; drooping branches; narrow leaves."
+  },
+  "FQ6": {
+   "prompt": "the whole growing plant: Pink muhly grass (Muhlenbergia capillaris): clump of fine wiry green blades under a large misty cloud of rosy-pink, hair-fine flower plumes. Field marks: airy pink clouds of flower panicles above a mound of thin blades."
+  },
+  "FR1": {
+   "prompt": "the whole growing plant: Firepower nandina (Nandina domestica ‘Firepower’): low, dense, round mound with broad, slightly cupped, pointed leaflets in blazing red with lime-green; no flowers or berries. Field marks: compact nandina with broad cupped leaflets; foliage turning brilliant red in cool weather (shown in winter colour); rarely flowers or fruits."
+  },
+  "FR2": {
+   "prompt": "the whole growing plant: Oleander (Nerium oleander): stems with long, narrow, stiff gray-green leaves in whorls of three and clusters of pink five-petalled flowers with fringed throats. Field marks: narrow leathery leaves, often in whorls of three; clusters of funnel-shaped flowers."
+  },
+  "FR3": {
+   "prompt": "the whole growing plant: Bahiagrass (Paspalum notatum): grass clump with thick, short, woody runners, coarse blades and tall stems each topped by a V-shaped, two-branched seed head with two rows of round seeds. Field marks: seed head usually split into two branches like a V; coarse blades."
+  },
+  "FR8": {
+   "prompt": "the whole growing plant: Canary Island date palm (Phoenix canariensis): whole palm with one massive trunk with diamond-patterned leaf scars, a pineapple-like bulge at the top and a huge dense crown of over a hundred arching feather leaves; hanging orange fruit. Field marks: thick trunk patterned with leaf scars."
+  },
+  "FR12": {
+   "prompt": "the whole growing plant: Cape plumbago (Plumbago auriculata): loose rounded clusters of sky-blue flat five-petalled flowers with long thin tubes; small light-green spoon-shaped leaves. Field marks: pale blue five-lobed flowers in loose terminal clusters; sprawling stems."
+  },
+  "FR13": {
+   "prompt": "the whole tree with trunk and crown: Frangipani (Plumeria rubra): thick, blunt, gray, forked branch with large pointed leaves at the tip and a cluster of waxy pink five-petalled pinwheel flowers with golden-yellow throats. Field marks: thick blunt branches; pinwheel-like flowers with a yellow throat; leaves at the branch tips."
+  },
+  "FR20": {
+   "prompt": "the whole growing plant: Cabbage palm (Sabal palmetto): whole palm with one straight gray trunk with criss-cross old leaf bases near the top and a round crown of green fan leaves, each strongly folded and arched downward along a curved midrib, with threads hanging from the segments. Field marks: fan leaf bent along a pronounced curved midrib; smooth leaf stalks."
+  },
+  "FR21": {
+   "prompt": "the whole growing plant: Saw palmetto (Serenoa repens): low clump with creeping, shaggy, horizontal trunks and stiff, flat, round, yellow-green fan leaves; leaf stalks edged with tiny sharp saw teeth; pine flatwoods setting. Field marks: low creeping trunks; fan leaves; fine saw teeth along the leaf stalks."
+  },
+  "FR23": {
+   "prompt": "the whole growing plant: Bridal wreath spirea (Spiraea cantoniensis): long arching branches lined with small rounded clusters of white flowers; narrow blue-green toothed leaves. Field marks: clusters of white flowers lining arching woody stems."
+  },
+  "FR24": {
+   "prompt": "the whole growing plant: St. Augustinegrass (Stenotaphrum secundatum): thick, flattened, reddish-green runner rooting at the nodes with broad, flat, blunt, boat-tipped blades and one thick, flat, spike-like seed head. Field marks: broad flat blades with blunt rounded tips; thick flattened runners."
+  },
+  "FR25": {
+   "prompt": "the whole tree with trunk and crown: West Indian mahogany (Swietenia mahagoni): leaves of six to eight shiny, lopsided, sickle-pointed leaflets; large, brown, egg-shaped woody capsule standing upright, one split into five parts with flat winged seeds. Field marks: pinnate leaves of lopsided leaflets; upright woody capsules that split to release winged seeds."
+  },
+  "FR26": {
+   "prompt": "the whole growing plant: Queen palm (Syagrus romanzoffiana): whole palm with one tall, smooth, gray, ringed trunk and a crown of long, dark, plume-like, droopy feather leaves; big hanging cluster of bright orange date-like fruit. Field marks: smooth ringed gray trunk; arching plume-like fronds with leaflets held in several planes; large hanging clusters of orange fruits."
+  },
+  "FR29": {
+   "prompt": "the whole growing plant: Princess flower (Pleroma urvilleanum): large, flat, royal purple five-petalled flowers with curled, spider-like purple stamens; velvety oval leaves with three to five strong lengthwise veins; red-pink buds. Field marks: large purple flowers with purple stamens; velvety leaves with prominent lengthwise veins."
+  },
+  "FR30": {
+   "prompt": "the whole growing plant: Asian jasmine (Trachelospermum asiaticum): low mat of wiry stems with small, dark, shiny, pointed oval opposite leaves with whitish vein markings; no flowers. Field marks: small opposite evergreen leaves with paler veins, on wiry trailing stems; dense groundcover."
+  },
+  "FR32": {
+   "prompt": "the whole growing plant: Dwarf Fakahatchee grass (Tripsacum floridanum): arching clump of narrow, shiny green blades with tall stems ending in one or two slender finger-like spikes with orange stamens and purple stigmas. Field marks: arching clump of blades; upright jointed flower spikes."
+  },
+  "FR33": {
+   "prompt": "the whole growing plant: Society garlic (Tulbaghia violacea): clump of narrow gray-green strap leaves with tall bare stalks holding clusters of lilac-pink six-pointed star tubes. Field marks: umbels of lavender stars on leafless stalks; narrow garlic-scented leaves."
+  },
+  "FR34": {
+   "prompt": "the whole tree with trunk and crown: Drake elm (Ulmus parvifolia ‘Drake’): graceful branch with small, thick, dark green, single-toothed leaves, small oval flat papery seeds, and a trunk section with mottled gray, green, orange jigsaw-like bark. Field marks: small serrated leaves; mottled exfoliating bark."
+  },
+  "FR36": {
+   "prompt": "the whole growing plant: Sweet viburnum (Viburnum odoratissimum): large, thick, bright green, very glossy opposite leaves with cone-shaped clusters of tiny white fragrant flowers. Field marks: large glossy opposite leaves; clusters of small fragrant white five-lobed flowers at the shoot tips."
+  },
+  "FR37": {
+   "prompt": "the whole growing plant: Sandankwa viburnum (Viburnum suspensum): dense shrub branch with rough, dark, oval, toothed opposite leaves with sunken veins, warty brown twigs and small drooping clusters of pinkish-white tubular flowers. Field marks: opposite coarse-textured leaves with toothed margins and impressed veins."
+  },
+  "FR38": {
+   "prompt": "the whole growing plant: Greater periwinkle (Vinca major): trailing vine with broad, glossy, heart-based opposite leaves with fine hairy edges, and large blue-violet pinwheel flowers with five blunt lobes; leaves clearly larger than common periwinkle. Field marks: broad opposite leaves on trailing stems; blue pinwheel flowers."
+  },
+  "FR40": {
+   "prompt": "the whole growing plant: Mexican fan palm (Washingtonia robusta): whole, extremely tall, very slender palm with a flared reddish base and a small crown of glossy green fan leaves, with a short skirt of dead brown leaves below; beach setting. Field marks: very tall slender trunk ringed with leaf scars; hooked teeth on the leaf stalks."
+  },
+  "FR41": {
+   "prompt": "the whole growing plant: Coontie (Zamia pumila): low clump with no visible trunk, stiff, dark, glossy feather leaves with narrow blunt leaflets, and one upright, velvety, rusty-red-brown cone at ground level. Field marks: stiff pinnate leaves, the leaflets with parallel veins and no midrib; upright rusty-brown cones."
+  },
+  "FR42": {
+   "prompt": "the whole growing plant: Zoysiagrass group (Zoysia spp.): depict Zoysia japonica: dense stiff green turf with runners and rhizomes, medium-width pointed blades, long hairs at the collar and short, narrow, brownish single-spike seed heads."
+  },
+  "UN2": {
+   "prompt": "the whole tree with trunk and crown: White fir (Abies concolor): branch with long, flat, pale silvery blue-green needles curving upward and well spaced; upright, barrel-shaped, olive-green to purple cones standing on top of the branch. Field marks: long flat pale needles curving upward; upright cones."
+  },
+  "UV20": {
+   "prompt": "the whole growing plant: Spreading cotoneaster (Cotoneaster divaricatus): arching branch with flat herringbone sprays of small shiny pointed oval leaves turning red, and many small egg-shaped red berries. Field marks: arching sprays; small glossy leaves; bright red fruits; deciduous."
+  },
+  "UV30": {
+   "prompt": "the whole tree with trunk and crown: European beech (Fagus sylvatica): alternate oval leaves with wavy, almost toothless edges and silky fringes, copper-gold; long slender pointed buds; bristly four-part nut husk. Field marks: wavy-edged leaf; long slender pointed buds; smooth gray bark."
+  },
+  "UV78": {
+   "prompt": "the whole tree with trunk and crown: Scots pine (Pinus sylvestris): twisted, short, stiff blue-green needles in pairs, small dull pointed hanging cones, and a stem section with papery bright orange bark. Field marks: short twisted blue-green needles in pairs; orange flaking bark on the upper trunk."
+  },
+  "UV96": {
+   "prompt": "the whole tree with trunk and crown: European mountain ash (Sorbus aucuparia): feathery leaf of about thirteen sharply toothed leaflets and heavy flat-topped clusters of small bright orange-red berries. Field marks: pinnate leaves with toothed leaflets; clusters of orange-red pomes."
+  },
+  "GX10": {
+   "prompt": "the whole tree with trunk and crown: Yellow birch (Betula alleghaniensis): oval double-toothed golden leaves with many straight veins; fat, upright, egg-shaped catkins. Bark: shiny yellow-bronze, peeling in thin, tight, ribbon-like curls. Field marks: ovate leaf, doubly toothed; alternate; catkins; bronze bark in thin curls; gold in autumn."
+  },
+  "GX16": {
+   "prompt": "the whole tree with trunk and crown: Hackberry (Celtis occidentalis): oval, lopsided, sharply toothed leaves with long tips and three main veins from the base; single dark purple pea-sized berries on long stalks. Bark: gray with prominent corky warts and ridges. Field marks: ovate leaf, finely toothed, three veins from the base; alternate; purple berry-like fruit; corky warts and ridges."
+  },
+  "GX20": {
+   "prompt": "the whole tree with trunk and crown: Larch group (Larix spp.): depict tamarack (Larix laricina): soft golden needles in round tufts on stubby spurs along a knobbly twig; tiny round upright rose-brown cones with few scales. Bark: thin red-brown scales."
+  },
+  "OR1": {
+   "prompt": "the whole tree with trunk and crown: Bigleaf maple (Acer macrophyllum): very large opposite golden leaves, each with five deep narrow lobes with few blunt teeth; hanging clusters of bristly-bodied paired winged seeds. Field marks: five deep palmate lobes; opposite; paired winged keys, at a narrow angle; furrowed bark; gold in autumn."
+  },
+  "OR2": {
+   "prompt": "the whole tree with trunk and crown: Black cottonwood (Populus trichocarpa): long triangular-oval leaves, dark shiny green above and silvery-white with rusty stains beneath; hanging strings of round capsules splitting in three with white cotton. Field marks: ovate leaf, rounded teeth, pale beneath; alternate; capsules releasing cottony seed; furrowed bark; gold in autumn."
+  },
+  "OR4": {
+   "prompt": "the whole growing plant: Bracken fern (Pteridium aquilinum): large, single, broad triangular fronds divided three times, each on one tall, stiff, upright tan stalk; curled fiddlehead. Field marks: fern; triangular divided frond."
+  },
+  "OR5": {
+   "prompt": "the whole tree with trunk and crown: California black oak (Quercus kelloggii): large golden leaves with six or seven deep, bristle-tipped lobes; large oblong acorns in deep, bowl-shaped, thin-scaled caps. Field marks: deep bristle-tipped lobes; alternate; acorn, cup covers half; dark blocky bark; gold in autumn."
+  },
+  "OR6": {
+   "prompt": "the whole growing plant: California hazelnut (Corylus cornuta var. californica): soft, rounded, heart-based, double-toothed fuzzy leaves; pairs of nuts in bristly green husks drawn out into a tube-like beak. Field marks: nearly round leaf, doubly toothed; alternate; nut in a beaked bristly husk; smooth gray bark."
+  },
+  "OR7": {
+   "prompt": "the whole tree with trunk and crown: Canyon live oak (Quercus chrysolepis): thick, leathery leaves, some smooth-edged and some holly-like with spines on the same twig, golden-powdery beneath; large acorn with a thick, gold-fuzzy, turban-like cap. Field marks: elliptic leaf, spiny margin, golden fuzz beneath young leaves; alternate; acorn, cup covers a quarter, golden cup; pale gray scaly bark."
+  },
+  "OR8": {
+   "prompt": "the whole tree with trunk and crown: Cascara (Frangula purshiana): oval glossy leaves with ten to fifteen very straight, parallel, sunken side veins; small round berries, red to purple-black; tiny bare brown fuzzy bud. Field marks: elliptic leaf, finely toothed, straight parallel veins; alternate; black berry-like fruit; smooth gray bark."
+  },
+  "OR9": {
+   "prompt": "the whole growing plant: Ceanothus group (Ceanothus spp.): depict blueblossom (Ceanothus thyrsiflorus): dense, fluffy, plume-like clusters of tiny blue flowers; small glossy leaves with three strong veins from the base."
+  },
+  "OR11": {
+   "prompt": "the whole growing plant: Dwarf Oregon grape (Berberis nervosa): long leaves of eleven to nineteen dull, spiny, holly-like leaflets with several veins from each base; upright yellow flower spikes and hanging clusters of dusty blue berries. Field marks: pinnate leaf, about 13 leaflets; alternate; blue berry-like fruit in hanging rows."
+  },
+  "OR12": {
+   "prompt": "the whole growing plant: Elderberry group (Sambucus spp.): depict blue elderberry (Sambucus cerulea): opposite leaves of seven sharply toothed leaflets; flat-topped, wide clusters of powder-blue berries and one creamy flat flower head."
+  },
+  "OR13": {
+   "prompt": "the whole tree with trunk and crown: Engelmann spruce (Picea engelmannii): slender, flexible, blue-green needles all round a finely hairy twig; small hanging tan cones with thin, papery, wavy, ragged-edged scales. Field marks: sharp four-sided needles on pegs; small hanging cone, thin papery scales; scaly bark; thin flexible cone scales."
+  },
+  "OR15": {
+   "prompt": "the whole growing plant: Cutleaf blackberry (Rubus laciniatus): arching thorny cane with leaves of five leaflets, each deeply cut and jagged like parsley; pink-white flowers with three-notched petals; red and black berries. Field marks: arching canes; five deeply cut leaflets; alternate; black blackberry-like fruit."
+  },
+  "OR16": {
+   "prompt": "the whole growing plant: Evergreen huckleberry (Vaccinium ovatum): branch with small, shiny, thick, finely toothed oval leaves in flat rows, bronze-red new tips, pinkish bell flowers and shiny black berries. Field marks: ovate leaf, finely toothed; alternate; black berry-like fruit."
+  },
+  "OR17": {
+   "prompt": "the whole tree with trunk and crown: Giant sequoia (Sequoiadendron giganteum): rope-like blue-green branchlets covered in short, pointed, overlapping awl-like scales; egg-shaped woody cones with diamond-shaped wrinkled scales; massive cinnamon-red fluted trunk of a giant tree behind. Field marks: awl-shaped leaves clasping the twig; medium cone; fibrous reddish bark."
+  },
+  "OR18": {
+   "prompt": "the whole tree with trunk and crown: Golden chinkapin (Chrysolepis chrysophylla): leathery, narrow, pointed, untoothed leaves, dark green above and bright golden beneath; clusters of very spiny golden-brown burs; creamy upright flower spikes. Field marks: lance-shaped leaf, smooth margin, golden beneath; alternate; spiny bur; furrowed bark."
+  },
+  "OR19": {
+   "prompt": "the whole tree with trunk and crown: Hawthorn group (Crataegus spp.): depict black hawthorn (Crataegus douglasii): twig with stout, straight thorns, leaves widest above the middle with toothed, slightly lobed tips, small white flowers and clusters of shiny purple-black small apples."
+  },
+  "OR20": {
+   "prompt": "the whole growing plant: Himalayan blackberry (Rubus armeniacus): thick, ridged, red-tinged canes with big hooked thorns; leaves of five large oval toothed leaflets, white beneath; pale pink flowers and big clusters of glossy black berries. Field marks: arching canes; leaflets radiating from one point; alternate; black blackberry-like fruit."
+  },
+  "OR21": {
+   "prompt": "the whole tree with trunk and crown: Incense cedar (Calocedrus decurrens): bright, flat, vertical sprays of long, scale-like leaves with joints shaped like wine glasses; small hanging cones that open like a duck bill with a tongue. Reddish shreddy trunk. Field marks: flat sprays of scale leaves; small cone, split like a duck bill; fibrous reddish bark."
+  },
+  "OR22": {
+   "prompt": "the whole tree with trunk and crown: Jeffrey pine (Pinus jeffreyi): long, stiff blue-gray-green needles in bundles of three; one very large, heavy, beehive-shaped cone with prickles turned inward; bark in red-brown plates. Field marks: needles in 3s, long; very large hanging cone, prickles curve inward; orange-brown bark plates."
+  },
+  "OR23": {
+   "prompt": "the whole tree with trunk and crown: Knobcone pine (Pinus attenuata): slender yellow-green needles in bundles of three; whorls of hard, closed, curved, asymmetrical cones with large pointed knobs on the outer side, growing directly on the main stem. Field marks: needles in 3s, medium; large stalkless cone, knobbed, stays closed; scaly bark."
+  },
+  "OR25": {
+   "prompt": "the whole growing plant: Manzanita group (Arctostaphylos spp.): depict common or greenleaf manzanita: crooked, smooth, polished dark mahogany-red branches; stiff, upright, oval gray-green leaves; clusters of tiny pink-white urn flowers; small apple-like berries."
+  },
+  "OR26": {
+   "prompt": "the whole tree with trunk and crown: Mountain hemlock (Tsuga mertensiana): blue-green needles of equal length standing all round the twigs in star-like tufts; cylindrical, purplish-brown hanging cones, clearly longer than other hemlocks; snowy peaks behind. Field marks: flat single needles all round the twig; medium hanging cone; furrowed bark."
+  },
+  "OR27": {
+   "prompt": "the whole growing plant: Mountain mahogany group (Cercocarpus spp.): depict birchleaf mountain mahogany (Cercocarpus betuloides): small, wedge-shaped leaves toothed at the tip with straight veins; many seeds, each with a long, silvery, feathery, twisted tail."
+  },
+  "OR28": {
+   "prompt": "the whole growing plant: Ninebark group (Physocarpus spp.): depict Pacific ninebark (Physocarpus capitatus): small maple-like, three to five lobed, toothed leaves; dense, round, dome-shaped clusters of small white flowers with pink stamens; stem bark peeling in thin brown strips."
+  },
+  "OR29": {
+   "prompt": "the whole tree with trunk and crown: Noble fir (Abies procera): dense blue-green needles curving up like a hockey stick; one very large, upright, barrel-shaped cone covered with shaggy, downward-pointing papery bracts, standing on top of the branch. Field marks: flat single needles curving upward; very large upright cone, bracts showing; smooth bark with resin blisters."
+  },
+  "OR30": {
+   "prompt": "the whole growing plant: Oceanspray (Holodiscus discolor): arching branches with long, drooping, foamy, cream-white lilac-like flower plumes; small, fan-shaped, coarsely toothed soft leaves. Field marks: ovate leaf, coarse teeth; alternate; drooping cream flower plumes."
+  },
+  "OR31": {
+   "prompt": "the whole tree with trunk and crown: Oregon ash (Fraxinus latifolia): opposite leaves of five to seven broad, oval, nearly stalkless leaflets; dense hanging clusters of single-winged paddle-like seeds. Field marks: pinnate leaf, about 7 leaflets; opposite; single-winged keys in clusters; interlacing ridged bark; broad leaflets, hairy when young, almost stalkless."
+  },
+  "OR32": {
+   "prompt": "the whole tree with trunk and crown: Pacific crabapple (Malus fusca): oval toothed leaves, some with one or two small pointed side lobes; flat clusters of white-pink blossoms and small, oblong, yellow to red apples on long stalks. Field marks: ovate leaf, finely toothed; alternate; small yellow apple-like fruits; scaly bark."
+  },
+  "OR33": {
+   "prompt": "the whole tree with trunk and crown: Oregon myrtle (Umbellularia californica): long, narrow, smooth, shiny dark green pointed leaves; small clusters of pale yellow flowers and round-to-oval green-purple olive-like fruits, each on a golf-tee-like yellow stalk. Field marks: lance-shaped leaf, smooth margin; alternate; olive-like berry-like fruit."
+  },
+  "OR34": {
+   "prompt": "the whole tree with trunk and crown: Oregon white oak (Quercus garryana): leathery, dark, shiny leaves with seven to nine deep rounded lobes, some golden; large oval acorns with shallow, rough caps; gray furrowed bark with lichen. Field marks: rounded lobes; alternate; acorn, cup covers a third; pale gray scaly bark."
+  },
+  "OR35": {
+   "prompt": "the whole tree with trunk and crown: Pacific dogwood (Cornus nuttallii): large flower heads with six (four to seven) broad, creamy white, pointed bracts, without notches, round a dome of tiny green flowers; opposite leaves with curved veins; cluster of red berries. Field marks: elliptic leaf, smooth margin, veins curving to the tip; opposite; large white bracts round the flower head; smooth gray bark."
+  },
+  "OR36": {
+   "prompt": "the whole tree with trunk and crown: Pacific madrone (Arbutus menziesii): branch with smooth cinnamon-red bark peeling in thin curls to reveal pale green, glossy oval evergreen leaves with smooth edges and pale undersides, and clusters of small orange-red pebbly berries."
+  },
+  "OR37": {
+   "prompt": "the whole tree with trunk and crown: Pacific silver fir (Abies amabilis): flat, glossy, dark needles, silver-white beneath, the upper ones pressed forward covering the twig top; large, upright, barrel-shaped deep purple cones. Field marks: flat single needles, the upper ones pointing forward along the twig, pale bands beneath; large upright cone; smooth bark with resin blisters."
+  },
+  "OR38": {
+   "prompt": "the whole tree with trunk and crown: Pacific yew (Taxus brevifolia): drooping branches with flat, soft-pointed needles in two rows, green on both sides, and small bright red, cup-shaped fruits; thin, peeling, purple-red bark. Field marks: flat single needles in two ranks; seed in a red fleshy cup; scaly bark."
+  },
+  "OR40": {
+   "prompt": "the whole tree with trunk and crown: Port Orford cedar (Chamaecyparis lawsoniana): soft, drooping, lacy flat sprays of blue-green scale leaves with fine white X patterns beneath; small, round, soccer-ball-like cones with shield-shaped scales. Field marks: flat sprays of scale leaves; small cone; fibrous reddish bark; white X marks beneath the sprays; round cone with shield-shaped scales."
+  },
+  "OR43": {
+   "prompt": "the whole growing plant: Red huckleberry (Vaccinium parvifolium): bright green, sharply angled thin twigs with small, thin, oval, untoothed pale green leaves and translucent bright red round berries, growing on an old stump. Field marks: elliptic leaf, smooth margin; alternate; red berry-like fruit; green twigs."
+  },
+  "OR44": {
+   "prompt": "the whole tree with trunk and crown: Coast redwood (Sequoia sempervirens): flat feathery sprays of short, flat, pointed dark-green needles in two ranks along each twig, with a few small egg-shaped woody cones about an inch long with wrinkled shield-shaped scales. Behind, the straight fibrous red-brown trunk of a giant tree."
+  },
+  "OR45": {
+   "prompt": "the whole growing plant: Rhododendron group (Rhododendron spp.): depict Pacific rhododendron (Rhododendron macrophyllum): large rounded trusses of rose-pink, wavy bell flowers; long, leathery, dark untoothed leaves in whorls."
+  },
+  "OR46": {
+   "prompt": "the whole growing plant: Salal (Gaultheria shallon): thick, leathery, oval, finely toothed leaves on zigzag stems; one-sided rows of small, pinkish-white, sticky, urn-shaped flowers on red stalks, and dark purple hairy berries. Field marks: ovate leaf, finely toothed; alternate; small urn-shaped flowers."
+  },
+  "OR47": {
+   "prompt": "the whole growing plant: Salmonberry (Rubus spectabilis): zigzag stems with leaves of three toothed leaflets, the lower two forming a butterfly shape; one magenta-pink five-petalled flower; salmon-orange and red raspberry-like berries. Field marks: three leaflets; alternate; orange blackberry-like fruit; shreddy bark in thin strips."
+  },
+  "OR48": {
+   "prompt": "the whole growing plant: Scotch broom (Cytisus scoparius): stiff, five-angled, bright green, broom-like stems with tiny leaves; many bright yellow pea flowers; flat, black-brown hairy pods. Field marks: upright green stems; tiny three-part leaves; alternate; yellow pea flowers, flat pods; green twigs."
+  },
+  "OR49": {
+   "prompt": "the whole tree with trunk and crown: Sugar pine (Pinus lambertiana): long horizontal branch tip with blue-green needles in bundles of five, and two extremely long, slender cylindrical brown cones hanging straight down from the tip, with smooth rounded scales and no prickles."
+  },
+  "OR50": {
+   "prompt": "the whole growing plant: Western sword fern (Polystichum munitum): an arching clump of long, once-divided dark-green fronds; each narrow, finely toothed, pointed leaflet has a small upward-pointing lobe like a sword hilt at its base; one frond shows two rows of round brown spore dots beneath."
+  },
+  "OR52": {
+   "prompt": "the whole tree with trunk and crown: Tanoak (Notholithocarpus densiflorus): stiff, oblong, leathery leaves with straight parallel veins each ending in a tooth, whitish and woolly beneath; large acorns with a shallow cap covered in curly bristles; upright creamy flower spikes. Field marks: elliptic leaf, smooth margin, straight parallel veins; alternate; acorn, cup covers a quarter, bristly cup; furrowed bark; margin smooth or coarsely toothed."
+  },
+  "OR53": {
+   "prompt": "the whole growing plant: Thimbleberry (Rubus parviflorus): very large, soft, maple-like, five-lobed fuzzy leaves; large, white, crinkled five-petalled flowers with yellow centres; shallow, thimble-shaped bright red berries; no thorns. Field marks: soft maple-like leaf; alternate; red blackberry-like fruit."
+  },
+  "OR54": {
+   "prompt": "the whole tree with trunk and crown: Vine maple (Acer circinatum): round, opposite leaves with seven to nine short, toothed, pointed lobes, like a fan, in gold, orange and red; red paired winged seeds spread in a straight line. Field marks: seven to nine shallow lobes; opposite; paired winged keys, spread in a nearly straight line; smooth gray bark; red in autumn."
+  },
+  "OR56": {
+   "prompt": "the whole tree with trunk and crown: Western larch (Larix occidentalis): soft, golden needles in tufts of 15 to 30 on short woody spurs; small, upright oval cones with long, thin, pointed bracts sticking out beyond the scales; orange-brown flaky bark. Field marks: soft needles in tufts on spurs, deciduous; small upright cone, bracts showing; orange-brown bark plates; gold in autumn."
+  },
+  "OR57": {
+   "prompt": "the whole tree with trunk and crown: Western juniper (Juniperus occidentalis): thick, stubby, gray-green cord-like twigs of scale leaves in threes, each dotted with white resin; blue-black, frosted berry-like cones; rugged, twisted, red-brown trunk on a dry high-desert ridge. Field marks: scale leaves on cord-like twigs; blue-black berry-like cones; fibrous reddish bark; scale leaves mostly in threes, each with a resin gland."
+  },
+  "OR59": {
+   "prompt": "the whole tree with trunk and crown: Western white pine (Pinus monticola): slender, blue-green, fine needles in bundles of five; long, narrow, slightly curved hanging cones with thin scales, clearly smaller and slimmer than sugar pine; dark small-square-block bark. Field marks: needles in 5s, medium, slender; large hanging cone; dark blocky bark."
+  },
+  "OR61": {
+   "prompt": "the whole tree with trunk and crown: Grand fir (Abies grandis): shiny, flat needles in two very flat rows like a comb, alternating long and short, white lines beneath; upright, yellow-green cylindrical cones on top of the branch. Field marks: flat single needles in two ranks, unequal lengths; medium upright cone; smooth bark with resin blisters."
+  },
+  "OR62": {
+   "prompt": "the whole tree with trunk and crown: Willow group (Salix spp.): depict Scouler's willow (Salix scouleriana): leaves widest above the middle, dark above and rusty-gray beneath; fat, silky, silver-gray pussy-willow catkins with yellow anthers."
+  },
+  "WA1": {
+   "prompt": "the whole tree with trunk and crown: Whitebark pine (Pinus albicaulis): stout, flexible pale branch with short, stiff, yellow-green needles in bundles of five tufted at the tip; small, egg-shaped, closed, dark purple-brown cones with thick pointed scales; high rocky ridge with a gray-and-white nutcracker bird far away. Field marks: needles in 5s, short; small upright cone, stays closed; smooth gray bark; cone breaks apart rather than opening."
+  },
+  "WA2": {
+   "prompt": "the whole tree with trunk and crown: Subalpine larch (Larix lyallii): woolly white-haired young twigs with pale golden needles in tufts of 30 to 40; upright purple-brown cones with long bristly bracts; gnarled tree at rocky timberline. Field marks: soft needles in tufts on spurs, deciduous; small upright cone, bracts showing; scaly bark; gold in autumn."
+  },
+  "WA3": {
+   "prompt": "the whole tree with trunk and crown: Subalpine fir (Abies lasiocarpa): dense, blue-green needles with white lines on both sides, all curving upward; upright, cylindrical, deep purple cones with silvery resin; narrow, spire-shaped firs on a mountain meadow behind. Field marks: flat single needles curving upward; medium upright cone; smooth bark with resin blisters."
+  },
+  "WA4": {
+   "prompt": "the whole tree with trunk and crown: Alaska yellow cedar (Callitropsis nootkatensis): long, limp, drooping flat sprays of dark blue-green prickly scale leaves; small, round cones with four to six scales each with a pointed knob. Field marks: weeping branchlets; drooping sprays of scale leaves; small cone; shreddy bark in thin strips."
+  },
+  "WA5": {
+   "prompt": "the whole tree with trunk and crown: Rocky Mountain juniper (Juniperus scopulorum): thin, delicate, drooping gray-blue cord-like twigs of tiny scale leaves in opposite pairs; many small, bright blue, waxy berry-like cones; dry rocky foothills. Field marks: scale leaves on cord-like twigs; blue berry-like cones; fibrous reddish bark; fine drooping foliage; scale leaves in opposite pairs."
+  },
+  "WA6": {
+   "prompt": "the whole tree with trunk and crown: Western paper birch (Betula papyrifera var. commutata): oval pointed double-toothed golden leaves, hanging cylindrical catkins, and white trunk with papery curling bark, pinkish-tan beneath, with dark horizontal lines. Field marks: ovate leaf, doubly toothed; alternate; catkins; white peeling bark; gold in autumn; western form of paper birch: same field marks."
+  },
+  "WA7": {
+   "prompt": "the whole tree with trunk and crown: Netleaf hackberry (Celtis reticulata): small, thick, rough leaves with lopsided bases, smooth edges and a strong raised net of veins beneath; single orange-red pea-sized berries on slender stalks; gray bark with corky warts, dry canyon setting. Field marks: ovate leaf, smooth margin, netted veins; alternate; orange berry-like fruit; smooth bark with corky warts."
+  },
+  "GS1": {
+   "prompt": "the whole growing plant: Agapanthus (Agapanthus spp.): round globe of many blue trumpet flowers, each on its own stalk, on one thick leafless stem; strap leaves. Field marks: round umbel of funnel flowers on a leafless stalk; strap leaves."
+  },
+  "GS4": {
+   "prompt": "the whole growing plant: Heath aster (Symphyotrichum ericoides): spray of slender branches crowded with tiny white daisies with yellow centres; small needle-like leaves. Field marks: masses of tiny white daisies along branching stems; narrow leaves."
+  },
+  "GS9": {
+   "prompt": "the whole tree with trunk and crown: Corkscrew willow (Salix matsudana ‘Tortuosa’): bare and lightly leafed golden-green twigs that spiral and curl like corkscrews; narrow twisted leaves. Field marks: twigs twist and curl like a corkscrew."
+  },
+  "GS10": {
+   "prompt": "the whole growing plant: Sweet William (Dianthus barbatus): dense flat-topped head of small pink and white-eyed flowers with toothed petals; bristly narrow bracts between; paired lance leaves. Field marks: dense flat head of fringed flowers; opposite leaves."
+  },
+  "GS12": {
+   "prompt": "the whole growing plant: Japanese fatsia (Fatsia japonica): one very large glossy dark green leaf, hand-shaped, with 7 to 9 deep pointed lobes and pale veins, on a long stalk. Field marks: large glossy leaf with seven to eleven toothed finger-like lobes."
+  },
+  "GS13": {
+   "prompt": "the whole growing plant: Ming asparagus (Asparagus macowanii): wiry zigzag stem with separate dense puffy pompom tufts of bright green soft needles, like tiny clouds. Field marks: small tufts of needle-like cladodes spaced along wiry shoots."
+  },
+  "GS15": {
+   "prompt": "the whole growing plant: Galax (Galax urceolata): a bunch of three round glossy bronze-green leaves with finely toothed edges and a deep heart-shaped notch, on thin wiry stalks. Field marks: round leathery leaf with scalloped edge; heart-shaped base."
+  },
+  "GS17": {
+   "prompt": "the whole growing plant: Ginger group (Zingiber spp.): depict beehive or shampoo ginger (Zingiber zerumbet): red, waxy, pinecone-like head of overlapping rounded bracts on a leafless stalk, with a small creamy flower."
+  },
+  "GS18": {
+   "prompt": "the whole growing plant: Common beargrass (Xerophyllum tenax): florist foliage: a tied bunch of very long, narrow, arching grass-like green blades tapering to hair-fine tips; no flowers. Field marks: tuft of narrow flat blades; tapering to hair-fine arching tips."
+  },
+  "GS19": {
+   "prompt": "the whole growing plant: Steel grass (Xanthorrhoea johnsonii): a tight bunch of extremely thin, straight, stiff, wire-like dark green blades with blunt cut ends; no flowers. Field marks: very narrow leaves, arching on the plant but stiff and wiry once cut; four-angled when rolled; blunt cut ends."
+  },
+  "GS20": {
+   "prompt": "the whole growing plant: Love-lies-bleeding (Amaranthus caudatus): several long, soft, rope-like crimson tassels hanging straight down; broad oval pointed leaves. Field marks: long dense tassels hanging downward."
+  },
+  "GS21": {
+   "prompt": "the whole growing plant: Heliconia (Heliconia spp.): depict hanging or upright lobster-claw heliconia: thick zigzag stalk with alternating boat-shaped orange-red bracts edged yellow-green; paddle leaf."
+  },
+  "GS22": {
+   "prompt": "the whole growing plant: Kangaroo paw (Anigozanthos): leafless branched stem covered in red felt-like hairs, carrying one-sided clusters of curved tubular red flowers whose tips split into six short green pointed lobes like a paw."
+  },
+  "GS25": {
+   "prompt": "the whole growing plant: Common myrtle (Myrtus communis): small white five-petalled flowers with a big puff of long white stamens; small glossy pointed paired leaves. Field marks: white flowers with a puff of fine stamens; small aromatic leaves in pairs."
+  },
+  "GS28": {
+   "prompt": "the whole growing plant: Ornamental kale (Brassica oleracea (ornamental kale)): cabbage-like rosette of ruffled leaves, magenta-purple in the centre and blue-green outside, on a stem. Field marks: ruffled leaf rosette; contrasting centre colour."
+  },
+  "GS30": {
+   "prompt": "the whole growing plant: Poppy group (Papaver spp.): depict corn or Iceland poppy: scarlet crinkled bowl of four petals with dark stamens; one hairy nodding bud and one ribbed capsule with a flat lid."
+  },
+  "GS32": {
+   "prompt": "the whole growing plant: Bishop’s flower (Ammi majus): large flat white lace-like compound umbel with thread-like divided green bracts underneath; finely toothed divided leaves. Field marks: lacy flat compound umbels of tiny white flowers; divided bracts under the umbel; toothed leaflets."
+  },
+  "GS33": {
+   "prompt": "the whole growing plant: Persian buttercup (Ranunculus asiaticus): pink ranunculus with hundreds of thin concentric petals around a green-black eye, and a round bud; ferny divided leaves. Field marks: layered flower with a green eye; finely divided leaves; claw-like storage roots; the same garden plant as Buttercups."
+  },
+  "GS34": {
+   "prompt": "the whole growing plant: Pygmy date palm (Phoenix roebelenii): one arching feather palm frond with many very narrow, soft, drooping glossy leaflets on both sides of the rib. Field marks: fine arching feather-shaped frond."
+  },
+  "GS35": {
+   "prompt": "the whole growing plant: Pincushion flower (Scabiosa spp.): lavender domed flower with frilly larger outer florets and pale pin-like stamens standing above; one round papery seed head; lobed stem leaves. Field marks: domed head with stamens standing out like pins; frilled outer florets; opposite leaves, the stem leaves lobed."
+  },
+  "GS36": {
+   "prompt": "the whole growing plant: Star of Bethlehem (Ornithogalum spp.): cone-shaped cluster of white six-pointed star flowers with green-black centres on a leafless stem; strap leaves. Field marks: raceme of star-shaped flowers, usually white, each with free tepals; strap leaves; bulb."
+  },
+  "GS37": {
+   "prompt": "the whole growing plant: Common yarrow (Achillea millefolium): flat plate-like heads of many tiny white five-rayed flowers; narrow leaves cut so finely they look like feathers. Field marks: flat clusters of small flower heads; feathery finely divided leaves."
+  },
+  "GD99": {
+   "prompt": "the whole growing plant: Rose (Rosa spp.): one classic red rose with a high spiral centre; stem with curved prickles; leaves of five toothed oval leaflets. Field marks: single high-centred bloom; prickly stem; toothed compound leaves."
+  },
+  "T78": {
+   "prompt": "the whole tree with trunk and crown: American basswood (Tilia americana): large, lopsided, heart-shaped, sharply toothed green leaves; cluster of small fragrant cream-yellow star flowers hanging from the middle of a long pale green strap-like bract. Bark: gray-brown, long narrow ridges. Field marks: heart-shaped leaf, coarsely toothed; alternate; flowers hanging from a strap-shaped bract; furrowed bark."
+  }
+ }
+}

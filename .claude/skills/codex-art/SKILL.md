@@ -21,4 +21,6 @@ description: Get game art (sprites, reel symbols, item icons, backgrounds, menu 
 5. **Integrate.** Load with relative URLs (`new URL('x.webp', import.meta.url)` in modules), because releases are served from a commit-specific folder. Preload art used in animation. Remove `image-rendering:pixelated` for smooth art. If the game is listed in `site/plant-offline.js`, add new files there too.
 6. **Check it in the browser** at phone width and desktop, still and mid-animation, with the console open. Tiny sprites often relied on their own pixel size, so confirm that larger art is not cropped.
 
+Plant sprites: `art/plant-sprites.json` makes one 96 px pixel sprite per plant in `art/plant-sprites/`; run `python scripts/plant_sprites.py` afterwards to pack them into the sheet the game loads. Look for sprites with a pale box behind them, which means the sheet was not really transparent.
+
 New games: `art/` manifests are not published; only `site/` is. If Codex is not found, set `CODEX_BIN` to its executable.

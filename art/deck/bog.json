@@ -1,0 +1,62 @@
+{
+ "out": "../../site/games/decked-out-garden/plates",
+ "style": "Handmade stop-motion miniature: the plant sculpted from needle-felted wool and glossy clay with glass-bead dewdrops, tiny sphagnum moss set, shallow depth of field, soft studio light, warm misty bog background. One subject filling most of the panel, no text.",
+ "sheet": true,
+ "defaults": {
+  "size": [
+   480,
+   480
+  ],
+  "transparent": false
+ },
+ "images": {
+  "XB01": {
+   "prompt": "Round-Leaved Sundew (Drosera rotundifolia): flat rosette of small round leaves on stalks covered in red hairs with glistening drops"
+  },
+  "XB02": {
+   "prompt": "Cape Sundew (Drosera capensis): long strap-shaped leaves with red sticky hairs, one curled around a fly, small pink flowers"
+  },
+  "XB03": {
+   "prompt": "Purple Pitcher Plant (Sarracenia purpurea): squat curved purple-veined pitchers with ruffled open lips, nodding dark red flower"
+  },
+  "XB04": {
+   "prompt": "Common Butterwort (Pinguicula vulgaris): flat star of yellow-green greasy leaves with rolled edges and one violet flower"
+  },
+  "XB05": {
+   "prompt": "Common Bladderwort (Utricularia vulgaris): floating feathery underwater stems with tiny bladders and yellow snapdragon-like flowers above water"
+  },
+  "XB06": {
+   "prompt": "Yellow Pitcher Plant (Sarracenia flava): tall slender yellow-green trumpet pitchers with a lid and red throat, drooping yellow flower"
+  },
+  "XB07": {
+   "prompt": "Threadleaf Sundew (Drosera filiformis): upright thread-like leaves with sparkling sticky hairs and coiled tips, pink flowers"
+  },
+  "XB08": {
+   "prompt": "Winged Nepenthes (Nepenthes alata): climbing vine with hanging green and red jug-shaped pitchers with lids on tendrils"
+  },
+  "XB09": {
+   "prompt": "White-Topped Pitcher Plant (Sarracenia leucophylla): tall trumpet pitchers with white tops netted in red veins and ruffled lids"
+  },
+  "XB10": {
+   "prompt": "Mexican Butterwort (Pinguicula moranensis): flat rosette of plump pale-green leaves with a pink-purple spurred flower"
+  },
+  "XB11": {
+   "prompt": "Dewy Pine (Drosophyllum lusitanicum): upright narrow sticky leaves covered in red-tipped drops with bright yellow flowers, on dry stony ground"
+  },
+  "XB12": {
+   "prompt": "Giant Rainbow Plant (Byblis gigantea): slender leaves covered in rainbow-glinting droplets with violet five-petalled flowers"
+  },
+  "XB13": {
+   "prompt": "Cobra Lily (Darlingtonia californica): hooded cobra-headed pitchers with translucent windows and a forked red tongue"
+  },
+  "XB14": {
+   "prompt": "Albany Pitcher Plant (Cephalotus follicularis): small moccasin-shaped hairy pitchers with ribbed toothed rims and striped lids"
+  },
+  "XB15": {
+   "prompt": "Sun Pitcher (Heliamphora nutans): slender rolled green-red pitchers each with a tiny red nectar spoon at the top"
+  },
+  "XB16": {
+   "prompt": "Venus Flytrap (Dionaea muscipula): open jaw-like traps with red insides and long teeth around the edges, one closing on a fly"
+  }
+ }
+}

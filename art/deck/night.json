@@ -1,0 +1,62 @@
+{
+ "out": "../../site/games/decked-out-garden/plates",
+ "style": "Authentic low-resolution pixel art on a coarse even grid about 128 squares across: hard square pixels, no anti-aliasing, no blur, no gradients. Atmospheric modern pixel-art night scene: the plant large in front, glowing pale flowers, deep indigo and teal garden, big moon, fireflies and soft pixel light halos, rich 32-colour palette. One subject filling most of the panel, no text.",
+ "sheet": true,
+ "defaults": {
+  "size": [
+   480,
+   480
+  ],
+  "transparent": false
+ },
+ "images": {
+  "N147~night": {
+   "prompt": "Plantain Lily. Shown as: white trumpet flowers glowing above large leaves. Species marks: Plantain Lily (Hosta × hybrida): clump of broad ribbed green leaves with creamy white margins; tall stalk of pale lavender funnel flowers. Field marks: mound of broad leaves with arching parallel veins; funnel flowers on stalks above the leaves."
+  },
+  "F185~night": {
+   "prompt": "Stock. Shown as: pale lilac and white flower spikes. Species marks: Stock (Matthiola incana): thick upright spike of ruffled double pink flowers; soft gray-green blunt lance leaves. Field marks: dense upright spike of four-petalled flowers (doubles are common); grey-green leaves."
+  },
+  "F219~night": {
+   "prompt": "Stephanotis. Shown as: twining vine with clusters of waxy white star-shaped tube flowers. Species marks: Stephanotis (Stephanotis floribunda): twining vine on a hoop with thick glossy oval leaves and clusters of waxy white tubular star flowers. Field marks: waxy white tubular flowers; thick opposite leaves; twining stem."
+  },
+  "FR13~night": {
+   "prompt": "Frangipani. Shown as: white and yellow pinwheel flowers, a hawk moth hovering. Species marks: Frangipani (Plumeria rubra): thick, blunt, gray, forked branch with large pointed leaves at the tip and a cluster of waxy pink five-petalled pinwheel flowers with golden-yellow throats. Field marks: thick blunt branches; pinwheel-like flowers with a yellow throat; leaves at the branch tips."
+  },
+  "F198~night": {
+   "prompt": "Petunia. Shown as: white trumpet flowers glowing, a hawk moth hovering. Species marks: Petunia (Petunia × hybrida): broad flaring purple trumpet with darker veins and a wavy five-lobed rim; soft oval hairy leaves. Field marks: broad funnel of fused petals; soft, often sticky leaves."
+  },
+  "L19~night": {
+   "prompt": "Star jasmine. Shown as: climbing vine on a trellis with small white pinwheel flowers. Species marks: Star jasmine (Trachelospermum jasminoides): twining vine with pure white flowers whose five petals twist like a pinwheel; shiny dark oval opposite leaves. Field marks: fragrant white pinwheel-shaped flowers; glossy opposite leaves; twining stems."
+  },
+  "F158~night": {
+   "prompt": "Gardenia. Shown as: creamy white double flowers among glossy dark leaves. Species marks: Gardenia (Gardenia jasminoides): creamy-white flower with about six to many waxy petals in a pinwheel; glossy dark oval leaves with strong veins. Field marks: waxy white pinwheel flower; glossy dark leathery leaves in pairs."
+  },
+  "N163~night": {
+   "prompt": "Hall’s Japanese Honeysuckle. Shown as: vine with paired white and yellow long two-lipped flowers, a pale moth. Species marks: Hall’s Japanese Honeysuckle (Lonicera japonica ‘Halliana’): twining stem with paired long two-lipped flowers, some white and some yellow side by side, long protruding stamens; oval opposite leaves. Field marks: paired tubular flowers turning from white to yellow; twining stems; opposite leaves."
+  },
+  "N217~night": {
+   "prompt": "Adam’s needle. Shown as: tall spike of creamy bell flowers above sword-shaped leaves, small white moths. Species marks: Adam’s needle (Yucca filamentosa): rosette of stiff sword-shaped leaves with curling white threads along the edges, and a tall stalk of hanging creamy white bells. Field marks: stiff sword leaves with curly white threads peeling from the edges; tall stalk of nodding white bells."
+  },
+  "F180~night": {
+   "prompt": "Asiatic or Oriental Lily. Shown as: large white lily flowers with recurved petals and long stamens. Species marks: Asiatic or Oriental Lily (Lilium hybrid): peach-orange outward-facing lily with six recurved tepals, a few dark freckles, six long stamens with rust anthers; short lance leaves scattered up the stem. Field marks: six tepals and six prominent stamens; leaves all the way up the stem; scaly bulb."
+  },
+  "F228~night": {
+   "prompt": "Calla Lily. Shown as: white funnel spathes around yellow spikes. Species marks: Calla Lily (Zantedeschia hybrid): one smooth ivory funnel-shaped spathe with a flared pointed rim around a yellow finger-like spadix; arrow-shaped leaf. Field marks: funnel spathe wrapped round a yellow spadix; long-stalked arrow-shaped leaves."
+  },
+  "F218~night": {
+   "prompt": "Peace Lily. Shown as: white hooded spathes above glossy dark leaves. Species marks: Peace Lily (Spathiphyllum): arching glossy dark green lance leaves with several white hooded spathes on tall stalks, each behind a bumpy cream spadix. Field marks: white hood-like spathe behind a pale spadix; glossy basal leaves."
+  },
+  "F210~night": {
+   "prompt": "Snake Plant. Shown as: upright banded sword leaves with a rare spike of small feathery cream flowers. Species marks: Snake Plant (Sansevieria trifasciata): stiff, upright, thick sword leaves with dark and light gray-green zigzag cross-bands and yellow edges. Field marks: rigid sword-like leaves; horizontal bands."
+  },
+  "F223~night": {
+   "prompt": "Air Plant. Shown as: spiky rosette of silvery leaves perched on a branch with a violet tube flower, tiny glowing dew. Species marks: Air Plant (Tillandsia spp.): rosette of thin, curling, silvery-gray leaves with a small violet and red flower spike, sitting on a small piece of driftwood on the shelf, no pot and no soil. Field marks: many species: slender silvery scaly leaves; the gray kinds grow without soil."
+  },
+  "F169~night": {
+   "prompt": "Wax Plant. Shown as: hanging vine with ball-shaped clusters of waxy pink-white stars. Species marks: Wax Plant (Hoya carnosa): trailing vine with thick waxy oval leaves and a ball-shaped umbel of pale pink star flowers, each with a small red-centred star on top. Field marks: paired fleshy leaves; rounded clusters of waxy star flowers."
+  },
+  "XN01": {
+   "prompt": "Queen of the Night (Epiphyllum oxypetalum): one enormous white many-petalled flower on a flat leaf-like stem, glowing brilliantly under a full moon"
+  }
+ }
+}

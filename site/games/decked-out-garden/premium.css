@@ -90,3 +90,24 @@ dialog>button+button{margin-left:8px}
 @media(min-width:1000px) and (max-height:860px){.in-match .hand{grid-template-columns:repeat(5,minmax(0,118px))}.in-match .bed .planting{height:112px}}
 @media(max-width:350px){.bed .chip.off{display:none}.in-match .dock button{padding-inline:4px;font-size:.78rem}}
 .in-match .duel small{animation:none}
+
+/* Nine art-variant sets. */
+.set-blight,.wrap.w-blight{--set:#5b3a63;--set2:#dfe0c4;--motif:repeating-linear-gradient(115deg,#c5c79d 0 3px,#dfe0c4 3px 9px)}
+.set-retro,.wrap.w-retro{--set:#38502c;--set2:#d5dfa4;--motif:conic-gradient(#bccb84 25%,#d5dfa4 0 50%,#bccb84 0 75%,#d5dfa4 0) 0 0/8px 8px}
+.set-bonsai,.wrap.w-bonsai{--set:#2f6b57;--set2:#dcebdc;--motif:radial-gradient(circle at 50% 100%,transparent 4px,#b5d3bd 4px 5px,transparent 5px 8px,#b5d3bd 8px 9px,#dcebdc 9px) 0 0/18px 9px}
+.set-night,.wrap.w-night{--set:#2d3170;--set2:#dcdcf4;--motif:radial-gradient(#a9abdf 1px,transparent 1.5px) 0 0/9px 9px,#dcdcf4}
+.set-stitch,.wrap.w-stitch{--set:#a8323c;--set2:#fbf3e2;--motif:radial-gradient(#e7b9ad 1.4px,transparent 1.8px) 0 0/6px 6px,#fbf3e2}
+.set-frost,.wrap.w-frost{--set:#2b6c96;--set2:#dff0f8;--motif:linear-gradient(60deg,#b4d9ea 1px,transparent 1.5px) 0 0/12px 12px,linear-gradient(-60deg,#b4d9ea 1px,#dff0f8 1.5px) 0 0/12px 12px}
+.set-odd,.wrap.w-odd{--set:#c02a2a;--set2:#fff0b8;--motif:radial-gradient(#f0b93a 1.8px,transparent 2.2px) 0 0/7px 7px,#fff0b8}
+.set-fossil,.wrap.w-fossil{--set:#7a5a2c;--set2:#efe0be;--motif:repeating-linear-gradient(4deg,#dcc792 0 2px,#efe0be 2px 8px)}
+.set-bog,.wrap.w-bog{--set:#4a6325;--set2:#e8edcd;--motif:radial-gradient(#c5d397 2px,transparent 2.6px) 0 0/10px 8px,#e8edcd}
+.set-blight strong,.set-retro strong,.set-bonsai strong,.set-night strong{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:.86em!important;letter-spacing:-.02em}
+.set-stitch strong{font-family:Georgia,serif;font-style:italic}
+.set-frost strong{font-family:Georgia,serif;font-variant:small-caps}
+.set-odd strong{font-family:system-ui,sans-serif;font-weight:900;text-transform:uppercase;font-size:.82em!important}
+.set-fossil strong{font-family:Georgia,serif;letter-spacing:.02em}
+.set-bog strong{font-family:ui-rounded,system-ui,sans-serif;font-weight:800}
+
+
+/* Cards scroll under the top bar, badges included. */
+header{z-index:6}

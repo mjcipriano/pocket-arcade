@@ -1,0 +1,62 @@
+{
+ "out": "../../site/games/decked-out-garden/plates",
+ "style": "Leaded stained-glass window: pieces of luminous coloured glass separated by dark lead lines, icy blues, silver and white with a few warm jewel accents, frost and snow crystals, winter light glowing through. One subject filling most of the panel, no text.",
+ "sheet": true,
+ "defaults": {
+  "size": [
+   480,
+   480
+  ],
+  "transparent": false
+ },
+ "images": {
+  "N141~frost": {
+   "prompt": "Lenten Rose. Shown as: nodding cream and plum flowers rimmed with frost. Species marks: Lenten Rose (Helleborus orientalis): nodding cup flowers of five rounded greenish-cream sepals speckled with maroon, with many yellow stamens; dark leathery toothed hand-like leaves. Field marks: nodding flowers of five persistent sepals; leathery leaves divided like fingers."
+  },
+  "N150~frost": {
+   "prompt": "Chinese Holly. Shown as: spiny glossy leaves and red berries edged with ice. Species marks: Chinese Holly (Ilex cornuta): glossy dark leaf almost rectangular, with one strong spine at each of the four corners and one at the down-turned tip; clusters of large red berries. Field marks: glossy rectangular leaf with stiff horn-like spines at the corners and tip; red berries."
+  },
+  "N207~frost": {
+   "prompt": "American Arborvitae. Shown as: flat fan-like sprays dusted with frost. Species marks: American Arborvitae (Thuja occidentalis): flat, fan-like vertical sprays of tiny scale leaves and small, oblong, upright light-brown cones with few scales. Field marks: flattened fans of scale-like leaves; small oblong upright cones."
+  },
+  "N172~frost": {
+   "prompt": "Japanese Spurge. Shown as: low whorled toothed leaves poking through snow. Species marks: Japanese Spurge (Pachysandra terminalis): low plant with whorls of glossy spoon-shaped leaves toothed near the tip and a short upright white flower spike. Field marks: leaves toothed toward the tip, clustered at the shoot ends; short white flower spikes."
+  },
+  "N182~frost": {
+   "prompt": "Colorado (Blue) Spruce. Shown as: conical blue tree laden with snow. Species marks: Colorado blue spruce (Picea pungens): stiff branch with silvery-blue, sharp, single four-sided needles standing out all around the twig, and two hanging light-brown cones with thin papery wavy-edged scales."
+  },
+  "N162~frost": {
+   "prompt": "Lilyturf. Shown as: arching grassy leaves with spikes of black berries and ice. Species marks: Lilyturf (Liriope spp.): grassy clump of narrow dark strap leaves with upright spikes of tiny lavender bead-like flowers. Field marks: clump of dark strap leaves; upright spikes of small purple or white flowers."
+  },
+  "F214~frost": {
+   "prompt": "Dusty Miller. Shown as: lacy silver-white felted leaves with frost crystals. Species marks: Dusty Miller (Senecio cineraria): mounded plant with felted, silvery-white, deeply lobed lacy leaves; no flowers. Field marks: pinnately lobed leaves silvered by dense pale hairs."
+  },
+  "F148~frost": {
+   "prompt": "Winter Heath. Shown as: mound of tiny rosy bells pushing through snow. Species marks: Winter Heath (Erica carnea): low bushy plant with short needle leaves in whorls and dense one-sided spikes of tiny pink urn-shaped flowers with protruding dark brown anthers. Field marks: tiny urn-shaped flowers along low shoots; narrow needle-like evergreen leaves."
+  },
+  "N115~frost": {
+   "prompt": "Common Camellia. Shown as: rose-red camellia bloom with snow on its petals and glossy leaves. Species marks: Common Camellia (Camellia japonica): large formal double pink flower with overlapping petals; shiny dark oval finely toothed alternate leaves; one round bud. Field marks: large flowers, layered on many cultivars (double form shown); glossy evergreen finely toothed leaves."
+  },
+  "N170~frost": {
+   "prompt": "Heavenly Bamboo. Shown as: red leaflets and hanging clusters of red berries with ice. Species marks: Heavenly Bamboo (Nandina domestica): slender upright cane with lacy leaves divided into many small pointed smooth leaflets tinged red; big hanging cone of bright red berries. Field marks: unbranched cane-like stems; leaves divided two or three times into pointed smooth-edged leaflets; large clusters of red berries."
+  },
+  "N206~frost": {
+   "prompt": "Yew. Shown as: dark flat needles and red cup-shaped arils with frost. Species marks: Yew (Taxus spp.): depict English yew (Taxus baccata): twig with flat dark needles in two rows and red fleshy cups each open at the end showing one seed."
+  },
+  "GS28~frost": {
+   "prompt": "Ornamental kale. Shown as: ruffled rosette with magenta center and frosted blue-green edges. Species marks: Ornamental kale (Brassica oleracea (ornamental kale)): cabbage-like rosette of ruffled leaves, magenta-purple in the centre and blue-green outside, on a stem. Field marks: ruffled leaf rosette; contrasting centre colour."
+  },
+  "N118~frost": {
+   "prompt": "Japanese (Flowering) Quince. Shown as: scarlet cup-shaped flowers on bare thorny twigs with icicles. Species marks: Japanese (Flowering) Quince (Chaenomeles speciosa): thorny branch with scarlet five-petalled cup flowers with yellow stamens, small glossy leaves, and one hard yellow-green apple-like fruit. Field marks: early flowers on thorny woody stems; firm fragrant yellow-green fruits."
+  },
+  "W04~frost": {
+   "prompt": "Paper birch. Shown as: white peeling trunks against a deep blue winter sky. Species marks: Paper birch (Betula papyrifera): oval pointed double-toothed leaves with a rounded base, golden; slender hanging cylindrical catkins. Bark study: chalk white, peeling in thin horizontal curls showing orange beneath, dark horizontal dashes. Field marks: ovate leaf, doubly toothed; alternate; catkins; white peeling bark; gold in autumn."
+  },
+  "T4~frost": {
+   "prompt": "American Holly. Shown as: spiny leaves with red berries capped in snow. Species marks: American Holly (Ilex opaca): stiff, dull green leaves with several sharp spines on wavy edges, and bright red berries. Bark study: smooth light gray. Field marks: elliptic leaf, spiny margin; alternate; red berry-like fruit; smooth gray bark."
+  },
+  "XS01": {
+   "prompt": "Snowdrop (Galanthus nivalis): three nodding white snowdrop flowers with green-marked inner petals pushing through snow"
+  }
+ }
+}

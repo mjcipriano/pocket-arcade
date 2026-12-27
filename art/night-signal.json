@@ -1,0 +1,22 @@
+{
+ "out": "../site/games/night-signal/art",
+ "style": "dreamy detailed pixel art for a stargazing memory game, hard square pixels, no anti-aliasing, deep indigo, violet and teal night palette with warm gold accents, no text, no people",
+ "defaults": {
+  "size": [
+   720,
+   960
+  ],
+  "transparent": false
+ },
+ "images": {
+  "classic": {
+   "prompt": "tall portrait night scene: a small hilltop observatory with a glowing dome window and telescope at the very bottom, pine silhouettes, and a huge calm starry sky with a faint milky way filling the upper three quarters"
+  },
+  "reverse": {
+   "prompt": "tall portrait night scene: a still mountain lake at the very bottom perfectly mirroring the stars, dark ridges, and a huge calm violet starry sky with a faint nebula filling the upper three quarters"
+  },
+  "daily": {
+   "prompt": "tall portrait night scene: a cosy rooftop with a brass telescope, a lantern and sleeping city chimneys at the very bottom, and a huge calm teal starry sky with a crescent moon and thin clouds filling the upper three quarters"
+  }
+ }
+}

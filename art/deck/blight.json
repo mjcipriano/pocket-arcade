@@ -1,0 +1,62 @@
+{
+ "out": "../../site/games/decked-out-garden/plates",
+ "style": "Authentic low-resolution pixel art on a coarse even grid about 128 squares across: hard square pixels, no anti-aliasing, no blur, no gradients. Gothic 16-bit console game portrait of a sick plant: heavy black outline, sickly olive, rust, bone and bruise-purple palette of 24 colours, dark misty graveyard garden background with a wrought-iron fence. The disease signs must be clear and accurate. One subject filling most of the panel, no text.",
+ "sheet": true,
+ "defaults": {
+  "size": [
+   480,
+   480
+  ],
+  "transparent": false
+ },
+ "images": {
+  "N114~blight": {
+   "prompt": "Littleleaf Boxwood. Shown as: round brown leaf spots, thin black streaks on the green stems, bare patches and fallen leaves. Species marks: Littleleaf Boxwood (Buxus microphylla): dense twig with very small, opposite, rounded, glossy, untoothed leaves with a slight notch at the tip. Field marks: Small rounded evergreen leaves occur in opposite pairs on dense twigs.."
+  },
+  "N199~blight": {
+   "prompt": "Landscape rose. Shown as: leaves with fringed round black spots and yellow halos, some leaves falling, one ragged bloom. Species marks: Landscape rose (Rosa spp.): stem with clusters of simple open pink roses with yellow stamens, glossy leaves of five to seven toothed leaflets, curved prickles and a few orange hips. Field marks: compound leaves of toothed leaflets; prickly stems; clusters of flowers."
+  },
+  "F229~blight": {
+   "prompt": "Zinnia. Shown as: leaves dusted with white powdery patches, flower fading. Species marks: Zinnia (Zinnia): pink flower with many stiff overlapping rows of rounded rays around a small ring of tiny yellow star florets; opposite clasping oval leaves. Field marks: stiff layered rays; opposite stalkless rough leaves."
+  },
+  "N153~blight": {
+   "prompt": "Impatiens. Shown as: yellowing drooping leaves with white fuzz on their undersides, bare translucent stems, few flowers. Species marks: Impatiens (Impatiens hybrid): flat rounded five-petalled pink flowers, each with a long thin curved spur; juicy translucent stems; oval toothed leaves. Field marks: flat five-petalled flowers with a slender spur behind; fleshy stems; leaves alternate or whorled by type; ripe capsules spring open."
+  },
+  "N167~blight": {
+   "prompt": "Flowering Crabapple. Shown as: olive-brown velvety leaf spots and small red fruit with corky brown scabs. Species marks: Flowering Crabapple (Malus spp.): branch with clusters of five-petalled pink blossom and dark pink buds, small oval toothed leaves, and a few tiny red apples. Field marks: clusters of five-petalled spring flowers; small apple-like pomes; toothed leaves; flower and fruit colour vary by cultivar."
+  },
+  "F194~blight": {
+   "prompt": "Zonal Geranium. Shown as: rounded leaves showing concentric rings of rusty brown pustules. Species marks: Zonal Geranium (Pelargonium × hortorum): ball-shaped cluster of scarlet five-petalled flowers on a long bare stalk; round scalloped leaf with a dark horseshoe-shaped ring. Field marks: rounded umbel on a long stalk; round scalloped leaf with a dark zone."
+  },
+  "N120~blight": {
+   "prompt": "Flowering Dogwood. Shown as: tan leaf blotches with purple rims, dead lower twigs, a few white bracts. Species marks: Flowering Dogwood (Cornus florida): branch with four broad white bracts, each with a brownish notch at its tip, around a small tight yellow-green flower cluster; opposite oval leaves with veins curving to the tip; glossy red berries in a tight bunch. Field marks: Four showy notched bracts surround a compact cluster of small true flowers.."
+  },
+  "T3~blight": {
+   "prompt": "American Elm. Shown as: whole small elm tree with one yellow-brown wilted branch flagging in a green crown, brown streaks in a cut twig. Species marks: American Elm (Ulmus americana): leaves with strongly lopsided bases and saw-edged double teeth; clusters of small flat oval papery seeds fringed with hairs, notched at the tip, on long stalks. Bark study: gray interlacing flat ridges. Field marks: ovate leaf, doubly toothed; alternate; round papery winged seed; furrowed bark; gold in autumn."
+  },
+  "N131~blight": {
+   "prompt": "White Ash. Shown as: ash trunk with bark peeled away to show winding S-shaped tunnels, small D-shaped holes and one metallic green beetle, thin crown behind. Species marks: White Ash (Fraxinus americana): opposite pinnate leaf with seven stalked oval leaflets, whitish beneath; hanging bunch of single paddle-shaped winged seeds. Field marks: opposite pinnate leaves, usually seven stalked leaflets, pale beneath; single-winged keys; diamond-ridged bark."
+  },
+  "F225~blight": {
+   "prompt": "Tulip. Shown as: twisted scorched brown-tipped leaves, petals flecked with pale spots, grey mold. Species marks: Tulip (Tulipa): one smooth red tulip cup of six tepals on a bare stem; two or three broad blue-green lance leaves. Field marks: upright cup of six tepals; broad smooth leaves; bulb."
+  },
+  "F140~blight": {
+   "prompt": "Dahlia. Shown as: stunted plant with leaves banded yellow along the veins, one small misshapen bloom. Species marks: Dahlia (Dahlia hybrid): deep red fully double decorative dahlia with precise overlapping spiralled petals; opposite divided leaves with oval toothed leaflets. Field marks: fully double head in geometric layers; opposite compound toothed leaves; tuberous roots."
+  },
+  "T57~blight": {
+   "prompt": "Scarlet Oak. Shown as: deeply lobed bristle-tipped leaves turning bronze from the tips inward while the base stays green. Species marks: Scarlet Oak (Quercus coccinea): shiny scarlet leaves with seven narrow, bristle-tipped lobes and very deep, almost circular C-shaped gaps; acorn half covered by a smooth shiny cap, with fine rings round its tip. Bark study: dark gray, shallow ridges. Field marks: bristle-tipped lobes, deep C-shaped sinuses; alternate; acorn, cup covers half; red in autumn."
+  },
+  "N193~blight": {
+   "prompt": "Firethorn. Shown as: blackened shoot tips bent like a shepherd's crook, amber droplets of ooze, orange berries on healthy stems. Species marks: Firethorn (Pyracantha coccinea): thorny twig packed with large clusters of small orange-red berries and small narrow glossy leaves. Field marks: sharp thorns; dense clusters of orange-red pomes; small glossy leaves."
+  },
+  "T38~blight": {
+   "prompt": "Loblolly Pine. Shown as: pine stem with a swollen spindle-shaped gall covered in bright orange spores. Species marks: Loblolly Pine (Pinus taeda): yellow-green needles about 15 cm long in bundles of three; oval cone sitting directly on the branch with no stalk, dull brown, a sharp prickle on every scale. Bark study: large flat red-brown scaly plates. Field marks: needles in 3s, long; large stalkless cone, prickly; bark in broad plates; dull stalkless cone."
+  },
+  "T1~blight": {
+   "prompt": "Allegheny Chinkapin. Shown as: trunk with a sunken cracked canker dotted with orange specks, dead branch above, green sprouts below. Species marks: Allegheny Chinkapin (Castanea pumila): shrub twig with narrow, coarsely toothed leaves woolly-white beneath, and small prickly burs in a row, one open with a single round brown nut. Field marks: lance-shaped leaf, bristle-tipped teeth; alternate; spiny bur."
+  },
+  "F191~blight": {
+   "prompt": "Peony. Shown as: blackened unopened buds with grey fuzz, drooping stems, one last crimson bloom. Species marks: Peony (Paeonia): one large pink double bowl-shaped bloom with many layered ruffled petals, one round unopened bud, and dark green leaves divided into broad pointed leaflets."
+  }
+ }
+}

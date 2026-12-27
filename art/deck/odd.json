@@ -1,0 +1,62 @@
+{
+ "out": "../../site/games/decked-out-garden/plates",
+ "style": "Bold 1960s pop-art comic print: thick black ink outline, flat bright colours, halftone dots and a radiating sunburst background, slightly misregistered ink. The oddity is exaggerated but botanically true. One subject filling most of the panel, no text.",
+ "sheet": true,
+ "defaults": {
+  "size": [
+   480,
+   480
+  ],
+  "transparent": false
+ },
+ "images": {
+  "F125~odd": {
+   "prompt": "Cockscomb. Shown as: huge folded velvety crimson crest. Species marks: Cockscomb (Celosia argentea): crimson velvety crest folded like a brain or rooster comb on a thick stem; lance leaves. Field marks: velvety folded crest (other cultivars carry flame-shaped plumes)."
+  },
+  "F129~odd": {
+   "prompt": "Spider Plant. Shown as: arching green leaves with a bold white stripe and dangling plantlets. Species marks: Spider Plant (Chlorophytum comosum): fountain of narrow arching green leaves with one white central stripe; long pale runners carrying baby plantlets. Field marks: arching strap leaves, often striped white (centre stripe shown, as in ‘Vittatum’); plantlets on long runners."
+  },
+  "GS9~odd": {
+   "prompt": "Corkscrew willow. Shown as: wildly corkscrewed twisting branches with curled leaves. Species marks: Corkscrew willow (Salix matsudana ‘Tortuosa’): bare and lightly leafed golden-green twigs that spiral and curl like corkscrews; narrow twisted leaves. Field marks: twigs twist and curl like a corkscrew."
+  },
+  "N192~odd": {
+   "prompt": "Kwanzan Japanese Flowering Cherry. Shown as: very full double pink flowers with a diagram-like cutaway of petals inside. Species marks: Kwanzan Japanese Flowering Cherry (Prunus serrulata): dark branch with horizontal bark lines, dense hanging bunches of big ruffled double pink blossoms on long stalks, and new bronze toothed leaves. Field marks: hanging clusters of double pink blossoms; glossy bark with horizontal lenticels."
+  },
+  "F188~odd": {
+   "prompt": "Boston Fern. Shown as: one hugely arching drooping fern beside a small stiff upright one. Species marks: Boston Fern (Nephrolepis exaltata): full fountain of long, narrow, arching bright green fronds, each with many small closely set leaflets on both sides. Field marks: Long arching fronds are divided into rows of small pinnae.."
+  },
+  "F105~odd": {
+   "prompt": "Peruvian Lily. Shown as: peach streaked flowers with leaves clearly twisting upside down on their stalks. Species marks: Peruvian Lily (Alstroemeria hybrid): peach trumpet-like flowers, two upper inner tepals yellow with dark maroon dashes; narrow lance leaves twisted at the base. Field marks: six tepals, the inner ones narrower and streaked; two-sided symmetry; loose umbel; leaves twist on their stalks."
+  },
+  "F171~odd": {
+   "prompt": "Big Leaf Hydrangea. Shown as: one bush with half blue and half pink mophead flowers. Species marks: Big Leaf Hydrangea (Hydrangea macrophylla): big round blue mophead of flat four-sepalled florets; large oval coarsely toothed opposite leaves. Field marks: rounded mophead of four-parted florets; large toothed leaves in pairs."
+  },
+  "F164~odd": {
+   "prompt": "Sunflower. Shown as: two sunflower heads fused side by side on one flat ribbon-like stem. Species marks: Sunflower (Helianthus annuus): large golden-rayed head with a broad brown spiral-patterned disc; rough heart-shaped alternate leaves; thick hairy stem. Field marks: A broad disk of small florets is surrounded by a ring of yellow rays.."
+  },
+  "F110~odd": {
+   "prompt": "Snapdragon. Shown as: flowers that are open round five-lobed trumpets instead of closed lips. Species marks: Snapdragon (Antirrhinum majus): one upright raceme of peach flowers opening from the bottom, tight green buds at the tip; each flower has two closed lips like a dragon mouth with a yellow palate; narrow lance-shaped leaves."
+  },
+  "F130~odd": {
+   "prompt": "Chrysanthemum. Shown as: one flower exactly half yellow and half bronze-red. Species marks: Chrysanthemum (Chrysanthemum × morifolium): golden double chrysanthemum with incurved many layered florets; leaf with rounded deep lobes. Field marks: head of many layered florets; pinnately lobed leaves, alternate."
+  },
+  "F146~odd": {
+   "prompt": "Barrel Cactus. Shown as: cactus grown as a wavy folded brain-like spiny crest. Species marks: Barrel Cactus (Echinocactus): round, ribbed green globe with rows of strong golden-yellow spines and a woolly yellowish crown. Field marks: ribbed barrel; rows of spines from evenly spaced areoles; golden spines shown, as in the golden barrel."
+  },
+  "N181~odd": {
+   "prompt": "Norway Spruce. Shown as: spruce branch with a dense tangled ball-like tuft of tiny shoots. Species marks: Norway Spruce (Picea abies): branch with hanging curtain-like branchlets of short dark green needles all round the twig, and very long, slender, cylindrical hanging light brown cones. Field marks: very long hanging cones; secondary branchlets droop like curtains; dark green four-sided needles."
+  },
+  "GD16~odd": {
+   "prompt": "Green Trick dianthus. Shown as: fluffy round bright green balls on stems. Species marks: Green Trick dianthus (Dianthus barbatus ‘Green Trick’): round fuzzy bright green moss-like ball made of fine hair-like bracts, with no petals; narrow paired leaves. Field marks: green mossy ball with no visible petals."
+  },
+  "F140~odd": {
+   "prompt": "Dahlia. Shown as: large dahlia split exactly down the middle, half white and half dark red. Species marks: Dahlia (Dahlia hybrid): deep red fully double decorative dahlia with precise overlapping spiralled petals; opposite divided leaves with oval toothed leaflets. Field marks: fully double head in geometric layers; opposite compound toothed leaves; tuberous roots."
+  },
+  "F225~odd": {
+   "prompt": "Tulip. Shown as: white tulip with feathered crimson flames. Species marks: Tulip (Tulipa): one smooth red tulip cup of six tepals on a bare stem; two or three broad blue-green lance leaves. Field marks: upright cup of six tepals; broad smooth leaves; bulb."
+  },
+  "F186~odd": {
+   "prompt": "Swiss cheese plant. Shown as: split and holed leaves dramatically half pure white and half green. Species marks: Swiss cheese plant (Monstera deliciosa): large glossy heart-shaped leaves with deep splits from the margin and enclosed oval holes near the midrib, on long stalks."
+  }
+ }
+}

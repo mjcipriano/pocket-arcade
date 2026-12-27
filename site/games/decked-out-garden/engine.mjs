@@ -1,5 +1,8 @@
-import {role,layer,mix,seedOf,nurseryTier} from '../acquire-all-the-plants/rules.mjs';
-import {profile} from '../acquire-all-the-plants/husbandry.mjs';
+import {role as roleOf,layer as layerOf,mix,seedOf,nurseryTier} from '../acquire-all-the-plants/rules.mjs';
+import {profile as profileOf} from '../acquire-all-the-plants/husbandry.mjs';
+// A variant card (newsets.mjs) shares the botany of the plant it is made from.
+const role=p=>roleOf(p.of||p),layer=p=>layerOf(p.of||p),profile=p=>profileOf(p.of||p);
+export const rootOf=id=>String(id).split('~')[0];
 export const modes=[
  ['Nursery Contracts','A three-client run. Earn coins, visit yard stops between clients and satisfy a patron with a house rule.'],
  ['Garden League','Climb the ladder against three rivals with their own decks. Win two beds for the ribbon.'],
@@ -67,7 +70,9 @@ export function starter(s,pool){
 }
 export function build(s,pool){
  const playable=new Set([...pool.map(p=>p.id),...availableTools(s),...specials.filter(x=>x[3]==='Case'&&s.settings.packs.includes(x[2])).map(x=>x[0])]);
- const selected=s.deck.filter(id=>playable.has(id)).slice(0,12);
+ // Variants follow their plant's list; species that are on no list play whenever every plant pack is on.
+ const open=['Floriculture','Nursery','Forestry'].every(n=>s.settings.packs.includes(n));
+ const selected=s.deck.filter(id=>playable.has(id)||(id.includes('~')?playable.has(rootOf(id)):id[0]==='X'&&open)).slice(0,12);
  const loan=starter(s,pool);while(selected.length<12&&loan.length)selected.push(loan[selected.length%loan.length]);
  return selected;
 }
@@ -85,10 +90,20 @@ export const abilities={
  shrub:['Backbone','+1 with a Front-layer companion.'],
  foil:['Foil','+1 beside a showy flower.'],
  display:['Display','+1 while this bed has 2 or more care.'],
- keeper:['Easy keeper','Removes 1 stress when planted.']
+ keeper:['Easy keeper','Removes 1 stress when planted.'],
+ blight:['Blighted','+2 when planted, but it arrives with 2 stress. Treat it to keep the points.'],
+ retro:['Link cable','+1 beside another Handheld card.'],
+ bonsai:['Miniature','Fits any bed’s brief, and arrives with 1 care.'],
+ night:['Night bloom','+2 if planted in round 3 or 4.'],
+ stitch:['Hemmed in','Guards its bed for the round it is planted.'],
+ frost:['Frost-hardened','+1 if planted in round 3 or 4, and weather deals 1 less stress to this bed.'],
+ odd:['Sport','Counts as every guild.'],
+ fossil:['Deep roots','Arrives with 1 care, and +1 if it is the first plant in its bed.'],
+ bog:['Pest eater','+1 when planted, and removes 1 stress.']
 };
 const known=new Map();
 export function ability(p){
+ if(p.set)return p.set;
  if(known.has(p.id))return known.get(p.id);
  let h;try{h=profile(p)}catch{}
  // A catalog entry the husbandry tables cannot describe still gets the plain default ability.
@@ -103,7 +118,7 @@ const prized=['autumn','reserves','climb','dry','summer','spring'];
 // Plants with a painted plate in the art atlas. Rare-stock plants among them are always Heirlooms.
 export const painted=['F164','F160','N120','F168','N103','N114','F188','F162'];
 export function tierOf(p){
- if(!p)return 0;if(extra.has(p.id))return p.type==='Technique'?0:1;
+ if(!p)return 0;if(p.set)return p.tier;if(extra.has(p.id))return p.type==='Technique'?0:1;
  const t=nurseryTier(p);return t===2&&(painted.includes(p.id)||prized.includes(ability(p))||seedOf('heirloom/'+p.id)%100<30)?3:t}
 export const rarity=p=>['','Uncommon: arrives with 1 care.','Rare: a prize specimen scores +1 for its bed.','Heirloom: a prize specimen scores +1 for its bed and it arrives with 1 care.'][tierOf(p)];
 export const growCost=p=>[3,5,8,12][tierOf(p)];
@@ -137,13 +152,13 @@ function bed(){return {plants:[],care:0,stress:0,guard:0,shade:false,bonus:0}}
 // sig is the rival whose signature applies to this bed (0 = Iris' Showpiece); -1 for the player.
 export function score(b,goal,db,site,sig=-1,mods={}){
  const ps=b.plants.map(id=>db.get(id)),ab=ps.map(ability);
- const fit=ps.some(p=>role(p)===goal||layer(p)===goal||(goal==='Conifer'&&p.form==='conifer')||(goal==='Understory'&&layer(p)!=='Canopy'));
+ const fit=ab.includes('bonsai')||ps.some(p=>role(p)===goal||layer(p)===goal||(goal==='Conifer'&&p.form==='conifer')||(goal==='Understory'&&layer(p)!=='Canopy'));
  const combo=ps.some((p,i)=>profile(p).light==='filtered'&&(b.shade||ps.some((q,j)=>i!==j&&layer(q)==='Canopy')));
  const diversity=new Set(ps.map(p=>p.id)).size>1;
  let gift=b.bonus||0;
  ps.forEach((p,i)=>{const a=ab[i],others=ps.filter((_,j)=>j!==i);
-  if(a==='climb'&&others.some(q=>layer(q)!=='Front')||a==='shrub'&&others.some(q=>layer(q)==='Front')||a==='foil'&&others.some(showy)||a==='display'&&b.care>=2)gift++});
- const stress=Math.max(0,b.stress-(ab.includes('reserves')?1:0)),clan=ps.map(guild),kin=Math.max(0,...Object.keys(guilds).map(g=>clan.filter(x=>x===g).length))-1,repeat=new Set(b.plants).size<b.plants.length;
+  if(a==='climb'&&others.some(q=>layer(q)!=='Front')||a==='shrub'&&others.some(q=>layer(q)==='Front')||a==='foil'&&others.some(showy)||a==='retro'&&others.some(q=>q.set==='retro')||a==='display'&&b.care>=2)gift++});
+ const stress=Math.max(0,b.stress-(ab.includes('reserves')?1:0)),clan=ps.map((p,i)=>ab[i]==='odd'?'any':guild(p)),kin=Math.max(0,...Object.keys(guilds).map(g=>clan.filter(x=>x===g||x==='any').length))-1,repeat=new Set(b.plants.map(rootOf)).size<b.plants.length;
  const rows=[['Specimens',ps.length],['Brief fit',fit?2:0],['Site match',ps.some(p=>suits(p,site))?1:0],['Layered shade',combo?2:0],['Variety',diversity?1:0],['Care',ps.length?Math.min(mods.hosepipe?1:3,b.care):0],['Guild',Math.max(0,kin)],['Abilities',ps.length?Math.min(4,gift):0],['Prize specimen',ps.some(p=>tierOf(p)>=2)?1:0],...(mods.skep?[['Bee skep',ps.some(showy)?1:0]]:[]),...(mods.purist?[['Purist judge',repeat?-2:0]]:[]),...(sig===0?[['Showpiece',ps.some(showy)?1:0]]:[]),['Stress',stress?-stress:0]];
  return {rows,total:Math.max(0,rows.reduce((n,x)=>n+x[1],0))};
 }
@@ -151,9 +166,14 @@ export function score(b,goal,db,site,sig=-1,mods={}){
 function establish(b,id,round,db,ctx=null){
  const p=db.get(id),a=ability(p),first=!b.plants.length;b.plants.push(id);b.bonus??=0;
  // ctx carries per-side memory: the round of the last Bloom (for Chain) and the cultivated cards.
- if(ctx){if(guild(p)==='bloom'){if(ctx.bloomed===round)b.bonus++;ctx.bloomed=round}if(ctx.grown?.includes(id))b.bonus++}
+ if(ctx){if(guild(p)==='bloom'||a==='odd'){if(ctx.bloomed===round)b.bonus++;ctx.bloomed=round}if(ctx.grown?.includes(id))b.bonus++}
  if((a==='spring'||a==='leafout')&&round<=2||a==='summer'&&(round===2||round===3)||a==='anchor'&&first)b.bonus++;
- if(a==='autumn'&&round>=3)b.bonus+=2;
+ if((a==='autumn'||a==='night')&&round>=3)b.bonus+=2;
+ if(a==='blight'){b.bonus+=2;b.stress+=2}
+ if(a==='stitch')b.guard=Math.max(b.guard||0,1);
+ if(a==='bonsai'||a==='fossil')b.care++;
+ if(a==='fossil'&&first||a==='frost'&&round>=3)b.bonus++;
+ if(a==='bog'){b.bonus++;b.stress=Math.max(0,b.stress-1)}
  if(a==='spread')b.care++;
  if(a==='keeper')b.stress=Math.max(0,b.stress-1);
  if([1,3].includes(tierOf(p)))b.care++;
@@ -170,7 +190,7 @@ export function threat(r,db,side='beds'){
  if(side==='foe'&&r.ref===1&&ps.some(p=>layer(p)==='Canopy'))return 0;
  let n=(r.mode===3?surge:waves)[r.round-1]??2;
  if(r.mode===3&&ps.some(p=>r.boss?!profile(p).dry:profile(p).tender))n++;
- if(ps.some(p=>['dry','conifer'].includes(ability(p))))n--;
+ if(ps.some(p=>['dry','conifer','frost'].includes(ability(p))))n--;
  n+=ruled(r,'gale');
  if(side==='beds'&&r.round===4&&r.perks?.clinic)n--;
  return Math.max(0,n);
@@ -319,16 +339,28 @@ export const sets={
  south:['Southern Gardens','☀','Southern','Warm-climate landscape and coastal plants.'],
  wood:['Eastern Woodland','♣','Woodland','Forest trees of the eastern and northern woods.'],
  west:['Western Forest','▲','Western','Conifers and understory of the Pacific forests.'],
- shed:['Potting Shed','⚒','Shed','Tools, techniques and clinic cases.']
+ shed:['Potting Shed','⚒','Shed','Tools, techniques and clinic cases.'],
+ blight:['Blighted Beds','☣','Blighted','Garden favorites struck down by real plant diseases.'],
+ retro:['Handheld Herbarium','▣','Handheld','Classic plants on a four-shade pocket screen.'],
+ bonsai:['Bonsai Terrace','♠','Bonsai','Old trees kept small, one tray at a time.'],
+ night:['Moonlit Garden','☾','Moonlit','Flowers that open, glow or smell sweetest after dark.'],
+ stitch:['Stitched Sampler','✚','Stitched','Cottage flowers worked in cross-stitch.'],
+ frost:['Frostbound','❄','Frostbound','Winter plants in stained glass.'],
+ odd:['Nature’s Oddities','✸','Oddities','Mutations, chimeras and other true strangeness.'],
+ fossil:['Fossil Garden','◉','Fossil','Plants from deep time and their living relics.'],
+ bog:['Carnivore Bog','✷','Bog','Plants that catch their dinner.']
 };
 const homes={GD:'studio',GS:'studio',A:'glass',N:'nursery',NC:'nursery',NB:'nursery',UN:'nursery',UV:'nursery',L:'south',FN:'south',FM:'south',FP:'south',FQ:'south',FR:'south',FS:'south',FT:'south',T:'wood',GX:'wood',W:'wood',OR:'west',WA:'west'};
 const placed=new Map();
 export function setOf(p){
- if(!p)return 'nursery';if(extra.has(p.id))return 'shed';if(placed.has(p.id))return placed.get(p.id);
+ if(!p)return 'nursery';if(p.set)return p.set;if(extra.has(p.id))return 'shed';if(placed.has(p.id))return placed.get(p.id);
  const k=String(p.id).replace(/\d.*$/,'');let h={};try{h=profile(p)||{}}catch{}
  // Floriculture lists mix cut flowers with houseplants; unknown prefixes from a growing catalog fall back on habit.
  const v=k==='F'?(showy(p)&&!h.indoor?'studio':'glass'):homes[k]||(['tree','conifer'].includes(p.form)?'wood':showy(p)?'studio':'nursery');
  placed.set(p.id,v);return v}
+// Petals for a quarter, half and all of a set. Sixteen-card sets fill faster, so they pay less.
+export const setPay=k=>variantSets.includes(k)?[15,30,90]:[40,80,200];
+const variantSets=['blight','retro','bonsai','night','stitch','frost','odd','fossil','bog'];
 export const pressed=[3,6,15,40];
 export const odds=[70,22,6.5,1.5];
 // kind: mixed | premium | shed | set:<id>. [name, price, cards, promise]
@@ -338,7 +370,7 @@ export function packInfo(kind){
  if(kind==='shed')return {name:'Potting Shed Kit',price:40,n:3,set:'shed',promise:'3 tools, techniques or clinic cases'};
  const id=kind.slice(4);return {name:(sets[id]||sets.nursery)[0]+' Packet',price:60,n:5,set:sets[id]?id:'nursery',promise:'5 cards from this set · 1 Uncommon or better guaranteed'}}
 export const packKinds=['mixed',...Object.keys(sets).filter(k=>k!=='shed').map(k=>'set:'+k),'shed','premium'];
-export const featured=date=>'set:'+Object.keys(sets).filter(k=>k!=='shed')[seedOf('featured/'+date)%6];
+export const featured=date=>{const list=Object.keys(sets).filter(k=>k!=='shed');return 'set:'+list[seedOf('featured/'+date)%list.length]};
 export const pityAt=5;
 // Rolls a pack. ctx={owned,pity}; rng returns 0..1. Half the cards are drawn from cards not yet owned when the rarity allows it.
 export function rollPack(kind,ctx,all,rng=Math.random){

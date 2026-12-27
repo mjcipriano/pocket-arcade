@@ -3,6 +3,7 @@ const $=id=>document.getElementById(id);
 const board=document.querySelector('.board'),status=$('status'),reset=$('reset');
 const key='pocket-arcade.night-signal.v1';
 const marks=['✦','☾','☀','◇','☄','♄'],labels=['Star','Moon','Sun','Diamond','Comet','Planet'];
+const signs=['star','moon','sun','diamond','comet','planet'],glows=['#ffd34d','#a9c8ff','#ff9a3c','#4fe3d6','#d98bff','#7be08a'];
 const notes=[329.63,392,493.88,587.33,659.25,783.99];
 const modes={classic:'Classic',reverse:'Reverse',daily:'Daily'};
 let data={best:{classic:0,reverse:0},daily:{date:'',best:0},mode:'classic'};
@@ -33,7 +34,10 @@ const padCount=round=>round>=14?6:round>=8?5:4;
 const stepTime=round=>Math.max(270,650-(round-1)*26);
 const pads=marks.map((mark,i)=>{
   const p=document.createElement('button');
-  p.textContent=mark;p.setAttribute('aria-label',labels[i]);
+  // The painted sign; if it cannot load, the plain symbol stands in.
+  const sign=new Image();sign.alt='';sign.draggable=false;sign.src=new URL('art/'+signs[i]+'.webp',import.meta.url).href;
+  sign.onerror=()=>{p.textContent=mark};p.append(sign);p.style.setProperty('--glow',glows[i]);
+  p.setAttribute('aria-label',labels[i]);
   p.onclick=()=>guess(i);
   board.append(p);return p;
 });
@@ -49,7 +53,8 @@ function flash(i,length){
 }
 const bestNow=()=>data.mode==='daily'?data.daily.best:data.best[data.mode];
 function hud(){
-  $('lives').textContent=lives?'♥ Second chance ready':'♡ No second chance';
+  $('lives').textContent=lives?'Second chance ready':'No second chance';$('lives').className=lives?'ready':'';
+  document.body.dataset.mode=data.mode;
   $('best').textContent=(data.mode==='daily'?'Today’s best · ':'Best · ')+(bestNow()||'—');
   for(const b of document.querySelectorAll('#modes button'))b.setAttribute('aria-pressed',b.dataset.mode===data.mode);
   $('sound').textContent=fx.sound?'Sound on':'Sound off';$('sound').setAttribute('aria-pressed',fx.sound);
