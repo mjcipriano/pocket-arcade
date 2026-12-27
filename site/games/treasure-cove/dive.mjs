@@ -50,7 +50,9 @@ export function startDive(root,ctx){
   let vw=1,vh=1,zoom=1,dpr=1;const cam={x:0,y:0};
   function resize(){
     const b=el.getBoundingClientRect();if(!b.width)return;
-    zoom=b.width>=700?1.45:b.width>=480?1.15:1;vw=b.width/zoom;vh=b.height/zoom;dpr=Math.min(2,devicePixelRatio||1);
+    // Fit the view to the shorter side, so a phone turned on its side zooms out instead of in.
+    // The floor keeps the 64px finds at least 44px on screen.
+    zoom=clamp(Math.min(b.width/390,b.height/560),.7,1.45);vw=b.width/zoom;vh=b.height/zoom;dpr=Math.min(2,devicePixelRatio||1);
     canvas.width=Math.round(b.width*dpr);canvas.height=Math.round(b.height*dpr);
     const fw=Math.round(vw+(W-vw)*.35),fh=Math.round(vh+(H-vh)*.35);
     if(!hasPainted('backdrop-'+area)&&far.dataset.size!==fw+'x'+fh){far.dataset.size=fw+'x'+fh;far.innerHTML=farSVG(area,plan.seed,fw,fh)}
