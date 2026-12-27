@@ -27,6 +27,15 @@
     "id": "night-signal"
   },
   {
+    "title": "Saltglass Cove",
+    "genre": "Cozy collecting · tidy-up",
+    "description": "Swim the reef, wreck and sunken castle with Nori the mermaid, carry home shells and lost treasures, then clean and arrange them on the shelves of her cove.",
+    "mark": "❂",
+    "color": "#1f6f7a",
+    "cover": "cover.webp",
+    "id": "treasure-cove"
+  },
+  {
     "title": "Spending All My Money",
     "genre": "Shopping",
     "description": "Hunt for bargains, fill your suitcase and trade up to a garage.",

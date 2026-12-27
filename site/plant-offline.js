@@ -9,7 +9,7 @@ const deckFolder='games/decked-out-garden/';
 paths.push(deckFolder+'index.html',...['game.mjs','engine.mjs','treeart.mjs','plantart.mjs','deck.css','festival.webp','specimens.webp','fieldkit.webp','plates/index.mjs','newsets.mjs','ui.mjs','premium.css',...'scene0 scene1 scene2 rival0 rival1 rival2 win lose set rank i-care i-stress i-guard i-petal i-studio i-glass i-nursery i-wood i-south i-west i-shed i-play i-deck i-binder i-shop i-action pack-studio pack-glass pack-nursery pack-wood pack-south pack-west pack-shed back-studio back-glass back-nursery back-wood back-south back-west back-shed i-blight i-retro i-bonsai i-night i-stitch i-frost i-odd i-fossil i-bog pack-blight pack-retro pack-bonsai pack-night pack-stitch pack-frost pack-odd pack-fossil pack-bog back-blight back-retro back-bonsai back-night back-stitch back-frost back-odd back-fossil back-bog pack-mixed pack-premium'.split(' ').map(n=>'ui/'+n+'.webp')].map(file=>release+deckFolder+file));
 paths.push(release+'shared/feedback.mjs');
 // Menu card covers, so the offline menu looks the same.
-paths.push(...['acquire-all-the-plants','decked-out-garden','night-signal','sorting-shed','spending-all-my-money','tideline','xeno-vault'].map(id=>'games/'+id+'/cover.webp'));
+paths.push(...['acquire-all-the-plants','decked-out-garden','night-signal','sorting-shed','spending-all-my-money','tideline','treasure-cove','xeno-vault'].map(id=>'games/'+id+'/cover.webp'));
 const urls=paths.map(path=>new URL(path,root).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(cacheName);
