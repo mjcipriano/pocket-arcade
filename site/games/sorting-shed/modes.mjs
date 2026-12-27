@@ -2,15 +2,15 @@
 import {fx} from '../../shared/feedback.mjs';
 import {h,draggable,makeGhost,fly,pulse,say,wait,drift,sparkle,notice} from './ui.mjs';
 import {app,get,show,topbar,tool,scene,driftKind,pot,mini,lookCloser,finish,byId,catOf} from './app.mjs';
-import {loopSide,loops} from './criteria.mjs';
+import {loops} from './criteria.mjs';
 import {buildLoop,buildShelf,buildTidy} from './levels.mjs';
-import {canMove,solved,hint as shelfHint} from './shelf.mjs';
+import {canMove,solved,solve as shelfSolve,hint as shelfHint} from './shelf.mjs';
 import {solve as tidySolve} from './tidy.mjs';
 import {record,save} from './state.mjs';
 
 
 // ---------------------------------------------------------------- Rope Loops
-const sideWords=(side,rec)=>{const [cid,cat]=side;if(cid==='list'){const on=loopSide(side,rec);return (on?'is':'is not')+' on the '+(cat==='F'?'florist':'nursery')+' list'}const c=byId[cid];return c.mark(rec,c.of(rec))};
+const sideWords=(side,rec)=>{const c=byId[side[0]];return c.mark(rec,c.of(rec))};
 export async function playLoops(n){
  const S=app.S,P=buildLoop(n,app.data),def=P.def,A=def.a[2],B=def.b[2];
  const names={a:'Only “'+A+'”',both:'Both',b:'Only “'+B+'”',none:'Neither'};
@@ -49,7 +49,7 @@ export async function playLoops(n){
    whyEl.textContent=text;whyEl.className='why miss';say('Not there. '+text);return false;
   }
   if(tries[id]===0)first++;
-  for(const side of [def.a,def.b])if(side[0]!=='list')record(S,side[0],id,tries[id]===0);
+  for(const side of [def.a,def.b])record(S,side[0],id,tries[id]===0);
   if(picked===id)setPicked(null);
   const g=ghost||makeGhost(el),slots=target.querySelector('.slots');el.remove();done++;update();
   fx.cue('plant',1+count[k]*.05);whyEl.textContent='✓ '+rec.name+': '+names[k].toLowerCase()+'.';whyEl.className='why hit';say(rec.name+' placed in '+names[k]+'.');
@@ -87,12 +87,13 @@ export async function playShelf(n){
  const idx=()=>shelves.map(s=>s.map(p=>P.cats.indexOf(p.cat)));
  const progress=h('span',{class:'pill progress'}),ask=h('p',{class:'ask'}),whyEl=h('p',{class:'why',role:'status'});
  const rack=h('div',{class:'shelves crate-'+S.decor.crate,style:'--cap:'+cap});
+ const undoBtn=tool('↶','Undo',()=>undo());
  const closer=tool('🔍','Closer',()=>{if(held!=null)lookCloser(shelves[held].at(-1).rec,crit);else{tell('Pick up a pot first, or press and hold any pot.','soft')}},'Look closer');
  const root=h('section',{class:'play shelf',data:{crit:P.crit}},
   h('div',{class:'hud'},progress,h('span',{class:'pill',text:crit.name}),h('span',{class:'grow'}),h('label',{class:'check'},h('input',{type:'checkbox',onchange:e=>{tags=e.target.checked;rack.classList.toggle('tags',tags)}}),' Tags')),
   ask,whyEl,rack);
  for(const s of shelves)for(const p of s)p.rec=get(p.id);
- show('playing',topbar('Shelf Shuffle · '+n,()=>app.go('menu','shelf'),tool('↶','Undo',()=>undo()),tool('⟲','Restart',()=>restart()),tool('💡','Hint',()=>giveHint()),closer),root);
+ show('playing',topbar('Shelf Shuffle · '+n,()=>app.go('menu','shelf'),undoBtn,tool('⟲','Restart',()=>restart()),tool('💡','Hint',()=>giveHint()),closer),root);
  app.cleanup=()=>{over=true};
  const tell=(text,tone='')=>{whyEl.textContent=text;whyEl.className='why '+tone};
  const full=s=>s.length===cap&&s.every(p=>p.cat===s[0].cat);
@@ -124,6 +125,11 @@ export async function playShelf(n){
   pulse(rack.children[to],'thump',420);
   if(full(shelves[to])){fx.cue('good');sparkle(rack.children[to],6)}
   if(solved(idx(),cap))win();
+  else if(!shelfSolve(idx(),cap,120000)){
+   // The solver finds no way through from here: say so at once rather than letting the player wander.
+   const text='These shelves cannot be tidied from here. Press Undo to take that move back.';
+   tell(text,'miss');say(text);pulse(undoBtn,'glow',1600);
+  }
   return true;
  }
  async function win(){
