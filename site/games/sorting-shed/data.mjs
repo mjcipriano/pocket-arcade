@@ -50,11 +50,15 @@ export function identRecords(){
   if(!['weed','insect','disease','disorder','pest'].includes(it.category))continue;
   const key=it.category==='weed'?'weed/'+(it.latin||it.name):it.category==='insect'?'insect/'+it.name:'problem/'+it.name.toLowerCase();
   if(seen.has(key))continue;seen.add(key);
-  out.push({kind:'item',id:it.id,name:it.name.replace(/^(.+), (.+)$/,(m,a,b)=>/adult|larva/.test(b)?m:b[0].toUpperCase()+b.slice(1)+' '+a.toLowerCase()),latin:it.category==='insect'?(it.latin||'').split(' · ')[0]:it.latin||'',category:it.category,art:it.art,clue:it.clue,
-   order:it.category==='insect'?((it.latin||'').split(' · ')[1]||'').split(':')[0].trim():'',mouth:it.mouth||'',note:it.note||'',cause:it.cause||'',kinds:it.cause?kindsIn(it.cause):[],marks:[it.clue.replace(/\.$/,''),...(it.cause?[it.cause]:[])],item:it});
+  out.push({kind:'item',id:it.id,name:displayName(it.name),latin:it.category==='insect'?(it.latin||'').split(' · ')[0]:it.latin||'',category:it.category,art:it.art,clue:it.clue,
+   listOrder:it.category==='insect'?((it.latin||'').split(' · ')[1]||'').split(':')[0].trim():'',mouth:it.mouth||'',note:it.note||'',cause:it.cause||'',kinds:it.cause?kindsIn(it.cause):[],marks:[it.clue.replace(/\.$/,''),...(it.cause?[it.cause]:[])],item:it});
  }
+// Aphids, leafhoppers and their kin are printed as Homoptera on the contest list; that group is now part of Hemiptera.
+ for(const r of out)r.order=r.listOrder==='Homoptera'?'Hemiptera':r.listOrder;
  return out;
 }
+// The lists print "Thistle, Canada": show "Canada thistle". Names with brackets or life stages are left as printed.
+export const displayName=name=>/[()]/.test(name)?name:name.replace(/^([^,]+), ([^,]+)$/,(m,a,b)=>/adult|larva/.test(b)?m:b[0].toUpperCase()+b.slice(1)+' '+a.toLowerCase());
 export async function loadAll(){
  const catalog=await readJson('../acquire-all-the-plants/catalog.json');
  const plants=catalog.map(plantRecord),items=identRecords();

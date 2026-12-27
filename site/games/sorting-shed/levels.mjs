@@ -21,7 +21,7 @@ export const chapters=[
   {id:'b18',crit:'fruit',cats:['nut','pome','pod','samara'],title:'Nuts, pomes and pods'},
   {id:'b19',crit:'organ'},{id:'b20',mix:true,title:'Mixed tray'}]},
  {id:'grow',name:'Growing On',blurb:'Where and how each plant is grown.',levels:[
-  {id:'b21',crit:'light'},{id:'b22',crit:'water'},{id:'b23',crit:'season'},{id:'b24',crit:'track'},{id:'b25',mix:true,title:'Mixed tray'}]},
+  {id:'b21',crit:'light'},{id:'b22',crit:'water'},{id:'b23',crit:'season'},{id:'b25',mix:true,title:'Mixed tray'}]},
  {id:'clinic',name:'Plant Clinic',blurb:'Bonus: weeds, insects and plant problems.',needStars:12,world:'item',levels:[
   {id:'x1',crit:'weed'},{id:'x2',crit:'cycle'},{id:'x3',crit:'mouth'},{id:'x4',crit:'meta'},{id:'x5',crit:'cause'},{id:'x6',mix:true,title:'Mixed clinic'}]}
 ];
@@ -44,7 +44,7 @@ const weakness=(stats,id)=>{const s=stats[id]||{right:0,wrong:0};return (s.wrong
 export function buildBench(level,data,stats,seed,learned){
  const r=rng('bench:'+level.id+':'+seed),records=level.world==='item'?data.items:data.plants,rounds=[];
  const round=(cid,cats,n)=>{const crit=byId[cid];return {crit:cid,cats,items:spread(crit,cats,records,n,r,stats[cid]?.missed||[]).map(x=>x.id)}};
- const pastOf=()=>learned.filter(id=>byId[id].world===level.world&&id!==level.crit).sort((a,b)=>weakness(stats,b)-weakness(stats,a)||hash(a+seed)-hash(b+seed));
+ const pastOf=()=>learned.filter(id=>byId[id]&&byId[id].world===level.world&&id!==level.crit).sort((a,b)=>weakness(stats,b)-weakness(stats,a)||hash(a+seed)-hash(b+seed));
  if(level.mix){
   for(const cid of pastOf().slice(0,3))rounds.push(round(cid,trim(usable(byId[cid],records),3,r),5));
  }else{
@@ -80,7 +80,7 @@ export function buildLoop(n,data){
  return {def,items:shuffle(Object.keys(answer),r),answer};
 }
 const shelfShapes=[{kinds:2,cap:3,minMoves:3},{kinds:3,cap:3,minMoves:5},{kinds:3,cap:4,minMoves:8},{kinds:4,cap:3,minMoves:9},{kinds:3,cap:4,minMoves:10},{kinds:4,cap:4,minMoves:12}];
-const shelfCrits=['type','ever','conifer','foliage','compound','arr','margin','fruit','flower','light','track'];
+const shelfCrits=['type','ever','conifer','foliage','compound','arr','margin','fruit','flower','light'];
 function castPots(n,kinds,per,crits,data,r,seedName){
  const options=crits.map(id=>byId[id]).filter(c=>usable(c,data.plants,per).length>=kinds);
  const crit=options[(n-1)%options.length],cats=sample(usable(crit,data.plants,per),kinds,r),p=pools(crit,data.plants,cats);
@@ -96,14 +96,14 @@ export function buildShelf(n,data){
  return {crit,cats,shelves,cap:d.cap,par:d.par};
 }
 const tidyShapes=[{kinds:3,sets:1,stacks:4,rack:4},{kinds:3,sets:2,stacks:5,rack:5},{kinds:4,sets:2,stacks:6,rack:5},{kinds:4,sets:2,stacks:6,rack:5},{kinds:5,sets:2,stacks:7,rack:5}];
-const tidyCrits=['type','fruit','margin','foliage','track','type','fruit'];
+const tidyCrits=['type','fruit','margin','foliage','type','fruit'];
 export function buildTidy(n,data){
  const shape=tidyShapes[Math.min(n-1,tidyShapes.length-1)],r=rng('tidycast:'+n),per=shape.sets*3;
  const {crit,cats,cast}=castPots(n,shape.kinds,per,tidyCrits,data,r);
  const d=dealTidy('tidy:'+n,shape),next=cats.map(()=>0);
  return {crit,cats,rack:shape.rack,stacks:d.stacks.map(s=>s.map(k=>({id:cast[k][next[k]++],cat:cats[k]})))};
 }
-const dailyCrits=['type','ever','conifer','foliage','compound','arr','margin','flower','fruit','organ','light','track'];
+const dailyCrits=['type','ever','conifer','foliage','compound','arr','margin','flower','fruit','organ','light'];
 export function buildDaily(date,data){
  const r=rng('daily:'+date),rounds=sample(dailyCrits,3,r).map(cid=>{const crit=byId[cid],cats=trim(usable(crit,data.plants,4),3,r);return {crit:cid,cats,items:spread(crit,cats,data.plants,5,r).map(x=>x.id)}});
  return {date,rounds};

@@ -199,6 +199,7 @@ $('#prefs').addEventListener('click',settings);
 $('#dialog').addEventListener('click',e=>{if(e.target===e.currentTarget)closeDialog()});
 try{
  app.S=load();
+ app.S.learned=app.S.learned.filter(id=>byId[id]); // sorts retired since the save was written
  app.data=await loadAll();
  save(app.S);home();startAmbience();
 }catch(err){

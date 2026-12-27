@@ -21,7 +21,10 @@ export const wait=ms=>new Promise(ok=>setTimeout(ok,reduced()?0:ms));
 
 // ---- pictures ----
 const spot=new Map(order.map((id,i)=>[id,i]));
-document.documentElement.style.setProperty('--sheet','url("'+asset('../acquire-all-the-plants/sprites.webp')+'")');
+// The sprite sheet is large, so nothing waits for it: plants show a small seedling placeholder until it has arrived.
+{const sheet=new Image(),url=asset('../acquire-all-the-plants/sprites.webp');
+ sheet.onload=()=>{document.documentElement.style.setProperty('--sheet','url("'+url+'")');document.documentElement.classList.add('sheet-ready')};
+ sheet.src=url}
 let itemArt=null;const iconCache=new Map();
 // The identification-list icons are only fetched when the Plant Clinic is opened.
 export async function needItemArt(){itemArt??=await import('../acquire-all-the-plants/identart.mjs');return itemArt}
@@ -105,9 +108,10 @@ export function draggable(root,{item,targetAt,onDrop,onLong,onHover,canDrag}){
  });
  const up=e=>{
   if(!cur||e.pointerId!==cur.id)return;
-  const {el,ghost}=cur,x=e.clientX,y=e.clientY,cancelled=e.type==='pointercancel';stop();
+  const {el,ghost,held}=cur,x=e.clientX,y=e.clientY,cancelled=e.type==='pointercancel';stop();
+  // Only the click that belongs to this very release is swallowed, so the next real tap always counts.
+  if(ghost||held){swallow=true;setTimeout(()=>{swallow=false},0)}
   if(!ghost)return;
-  swallow=true;setTimeout(()=>{swallow=false},0);
   const target=cancelled?null:find(x,y);
   Promise.resolve(target?onDrop(el,target,ghost):false).then(ok=>{if(!ok)fly(ghost,null,true).then(()=>el.classList.remove('lifted'))});
  };
