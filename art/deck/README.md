@@ -12,6 +12,24 @@ One file per card set. Each holds the set's shared `style` and, under `images`, 
 | west.json | Western Forest | Shin-hanga woodblock print |
 | shed.json | Potting Shed | Vintage trade-catalogue plate |
 
+## Art sets
+
+Nine sets of sixteen, each a new rendition of familiar plants or a group of new species. Names, notes and rarity order are in `site/games/decked-out-garden/newsets.mjs`; the ability each set grants is in `engine.mjs` (`abilities`). A card's id is its plant's id plus the set, such as `F225~blight`; new species start with `X`.
+
+| File | Set | Style |
+|---|---|---|
+| blight.json | Blighted Beds (real diseases) | Gothic 16-bit pixel art |
+| retro.json | Handheld Herbarium | Four-shade handheld pixel art |
+| bonsai.json | Bonsai Terrace | Isometric pixel art |
+| night.json | Moonlit Garden | Glowing night pixel art |
+| stitch.json | Stitched Sampler | Cross-stitch |
+| frost.json | Frostbound | Stained glass |
+| odd.json | Nature's Oddities (real mutations and chimeras) | Pop-art comic |
+| fossil.json | Fossil Garden (new species) | Fossil slab |
+| bog.json | Carnivore Bog (new species) | Felt and clay miniature |
+
+Handheld cards were reduced to one exact four-green palette after painting (#182c18 #3e6638 #8fad4a #dde8a6), so do the same to any that are redone.
+
 Cards for a whole genus name the one species to depict ("depict ...").
 
 To redo cards, edit their descriptions, then run:
@@ -32,5 +50,6 @@ These go to `site/games/decked-out-garden/ui/`, not `plates/`, so they do not ne
 | icons.json | Navigation, set and match icons, sixteen to a request |
 | moments.json | Win, loss, promotion and finished-set art |
 | rivals.json | Rival and judge portraits |
+| new-packs.json, new-icons.json | Packets, card backs and badges for the nine art sets |
 
 If a cut picture shows a sliver of its neighbour, the sheet was drawn off centre. Cut it again from the original named in the run's output instead of paying for a new one.

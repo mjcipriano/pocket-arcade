@@ -1,0 +1,62 @@
+{
+ "out": "../../site/games/decked-out-garden/plates",
+ "style": "Authentic low-resolution pixel art on a coarse even grid about 128 squares across: hard square pixels, no anti-aliasing, no blur, no gradients. Isometric pixel-art diorama: a bonsai tree in a glazed ceramic tray on a small floating isometric square of raked gravel, moss and stone, clean crisp clusters, warm palette, plain soft jade-green background. One subject filling most of the panel, no text.",
+ "sheet": true,
+ "defaults": {
+  "size": [
+   480,
+   480
+  ],
+  "transparent": false
+ },
+ "images": {
+  "N155~bonsai": {
+   "prompt": "Chinese Juniper. Shown as: informal upright bonsai with a gently curving trunk and clouds of scale foliage. Species marks: Chinese Juniper (Juniperus chinensis): branch showing both kinds of leaf: soft cord-like scale-covered shoots and short sharp needle shoots; round powdery blue berry-like cones. Field marks: foliage mixes prickly awl-shaped juvenile leaves with scale-like adult leaves; blue berry-like cones on female plants; many nursery selections are low and spreading."
+  },
+  "N186~bonsai": {
+   "prompt": "Japanese Black Pine. Shown as: windswept bonsai, trunk and all branches leaning to one side, stiff paired needles. Species marks: Japanese Black Pine (Pinus thunbergiana): branch with long, stiff, dark green needles in pairs, prominent silky white pointed buds, and small brown cones. Field marks: stiff dark green needles in pairs; pale silvery terminal buds."
+  },
+  "F153~bonsai": {
+   "prompt": "Benjamin Fig. Shown as: banyan style bonsai with several aerial roots forming pillars and a wide glossy crown. Species marks: Benjamin Fig (Ficus benjamina): small indoor tree with a slim gray trunk and dense arching twigs of small glossy oval leaves with long pointed tips; upright leafy crown. Field marks: pointed glossy leaves; slender drooping branchlets."
+  },
+  "NC110~bonsai": {
+   "prompt": "Japanese zelkova. Shown as: broom style bonsai, straight trunk and fine branches fanning into a perfect dome. Species marks: Japanese zelkova (Zelkova serrata): alternate leaves with a pointed tip and single, large, curved, evenly spaced teeth, one per vein; stem bark gray with orange-brown flaking patches. Field marks: elm-like leaf with single coarse teeth; bark flaking to show orange patches."
+  },
+  "F135~bonsai": {
+   "prompt": "Jade Plant. Shown as: thick fleshy trunk and plump rounded paired leaves. Species marks: Jade Plant (Crassula argentea): small tree-like succulent with thick brown-gray trunk and plump, glossy, oval jade-green leaves with thin red edges. Field marks: thick oval leaves in pairs; branching fleshy stems."
+  },
+  "N205~bonsai": {
+   "prompt": "Bald Cypress. Shown as: flat-top bonsai with a strongly flared fluted base, small knees, feathery foliage, in a water tray. Species marks: Bald Cypress (Taxodium distichum): feathery bright green twigs with soft flat needles in two rows, alternate; round, wrinkled, ball-like green-brown cones. Field marks: soft flat needles in two ranks on deciduous twigs; round cones; buttressed base, knees in wet sites."
+  },
+  "N138~bonsai": {
+   "prompt": "Ginkgo, Maidenhair Tree. Shown as: flame-shaped upright crown of golden fan-shaped leaves. Species marks: Ginkgo (Ginkgo biloba): woody branch with short spur shoots carrying clusters of clear yellow fan-shaped leaves on long stalks, veins forking repeatedly from the base with no midrib, many leaves with one central notch."
+  },
+  "N102~bonsai": {
+   "prompt": "Japanese Maple. Shown as: forest style bonsai: seven slender red-leaved maples on one long shallow tray with moss. Species marks: Japanese Maple (Acer palmatum): deep red leaves cut into seven slender, finely toothed, pointed lobes like a hand; pairs of small red wide-spreading winged seeds. Field marks: deeply cut palmate leaf with five to nine slender lobes; opposite; small paired winged keys."
+  },
+  "F206~bonsai": {
+   "prompt": "Azalea. Shown as: bonsai covered in bright pink flowers with a thick old trunk. Species marks: Azalea (Rhododendron simsii): pink funnel-shaped azalea flowers with darker freckles on the upper lobe and long curved stamens; small oval hairy leaves. Field marks: funnel blooms with eight to ten long curved stamens; spotted upper lobe; small leathery leaves."
+  },
+  "FN11~bonsai": {
+   "prompt": "Bougainvillea. Shown as: bonsai with gnarled trunk and cascades of magenta papery bracts. Species marks: Bougainvillea: arching thorny woody stem with alternate oval pointed green leaves and clusters of three thin papery magenta bracts, each cluster surrounding three small slender cream tubular flowers."
+  },
+  "N216~bonsai": {
+   "prompt": "Chinese wisteria. Shown as: bonsai with long hanging violet flower chains. Species marks: Chinese wisteria (Wisteria sinensis): thick twining woody vine with long, dense hanging clusters of violet-blue pea flowers and pinnate leaves of about eleven leaflets. Field marks: long hanging clusters of pea flowers; twining woody stems; pinnate leaves."
+  },
+  "N157~bonsai": {
+   "prompt": "Crape Myrtle. Shown as: bonsai with smooth mottled peeling bark and crinkled pink flower clusters. Species marks: Crape Myrtle (Lagerstroemia indica): large cone of crinkled, crepe-paper-like ruffled pink flowers; oval smooth leaves; stem with smooth mottled cinnamon and cream bark. Field marks: crinkled-petal flowers in large summer panicles; smooth mottled bark shedding in flakes."
+  },
+  "NC103~bonsai": {
+   "prompt": "Japanese yew. Shown as: bonsai with bleached bare dead branches beside dark green flat needles and red arils. Species marks: Japanese yew (Taxus cuspidata): twig with flat dark green needles standing up in a V shape in irregular ranks, yellow-green beneath, with red cup-like fruits. Field marks: flat needles ending in an abrupt point, raised in a V along the twig; red fleshy cups on female plants."
+  },
+  "OR57~bonsai": {
+   "prompt": "Western juniper. Shown as: ancient twisted trunk with a strip of white bare wood winding beside red-brown living bark, planted on a crag. Species marks: Western juniper (Juniperus occidentalis): thick, stubby, gray-green cord-like twigs of scale leaves in threes, each dotted with white resin; blue-black, frosted berry-like cones; rugged, twisted, red-brown trunk on a dry high-desert ridge. Field marks: scale leaves on cord-like twigs; blue-black berry-like cones; fibrous reddish bark; scale leaves mostly in threes, each with a resin gland."
+  },
+  "GX20~bonsai": {
+   "prompt": "Larch group. Shown as: root-over-rock bonsai, roots clasping a grey stone, tufts of golden autumn needles. Species marks: Larch group (Larix spp.): depict tamarack (Larix laricina): soft golden needles in round tufts on stubby spurs along a knobbly twig; tiny round upright rose-brown cones with few scales. Bark study: thin red-brown scales."
+  },
+  "N192~bonsai": {
+   "prompt": "Kwanzan Japanese Flowering Cherry. Shown as: bonsai in full bloom with heavy double pink blossoms, petals falling. Species marks: Kwanzan Japanese Flowering Cherry (Prunus serrulata): dark branch with horizontal bark lines, dense hanging bunches of big ruffled double pink blossoms on long stalks, and new bronze toothed leaves. Field marks: hanging clusters of double pink blossoms; glossy bark with horizontal lenticels."
+  }
+ }
+}

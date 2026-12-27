@@ -1,0 +1,43 @@
+{
+ "out": "../../site/games/decked-out-garden/ui",
+ "sheet": true,
+ "grid": 3,
+ "style": "premium round game set badges, polished painted enamel and brass badge style, simple bold silhouettes that stay readable at 20 pixels, crisp dark outline, soft top light",
+ "defaults": {
+  "size": [
+   96,
+   96
+  ],
+  "transparent": true,
+  "pad": 0.02
+ },
+ "images": {
+  "i-blight": {
+   "prompt": "a round dark purple badge with a wilted spotted leaf"
+  },
+  "i-retro": {
+   "prompt": "a round olive green badge with a chunky pixel flower"
+  },
+  "i-bonsai": {
+   "prompt": "a round jade badge with a white bonsai tree"
+  },
+  "i-night": {
+   "prompt": "a round indigo badge with a silver crescent moon and a white flower"
+  },
+  "i-stitch": {
+   "prompt": "a round cream badge with a red cross-stitched heart"
+  },
+  "i-frost": {
+   "prompt": "a round ice blue badge with a white snowflake"
+  },
+  "i-odd": {
+   "prompt": "a round yellow badge with a flower that is half red and half cyan"
+  },
+  "i-fossil": {
+   "prompt": "a round sandstone badge with a dark fern fossil"
+  },
+  "i-bog": {
+   "prompt": "a round moss green badge with a red open flytrap"
+  }
+ }
+}

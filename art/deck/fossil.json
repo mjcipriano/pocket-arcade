@@ -1,0 +1,62 @@
+{
+ "out": "../../site/games/decked-out-garden/plates",
+ "style": "Museum fossil exhibit: the plant preserved as a finely detailed dark carbon impression in a split slab of honey-coloured shale filling most of the panel, raking light, and a small faded watercolour reconstruction of the living plant in the upper right corner. One subject filling most of the panel, no text.",
+ "sheet": true,
+ "defaults": {
+  "size": [
+   480,
+   480
+  ],
+  "transparent": false
+ },
+ "images": {
+  "XP01": {
+   "prompt": "Calamites (Calamites): jointed ribbed trunk with whorls of narrow leaves at each joint, reaching tree height"
+  },
+  "XP02": {
+   "prompt": "Medullosa (Medullosa): stout stem with huge fernlike fronds and hanging egg-sized seeds"
+  },
+  "XP03": {
+   "prompt": "Glossopteris (Glossopteris): tongue-shaped leaves with a strong midrib and net-like veins in whorls"
+  },
+  "XP04": {
+   "prompt": "Sphenophyllum (Sphenophyllum): slender jointed scrambling stem with whorls of six small wedge-shaped leaves"
+  },
+  "XP05": {
+   "prompt": "Cooksonia (Cooksonia): tiny bare stems forking in two, each tip carrying a small round spore capsule"
+  },
+  "XP06": {
+   "prompt": "Cladophlebis (Cladophlebis): twice-divided fern frond with small curved pointed leaflets"
+  },
+  "XP07": {
+   "prompt": "Baiera (Baiera): fan-shaped leaves deeply cut into many narrow ribbon-like segments"
+  },
+  "XP08": {
+   "prompt": "Lepidodendron (Lepidodendron): tall pole trunk patterned with diamond-shaped leaf scars and a small forked crown, cones at the tips"
+  },
+  "XP09": {
+   "prompt": "Sigillaria (Sigillaria): thick trunk with vertical rows of seal-like hexagonal scars and one or two tufts of long grassy leaves"
+  },
+  "XP10": {
+   "prompt": "Williamsonia (Williamsonia): slender branching trunk with diamond scars, stiff feather-like fronds and star-shaped flower-like cones"
+  },
+  "XP11": {
+   "prompt": "Dawn Redwood (Metasequoia glyptostroboides): flat feathery twigs with needles in opposite pairs and small round cones"
+  },
+  "XP12": {
+   "prompt": "Petrified Monkey Puzzle (Araucaria mirabilis): round petrified cone cut in half showing seeds in agate colours beside a tall umbrella-crowned conifer"
+  },
+  "XP13": {
+   "prompt": "Archaeopteris (Archaeopteris): conifer-like trunk with flat fern-like leafy branches"
+  },
+  "XP14": {
+   "prompt": "Archaefructus (Archaefructus): slender water plant with finely divided leaves and stalks bearing paired stamens and small pods, no petals"
+  },
+  "XP15": {
+   "prompt": "Wollemi Pine (Wollemia nobilis): frond-like branches with flat needles in rows and bark like bubbling chocolate"
+  },
+  "XP16": {
+   "prompt": "Archaeanthus (Archaeanthus linnenbergeri): large magnolia-like flower with creamy tepals around a long cone of carpels, and two-lobed leaves"
+  }
+ }
+}

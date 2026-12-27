@@ -1,0 +1,68 @@
+{
+ "out": "../../site/games/decked-out-garden/ui",
+ "sheet": true,
+ "style": "exquisite collectible card game printing, each panel strictly in its own named technique",
+ "defaults": {
+  "size": [
+   360,
+   504
+  ],
+  "transparent": false
+ },
+ "images": {
+  "pack-blight": {
+   "prompt": "front of a seed packet illustration, portrait composition kept within the central two thirds of the panel width, with an empty plain pale area in the lower quarter for a title: gothic 16-bit pixel art with hard square pixels: a wilting spotted black rose on an iron fence in green mist"
+  },
+  "pack-retro": {
+   "prompt": "front of a seed packet illustration, portrait composition kept within the central two thirds of the panel width, with an empty plain pale area in the lower quarter for a title: low-resolution pixel art in exactly four olive-green shades like an old handheld console screen: a potted sunflower"
+  },
+  "pack-bonsai": {
+   "prompt": "front of a seed packet illustration, portrait composition kept within the central two thirds of the panel width, with an empty plain pale area in the lower quarter for a title: isometric pixel art with hard square pixels: a red maple bonsai in a blue tray on jade green"
+  },
+  "pack-night": {
+   "prompt": "front of a seed packet illustration, portrait composition kept within the central two thirds of the panel width, with an empty plain pale area in the lower quarter for a title: pixel art with hard square pixels: a huge glowing white night-blooming flower under a full moon, indigo garden"
+  },
+  "pack-stitch": {
+   "prompt": "front of a seed packet illustration, portrait composition kept within the central two thirds of the panel width, with an empty plain pale area in the lower quarter for a title: cross-stitch embroidery on cream aida cloth: a basket of cottage flowers with a stitched border"
+  },
+  "pack-frost": {
+   "prompt": "front of a seed packet illustration, portrait composition kept within the central two thirds of the panel width, with an empty plain pale area in the lower quarter for a title: leaded stained glass: snowdrops and holly behind ice-blue panes"
+  },
+  "pack-odd": {
+   "prompt": "front of a seed packet illustration, portrait composition kept within the central two thirds of the panel width, with an empty plain pale area in the lower quarter for a title: 1960s pop-art comic print with halftone dots: a two-headed sunflower on a sunburst"
+  },
+  "pack-fossil": {
+   "prompt": "front of a seed packet illustration, portrait composition kept within the central two thirds of the panel width, with an empty plain pale area in the lower quarter for a title: museum plate: a carbonised fern frond fossil in honey-coloured shale with a brass corner"
+  },
+  "pack-bog": {
+   "prompt": "front of a seed packet illustration, portrait composition kept within the central two thirds of the panel width, with an empty plain pale area in the lower quarter for a title: needle-felt and clay miniature: a red Venus flytrap with glass-bead dew in moss"
+  },
+  "back-blight": {
+   "prompt": "ornamental playing-card back design, perfectly symmetrical, kept within the central two thirds of the panel width, no letters: gothic 16-bit pixel art with hard square pixels: a cracked rose window of thorns and a wilted leaf, sickly olive and purple on black"
+  },
+  "back-retro": {
+   "prompt": "ornamental playing-card back design, perfectly symmetrical, kept within the central two thirds of the panel width, no letters: low-resolution pixel art in exactly four olive-green shades like an old handheld console: a repeating tile border around one leaf icon"
+  },
+  "back-bonsai": {
+   "prompt": "ornamental playing-card back design, perfectly symmetrical, kept within the central two thirds of the panel width, no letters: pixel art with hard square pixels: a circular pine bonsai crest over a raked gravel wave pattern, jade and cream"
+  },
+  "back-night": {
+   "prompt": "ornamental playing-card back design, perfectly symmetrical, kept within the central two thirds of the panel width, no letters: pixel art with hard square pixels: a crescent moon, moths and stars in a mirrored frame, indigo and silver"
+  },
+  "back-stitch": {
+   "prompt": "ornamental playing-card back design, perfectly symmetrical, kept within the central two thirds of the panel width, no letters: cross-stitch embroidery on cream aida cloth: a mirrored folk pattern of hearts, tulips and leaves in red and blue thread"
+  },
+  "back-frost": {
+   "prompt": "ornamental playing-card back design, perfectly symmetrical, kept within the central two thirds of the panel width, no letters: leaded stained glass: one large six-pointed snowflake rose window in ice blue, white and silver"
+  },
+  "back-odd": {
+   "prompt": "ornamental playing-card back design, perfectly symmetrical, kept within the central two thirds of the panel width, no letters: 1960s pop-art comic print with halftone dots: a mirrored bursting star with split-colour petals in red, yellow and cyan"
+  },
+  "back-fossil": {
+   "prompt": "ornamental playing-card back design, perfectly symmetrical, kept within the central two thirds of the panel width, no letters: museum plate: a mirrored fossil fern medallion carved in honey-coloured stone with a brass frame"
+  },
+  "back-bog": {
+   "prompt": "ornamental playing-card back design, perfectly symmetrical, kept within the central two thirds of the panel width, no letters: needle-felt and clay relief: mirrored sundew spirals and pitcher plants around a red flytrap, moss green"
+  }
+ }
+}

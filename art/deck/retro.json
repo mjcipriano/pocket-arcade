@@ -1,0 +1,62 @@
+{
+ "out": "../../site/games/decked-out-garden/plates",
+ "style": "Authentic low-resolution pixel art on a coarse even grid about 128 squares across: hard square pixels, no anti-aliasing, no blur, no gradients. Early 1990s handheld console screen: exactly four flat shades of olive green from pale yellow-green to near-black green, chunky outline, one large plant centred on the palest shade, simple dithered ground. One subject filling most of the panel, no text.",
+ "sheet": true,
+ "defaults": {
+  "size": [
+   480,
+   480
+  ],
+  "transparent": false
+ },
+ "images": {
+  "F164~retro": {
+   "prompt": "Sunflower. Sunflower (Helianthus annuus): large golden-rayed head with a broad brown spiral-patterned disc; rough heart-shaped alternate leaves; thick hairy stem. Field marks: A broad disk of small florets is surrounded by a ring of yellow rays.. Ignore the colours named; use only the four greens."
+  },
+  "F225~retro": {
+   "prompt": "Tulip. Tulip (Tulipa): one smooth red tulip cup of six tepals on a bare stem; two or three broad blue-green lance leaves. Field marks: upright cup of six tepals; broad smooth leaves; bulb. Ignore the colours named; use only the four greens."
+  },
+  "F227~retro": {
+   "prompt": "Pansy. Pansy (Viola × wittrockiana): large flat purple and yellow flower with a dark face blotch: two upper, two side and one lower petal; oval scalloped leaves. Field marks: five overlapping petals; dark face blotches and guide lines. Ignore the colours named; use only the four greens."
+  },
+  "F146~retro": {
+   "prompt": "Barrel Cactus. Barrel Cactus (Echinocactus): round, ribbed green globe with rows of strong golden-yellow spines and a woolly yellowish crown. Field marks: ribbed barrel; rows of spines from evenly spaced areoles; golden spines shown, as in the golden barrel. Ignore the colours named; use only the four greens."
+  },
+  "F186~retro": {
+   "prompt": "Swiss cheese plant. Swiss cheese plant (Monstera deliciosa): large glossy heart-shaped leaves with deep splits from the margin and enclosed oval holes near the midrib, on long stalks. Ignore the colours named; use only the four greens."
+  },
+  "F190~retro": {
+   "prompt": "Cactus (prickly pear). Cactus (prickly pear) (Opuntia): upright stack of flat oval blue-green pads with evenly spaced spots of spines, one yellow flower and red fruits on the pad edge. Field marks: flat jointed pads; clusters of tiny barbed glochids. Ignore the colours named; use only the four greens."
+  },
+  "N138~retro": {
+   "prompt": "Ginkgo, Maidenhair Tree. Ginkgo (Ginkgo biloba): woody branch with short spur shoots carrying clusters of clear yellow fan-shaped leaves on long stalks, veins forking repeatedly from the base with no midrib, many leaves with one central notch. Ignore the colours named; use only the four greens."
+  },
+  "N102~retro": {
+   "prompt": "Japanese Maple. Japanese Maple (Acer palmatum): deep red leaves cut into seven slender, finely toothed, pointed lobes like a hand; pairs of small red wide-spreading winged seeds. Field marks: deeply cut palmate leaf with five to nine slender lobes; opposite; small paired winged keys. Ignore the colours named; use only the four greens."
+  },
+  "F199~retro": {
+   "prompt": "Moth Orchid. Moth orchid (Phalaenopsis): one long arching leafless spray of flat pink flowers, each with two broad rounded side petals, three narrower sepals and a small darker three-lobed lip; a few broad, thick, strap-shaped basal leaves. Ignore the colours named; use only the four greens."
+  },
+  "F168~retro": {
+   "prompt": "Hosta. Hosta (Hosta): mound of broad heart-shaped blue-green leaves with deep parallel curved veins; tall stalk of pale lavender bell flowers. Field marks: Strongly ribbed blades grow in a basal mound; flower stalks rise above it.. Ignore the colours named; use only the four greens."
+  },
+  "N181~retro": {
+   "prompt": "Norway Spruce. Norway Spruce (Picea abies): branch with hanging curtain-like branchlets of short dark green needles all round the twig, and very long, slender, cylindrical hanging light brown cones. Field marks: very long hanging cones; secondary branchlets droop like curtains; dark green four-sided needles. Ignore the colours named; use only the four greens."
+  },
+  "F228~retro": {
+   "prompt": "Calla Lily. Calla Lily (Zantedeschia hybrid): one smooth ivory funnel-shaped spathe with a flared pointed rim around a yellow finger-like spadix; arrow-shaped leaf. Field marks: funnel spathe wrapped round a yellow spadix; long-stalked arrow-shaped leaves. Ignore the colours named; use only the four greens."
+  },
+  "F220~retro": {
+   "prompt": "Bird of Paradise. Bird of Paradise (Strelitzia reginae): horizontal beak-like green and red-edged bract with upright pointed orange sepals and one blue arrow-shaped petal; long-stalked paddle leaf. Field marks: orange sepals and blue arrow-shaped petals; stiff boat-shaped bract; paddle leaves. Ignore the colours named; use only the four greens."
+  },
+  "F210~retro": {
+   "prompt": "Snake Plant. Snake Plant (Sansevieria trifasciata): stiff, upright, thick sword leaves with dark and light gray-green zigzag cross-bands and yellow edges. Field marks: rigid sword-like leaves; horizontal bands. Ignore the colours named; use only the four greens."
+  },
+  "F188~retro": {
+   "prompt": "Boston Fern. Boston Fern (Nephrolepis exaltata): full fountain of long, narrow, arching bright green fronds, each with many small closely set leaflets on both sides. Field marks: Long arching fronds are divided into rows of small pinnae.. Ignore the colours named; use only the four greens."
+  },
+  "GD99~retro": {
+   "prompt": "Rose. Rose (Rosa spp.): one classic red rose with a high spiral centre; stem with curved prickles; leaves of five toothed oval leaflets. Field marks: single high-centred bloom; prickly stem; toothed compound leaves. Ignore the colours named; use only the four greens."
+  }
+ }
+}
