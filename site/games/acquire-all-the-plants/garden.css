@@ -76,3 +76,5 @@ details:not(.fold)>summary{min-height:44px;display:flex;align-items:center;curso
  .flipIn{animation:flipIn .32s ease-out}@keyframes flipIn{from{transform:rotateY(90deg) scale(.9);opacity:.3}to{transform:none;opacity:1}}
 }
 .setNote{font-size:.85rem;padding:6px 10px;border-radius:8px;background:#fff4d6;border:1px solid #dcbf6a;color:#5a4410}
+/* Painted sprites and backdrops carry their own fine pixels, so they scale smoothly. */
+.painted canvas:not(.itemIcon):not(.overheadSprite){image-rendering:auto}

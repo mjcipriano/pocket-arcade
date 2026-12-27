@@ -1,0 +1,37 @@
+{
+ "out": "../site/games/acquire-all-the-plants/zones",
+ "style": "cosy farming-game background, detailed pixel art on an even grid of about 320 squares across, hard square pixels, no anti-aliasing, gentle spring daylight, soft palette lower in contrast than the game sprites that go on top, no people, no animals, no text",
+ "defaults": {
+  "size": [
+   640,
+   290
+  ],
+  "transparent": false
+ },
+ "images": {
+  "zone0": {
+   "prompt": "wide landscape panorama, a cottage garden: a cream cottage with a red tiled roof on the left, picket fence, hedges and soft hills. All of the scenery is inside a band in the middle of the picture, above the centre line. The lower part is plain mown grass. This lower half is an empty, flat, plain surface seen from slightly above."
+  },
+  "zone1": {
+   "prompt": "wide landscape panorama, the inside of a potting porch: brick wall, big paned windows with a garden outside, shelves of clay pots. All of the scenery is inside a band in the middle of the picture, above the centre line. The lower part is a plain terracotta tiled floor. This lower half is an empty, flat, plain surface seen from slightly above."
+  },
+  "zone2": {
+   "prompt": "wide landscape panorama, a sunny cut-flower farm: rolling flower fields in rows, low sun, distant hills and a wooden cart. All of the scenery is inside a band in the middle of the picture, above the centre line. The lower part is plain light brown earth. This lower half is an empty, flat, plain surface seen from slightly above."
+  },
+  "zone3": {
+   "prompt": "wide landscape panorama, the inside of a bright Victorian glasshouse: white iron ribs, hanging baskets, sky through the panes. All of the scenery is inside a band in the middle of the picture, above the centre line. The lower part is a plain pale stone floor. This lower half is an empty, flat, plain surface seen from slightly above."
+  },
+  "zone4": {
+   "prompt": "wide landscape panorama, a plant nursery yard: long rows of young stock, irrigation pipes, a small water tower and a shed. All of the scenery is inside a band in the middle of the picture, above the centre line. The lower part is plain gravelly earth. This lower half is an empty, flat, plain surface seen from slightly above."
+  },
+  "zone5": {
+   "prompt": "wide landscape panorama, a woodland glade: tall beech and pine trunks, ferns and a small stream. All of the scenery is inside a band in the middle of the picture, above the centre line. The lower part is plain mossy forest floor. This lower half is an empty, flat, plain surface seen from slightly above."
+  },
+  "zone6": {
+   "prompt": "wide landscape panorama, a parkland arboretum: grand specimen trees, a lawn, a path and a wooden bench. All of the scenery is inside a band in the middle of the picture, above the centre line. The lower part is plain lawn. This lower half is an empty, flat, plain surface seen from slightly above."
+  },
+  "zone7": {
+   "prompt": "wide landscape panorama, the inside of a steamy tropical conservatory: palms, vines, a small pool and a glass dome. All of the scenery is inside a band in the middle of the picture, above the centre line. The lower part is a plain damp stone floor. This lower half is an empty, flat, plain surface seen from slightly above."
+  }
+ }
+}

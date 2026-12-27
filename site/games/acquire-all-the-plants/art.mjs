@@ -2,8 +2,18 @@ import {seedOf} from './rules.mjs';
 const pigments={green:'#80ac67',lime:'#a5c764',gold:'#f3c357',peach:'#ef9760',pink:'#e890a9',red:'#de6256',blue:'#8baacd',purple:'#aa86bf',ivory:'#f5eed1',silver:'#b3cec1'};
 function random(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
 const cache=new Map();
+// Painted pixel sprites (96 px, one sheet) and garden backdrops. Until they load, or if they cannot, everything below draws itself.
+let sheet=null,spots=null;const zones=[];
+const load=path=>new Promise((ok,no)=>{const img=new Image();img.onload=()=>ok(img);img.onerror=no;img.src=new URL(path,import.meta.url).href});
+export async function loadPaintings(){
+ const parts=await Promise.allSettled([Promise.all([load('sprites.webp'),import('./sprites.mjs')]).then(([img,m])=>{spots=new Map(m.order.map((id,i)=>[id,i]));sheet=img;cache.clear()}),...Array.from({length:8},(_,i)=>load('zones/zone'+i+'.webp').then(img=>zones[i]=img))]);
+ return parts.some(x=>x.status==='fulfilled')}
+const paintedSprite=(p,top)=>!top&&sheet&&spots.has(p.id);
 export function sprite(p,top=false){
  const key=p.id+top;if(cache.has(key))return cache.get(key);
+ if(paintedSprite(p,top)){
+  const c=document.createElement('canvas'),i=spots.get(p.id),across=sheet.width/96;c.width=c.height=96;
+  c.getContext('2d').drawImage(sheet,i%across*96,Math.floor(i/across)*96,96,96,0,0,96,96);cache.set(key,c);return c}
  const canvas=document.createElement('canvas');canvas.width=canvas.height=48;const g=canvas.getContext('2d'),rand=random(seedOf(p.id)),ink='#284e42',leaf=['#548150','#628e58','#518a68'][Math.floor(rand()*3)],light='#96b970',petal=pigments[p.color]||light;
  const rect=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)};
  const oval=(x,y,rx,ry,c)=>{for(let j=-ry;j<=ry;j++){const dx=Math.round(rx*Math.sqrt(Math.max(0,1-j*j/(ry*ry||1))));rect(x-dx,y+j,dx*2+1,1,c)}};
@@ -71,11 +81,11 @@ export function sprite(p,top=false){
  cg.putImageData(pixels,0,0);
  cache.set(key,copy);return copy;
 }
-export function icon(p,top=false,size=64,phase='Mature',season=0){const c=document.createElement('canvas');if(top)c.className='overheadSprite';c.width=c.height=48;c.style.width=size+'px';c.setAttribute('aria-label',p.n+(top?' overhead illustration':' side illustration'));c.setAttribute('role','img');c.getContext('2d').drawImage(lifeSprite(p,top,phase,season),0,0);return c}
+export function icon(p,top=false,size=64,phase='Mature',season=0){const c=document.createElement('canvas');if(top)c.className='overheadSprite';c.style.width=size+'px';c.setAttribute('aria-label',p.n+(top?' overhead illustration':' side illustration'));c.setAttribute('role','img');const art=lifeSprite(p,top,phase,season);c.width=c.height=art.width;c.getContext('2d').drawImage(art,0,0);return c}
 import {profile} from './husbandry.mjs';
 export function lifeSprite(p,top,phase='Mature',season=0){
- const c=document.createElement('canvas');c.width=c.height=48;
- const g=c.getContext('2d');g.imageSmoothingEnabled=false;
+ const c=document.createElement('canvas'),fine=paintedSprite(p,top);c.width=c.height=fine?96:48;
+ const g=c.getContext('2d');g.imageSmoothingEnabled=fine;if(fine)g.scale(2,2);
  const dot=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};
  if(phase==='Sprout'&&top){
   const seed=seedOf(p.id),angle=(seed%16)*Math.PI/8;
@@ -93,6 +103,8 @@ export function lifeSprite(p,top,phase='Mature',season=0){
   return c;
  }
  if(phase==='Young'&&top){g.drawImage(sprite(p,true),10,10,28,28);return c}
+ // A painted youngster is the plant's own lower leaves, before any flowers.
+ if(phase==='Young'&&!woody&&fine){g.drawImage(sprite(p),0,50,96,46,9,30,30,15);return c}
  if(phase==='Young'&&!woody){
   const rng=random(seedOf(p.id));for(let i=0;i<5;i++){let x=16+i*4,y=24+Math.floor(rng()*8);dot(x,y,3,38-y,'#698d58');dot(x-2,y-1,4,4,i%2?'#8fb469':'#73a15e')}return c;
  }
@@ -100,12 +112,12 @@ export function lifeSprite(p,top,phase='Mature',season=0){
  const height=phase==='Wilting'||phase==='Dying'?size*.75:size;
  g.drawImage(sprite(p,top),Math.round((48-size)/2),top?(48-height)/2:45-height,size,height);
  if(phase==='Wilting'||phase==='Dying'||phase==='Frost stress'||(season===2&&profile(p).deciduous)){
-  const pixels=g.getImageData(0,0,48,48),d=pixels.data;
+  const pixels=g.getImageData(0,0,c.width,c.width),d=pixels.data;
   for(let i=0;i<d.length;i+=4)if(d[i+3]&&d[i+1]>d[i]){const v=d[i+1];d[i]=Math.min(245,v+35);d[i+1]=phase==='Dying'?v*.65:season===2?v*.74:v*.92;d[i+2]=v*.45}
   g.putImageData(pixels,0,0);
  }
  if(phase==='Mature'&&season!==0){
-  const pix=g.getImageData(0,0,48,48),d=pix.data;
+  const pix=g.getImageData(0,0,c.width,c.width),d=pix.data;
   for(let i=0;i<d.length;i+=4)if(d[i+3]&&d[i+1]>d[i]&&!(season===2&&profile(p).deciduous)){d[i]+=season===2?8:0;d[i+1]-=season===1?5:2;d[i+2]+=season===3?17:0}
   g.putImageData(pix,0,0);
  }
@@ -119,7 +131,7 @@ export function lifeSprite(p,top,phase='Mature',season=0){
 const coords=[[31,60],[18,35],[58,75],[72,47],[82,69],[15,16],[50,20],[83,17]];
 export const mapLocations=coords;
 function studio(canvas,w,h){
- canvas.width=w;canvas.height=h;const g=canvas.getContext('2d');g.imageSmoothingEnabled=false;
+ canvas.width=w*2;canvas.height=h*2;const g=canvas.getContext('2d');g.scale(2,2);g.imageSmoothingEnabled=!!sheet;
  const rect=(x,y,a,b,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),a,b)};
  const poly=(points,c)=>{g.fillStyle=c;g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.fill()};
  const ellipse=(x,y,a,b,c)=>{for(let i=-b;i<=b;i++){const dx=Math.round(a*Math.sqrt(Math.max(0,1-(i/b)**2)));rect(x-dx,y+i,2*dx+1,1,c)}};
@@ -162,8 +174,14 @@ export function estate(canvas,season){
 }
 export function landscape(canvas,plants,zone,season,top,state,phase){
  const a=studio(canvas,320,145),{g,rect,poly,ellipse}=a,rand=random(61+zone);
- const indoor=[1,3,7].includes(zone),soil=['#99815f','#8a6855','#a06e50','#8b7760','#947753','#746c50','#8c825f','#7d7963'][zone];
+ const indoor=[1,3,7].includes(zone),backdrop=!top&&zones[zone],soil=(backdrop?['#80593a','#8a6855','#8a5a38','#8b7760','#7d5b3c','#5d5236','#80593a','#5f5a48']:['#99815f','#8a6855','#a06e50','#8b7760','#947753','#746c50','#8c825f','#7d7963'])[zone];
  rect(0,0,320,145,indoor?'#d8debb':['#c0ddd8','#afcdd3','#dbc5a0','#d9e3dd'][season]);rect(0,47,320,98,indoor?'#bbac8a':season===3?'#cfd8c8':'#a1af76');
+ if(backdrop){
+  // Scenery ends just above the first row of beds; the plain ground fills the rest.
+  const edge=[155,148,146,149,130,144,135,145][zone],keep=Math.min(edge,116);
+  g.drawImage(backdrop,0,edge-keep,640,keep,0,0,320,58);g.drawImage(backdrop,0,edge+3,640,287-edge,0,58,320,87);
+  if(!indoor){rect(0,58,320,87,'#5d6b3a2e');if(season>1)rect(0,0,320,145,season===2?'#d9822b2b':'#e6eef66b')}
+ }else{
  if(zone===0){cottage(a,12,22,1.45);for(let x=75;x<320;x+=10)rect(x,40,3,15,'#eee0b8');rect(75,45,245,3,'#dac89d')}
  if(zone===1){rect(0,0,320,52,'#a97f60');for(let i=0;i<5;i++){rect(13+i*61,5,47,36,'#cee2ce');rect(35+i*61,6,2,34,'#90795d');rect(13+i*61,21,47,2,'#90795d')}rect(0,44,320,4,'#705542');for(let y=51;y<145;y+=9)rect(0,y,320,1,'#aa9474')}
  if(zone===2){ellipse(275,17,10,10,'#f4db98');for(let i=0;i<5;i++){poly([[i*84-34,48],[i*84+20,23],[i*84+87,48]],i%2?'#91a97b':'#839e78')}for(let i=0;i<60;i++)rect(rand()*320,40+rand()*12,2,2,['#db8d96','#edbb6c','#ad91bf'][i%3])}
@@ -174,7 +192,8 @@ export function landscape(canvas,plants,zone,season,top,state,phase){
   if(zone===5)poly([[0,87],[89,52],[130,50],[30,101]],'#8fb6a4');else{rect(230,35,48,5,'#88694e');rect(235,39,3,8,'#735b45');rect(270,39,3,8,'#735b45')}
  }
  if(zone===7){glass(a,0,-20,320,80);for(let i=0;i<14;i++){const x=i*25,y=53;rect(x,y-25,3,25,'#756849');for(let j=0;j<5;j++)poly([[x,y-24],[x-16+j*7,y-37-Math.sin(j)*7],[x-10+j*6,y-26]],'#608e6d')}ellipse(237,59,43,7,'#83b5ad')}
- for(let i=0;i<110;i++)rect(rand()*320,55+rand()*90,2,1,indoor?'#a39677':'#8b9d70');
+ }
+ for(let i=0;i<(backdrop?60:110);i++)rect(rand()*320,(backdrop?62:55)+rand()*90,2,1,indoor?'#a39677':'#8b9d70');
  const boxes=[];if(top)g.clearRect(0,0,320,145);
  // The planting surfaces follow the architecture of each destination.
  for(let row=0;!top&&row<2;row++){

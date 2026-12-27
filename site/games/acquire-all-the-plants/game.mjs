@@ -4,7 +4,7 @@ import * as F from './expeditions.mjs';
 import {backupText,readBackup} from './backup.mjs';
 import * as R from './rules.mjs';
 import * as H from './husbandry.mjs';
-import {icon,landscape,estate,mapLocations,trailMap,awardShelf,workbench,exhibit,lifeSprite} from './art.mjs';
+import {loadPaintings,icon,landscape,estate,mapLocations,trailMap,awardShelf,workbench,exhibit,lifeSprite} from './art.mjs';
 import {items as idItems,lists as idLists,itemById,categoryNames,uncheckedLabel} from './ident.mjs';
 import {itemIcon} from './identart.mjs';
 import {fx} from '../../shared/feedback.mjs';
@@ -438,14 +438,14 @@ function animatePlot(c,list,overhead){
  for(const sp of sprites)sp.img=lifeSprite(sp.p,overhead,sp.life,season);
  const g=c.getContext('2d'),weather=weatherLayer(skyToday(indoor),320,145);
  animate(c,t=>{
-  if(overhead)g.clearRect(0,0,320,145);else g.drawImage(back,0,0);
+  if(overhead)g.clearRect(0,0,320,145);else g.drawImage(back,0,0,320,145);
   for(const sp of sprites){
    const age=t-started,size=sp.pop&&age<700?Math.round(sp.size*(1+.24*Math.sin(Math.PI*age/700))):sp.size,w=Math.floor(size/3);
    const dx=sp.x+Math.floor((43-size)/2),dy=sp.y+41-size,lean=sp.still?0:Math.round(1.3*Math.sin(t/850+sp.phase)),cut=Math.round(size*.42);
    // Seen from above, the whole crown drifts a pixel; from the side only the top of the plant leans.
    if(overhead){g.drawImage(sp.img,dx+lean,dy+(sp.still?0:Math.round(.8*Math.cos(t/1100+sp.phase))),size,size);continue}
    g.fillStyle='#727958';g.fillRect(sp.x+22-w,sp.y+35,2*w+1,5);g.fillRect(sp.x+22-w-2,sp.y+36,2*w+5,3);
-   g.drawImage(sp.img,0,0,48,20,dx+lean,dy,size,cut);g.drawImage(sp.img,0,20,48,28,dx,dy+cut,size,size-cut);
+   const u=sp.img.width/48;g.drawImage(sp.img,0,0,48*u,20*u,dx+lean,dy,size,cut);g.drawImage(sp.img,0,20*u,48*u,28*u,dx,dy+cut,size,size-cut);
   }
   weather(g,t);
  });
@@ -455,7 +455,7 @@ function animateEstate(c){
  if(calm.matches)return;
  const back=document.createElement('canvas');estate(back,R.daySeason(state.day));
  const g=c.getContext('2d'),weather=weatherLayer(skyToday(false)||'motes',360,184);
- animate(c,t=>{g.drawImage(back,0,0);const x=(t/70)%520-120;g.fillStyle='#20362c1c';g.fillRect(Math.round(x),40,80,26);g.fillRect(Math.round(x)+14,30,52,46);weather(g,t)});
+ animate(c,t=>{g.drawImage(back,0,0,360,184);const x=(t/70)%520-120;g.fillStyle='#20362c1c';g.fillRect(Math.round(x),40,80,26);g.fillRect(Math.round(x)+14,30,52,46);weather(g,t)});
 }
 function visitScene(here){
  const area=H.sites[zone],pages=Math.max(1,Math.ceil(here.length/12));plotPage=Math.min(plotPage,pages-1);
@@ -845,6 +845,7 @@ function design(type){
  },'primary'));
 }
 render();badge();
+loadPaintings().then(ok=>{if(!ok)return;document.body.classList.add('painted');if(!$('dialog').open)render()});
 if('serviceWorker' in navigator){
  const root=new URL('../../',location.href);
  const expected=new URL(document.baseURI).pathname.match(/\/releases\/([a-f0-9]{40})\//)?.[1]||'development';
