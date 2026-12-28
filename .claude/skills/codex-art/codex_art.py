@@ -129,6 +129,9 @@ def cells(source, grid=2, clear=False):
     """Cut a sheet into its panels, trimming a little so neighbours never bleed in."""
     sheet = Image.open(source).convert('RGBA')
     if clear:
+        # Check before cutting: the cut adds transparency of its own and would hide a solid backdrop.
+        if sum(sheet.getchannel('A').histogram()[25:]) > .9 * sheet.width * sheet.height:
+            raise RuntimeError('asked for transparency but the sheet is opaque: %s' % source)
         return cutouts(sheet, grid)
     if grid != 2:
         w, h = sheet.width / grid, sheet.height / grid

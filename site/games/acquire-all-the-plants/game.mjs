@@ -4,7 +4,7 @@ import * as F from './expeditions.mjs';
 import {backupText,readBackup} from './backup.mjs';
 import * as R from './rules.mjs';
 import * as H from './husbandry.mjs';
-import {loadPaintings,icon,landscape,estate,mapLocations,trailMap,awardShelf,workbench,exhibit,lifeSprite} from './art.mjs';
+import {loadPaintings,onArt,overheadGround,crownShadow,paintedMap,icon,landscape,estate,mapLocations,trailMap,awardShelf,workbench,exhibit,lifeSprite} from './art.mjs';
 import {items as idItems,lists as idLists,itemById,categoryNames,uncheckedLabel} from './ident.mjs';
 import {itemIcon} from './identart.mjs';
 import {fx} from '../../shared/feedback.mjs';
@@ -400,13 +400,14 @@ function receiptBook(){
 
 function mapPanel(){
  const holder=el('div','','mapFrame'),c=el('canvas','','scene');estate(c,R.daySeason(state.day));c.setAttribute('aria-hidden','true');holder.append(c);animateEstate(c);
+ const spots=mapLocations(R.daySeason(state.day));
  R.zones.forEach(([name,cap,cost,need],i)=>{
-  const [x,y]=mapLocations[i],open=i<state.zones;
+  const [x,y]=spots[i],open=i<state.zones;
   const mark=button(''+(i+1),()=>travel(i),'pin '+(open?'':'locked')+(zone===i?' selected':''));
   mark.title=name;mark.setAttribute('aria-label',(open?'Visit ':'Preview ')+name);mark.style.left=x+'%';mark.style.top=y+'%';holder.append(mark)
  });
  for(const mark of holder.querySelectorAll('.pin'))mark.replaceChildren(el('span',mark.textContent));
- const hutPin=button('',hut,'pin');hutPin.append(el('span','9'));hutPin.setAttribute('aria-label','Visit Propagation hut');hutPin.style.left='55%';hutPin.style.top='43%';holder.append(hutPin);
+ const hutPin=button('',hut,'pin');hutPin.append(el('span','9'));hutPin.setAttribute('aria-label','Visit Propagation hut');hutPin.style.left=spots[8][0]+'%';hutPin.style.top=spots[8][1]+'%';holder.append(hutPin);
  const legend=el('div','','mapLegend');R.zones.forEach(([n],i)=>legend.append(button((i+1)+' '+n,()=>travel(i),i===zone?'chosen':'')));
  legend.append(button('9 Propagation hut',hut));return group('mapBlock',holder,legend);
 }
@@ -434,16 +435,16 @@ function animatePlot(c,list,overhead){
  });
  const indoor=[1,3,7].includes(zone);
  if(calm.matches||!list.length&&indoor)return;
- const back=document.createElement('canvas');if(!overhead)landscape(back,[],zone,season,false,state,H.stage);
+ const back=document.createElement('canvas'),ground=overhead&&overheadGround(zone);landscape(back,[],zone,season,overhead,state,H.stage);
  for(const sp of sprites)sp.img=lifeSprite(sp.p,overhead,sp.life,season);
  const g=c.getContext('2d'),weather=weatherLayer(skyToday(indoor),320,145);
  animate(c,t=>{
-  if(overhead)g.clearRect(0,0,320,145);else g.drawImage(back,0,0,320,145);
+  if(overhead&&!ground)g.clearRect(0,0,320,145);else g.drawImage(back,0,0,320,145);
   for(const sp of sprites){
    const age=t-started,size=sp.pop&&age<700?Math.round(sp.size*(1+.24*Math.sin(Math.PI*age/700))):sp.size,w=Math.floor(size/3);
    const dx=sp.x+Math.floor((43-size)/2),dy=sp.y+41-size,lean=sp.still?0:Math.round(1.3*Math.sin(t/850+sp.phase)),cut=Math.round(size*.42);
    // Seen from above, the whole crown drifts a pixel; from the side only the top of the plant leans.
-   if(overhead){g.drawImage(sp.img,dx+lean,dy+(sp.still?0:Math.round(.8*Math.cos(t/1100+sp.phase))),size,size);continue}
+   if(overhead){if(ground&&!sp.still)crownShadow(g,sp.x+22,dy+size/2,size);g.drawImage(sp.img,dx+lean,dy+(sp.still?0:Math.round(.8*Math.cos(t/1100+sp.phase))),size,size);continue}
    g.fillStyle='#727958';g.fillRect(sp.x+22-w,sp.y+35,2*w+1,5);g.fillRect(sp.x+22-w-2,sp.y+36,2*w+5,3);
    const u=sp.img.width/48;g.drawImage(sp.img,0,0,48*u,20*u,dx+lean,dy,size,cut);g.drawImage(sp.img,0,20*u,48*u,28*u,dx,dy+cut,size,size-cut);
   }
@@ -454,13 +455,13 @@ function animatePlot(c,list,overhead){
 function animateEstate(c){
  if(calm.matches)return;
  const back=document.createElement('canvas');estate(back,R.daySeason(state.day));
- const g=c.getContext('2d'),weather=weatherLayer(skyToday(false)||'motes',360,184);
- animate(c,t=>{g.drawImage(back,0,0,360,184);const x=(t/70)%520-120;g.fillStyle='#20362c1c';g.fillRect(Math.round(x),40,80,26);g.fillRect(Math.round(x)+14,30,52,46);weather(g,t)});
+ const g=c.getContext('2d'),weather=weatherLayer(skyToday(false)||'motes',360,184),soft=paintedMap(R.daySeason(state.day));
+ animate(c,t=>{g.drawImage(back,0,0,360,184);const x=(t/70)%520-120;g.fillStyle='#20362c1c';if(soft){g.beginPath();for(const [dx,dy,r] of [[22,56,17],[45,48,23],[68,55,18]]){g.moveTo(x+dx+r*1.5,dy);g.ellipse(x+dx,dy,r*1.5,r*.8,0,0,7)}g.fill('nonzero');return weather(g,t)}g.fillRect(Math.round(x),40,80,26);g.fillRect(Math.round(x)+14,30,52,46);weather(g,t)});
 }
 function visitScene(here){
  const area=H.sites[zone],pages=Math.max(1,Math.ceil(here.length/12));plotPage=Math.min(plotPage,pages-1);
 
- const wrap=el('div','','plotFrame'),c=el('canvas','','scene');wrap.append(c);if(top)c.classList.add('overheadSprite');
+ const wrap=el('div','','plotFrame'),c=el('canvas','','scene');wrap.append(c);if(top&&!overheadGround(zone))c.classList.add('overheadSprite');
  const drawn=landscape(c,here.slice(plotPage*12,plotPage*12+12),zone,R.daySeason(state.day),top,state,H.stage);c.setAttribute('aria-hidden','true');
  animatePlot(c,here.slice(plotPage*12,plotPage*12+12),top);
  for(const box of drawn){const b=button('',()=>specimen(box.p),'plantHit');b.title=box.p.n+' · '+H.stage(box.p,bed(box.p),state);b.setAttribute('aria-label','Inspect '+box.p.n);Object.assign(b.style,{left:box.x/320*100+'%',top:box.y/145*100+'%',width:box.w/320*100+'%',height:box.h/145*100+'%'});wrap.append(b)}
@@ -845,7 +846,10 @@ function design(type){
  },'primary'));
 }
 render();badge();
-loadPaintings().then(ok=>{if(!ok)return;document.body.classList.add('painted');if(!$('dialog').open)render()});
+// Overhead art and maps arrive on first use; only the garden page shows them.
+const whenClosed=show=>{if($('dialog').open)$('dialog').addEventListener('close',show,{once:true});else show()};
+onArt(()=>whenClosed(()=>{if(tab==='Garden')render()}));
+loadPaintings().then(ok=>{if(!ok)return;document.body.classList.add('painted');whenClosed(render)});
 if('serviceWorker' in navigator){
  const root=new URL('../../',location.href);
  const expected=new URL(document.baseURI).pathname.match(/\/releases\/([a-f0-9]{40})\//)?.[1]||'development';

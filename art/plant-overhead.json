@@ -1,0 +1,78 @@
+{
+ "out": "../site/games/acquire-all-the-plants/zones",
+ "style": "cosy farming-game pixel art on an even grid of about 320 squares across, hard square pixels, no anti-aliasing, gentle spring daylight, soft palette lower in contrast than the plants that go on top, no plants in the beds, no people, no animals, no text",
+ "defaults": {
+  "size": [
+   640,
+   290
+  ],
+  "transparent": false
+ },
+ "images": {
+  "top0": {
+   "prompt": "strict top-down plan view of the ground in a cottage garden, looking straight down, no horizon and no perspective. The ground is mown lawn with a brick edging path. Across it run two long oval beds of bare brown soil with rounded stone edging, both exactly horizontal, one above the other, each spanning almost the full width and about a fifth of the picture height. The first bed is centred at 44 percent of the height from the top and the second at 68 percent. A strip of plain ground separates them. Everything above the first bed and below the second is plain ground with only small details."
+  },
+  "top1": {
+   "prompt": "strict top-down plan view of the ground in a potting porch, looking straight down, no horizon and no perspective. The ground is terracotta floor tiles. Across it run two long wooden potting benches seen from above, their tops clear, both exactly horizontal, one above the other, each spanning almost the full width and about a fifth of the picture height. The first bed is centred at 44 percent of the height from the top and the second at 68 percent. A strip of plain ground separates them. Everything above the first bed and below the second is plain ground with only small details."
+  },
+  "top2": {
+   "prompt": "strict top-down plan view of the ground in a cut-flower farm, looking straight down, no horizon and no perspective. The ground is light brown trodden earth with straw. Across it run two long straight beds of dark tilled soil with furrows, both exactly horizontal, one above the other, each spanning almost the full width and about a fifth of the picture height. The first bed is centred at 44 percent of the height from the top and the second at 68 percent. A strip of plain ground separates them. Everything above the first bed and below the second is plain ground with only small details."
+  },
+  "top3": {
+   "prompt": "strict top-down plan view of the ground in a Victorian glasshouse, looking straight down, no horizon and no perspective. The ground is pale stone paving with white iron floor grilles. Across it run two long slatted green growing benches seen from above, their tops clear, both exactly horizontal, one above the other, each spanning almost the full width and about a fifth of the picture height. The first bed is centred at 44 percent of the height from the top and the second at 68 percent. A strip of plain ground separates them. Everything above the first bed and below the second is plain ground with only small details."
+  },
+  "top4": {
+   "prompt": "strict top-down plan view of the ground in a plant nursery yard, looking straight down, no horizon and no perspective. The ground is fine gravel with thin black irrigation lines. Across it run two long rectangular beds of dark soil with timber sides, both exactly horizontal, one above the other, each spanning almost the full width and about a fifth of the picture height. The first bed is centred at 44 percent of the height from the top and the second at 68 percent. A strip of plain ground separates them. Everything above the first bed and below the second is plain ground with only small details."
+  },
+  "top5": {
+   "prompt": "strict top-down plan view of the ground in a woodland glade, looking straight down, no horizon and no perspective. The ground is moss, leaf litter and a few flat stones, a small stream along the bottom edge. Across it run two long irregular patches of dark leaf mould edged with logs, both exactly horizontal, one above the other, each spanning almost the full width and about a fifth of the picture height. The first bed is centred at 44 percent of the height from the top and the second at 68 percent. A strip of plain ground separates them. Everything above the first bed and below the second is plain ground with only small details."
+  },
+  "top6": {
+   "prompt": "strict top-down plan view of the ground in a parkland arboretum, looking straight down, no horizon and no perspective. The ground is smooth lawn in mown stripes. Across it run two long rows of round mulch circles, joined into bands, both exactly horizontal, one above the other, each spanning almost the full width and about a fifth of the picture height. The first bed is centred at 44 percent of the height from the top and the second at 68 percent. A strip of plain ground separates them. Everything above the first bed and below the second is plain ground with only small details."
+  },
+  "top7": {
+   "prompt": "strict top-down plan view of the ground in a tropical conservatory, looking straight down, no horizon and no perspective. The ground is damp dark stone paving with a little moss. Across it run two long raised stone planters of dark soil, both exactly horizontal, one above the other, each spanning almost the full width and about a fifth of the picture height. The first bed is centred at 44 percent of the height from the top and the second at 68 percent. A strip of plain ground separates them. Everything above the first bed and below the second is plain ground with only small details."
+  },
+  "map0": {
+   "size": [
+    720,
+    368
+   ],
+   "style": "cosy farming-game pixel art on an even grid of about 320 squares across, hard square pixels, no anti-aliasing, gentle spring daylight, soft palette lower in contrast than the plants that go on top, no plants in the beds, no people, no animals, no text",
+   "prompt": "illustrated property map of a country plant nursery seen from high above at a slight angle, spring. Fresh green meadow, a river curving along the bottom left with a small wooden bridge, and pale gravel lanes joining every place. Places, clearly separated, each drawn as a small landmark at this position (percent from left, percent from top, inside the middle two thirds of the picture height): a dark pine and beech wood at 13, 25; a parkland of big round specimen trees at 48, 26; a large domed glass conservatory at 85, 25; a low open-fronted timber potting porch at 17, 45; a small round-roofed timber propagation hut at 52, 45; a long white glasshouse at 78, 47; a cream cottage with a red roof and a little garden at 32, 60; striped rows of colourful cut flowers at 56, 73; neat green rows of nursery stock at 84, 71. Keep the top sixth and bottom sixth plain meadow and trees."
+  },
+  "map1": {
+   "size": [
+    720,
+    368
+   ],
+   "refs": [
+    "../site/games/acquire-all-the-plants/zones/map0.webp"
+   ],
+   "refs_note": "The attached picture is the spring version of this map. Redraw exactly the same map with every building, tree group, lane, field and river in exactly the same position, size and framing. Change only the season.",
+   "prompt": "the same property map in high summer: deep lush green meadow, trees in full leaf, flower rows at their brightest, slightly dry gold grass at the edges"
+  },
+  "map2": {
+   "size": [
+    720,
+    368
+   ],
+   "refs": [
+    "../site/games/acquire-all-the-plants/zones/map0.webp"
+   ],
+   "refs_note": "The attached picture is the spring version of this map. Redraw exactly the same map with every building, tree group, lane, field and river in exactly the same position, size and framing. Change only the season.",
+   "prompt": "the same property map in autumn: broadleaf trees orange, red and gold, tawny meadow, fallen leaves, pines still green"
+  },
+  "map3": {
+   "size": [
+    720,
+    368
+   ],
+   "refs": [
+    "../site/games/acquire-all-the-plants/zones/map0.webp"
+   ],
+   "refs_note": "The attached picture is the spring version of this map. Redraw exactly the same map with every building, tree group, lane, field and river in exactly the same position, size and framing. Change only the season.",
+   "prompt": "the same property map in winter: snow on the meadow, roofs and pines, broadleaf trees bare, river pale and icy, flower rows dormant under snow, glasshouses glowing softly"
+  }
+ }
+}
