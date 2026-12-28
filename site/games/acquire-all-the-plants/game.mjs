@@ -266,7 +266,7 @@ function forage(){
     const shown=t.stage==='map'||state.trailAid==='guide',steps=t.path.flatMap((mark,i)=>mark===m?[i+1]:[]);
     const label=(shown&&steps.length?steps.join(',')+' · ':'')+m;
     const pin=t.stage==='walk'?button(label,()=>{const ok=F.walk(state,m);fx.cue(ok?'tap':'bad');refresh(ok?(t.stage==='identify'?'You reached the specimen.':'On track.'):'That path loops back. Check your map and try again.')}):el('span',label);
-    pin.className='trailLabel';pin.setAttribute('aria-label',m);pin.style.left=(100*places[m][0]/320)+'%';pin.style.top=(100*(places[m][1]+10)/150)+'%';frame.append(pin);
+    pin.className='trailLabel';pin.setAttribute('aria-label',m);pin.style.left=places[m][0]+'%';pin.style.top=places[m][1]+'%';frame.append(pin);
    }
    panel.append(frame);
    if(t.stage==='map'||state.trailAid==='guide')panel.append(el('p','Trail map · '+t.path.join(' → '),'summary'));
@@ -848,7 +848,7 @@ function design(type){
 render();badge();
 // Overhead art and maps arrive on first use; only the garden page shows them.
 const whenClosed=show=>{if($('dialog').open)$('dialog').addEventListener('close',show,{once:true});else show()};
-onArt(()=>whenClosed(()=>{if(tab==='Garden')render()}));
+onArt(()=>whenClosed(()=>{if(tab==='Garden'||document.querySelector('.trailAtlas'))render()}));
 loadPaintings().then(ok=>{if(!ok)return;document.body.classList.add('painted');whenClosed(render)});
 if('serviceWorker' in navigator){
  const root=new URL('../../',location.href);

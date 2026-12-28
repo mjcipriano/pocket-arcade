@@ -297,10 +297,13 @@ export function awardShelf(canvas,names){
 }
 
 // Landmarks are drawn and hit-tested from the same coordinates.
+// Returns where each landmark's label goes, as percentages of the map.
 export function trailMap(canvas,route,season){
+ const at=spots=>Object.fromEntries(['Bridge','Gate','Bench','Pond'].map((m,i)=>[m,spots[(i+route)%4]])),map=want('zones/trail'+route+'-'+season+'.webp');
+ if(map){const {g}=studio(canvas,360,200);g.imageSmoothingEnabled=true;g.drawImage(map,0,0,360,200);return at([[24,12],[76,12],[24,86],[76,86]])}
  const a=studio(canvas,320,150),{g,rect,poly,ellipse}=a,rand=random(517+route);
  const points=[[54,48],[230,42],[104,106],[261,107]];
- const places=Object.fromEntries(['Bridge','Gate','Bench','Pond'].map((m,i)=>[m,points[(i+route)%4]]));
+ const places=at(points);
  rect(0,0,320,150,['#b2c18b','#99b283','#c1bd91','#d8dfd0'][season]);
  for(let i=0;i<440;i++)rect(rand()*320,rand()*150,2,1,['#96a473','#c3ca99','#adc09a'][i%3]);
  for(const [x,y] of [[0,28],[57,29],[103,25],[160,25],[269,24],[302,30]]){
@@ -315,5 +318,5 @@ export function trailMap(canvas,route,season){
  [x,y]=places.Gate;for(const offset of [-16,15])rect(x+offset,y-15,4,22,'#795b46');rect(x-13,y-10,28,3,'#b28e60');rect(x-13,y-2,28,3,'#b28e60');
  [x,y]=places.Bench;rect(x-16,y-9,32,5,'#945e44');rect(x-18,y-2,36,4,'#bc8558');rect(x-13,y+2,3,7,'#695540');rect(x+11,y+2,3,7,'#695540');
  [x,y]=places.Pond;ellipse(x,y,25,10,'#779d80');ellipse(x,y-1,22,8,'#78b6b1');rect(x-11,y-3,12,1,'#c8dfc8');for(let n=0;n<4;n++)rect(x+14+n*2,y-3-n,1,8,'#647e55');
- return places;
+ return at(points.map(([x,y])=>[100*x/320,100*(y+10)/150]));
 }
