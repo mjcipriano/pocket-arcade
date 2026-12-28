@@ -28,15 +28,19 @@ const spot=new Map(order.map((id,i)=>[id,i]));
 let itemArt=null;const iconCache=new Map();
 // The identification-list icons are only fetched when the Plant Clinic is opened.
 export async function needItemArt(){itemArt??=await import('../acquire-all-the-plants/identart.mjs');return itemArt}
-function iconURL(rec){
- if(!iconCache.has(rec.art)){const c=document.createElement('canvas');itemArt.drawItem(c,rec.art);iconCache.set(rec.art,c.toDataURL())}
- return iconCache.get(rec.art);
+// Painted icons arrive with their sheet, so an icon seen for the first time fills in a moment later.
+function setIcon(el,key){
+ const put=pic=>{el.style.backgroundImage='url('+pic.url+')';el.classList.toggle('fine',pic.fine)},known=iconCache.get(key);
+ if(known?.url)return put(known);
+ const job=known||itemArt.itemPicture(key).then(c=>{const pic={url:c.toDataURL(),fine:c.classList.contains('paintedItem')};iconCache.set(key,pic);return pic});
+ if(!known)iconCache.set(key,job);
+ job.then(put);
 }
 // A picture of a record at any size: the pixel sprite for plants, the list icon for clinic items.
 export function sprite(rec,cls=''){
  const el=h('span',{class:'spr '+cls,'aria-hidden':'true'});
  if(rec.kind==='plant'){const i=spot.get(rec.id)??0;el.style.setProperty('--c',i%24);el.style.setProperty('--r',Math.floor(i/24))}
- else{el.classList.add('icon');if(itemArt)el.style.backgroundImage='url('+iconURL(rec)+')'}
+ else{el.classList.add('icon');if(itemArt)setIcon(el,rec.art)}
  return el;
 }
 let plateSet=null;

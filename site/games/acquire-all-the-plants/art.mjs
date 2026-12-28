@@ -3,17 +3,27 @@ const pigments={green:'#80ac67',lime:'#a5c764',gold:'#f3c357',peach:'#ef9760',pi
 function random(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
 const cache=new Map();
 // Painted pixel sprites (96 px, one sheet) and garden backdrops. Until they load, or if they cannot, everything below draws itself.
-let sheet=null,spots=null;const zones=[];
+let sheet=null,spots=null,sheetIn;const zones=[],sheetReady=new Promise(ok=>sheetIn=ok);
 const load=path=>new Promise((ok,no)=>{const img=new Image();img.onload=()=>ok(img);img.onerror=no;img.src=new URL(path,import.meta.url).href});
 export async function loadPaintings(){
- const parts=await Promise.allSettled([Promise.all([load('sprites.webp'),import('./sprites.mjs')]).then(([img,m])=>{spots=new Map(m.order.map((id,i)=>[id,i]));sheet=img;cache.clear()}),...Array.from({length:8},(_,i)=>load('zones/zone'+i+'.webp').then(img=>zones[i]=img))]);
+ const parts=await Promise.allSettled([Promise.all([load('sprites.webp'),import('./sprites.mjs')]).then(([img,m])=>{spots=new Map(m.order.map((id,i)=>[id,i]));sheet=img;cache.clear();sheetIn()}),...Array.from({length:8},(_,i)=>load('zones/zone'+i+'.webp').then(img=>zones[i]=img))]);
  return parts.some(x=>x.status==='fulfilled')}
-const paintedSprite=(p,top)=>!top&&sheet&&spots.has(p.id);
+// The overhead sheet, the overhead ground and the property maps load the first time they are shown.
+// Until then, or if one fails, the drawn version stands in (a failed file is tried again after ten seconds); onArt lets the page redraw when one arrives.
+const later=new Map();let arrived=()=>{};
+export const onArt=f=>arrived=f;
+function want(path){
+ const have=later.get(path);if(have instanceof Image)return have;
+ if(!have||have<Date.now())later.set(path,load(path).then(img=>{later.set(path,img);if(path==='tops.webp')cache.clear();arrived()},()=>{later.set(path,Date.now()+1e4)}));
+ return null}
+const sheetFor=top=>!spots?null:top?want('tops.webp'):sheet;
+export const overheadGround=zone=>want('zones/top'+zone+'.webp');
+const paintedSprite=(p,top)=>sheetFor(top)&&spots.has(p.id);
 export function sprite(p,top=false){
  const key=p.id+top;if(cache.has(key))return cache.get(key);
  if(paintedSprite(p,top)){
-  const c=document.createElement('canvas'),i=spots.get(p.id),across=sheet.width/96;c.width=c.height=96;
-  c.getContext('2d').drawImage(sheet,i%across*96,Math.floor(i/across)*96,96,96,0,0,96,96);cache.set(key,c);return c}
+  const c=document.createElement('canvas'),i=spots.get(p.id),art=sheetFor(top),across=art.width/96;c.width=c.height=96;
+  c.getContext('2d').drawImage(art,i%across*96,Math.floor(i/across)*96,96,96,0,0,96,96);cache.set(key,c);return c}
  const canvas=document.createElement('canvas');canvas.width=canvas.height=48;const g=canvas.getContext('2d'),rand=random(seedOf(p.id)),ink='#284e42',leaf=['#548150','#628e58','#518a68'][Math.floor(rand()*3)],light='#96b970',petal=pigments[p.color]||light;
  const rect=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)};
  const oval=(x,y,rx,ry,c)=>{for(let j=-ry;j<=ry;j++){const dx=Math.round(rx*Math.sqrt(Math.max(0,1-j*j/(ry*ry||1))));rect(x-dx,y+j,dx*2+1,1,c)}};
@@ -81,7 +91,7 @@ export function sprite(p,top=false){
  cg.putImageData(pixels,0,0);
  cache.set(key,copy);return copy;
 }
-export function icon(p,top=false,size=64,phase='Mature',season=0){const c=document.createElement('canvas');if(top)c.className='overheadSprite';c.style.width=size+'px';c.setAttribute('aria-label',p.n+(top?' overhead illustration':' side illustration'));c.setAttribute('role','img');const art=lifeSprite(p,top,phase,season);c.width=c.height=art.width;c.getContext('2d').drawImage(art,0,0);return c}
+export function icon(p,top=false,size=64,phase='Mature',season=0){const c=document.createElement('canvas');if(top)c.className='overheadSprite';c.style.width=size+'px';c.setAttribute('aria-label',p.n+(top?' overhead illustration':' side illustration'));c.setAttribute('role','img');const draw=()=>{const art=lifeSprite(p,top,phase,season);c.width=c.height=art.width;c.classList.toggle('fine',art.width>48);c.getContext('2d').drawImage(art,0,0)};const late=()=>{draw();if(top)later.get('tops.webp')?.then?.(draw)};late();if(!spots)sheetReady.then(late);return c}
 import {profile} from './husbandry.mjs';
 export function lifeSprite(p,top,phase='Mature',season=0){
  const c=document.createElement('canvas'),fine=paintedSprite(p,top);c.width=c.height=fine?96:48;
@@ -96,7 +106,11 @@ export function lifeSprite(p,top,phase='Mature',season=0){
  const woody=['tree','shrub','conifer'].includes(p.form);
  if(phase==='Spent'||phase==='Dormant'){
   const bark=phase==='Dormant'?'#775d4a':'#847562',base=top?26:40;
-  if(woody){g.strokeStyle=bark;g.lineWidth=2;for(let i=0;i<9;i++){
+  // From above, bare branches fork outward from the trunk.
+  if(woody&&top){const rng=random(seedOf(p.id)),limb=(x,y,a,b,w)=>{for(const [d,col] of [[1,'#3d2c20'],[0,phase==='Dormant'?'#a07c5f':'#9a8c79']]){g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(x+d,y+d);g.lineTo(a+d,b+d);g.stroke()}};
+   for(let i=0;i<9;i++){const t=i*.698+rng()*.3,r=15+rng()*6,mx=24+Math.cos(t)*r*.55,my=24+Math.sin(t)*r*.55;limb(24,24,mx,my,2);for(const s of [-.32,.3])limb(mx,my,24+Math.cos(t+s)*r,24+Math.sin(t+s)*r,1)}
+   dot(22,22,4,4,'#6b4f3a');
+  }else if(woody){g.strokeStyle=bark;g.lineWidth=2;for(let i=0;i<9;i++){
    const x=9+(i*17+seedOf(p.id)%9)%32,y=top?7+i*4:6+i%4*4;
    g.beginPath();g.moveTo(24,base);g.lineTo(23,top?23:27);g.lineTo(x,y+4);g.lineTo(x+(i%2?3:-3),y);g.stroke();
   }}else{for(let i=0;i<6;i++){dot(12+i*4,base-4+i%2,4,2,bark);dot(14+i*4,base-7+i%3,2,4,bark)}}
@@ -129,7 +143,10 @@ export function lifeSprite(p,top,phase='Mature',season=0){
  return c;
 }
 const coords=[[31,60],[18,35],[58,75],[72,47],[82,69],[15,16],[50,20],[83,17]];
-export const mapLocations=coords;
+// Pin positions, the propagation hut last, for the painted map or the drawn one.
+const paintedCoords=[[21,74],[10,50],[57,71],[71,51],[85,71],[14,20],[37,28],[92,30],[51,47]];
+export const paintedMap=season=>!!want('zones/map'+season+'.webp');
+export const mapLocations=season=>paintedMap(season)?paintedCoords:[...coords,[55,43]];
 function studio(canvas,w,h){
  canvas.width=w*2;canvas.height=h*2;const g=canvas.getContext('2d');g.scale(2,2);g.imageSmoothingEnabled=!!sheet;
  const rect=(x,y,a,b,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),a,b)};
@@ -155,7 +172,8 @@ function glass(a,x,y,w,h){
  for(let i=0;i<6;i++){let xx=x+i*w/6;rect(xx,e,2,h*.68,'#629084');rect(xx+3,e+2,1,h*.38,'#cae8d5')}
 }
 export function estate(canvas,season){
- const a=studio(canvas,360,184),{rect,poly,ellipse}=a,rand=random(471);
+ const a=studio(canvas,360,184),{rect,poly,ellipse}=a,rand=random(471),map=want('zones/map'+season+'.webp');
+ if(map){a.g.imageSmoothingEnabled=true;a.g.drawImage(map,0,0,360,184);return}
  const grass=['#a9bd80','#93ac71','#b0a470','#cbd5c3'][season];
  rect(0,0,360,184,grass);
  for(let i=0;i<550;i++)rect(rand()*360,rand()*184,1+rand()*3,1,season===3?'#aabfb0':'#859c67');
@@ -172,6 +190,7 @@ export function estate(canvas,season){
  for(let i=0;i<12;i++){pine(a,279+i*7,169+(i%3)*4,.9)}
  for(let i=0;i<6;i++)rect(66+i*2,143+i/2,2,13,'#a98558');
 }
+export function crownShadow(g,x,y,size){g.fillStyle='#1f140a4d';g.beginPath();g.ellipse(x+2,y+3,size*.41,size*.4,0,0,7);g.fill()}
 export function landscape(canvas,plants,zone,season,top,state,phase){
  const a=studio(canvas,320,145),{g,rect,poly,ellipse}=a,rand=random(61+zone);
  const indoor=[1,3,7].includes(zone),backdrop=!top&&zones[zone],soil=(backdrop?['#80593a','#8a6855','#8a5a38','#8b7760','#7d5b3c','#5d5236','#80593a','#5f5a48']:['#99815f','#8a6855','#a06e50','#8b7760','#947753','#746c50','#8c825f','#7d7963'])[zone];
@@ -194,7 +213,9 @@ export function landscape(canvas,plants,zone,season,top,state,phase){
  if(zone===7){glass(a,0,-20,320,80);for(let i=0;i<14;i++){const x=i*25,y=53;rect(x,y-25,3,25,'#756849');for(let j=0;j<5;j++)poly([[x,y-24],[x-16+j*7,y-37-Math.sin(j)*7],[x-10+j*6,y-26]],'#608e6d')}ellipse(237,59,43,7,'#83b5ad')}
  }
  for(let i=0;i<(backdrop?60:110);i++)rect(rand()*320,(backdrop?62:55)+rand()*90,2,1,indoor?'#a39677':'#8b9d70');
- const boxes=[];if(top)g.clearRect(0,0,320,145);
+ const boxes=[],ground=top&&overheadGround(zone);
+ if(top)g.clearRect(0,0,320,145);
+ if(ground){g.imageSmoothingEnabled=true;g.drawImage(ground,0,0,320,145);if(!indoor&&season>1)rect(0,0,320,145,season===2?'#d9822b2b':'#e6eef66b')}
  // The planting surfaces follow the architecture of each destination.
  for(let row=0;!top&&row<2;row++){
   const y=68+row*42;
@@ -208,7 +229,7 @@ export function landscape(canvas,plants,zone,season,top,state,phase){
  plants.forEach((p,i)=>{
  const x=9+i%6*51,y=44+Math.floor(i/6)*42,bed=state.owned[p.slot||p.id],life=phase(p,bed,state);
  const size=life==='Mature'||life==='In bloom'?Math.min(47,33+Math.floor(bed.age/2)):40;
- if(!top)ellipse(x+22,y+37,Math.floor(size/3),3,'#727958');
+ if(!top)ellipse(x+22,y+37,Math.floor(size/3),3,'#727958');else if(ground&&!['Dormant','Spent','Sprout'].includes(life))crownShadow(g,x+22,y+41-size/2,size);
  g.drawImage(lifeSprite(p,top,life,season),x+Math.floor((43-size)/2),y+41-size,size,size);
  boxes.push({p,x:x-1,y:y-3,w:47,h:43})});
  return boxes;

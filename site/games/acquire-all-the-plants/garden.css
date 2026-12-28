@@ -77,4 +77,4 @@ details:not(.fold)>summary{min-height:44px;display:flex;align-items:center;curso
 }
 .setNote{font-size:.85rem;padding:6px 10px;border-radius:8px;background:#fff4d6;border:1px solid #dcbf6a;color:#5a4410}
 /* Painted sprites and backdrops carry their own fine pixels, so they scale smoothly. */
-.painted canvas:not(.itemIcon):not(.overheadSprite){image-rendering:auto}
+.painted canvas:not(.itemIcon):not(.overheadSprite),.painted canvas.overheadSprite.fine{image-rendering:auto}

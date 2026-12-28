@@ -630,4 +630,6 @@ function paintItem(c,key){
  const n=Math.floor(spot/100),i=spot%100,put=img=>{c.width=c.height=128;c.classList.add('paintedItem');c.getContext('2d').drawImage(img,i%10*128,Math.floor(i/10)*128,128,128,0,0,128,128)};
  const have=sheetOf(n);if(have instanceof Image)put(have);else{c.width=c.height=128;have.then(put,()=>drawItem(c,key))}
 }
+// For other games: the finished picture of an art key, painted if its sheet loads and drawn if not.
+export async function itemPicture(key){const c=document.createElement('canvas'),spot=spots.get(key);try{if(spot!==undefined)await sheetOf(Math.floor(spot/100));paintItem(c,key)}catch{drawItem(c,key)}return c}
 export function itemIcon(item,size=64){const c=document.createElement('canvas');c.className='itemIcon';paintItem(c,item.art);c.style.width=size+'px';c.setAttribute('role','img');c.setAttribute('aria-label',item.name+' illustration');return c}
