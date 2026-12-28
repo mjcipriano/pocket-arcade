@@ -1,0 +1,109 @@
+{
+ "out": "../site/games/acquire-all-the-plants/zones",
+ "style": "cosy farming-game pixel art on an even grid of about 320 squares across, hard square pixels, no anti-aliasing, gentle spring daylight, soft palette lower in contrast than the plants that go on top, no people, no animals, no text",
+ "defaults": {
+  "size": [
+   720,
+   400
+  ],
+  "transparent": false
+ },
+ "images": {
+  "trail0-0": {
+   "prompt": "illustrated trail map of the margins of a wildflower meadow beside long flower teaching beds seen from high above at a slight angle, spring. Open grass thick with small meadow flowers, low hedges at the edges, a few round trees along the top. One pale gravel footpath makes a single closed loop, a rounded rectangle, through four landmarks. The landmarks are large, bold and easy to recognise at a glance, each about a fifth of the picture width, with plain ground directly below it: a wooden footbridge crossing a narrow stream that runs off the nearest edge of the picture, at 24 percent from the left and 30 percent from the top; a wooden five-bar garden gate between two stout posts with a short piece of fence either side, at 76 percent from the left and 30 percent from the top; a long wooden park bench with a back rest, facing the viewer, at 24 percent from the left and 64 percent from the top; a round lily pond with reeds and stepping stones around it, at 76 percent from the left and 64 percent from the top. There is exactly one bridge, one gate, one bench and one pond, and no other water, gate or seat. Keep the top sixth and bottom sixth plain scenery."
+  },
+  "trail1-0": {
+   "prompt": "illustrated trail map of a shaded woodland nursery seen from high above at a slight angle, spring. Mossy woodland floor with ferns, dark pines and beeches crowding the edges and top, rows of tree saplings in the middle. One pale gravel footpath makes a single closed loop, a rounded rectangle, through four landmarks. The landmarks are large, bold and easy to recognise at a glance, each about a fifth of the picture width, with plain ground directly below it: a wooden footbridge crossing a narrow stream that runs off the nearest edge of the picture, at 76 percent from the left and 30 percent from the top; a wooden five-bar garden gate between two stout posts with a short piece of fence either side, at 24 percent from the left and 64 percent from the top; a long wooden park bench with a back rest, facing the viewer, at 76 percent from the left and 64 percent from the top; a round lily pond with reeds and stepping stones around it, at 24 percent from the left and 30 percent from the top. There is exactly one bridge, one gate, one bench and one pond, and no other water, gate or seat. Keep the top sixth and bottom sixth plain scenery."
+  },
+  "trail2-0": {
+   "prompt": "illustrated trail map of the grounds of a historic glasshouse seen from high above at a slight angle, spring. A long white Victorian glasshouse stands at the top centre, with clipped box hedges, stone urns and climbing plants on frames. One pale gravel footpath makes a single closed loop, a rounded rectangle, through four landmarks. The landmarks are large, bold and easy to recognise at a glance, each about a fifth of the picture width, with plain ground directly below it: a wooden footbridge crossing a narrow stream that runs off the nearest edge of the picture, at 24 percent from the left and 64 percent from the top; a wooden five-bar garden gate between two stout posts with a short piece of fence either side, at 76 percent from the left and 64 percent from the top; a long wooden park bench with a back rest, facing the viewer, at 24 percent from the left and 30 percent from the top; a round lily pond with reeds and stepping stones around it, at 76 percent from the left and 30 percent from the top. There is exactly one bridge, one gate, one bench and one pond, and no other water, gate or seat. Keep the top sixth and bottom sixth plain scenery."
+  },
+  "trail3-0": {
+   "prompt": "illustrated trail map of a community exchange garden seen from high above at a slight angle, spring. A small cream cottage with a red roof stands at the top centre, with patchwork vegetable plots, potting tables and bean poles. One pale gravel footpath makes a single closed loop, a rounded rectangle, through four landmarks. The landmarks are large, bold and easy to recognise at a glance, each about a fifth of the picture width, with plain ground directly below it: a wooden footbridge crossing a narrow stream that runs off the nearest edge of the picture, at 76 percent from the left and 64 percent from the top; a wooden five-bar garden gate between two stout posts with a short piece of fence either side, at 24 percent from the left and 30 percent from the top; a long wooden park bench with a back rest, facing the viewer, at 76 percent from the left and 30 percent from the top; a round lily pond with reeds and stepping stones around it, at 24 percent from the left and 64 percent from the top. There is exactly one bridge, one gate, one bench and one pond, and no other water, gate or seat. Keep the top sixth and bottom sixth plain scenery."
+  },
+  "trail0-1": {
+   "refs": [
+    "../site/games/acquire-all-the-plants/zones/trail0-0.webp"
+   ],
+   "refs_note": "The attached picture is the spring version of this map. Redraw exactly the same map with the bridge, gate, bench, pond, path, buildings and trees in exactly the same position, size and framing. Change only the season.",
+   "prompt": "the same trail map in high summer: deep lush green, trees in full leaf, flowers at their brightest, slightly dry gold grass at the edges"
+  },
+  "trail0-2": {
+   "refs": [
+    "../site/games/acquire-all-the-plants/zones/trail0-0.webp"
+   ],
+   "refs_note": "The attached picture is the spring version of this map. Redraw exactly the same map with the bridge, gate, bench, pond, path, buildings and trees in exactly the same position, size and framing. Change only the season.",
+   "prompt": "the same trail map in autumn: broadleaf trees orange, red and gold, tawny grass, fallen leaves, pines still green"
+  },
+  "trail0-3": {
+   "refs": [
+    "../site/games/acquire-all-the-plants/zones/trail0-0.webp"
+   ],
+   "refs_note": "The attached picture is the spring version of this map. Redraw exactly the same map with the bridge, gate, bench, pond, path, buildings and trees in exactly the same position, size and framing. Change only the season.",
+   "prompt": "the same trail map in winter: snow on the ground, roofs and pines, broadleaf trees bare, flowers gone, the water pale and icy"
+  },
+  "trail1-1": {
+   "refs": [
+    "../site/games/acquire-all-the-plants/zones/trail1-0.webp"
+   ],
+   "refs_note": "The attached picture is the spring version of this map. Redraw exactly the same map with the bridge, gate, bench, pond, path, buildings and trees in exactly the same position, size and framing. Change only the season.",
+   "prompt": "the same trail map in high summer: deep lush green, trees in full leaf, flowers at their brightest, slightly dry gold grass at the edges"
+  },
+  "trail1-2": {
+   "refs": [
+    "../site/games/acquire-all-the-plants/zones/trail1-0.webp"
+   ],
+   "refs_note": "The attached picture is the spring version of this map. Redraw exactly the same map with the bridge, gate, bench, pond, path, buildings and trees in exactly the same position, size and framing. Change only the season.",
+   "prompt": "the same trail map in autumn: broadleaf trees orange, red and gold, tawny grass, fallen leaves, pines still green"
+  },
+  "trail1-3": {
+   "refs": [
+    "../site/games/acquire-all-the-plants/zones/trail1-0.webp"
+   ],
+   "refs_note": "The attached picture is the spring version of this map. Redraw exactly the same map with the bridge, gate, bench, pond, path, buildings and trees in exactly the same position, size and framing. Change only the season.",
+   "prompt": "the same trail map in winter: snow on the ground, roofs and pines, broadleaf trees bare, flowers gone, the water pale and icy"
+  },
+  "trail2-1": {
+   "refs": [
+    "../site/games/acquire-all-the-plants/zones/trail2-0.webp"
+   ],
+   "refs_note": "The attached picture is the spring version of this map. Redraw exactly the same map with the bridge, gate, bench, pond, path, buildings and trees in exactly the same position, size and framing. Change only the season.",
+   "prompt": "the same trail map in high summer: deep lush green, trees in full leaf, flowers at their brightest, slightly dry gold grass at the edges"
+  },
+  "trail2-2": {
+   "refs": [
+    "../site/games/acquire-all-the-plants/zones/trail2-0.webp"
+   ],
+   "refs_note": "The attached picture is the spring version of this map. Redraw exactly the same map with the bridge, gate, bench, pond, path, buildings and trees in exactly the same position, size and framing. Change only the season.",
+   "prompt": "the same trail map in autumn: broadleaf trees orange, red and gold, tawny grass, fallen leaves, pines still green"
+  },
+  "trail2-3": {
+   "refs": [
+    "../site/games/acquire-all-the-plants/zones/trail2-0.webp"
+   ],
+   "refs_note": "The attached picture is the spring version of this map. Redraw exactly the same map with the bridge, gate, bench, pond, path, buildings and trees in exactly the same position, size and framing. Change only the season.",
+   "prompt": "the same trail map in winter: snow on the ground, roofs and pines, broadleaf trees bare, flowers gone, the water pale and icy"
+  },
+  "trail3-1": {
+   "refs": [
+    "../site/games/acquire-all-the-plants/zones/trail3-0.webp"
+   ],
+   "refs_note": "The attached picture is the spring version of this map. Redraw exactly the same map with the bridge, gate, bench, pond, path, buildings and trees in exactly the same position, size and framing. Change only the season.",
+   "prompt": "the same trail map in high summer: deep lush green, trees in full leaf, flowers at their brightest, slightly dry gold grass at the edges"
+  },
+  "trail3-2": {
+   "refs": [
+    "../site/games/acquire-all-the-plants/zones/trail3-0.webp"
+   ],
+   "refs_note": "The attached picture is the spring version of this map. Redraw exactly the same map with the bridge, gate, bench, pond, path, buildings and trees in exactly the same position, size and framing. Change only the season.",
+   "prompt": "the same trail map in autumn: broadleaf trees orange, red and gold, tawny grass, fallen leaves, pines still green"
+  },
+  "trail3-3": {
+   "refs": [
+    "../site/games/acquire-all-the-plants/zones/trail3-0.webp"
+   ],
+   "refs_note": "The attached picture is the spring version of this map. Redraw exactly the same map with the bridge, gate, bench, pond, path, buildings and trees in exactly the same position, size and framing. Change only the season.",
+   "prompt": "the same trail map in winter: snow on the ground, roofs and pines, broadleaf trees bare, flowers gone, the water pale and icy"
+  }
+ }
+}
